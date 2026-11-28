@@ -206,35 +206,85 @@ def tap(text: str, package: str = PACKAGE, *, scroll_up_first: bool = False) -> 
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
 
+def find_text_field(package: str) -> ET.Element | None:
+    """Read the open dialog's single enabled text field, if available."""
+    adb("shell", "rm", "-f", HIERARCHY)
+    dumped = adb("shell", "uiautomator", "dump", HIERARCHY, check=False)
+    if dumped.returncode != 0:
+        return None
+    result = adb("exec-out", "cat", HIERARCHY, check=False)
+    if result.returncode != 0 or not result.stdout.strip().startswith("<?xml"):
+        return None
+    editors = [
+        node
+        for node in ET.fromstring(result.stdout).iter("node")
+        if node.get("package") == package
+        and node.get("class") == "android.widget.EditText"
+        and node.get("enabled") == "true"
+    ]
+    if len(editors) > 1:
+        raise AssertionError("Expected a single visible text field")
+    return editors[0] if editors else None
+
+
+def text_field() -> ET.Element:
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        editor = find_text_field(PACKAGE)
+        if editor is not None:
+            return editor
+        time.sleep(0.2)
+    raise AssertionError("Expected a visible text field")
+
+
+def dialog_opens_ready_to_type() -> None:
+    """The dialog's field is focused with the keyboard up, without tapping it."""
+    deadline = time.monotonic() + 10
+    focused = keyboard = False
+    while time.monotonic() < deadline:
+        editor = find_text_field(PACKAGE)
+        focused = editor is not None and editor.get("focused") == "true"
+        keyboard = "mInputShown=true" in adb("shell", "dumpsys", "input_method").stdout
+        if focused and keyboard:
+            return
+        time.sleep(0.3)
+    raise AssertionError(
+        f"Expected a focused field and a visible keyboard (focused={focused}, keyboard={keyboard})"
+    )
+
+
+def dialog_in_top_half() -> None:
+    """Keep the field clear of a docked or low floating keyboard."""
+    size = re.search(r"cur=(\d+)x(\d+)", adb("shell", "dumpsys", "window", "displays").stdout)
+    if not size:
+        raise AssertionError("Could not read the current display size")
+    height = int(size[2])
+    bottom = int(re.findall(r"\d+", text_field().attrib["bounds"])[3])
+    if bottom > height // 2:
+        raise AssertionError(f"Text field ends at {bottom}px, below half of {height}px")
+
+
+def answer_is_cleared() -> None:
+    """A wrong parent-check answer must not have to be deleted before retrying."""
+    visible("Essaie encore.")
+    if text_field().get("text"):
+        raise AssertionError("A wrong answer must leave the parent-check field empty")
+
+
 def enter_text(value: str, package: str = PACKAGE) -> None:
     """Focus the visible editor and verify input before submitting its dialog."""
     deadline = time.monotonic() + 20
     tapped = False
     while time.monotonic() < deadline:
-        adb("shell", "rm", "-f", HIERARCHY)
-        dumped = adb("shell", "uiautomator", "dump", HIERARCHY, check=False)
-        if dumped.returncode == 0:
-            result = adb("exec-out", "cat", HIERARCHY, check=False)
-            if result.returncode == 0 and result.stdout.strip().startswith("<?xml"):
-                hierarchy = ET.fromstring(result.stdout)
-                editors = [
-                    node
-                    for node in hierarchy.iter("node")
-                    if node.get("package") == package
-                    and node.get("class") == "android.widget.EditText"
-                    and node.get("enabled") == "true"
-                ]
-                if len(editors) > 1:
-                    raise AssertionError("Expected a single visible text field")
-                if editors:
-                    editor = editors[0]
-                    if editor.get("focused") == "true" and tapped:
-                        adb("shell", "input", "text", value)
-                        visible(value, package)
-                        return
-                    left, top, right, bottom = map(int, re.findall(r"\d+", editor.attrib["bounds"]))
-                    adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
-                    tapped = True
+        editor = find_text_field(package)
+        if editor is not None:
+            if editor.get("focused") == "true" and tapped:
+                adb("shell", "input", "text", value)
+                visible(value, package)
+                return
+            left, top, right, bottom = map(int, re.findall(r"\d+", editor.attrib["bounds"]))
+            adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+            tapped = True
         time.sleep(0.2)
     raise AssertionError("Text field did not become focused")
 
@@ -255,16 +305,17 @@ def play_starter() -> None:
     visible("Qui va jouer\u202f?")
     tap("Ajouter un enfant")
     visible("Combien font 7 + 5\u202f?")
+    dialog_opens_ready_to_type()
+    dialog_in_top_half()
     enter_text("11")
     tap("Vérifier")
-    visible("Essaie encore.")
-    adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
-    adb("shell", "input", "keyevent", "KEYCODE_DEL")
-    adb("shell", "input", "keyevent", "KEYCODE_DEL")
+    answer_is_cleared()
     enter_text("12")
     visible("12", absent=("Essaie encore.",))
     tap("Vérifier")
     visible("Prénom ou surnom")
+    dialog_opens_ready_to_type()
+    dialog_in_top_half()
     enter_text("Alice")
     tap("Ajouter")
     tap("Ajouter un enfant")
@@ -402,10 +453,7 @@ def play_starter() -> None:
     tap("Supprimer Bob")
     enter_text("11")
     tap("Vérifier")
-    visible("Essaie encore.")
-    adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
-    adb("shell", "input", "keyevent", "KEYCODE_DEL")
-    adb("shell", "input", "keyevent", "KEYCODE_DEL")
+    answer_is_cleared()
     enter_text("12")
     tap("Vérifier")
     visible("Supprimer Bob\u202f?")
