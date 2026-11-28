@@ -107,7 +107,23 @@ clear_profile() {
 }
 
 restore() {
+  if (( api == 24 || api == 25 )); then
+    adb logcat -c
+  fi
   adb shell bmgr restore "$token" "$1" | tr -d '\r'
+  if (( api == 24 || api == 25 )); then
+    # On Nougat bmgr exits when the restore starts, before the data is written.
+    for attempt in {1..30}; do
+      logs=$(adb logcat -d -s BackupManagerService)
+      if [[ "$logs" == *"Restore complete."* ]]; then
+        printf '%s\n' "$logs" >> "$reports/nougat-restore-log.txt"
+        return 0
+      fi
+      sleep 1
+    done
+    printf '%s\n' "$logs" >&2
+    return 1
+  fi
 }
 
 printf '%s\n' '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>' \
