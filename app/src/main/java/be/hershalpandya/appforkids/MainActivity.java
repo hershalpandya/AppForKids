@@ -460,11 +460,11 @@ public final class MainActivity extends Activity {
                       if (result == LocalData.AddResult.INVALID) {
                         showDialogError(
                             error,
-                            "Saisis un nom de 1 à 40 caractères, sans caractères de contrôle.");
+                            "Saisis un nom de 1 à 40 caractères.");
                         return;
                       }
                       if (result == LocalData.AddResult.DUPLICATE) {
-                        showDialogError(error, "Ce nom existe déjà. Choisis un autre surnom.");
+                        showDialogError(error, "Ce nom existe déjà. Choisis un autre prénom ou surnom.");
                         return;
                       }
                       if (result == LocalData.AddResult.FAILED) {
