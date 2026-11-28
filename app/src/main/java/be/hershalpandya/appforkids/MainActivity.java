@@ -16,6 +16,7 @@ import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -409,6 +410,21 @@ public final class MainActivity extends Activity {
     error.announceForAccessibility(message);
   }
 
+  /**
+   * Opens a one-field dialog ready to type: field focused and keyboard up, near the top of the
+   * screen so a docked or floating keyboard lower down cannot cover the field.
+   */
+  private void showForInput(AlertDialog dialog, EditText input) {
+    android.view.Window window = dialog.getWindow();
+    window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+    window.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+    WindowManager.LayoutParams position = window.getAttributes();
+    position.y = dp(24);
+    window.setAttributes(position);
+    input.requestFocus();
+    dialog.show();
+  }
+
   private void parentCheck(Runnable passed) {
     EditText answer = new EditText(this);
     answer.setInputType(InputType.TYPE_CLASS_NUMBER);
@@ -428,13 +444,15 @@ public final class MainActivity extends Activity {
                 .setOnClickListener(
                     v -> {
                       if (!answer.getText().toString().equals("12")) {
+                        // Clear first: editing the field hides the error message.
+                        answer.setText("");
                         showDialogError(error, "Essaie encore.");
                         return;
                       }
                       dialog.dismiss();
                       passed.run();
                     }));
-    dialog.show();
+    showForInput(dialog, answer);
   }
 
   private void addChild() {
@@ -474,7 +492,7 @@ public final class MainActivity extends Activity {
                       dialog.dismiss();
                       render();
                     }));
-    dialog.show();
+    showForInput(dialog, name);
   }
 
   private void confirmDeletion(LocalData.Child child) {
