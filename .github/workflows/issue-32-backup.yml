@@ -54,6 +54,9 @@ jobs:
         with:
           name: issue-32-backup-apks
           path: backup-apks/
+      - name: Prepare SDK licenses on the hosted runner
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+        shell: bash {0}
       - run: bash scripts/install-android-sdk.sh
       - name: Enable KVM for the hosted runner
         run: |

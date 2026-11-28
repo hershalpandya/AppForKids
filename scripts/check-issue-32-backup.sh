@@ -36,9 +36,15 @@ timeout 6m bash -c '
 adb shell getprop ro.build.fingerprint | tee "$reports/fingerprint.txt"
 adb shell input keyevent 82
 adb shell bmgr enable true
-transports=$(adb shell bmgr list transports | tr -d '\r')
+transport=
+for attempt in {1..30}; do
+  transports=$(adb shell bmgr list transports | tr -d '\r')
+  transport=$(awk '$NF ~ /(^com[.]android[.]localtransport\/|\/.*LocalTransport$)/ {print $NF; exit}' <<< "$transports")
+  [[ -z "$transport" ]] || break
+  sleep 2
+done
 printf '%s\n' "$transports"
-transport=$(awk '{print $NF}' <<< "$transports" | grep -E '(^com\.android\.localtransport/|/.*LocalTransport$)' | head -n1)
+[[ -n "$transport" ]]
 adb shell bmgr transport "$transport"
 adb shell bmgr list transports | tr -d '\r' | grep -F "* $transport"
 adb shell bmgr enabled | grep 'currently enabled'
@@ -52,9 +58,7 @@ seed() {
   local pkg=$1
   launch "$pkg"
   adb shell run-as "$pkg" mkdir -p shared_prefs
-  printf '%s\n' '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>' \
-    '<map><string name="children">[{"id":"backup-probe","name":"BackupProbe"}]</string></map>' |
-    adb shell -T "run-as $pkg sh -c 'cat > $prefs'"
+  adb shell "cat /data/local/tmp/issue-32-profile.xml | run-as $pkg sh -c 'cat > $prefs'"
   adb shell run-as "$pkg" cat "$prefs" | grep -F "$marker"
 }
 
@@ -68,7 +72,7 @@ backup() {
 }
 
 clear_profile() {
-  adb shell pm clear "$1" | grep -Fx Success
+  adb shell pm clear "$1" | tr -d '\r' | grep -Fx Success
   launch "$1"
   adb shell run-as "$1" sh -c "'! test -f $prefs'"
 }
@@ -77,6 +81,9 @@ restore() {
   adb shell bmgr restore "$token" "$1" | tr -d '\r'
 }
 
+printf '%s\n' '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>' \
+  '<map><string name="children">[{"id":"backup-probe","name":"BackupProbe"}]</string></map>' > "$reports/probe-profile.xml"
+adb push "$reports/probe-profile.xml" /data/local/tmp/issue-32-profile.xml
 adb install backup-apks/control.apk
 adb install backup-apks/coverage.apk
 seed "$control_package"
@@ -92,7 +99,7 @@ if (( api >= 24 )); then
 fi
 sets=$(adb shell bmgr list sets | tr -d '\r')
 printf '%s\n' "$sets"
-token=$(awk -F: '/^[[:space:]]*[0-9a-fA-F]+:/ {gsub(/[[:space:]]/, "", $1); print $1; exit}' <<< "$sets")
+token=$(awk -F: '/^[[:space:]]*[0-9a-fA-F]+[[:space:]]*:/ {gsub(/[[:space:]]/, "", $1); print $1; exit}' <<< "$sets")
 [[ -n "$token" ]]
 clear_profile "$control_package"
 restore "$control_package" | tee "$reports/control-restore.txt"
