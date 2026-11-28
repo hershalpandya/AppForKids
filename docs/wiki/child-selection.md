@@ -13,10 +13,25 @@ Uninstalling or clearing app data loses local profiles and results. The manifest
 | 2026-11-28 | Family tablet: Samsung Galaxy Tab A7 10.4 (SM-T500), Android 12, One UI 4.1 | `bmgr backupnow` with the Google backup transport, for the installed family release (2.0) and a test build                                                                                                            | Refused: "Backup is not allowed"                 |
 | 2026-11-28 | Same tablet                                                                 | Device transfer simulated with Android's local transport (`backup_local_transport_parameters` set to `is_device_transfer=true`) on a test build holding two synthetic profiles; app data cleared, then `bmgr restore` | Backup refused; restore brought back no profiles |
 
-Not yet verified: a real device-to-device transfer (Samsung Smart Switch or Google's transfer), which needs a second device, and the same checks on other supported Android versions (minSdk 23). Record the device, OS version and restored data when testing.
+The family will keep Petits Pas on one tablet. Real device-to-device transfer, including Samsung Smart Switch and Google's transfer, remains untested. See [ADR 0001](../adr/0001-single-family-tablet.md).
+
+#### Android emulator backup checks
+
+The Android SDK emulator used the built-in local backup transport and a Petits Pas coverage build holding a synthetic profile. A companion build with backup enabled restored the same synthetic profile after app data was cleared. This confirmed the transport could back up and restore the profile on each passing image.
+
+| Android | API   | Petits Pas result                                       |
+| ------- | ----- | ------------------------------------------------------- |
+| 6.0     | 23    | Full backup and restore attempted. No profile restored. |
+| 7.0–7.1 | 24–25 | Backup refused. No profile restored.                    |
+| 8.0–14  | 26–34 | Backup refused. No profile restored.                    |
+| 15      | 35    | Backup refused. No profile restored.                    |
+
+The Android 7 SDK images required adding the built-in transport service to the emulator's system allowlist and waiting for the restore completion event before reading app data. The Petits Pas backup settings were identical across the emulator tests.
+
+See the logs and build fingerprints for [Android 6 and 8–14](https://github.com/hershalpandya/AppForKids/actions/runs/46192298842), [Android 7](https://github.com/hershalpandya/AppForKids/actions/runs/46192990713), and [Android 15](https://github.com/hershalpandya/AppForKids/actions/runs/46192608908). These checks cover Android's local backup transport. The tablet results above cover the tested Google transport and the transfer simulation.
 
 ### Parent check on the tablet
 
 On the family tablet the Samsung keyboard is in floating mode. The parent check and the name entry open near the top of the screen with the field focused and the keyboard up, so the floating keyboard does not cover the field. A wrong answer clears the field and shows « Essaie encore. ». The installed app smoke test checks field position, keyboard visibility, focus, and retry behavior. Clearance with the floating Samsung keyboard was checked visually on the tablet.
 
-The family app declares no Internet permission and has no app runtime library dependencies in its Gradle file. The only application log call found is a bundled-catalogue loading error, which does not include a child name. This source audit is not a verification of OS backup, transfer, or every distribution build. Recheck the packaged manifest and dependencies before release.
+The CI-tested release APK requests no permissions. Its packaged manifest disables backup and contains the cloud backup and device transfer exclusions. The Gradle file declares no app runtime library dependencies. The only application log call found is a bundled catalogue loading error, which does not include a child name. The family tablet check found no names in the app logs.
