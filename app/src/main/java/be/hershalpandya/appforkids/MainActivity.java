@@ -256,7 +256,7 @@ public final class MainActivity extends Activity {
     }
     switch (screen) {
       case CHOOSER:
-        heading(content, "Qui va jouer ?", 42);
+        heading(content, "Qui va jouer\u202F?", 42);
         body(
             content,
             "Les profils restent sur cet appareil. Effacer les données ou désinstaller"
@@ -276,7 +276,7 @@ public final class MainActivity extends Activity {
                   parentCheck(
                       () ->
                           new AlertDialog.Builder(this)
-                              .setTitle("Effacer tous les profils ?")
+                              .setTitle("Effacer tous les profils\u202F?")
                               .setMessage(
                                   "Tous les profils et leur progression locale seront perdus.")
                               .setNegativeButton("Annuler", null)
@@ -364,7 +364,7 @@ public final class MainActivity extends Activity {
         }
         break;
       case COMPLETE:
-        heading(content, "Partie terminée !", 42);
+        heading(content, "Partie terminée\u202F!", 42);
         body(content, game.completionMessage);
         button(content, "Rejouer", 26, true, this::startRound);
         catalogueButton(content);
@@ -416,7 +416,7 @@ public final class MainActivity extends Activity {
     AlertDialog dialog =
         new AlertDialog.Builder(this)
             .setTitle("Vérification pour les parents")
-            .setMessage("Combien font 7 + 5 ?")
+            .setMessage("Combien font 7 + 5\u202F?")
             .setView(dialogInput(answer, error))
             .setNegativeButton("Annuler", null)
             .setPositiveButton("Vérifier", null)
@@ -479,7 +479,7 @@ public final class MainActivity extends Activity {
 
   private void confirmDeletion(LocalData.Child child) {
     new AlertDialog.Builder(this)
-        .setTitle("Supprimer " + child.name + " ?")
+        .setTitle("Supprimer " + child.name + "\u202F?")
         .setMessage(
             "Son profil et sa progression locale seront supprimés de cet appareil. Les autres"
                 + " enfants et les jeux restent disponibles.")
@@ -524,7 +524,7 @@ public final class MainActivity extends Activity {
             : "Les résultats endommagés seront perdus. Les résultats lisibles seront conservés, y"
                 + " compris ceux du même enfant.";
     new AlertDialog.Builder(this)
-        .setTitle("Réparer les résultats ?")
+        .setTitle("Réparer les résultats\u202F?")
         .setMessage(message)
         .setNegativeButton("Annuler", null)
         .setPositiveButton(
@@ -575,7 +575,7 @@ public final class MainActivity extends Activity {
   private void confirmReset() {
     LocalData.Child child = selectedChild;
     new AlertDialog.Builder(this)
-        .setTitle("Réinitialiser les résultats de " + child.name + " ?")
+        .setTitle("Réinitialiser les résultats de " + child.name + "\u202F?")
         .setMessage(
             "Tous ses résultats enregistrés seront effacés. Les autres enfants et les jeux restent"
                 + " disponibles.")
@@ -621,7 +621,7 @@ public final class MainActivity extends Activity {
     }
     button(
         content,
-        "Année : " + (year == null ? "Toutes" : year),
+        "Année\u00A0: " + (year == null ? "Toutes" : year),
         20,
         false,
         () -> {
@@ -638,7 +638,7 @@ public final class MainActivity extends Activity {
         });
     button(
         content,
-        "Matière : " + (subject == null ? "Toutes" : subjects.get(subject)),
+        "Matière\u00A0: " + (subject == null ? "Toutes" : subjects.get(subject)),
         20,
         false,
         () -> {
@@ -659,7 +659,7 @@ public final class MainActivity extends Activity {
     String topicKey = topicSubject + "\n" + topic;
     button(
         content,
-        "Sujet : " + (topic == null ? "Tous" : topics.get(topicKey)),
+        "Sujet\u00A0: " + (topic == null ? "Tous" : topics.get(topicKey)),
         20,
         false,
         () -> {

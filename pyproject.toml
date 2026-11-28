@@ -10,13 +10,13 @@ python_version = "3.10"
 strict = true
 files = ["scripts", "tests"]
 
-# Only release.py is production Python; the other scripts drive APK tests.
+# release.py and the typography checker are production Python; the other scripts drive APK tests.
 [tool.coverage.run]
-include = ["scripts/release.py"]
+include = ["scripts/release.py", "scripts/check_french_typography.py"]
 patch = ["subprocess"]
 
 [tool.coverage.report]
-include = ["scripts/release.py"]
+include = ["scripts/release.py", "scripts/check_french_typography.py"]
 fail_under = 70
 precision = 2
 show_missing = true

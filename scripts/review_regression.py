@@ -70,20 +70,20 @@ def main() -> None:
         ),
     )
     tap("I")
-    tap("Année : Toutes")
+    tap("Année\u00a0: Toutes")
     tap("P1")
-    tap("Matière : Toutes")
+    tap("Matière\u00a0: Toutes")
     tap("Mathématiques")
-    tap("Sujet : Tous")
+    tap("Sujet\u00a0: Tous")
     tap("Compter")
     tap(SWITCH_CHILD, scroll_up_first=True)
     try:
         adb("shell", "wm", "user-rotation", "lock", "1")
-        visible("Qui va jouer ?", rotation=1)
+        visible("Qui va jouer\u202f?", rotation=1)
         tap("ı")
-        visible("Année : P1")
-        visible("Matière : Mathématiques")
-        visible("Sujet : Compter")
+        visible("Année\u00a0: P1")
+        visible("Matière\u00a0: Mathématiques")
+        visible("Sujet\u00a0: Compter")
     finally:
         adb("shell", "wm", "user-rotation", *original)
 
@@ -132,7 +132,7 @@ def main() -> None:
     for answer in ("4", "6", "8"):
         tap(answer)
         tap("Terminer" if answer == "8" else "Suivant")
-    visible("Partie terminée !")
+    visible("Partie terminée\u202f!")
     airplane_mode_is_on()
     print("Installed APK recovery and session regressions passed.")
 

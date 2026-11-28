@@ -28,7 +28,7 @@ Try this request with the sample [page 1](samples/parent-handoff/worksheet-page-
 >
 > Tell me what you read with page and item references. Flag missing or conflicting information. Ask me about uncertain items and use the clear ones for the first draft. Give me a playable preview and an answer key for this revision with the diagrams, choices, correct answers and feedback. Save the draft and review in my private worksheet folder. Wait for my approval before including a draft in a release.
 
-Compare the source review with the pages. For the sample, the agent can use page 1 items A and B while it asks about a possible sixth counter on page 2 item C. For your own batch, confirm the exact item and supply the corrected text or diagram. Review the answer key by counting or solving each exercise yourself.
+Compare the source review with the pages. For the sample, the agent can use page 1 items A and B while it asks about a possible sixth counter on page 2 item C. For your own batch, confirm the exact item and supply the corrected text or diagram. Review the answer key by counting or solving each exercise yourself. Read the language review in the source review and answer key, and decide each point marked **uncertain, for the parent**, such as a France-only word copied from the worksheet or a second defensible answer.
 
 ## Play the preview and request changes
 

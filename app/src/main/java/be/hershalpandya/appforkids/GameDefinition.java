@@ -75,7 +75,7 @@ final class GameDefinition {
       case "matching":
         type = Type.MATCHING;
         completionMessage =
-            data.optString("completionMessage", "Bravo, tu as associé toutes les paires !");
+            data.optString("completionMessage", "Bravo, tu as associé toutes les paires\u202F!");
         questions = Collections.emptyList();
         pairs = loadPairs(data.getJSONArray("pairs"));
         break;
@@ -218,7 +218,7 @@ final class GameDefinition {
           new Classification(subject, topicIds, definition.getString("label"), topicLabels));
       labels.add(definition.getString("label") + " → " + TextUtils.join(", ", topicLabels));
     }
-    return TextUtils.join("; ", labels);
+    return TextUtils.join("\u202F; ", labels);
   }
 
   private static JSONObject readJson(AssetManager assets, String file)

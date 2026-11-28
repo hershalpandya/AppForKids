@@ -59,7 +59,7 @@
     <issue
         id="PluralsCandidate"
         message="Formatting %d followed by words (&quot;sur&quot;): This should probably be a plural rather than a string"
-        errorLine1="    &lt;string name=&quot;pair_progress&quot;>Paires associées : %1$d sur %2$d&lt;/string>"
+        errorLine1="    &lt;string name=&quot;pair_progress&quot;>Paires associées\u00A0: %1$d sur %2$d&lt;/string>"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/styles.xml"

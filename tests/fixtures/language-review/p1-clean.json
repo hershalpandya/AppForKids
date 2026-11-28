@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "id": "les-mots-amis",
+  "revision": 1,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "title": "Les mots amis",
+  "objective": "Trouve le mot qui veut dire la même chose.",
+  "instructions": "Lis le mot. Touche le mot qui veut dire la même chose.",
+  "workedExample": "Exemple\u00a0: content = joyeux",
+  "completionMessage": "Bravo, tu as trouvé tous les mots amis\u202f!",
+  "questions": [
+    {
+      "prompt": "Quel mot veut dire «\u00a0content\u00a0»\u202f?",
+      "visualRows": [
+        "🙂"
+      ],
+      "choices": [
+        "joyeux",
+        "triste",
+        "fâché"
+      ],
+      "answer": "joyeux",
+      "correctFeedback": "Bravo\u202f! Léa est contente\u00a0: elle est joyeuse.",
+      "retryFeedback": "Cherche le mot pour quelqu’un qui sourit."
+    },
+    {
+      "prompt": "Quel mot veut dire «\u00a0beau\u00a0»\u202f?",
+      "visualRows": [],
+      "choices": [
+        "sale",
+        "joli",
+        "triste"
+      ],
+      "answer": "joli",
+      "correctFeedback": "Bravo\u202f! Le plumier de Léa est beau\u00a0: il est joli.",
+      "retryFeedback": "Cherche le mot pour une chose agréable à regarder."
+    },
+    {
+      "prompt": "Quel mot veut dire «\u00a0crier\u00a0»\u202f?",
+      "visualRows": [],
+      "choices": [
+        "dormir",
+        "manger",
+        "hurler"
+      ],
+      "answer": "hurler",
+      "correctFeedback": "Bravo\u202f! Tom crie très fort\u00a0: il hurle.",
+      "retryFeedback": "Cherche le mot pour quelqu’un qui crie très fort."
+    }
+  ],
+  "vocabularyVersion": 1,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": [
+        "synonyms"
+      ]
+    }
+  ]
+}

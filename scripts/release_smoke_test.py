@@ -75,7 +75,7 @@ def verify_installed_update(apk: Path) -> None:
     restart_app()
 
     tap("Alice")
-    tap("Année : Toutes")
+    tap("Année\u00a0: Toutes")
     tap("P1")
     if len(visible_matches("Les étoiles à compter (corrigé)")) != 1:
         raise AssertionError("The corrected stars game must appear once in the P1 catalogue")
@@ -107,7 +107,7 @@ def verify_installed_update(apk: Path) -> None:
     visible("Les étoiles à compter (corrigé)")
     # Exercise the year filter with its tap point under the status bar.
     for _ in range(5):
-        target = visible("Année : P1")
+        target = visible("Année\u00a0: P1")
         left, top, right, bottom = map(int, re.findall(r"\d+", target.attrib["bounds"]))
         x, y = (left + right) // 2, (top + bottom) // 2
         status = re.search(
@@ -128,7 +128,7 @@ def verify_installed_update(apk: Path) -> None:
         adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "500")
     else:
         raise AssertionError("Could not position the year filter under the status bar")
-    tap("Année : P1")
+    tap("Année\u00a0: P1")
     tap("P3")
     if len(visible_matches("Les mots de même sens")) != 1:
         raise AssertionError("The corrected synonyms game must appear once in the P3 catalogue")
