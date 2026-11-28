@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# One-off issue #32 experiment. Use only a disposable emulator.
+set -Eeuo pipefail
+trap 'printf "Probe stopped at line %s: %s\\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
+
+api=${1:?API level required}
+reports=build/backup-evidence
+test_package=be.hershalpandya.appforkids.coverage
+control_package=be.hershalpandya.appforkids.backupcontrol
+marker=BackupProbe
+prefs=shared_prefs/MainActivity.xml
+mkdir -p "$reports"
+export ANDROID_SERIAL=emulator-5554
+export ANDROID_AVD_HOME="$RUNNER_TEMP/backup-avds"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+mkdir -p "$ANDROID_AVD_HOME"
+avdmanager create avd --name backup-probe --package "$ANDROID_TABLET_IMAGE" <<< no
+"$ANDROID_HOME/emulator/emulator" -avd backup-probe -port 5554 -partition-size 2048 \
+  -memory 2048 -accel on -no-window -gpu swiftshader -no-snapshot -no-audio \
+  -no-boot-anim -no-metrics > "$reports/emulator.log" 2>&1 &
+emulator_pid=$!
+cleanup() {
+  adb logcat -d -s BackupManagerService UserBackupManagerService PerformFullTransportBackupTask LocalTransport \
+    > "$reports/backup-logcat.txt" 2>&1 || true
+  kill "$emulator_pid" 2>/dev/null || true
+}
+trap cleanup EXIT
+timeout 6m bash -c '
+  until [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" == 1 ]]; do
+    kill -0 "$1" || exit 1
+    sleep 2
+  done
+' bash "$emulator_pid"
+[[ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" == "$api" ]]
+[[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
+adb shell getprop ro.build.fingerprint | tee "$reports/fingerprint.txt"
+adb shell input keyevent 82
+adb shell bmgr enable true
+transports=$(adb shell bmgr list transports | tr -d '\r')
+printf '%s\n' "$transports"
+transport=$(awk '{print $NF}' <<< "$transports" | grep -E '(^com\.android\.localtransport/|/.*LocalTransport$)' | head -n1)
+adb shell bmgr transport "$transport"
+adb shell bmgr list transports | tr -d '\r' | grep -F "* $transport"
+adb shell bmgr enabled | grep 'currently enabled'
+
+launch() {
+  adb shell am start -W -n "$1/be.hershalpandya.appforkids.MainActivity" | grep -F 'Status: ok'
+  adb shell input keyevent 3
+}
+
+seed() {
+  local pkg=$1
+  launch "$pkg"
+  adb shell run-as "$pkg" mkdir -p shared_prefs
+  printf '%s\n' '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>' \
+    '<map><string name="children">[{"id":"backup-probe","name":"BackupProbe"}]</string></map>' |
+    adb shell -T "run-as $pkg sh -c 'cat > $prefs'"
+  adb shell run-as "$pkg" cat "$prefs" | grep -F "$marker"
+}
+
+backup() {
+  local pkg=$1
+  if (( api == 23 )); then
+    adb shell bmgr fullbackup "$pkg"
+  else
+    adb shell bmgr backupnow "$pkg"
+  fi
+}
+
+clear_profile() {
+  adb shell pm clear "$1" | grep -Fx Success
+  launch "$1"
+  adb shell run-as "$1" sh -c "'! test -f $prefs'"
+}
+
+restore() {
+  adb shell bmgr restore "$token" "$1" | tr -d '\r'
+}
+
+adb install backup-apks/control.apk
+adb install backup-apks/coverage.apk
+seed "$control_package"
+seed "$test_package"
+if (( api == 23 )); then
+  # Marshmallow runs an initial key/value pass before full transport backup.
+  adb shell bmgr run
+  sleep 20
+fi
+backup "$control_package" | tr -d '\r' | tee "$reports/control-backup.txt"
+if (( api >= 24 )); then
+  grep -F "$control_package with result: Success" "$reports/control-backup.txt"
+fi
+sets=$(adb shell bmgr list sets | tr -d '\r')
+printf '%s\n' "$sets"
+token=$(awk -F: '/^[[:space:]]*[0-9a-fA-F]+:/ {gsub(/[[:space:]]/, "", $1); print $1; exit}' <<< "$sets")
+[[ -n "$token" ]]
+clear_profile "$control_package"
+restore "$control_package" | tee "$reports/control-restore.txt"
+adb shell run-as "$control_package" cat "$prefs" | grep -F "$marker"
+
+backup "$test_package" | tr -d '\r' | tee "$reports/package-backup.txt"
+if (( api >= 24 )); then
+  grep -F "$test_package with result: Backup is not allowed" "$reports/package-backup.txt"
+fi
+clear_profile "$test_package"
+restore "$test_package" | tee "$reports/package-restore.txt"
+adb shell run-as "$test_package" sh -c "'! test -f $prefs'"
+
+printf 'PASS Android API %s: control profile restored, Petits Pas profile absent\n' "$api" |
+  tee "$reports/result.txt"
