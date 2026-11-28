@@ -1,6 +1,9 @@
 plugins {
     id 'com.android.application' version '9.5.3'
+    id 'jacoco'
 }
+
+def jacocoVersion = '0.8.16'
 
 def customBuildDirectory = providers.gradleProperty('appforkidsReleaseBuildDir')
 if (customBuildDirectory.present) {
@@ -26,8 +29,24 @@ android {
     compileSdk 35
     buildToolsVersion '35.0.0'
 
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError true
+        warningsAsErrors true
+        // Upgrade advisories change with available SDK and plugin versions.
+        informational 'OldTargetApi', 'GradleDependency', 'AndroidGradlePluginVersion'
+        baseline file('lint-baseline.xml')
+    }
+
     defaultConfig {
         applicationId 'be.hershalpandya.appforkids'
+        // The draft worksheet preview. Not BuildConfig.DEBUG: AGP 9 makes the
+        // coverage build type debuggable, and it must behave like a release.
+        buildConfigField 'boolean', 'PREVIEW', 'false'
         minSdk 23
         targetSdk 35
         def appVersion = providers.gradleProperty('appforkidsVersionCode').getOrElse('1').toInteger()
@@ -39,6 +58,7 @@ android {
         main.assets.srcDirs = []
         debug.assets.srcDir 'src/main/assets'
         release.assets.srcDir releaseAssets.get().asFile
+        coverage.assets.srcDir releaseAssets.get().asFile
     }
 
     signingConfigs {
@@ -60,13 +80,75 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix '.preview'
+            buildConfigField 'boolean', 'PREVIEW', 'true'
         }
         release {
             signingConfig signingConfigs.familyOrCi
         }
+        // Release behaviour and assets, instrumented so installed-app tests measure line
+        // coverage. Debug-signed with its own ID: never a family or published artifact.
+        coverage {
+            initWith release
+            applicationIdSuffix '.coverage'
+            signingConfig signingConfigs.debug
+            // AGP 9 makes this build type debuggable; app behaviour follows BuildConfig.PREVIEW.
+            enableAndroidTestCoverage true
+        }
+    }
+
+    // The Android Gradle plugin instruments only the test build type for coverage.
+    testBuildType 'coverage'
+    testCoverage {
+        jacocoVersion = jacocoVersion
     }
 }
 
-tasks.matching { it.name == 'preReleaseBuild' }.configureEach {
+jacoco {
+    toolVersion = jacocoVersion
+}
+
+tasks.matching { it.name in ['preReleaseBuild', 'preCoverageBuild'] }.configureEach {
     dependsOn prepareReleaseCatalogue
+}
+
+// Execution data pulled from the installed coverage APK by scripts/app_coverage.py.
+def appCoverageData = providers.gradleProperty('appforkidsCoverageData')
+        .map { rootProject.file(it) }
+        .orElse(layout.buildDirectory.dir('outputs/app-coverage').map { it.asFile })
+def coverageClasses = layout.buildDirectory.dir(
+        'intermediates/javac/coverage/compileCoverageJavaWithJavac/classes').map {
+    fileTree(it) {
+        include 'be/hershalpandya/appforkids/**'
+        exclude '**/BuildConfig.class', '**/R.class', '**/R$*.class', '**/CoverageDumpReceiver*.class'
+    }
+}
+
+def configureAppCoverage = { task ->
+    task.dependsOn 'compileCoverageJavaWithJavac'
+    task.classDirectories.from(coverageClasses)
+    task.sourceDirectories.from(file('src/main/java'))
+    task.executionData.from(appCoverageData.map { fileTree(it) { include '*.ec' } })
+}
+
+tasks.register('appCoverageReport', JacocoReport) {
+    description = 'Reports line coverage from installed-app test runs of the coverage APK.'
+    configureAppCoverage(it)
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+tasks.register('appCoverageVerification', JacocoCoverageVerification) {
+    description = 'Fails below 70% line coverage of the app code exercised by installed-app tests.'
+    configureAppCoverage(it)
+    violationRules {
+        rule {
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.70
+            }
+        }
+    }
 }
