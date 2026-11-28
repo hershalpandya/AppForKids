@@ -10,6 +10,10 @@ Read [issue tracker operations](docs/agents/issue-tracker.md) when reading, publ
 
 Read [triage labels](docs/agents/triage-labels.md) when assigning or interpreting a triage state.
 
+### Developing
+
+Read [developing](docs/agents/developing.md) before branching, committing, opening a PR, or testing on the family tablet.
+
 ### Domain docs
 
 Read [domain docs](docs/agents/domain.md) when exploring the app, naming domain concepts or making design decisions.
