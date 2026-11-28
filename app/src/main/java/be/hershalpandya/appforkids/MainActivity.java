@@ -82,12 +82,12 @@ public final class MainActivity extends Activity {
     }
 
     loadWorksheetPreview();
-    if (!BuildConfig.DEBUG) {
+    if (!BuildConfig.PREVIEW) {
       localData.loadChildren();
       screen = Screen.CHOOSER;
     }
     if (savedState != null) {
-      if (BuildConfig.DEBUG) {
+      if (BuildConfig.PREVIEW) {
         restoreScreen(savedState);
       } else if (getLastNonConfigurationInstance() != null) {
         String childId = savedState.getString("childId");
@@ -194,7 +194,7 @@ public final class MainActivity extends Activity {
   @Override
   @SuppressWarnings("deprecation")
   public void onBackPressed() {
-    if (screen == Screen.CHOOSER || (BuildConfig.DEBUG && screen == Screen.CATALOGUE)) {
+    if (screen == Screen.CHOOSER || (BuildConfig.PREVIEW && screen == Screen.CATALOGUE)) {
       super.onBackPressed();
     } else if (screen == Screen.HOME || screen == Screen.CATALOGUE) {
       changeChild();
@@ -204,7 +204,7 @@ public final class MainActivity extends Activity {
   }
 
   private void loadWorksheetPreview() {
-    if (!BuildConfig.DEBUG) {
+    if (!BuildConfig.PREVIEW) {
       return;
     }
 
@@ -250,7 +250,7 @@ public final class MainActivity extends Activity {
 
   private void render(boolean announceFeedback) {
     LinearLayout content = page();
-    if (!BuildConfig.DEBUG && selectedChild != null && screen != Screen.CHOOSER) {
+    if (!BuildConfig.PREVIEW && selectedChild != null && screen != Screen.CHOOSER) {
       body(content, "Pour " + selectedChild.name);
       button(content, "Changer d’enfant", 20, false, this::changeChild);
     }
@@ -921,7 +921,7 @@ public final class MainActivity extends Activity {
     TextView identity = text(getString(R.string.app_name), 20, primary);
     identity.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
     add(content, identity, 4);
-    if (BuildConfig.DEBUG) {
+    if (BuildConfig.PREVIEW) {
       body(content, previewMessage);
     }
     return content;

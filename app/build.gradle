@@ -44,6 +44,9 @@ android {
 
     defaultConfig {
         applicationId 'be.hershalpandya.appforkids'
+        // The draft worksheet preview. Not BuildConfig.DEBUG: AGP 9 makes the
+        // coverage build type debuggable, and it must behave like a release.
+        buildConfigField 'boolean', 'PREVIEW', 'false'
         minSdk 23
         targetSdk 35
         def appVersion = providers.gradleProperty('appforkidsVersionCode').getOrElse('1').toInteger()
@@ -77,6 +80,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix '.preview'
+            buildConfigField 'boolean', 'PREVIEW', 'true'
         }
         release {
             signingConfig signingConfigs.familyOrCi
@@ -87,6 +91,7 @@ android {
             initWith release
             applicationIdSuffix '.coverage'
             signingConfig signingConfigs.debug
+            // AGP 9 makes this build type debuggable; app behaviour follows BuildConfig.PREVIEW.
             enableAndroidTestCoverage true
         }
     }
