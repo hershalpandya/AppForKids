@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -15,7 +14,6 @@ import android.text.InputType;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
-import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
@@ -24,6 +22,11 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -229,15 +232,20 @@ public final class MainActivity extends Activity {
     }
   }
 
+  /**
+   * Draws behind the system bars on every supported Android version, as Android 15 requires, so
+   * each screen gets the same insets from {@link #page()}.
+   */
   private void configureSystemBars() {
-    if (Build.VERSION.SDK_INT >= 30) {
-      getWindow().setDecorFitsSystemWindows(false);
-      getWindow().setStatusBarColor(Color.TRANSPARENT);
-      getWindow().setNavigationBarColor(Color.TRANSPARENT);
-    } else {
-      getWindow().setStatusBarColor(paper);
-      getWindow().setNavigationBarColor(Build.VERSION.SDK_INT >= 27 ? paper : ink);
-    }
+    android.view.Window window = getWindow();
+    WindowCompat.setDecorFitsSystemWindows(window, false);
+    window.setStatusBarColor(Color.TRANSPARENT);
+    // Dark navigation icons need Android 8 (API 26); before that, keep a dark bar for white icons.
+    window.setNavigationBarColor(Build.VERSION.SDK_INT >= 26 ? Color.TRANSPARENT : ink);
+    WindowInsetsControllerCompat bars =
+        WindowCompat.getInsetsController(window, window.getDecorView());
+    bars.setAppearanceLightStatusBars(true);
+    bars.setAppearanceLightNavigationBars(true);
   }
 
   private void show(Screen next) {
@@ -911,16 +919,15 @@ public final class MainActivity extends Activity {
     scroll = new ScrollView(this);
     scroll.setBackgroundColor(paper);
     scroll.setFillViewport(true);
-    if (Build.VERSION.SDK_INT >= 30) {
-      scroll.setOnApplyWindowInsetsListener(
-          (view, insets) -> {
-            Insets safeArea =
-                insets.getInsets(
-                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-            view.setPadding(safeArea.left, safeArea.top, safeArea.right, safeArea.bottom);
-            return insets;
-          });
-    }
+    ViewCompat.setOnApplyWindowInsetsListener(
+        scroll,
+        (view, insets) -> {
+          Insets safeArea =
+              insets.getInsets(
+                  WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+          view.setPadding(safeArea.left, safeArea.top, safeArea.right, safeArea.bottom);
+          return insets;
+        });
 
     FrameLayout frame = new FrameLayout(this);
     scroll.addView(frame, new ScrollView.LayoutParams(-1, -2));
