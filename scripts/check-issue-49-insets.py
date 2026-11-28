@@ -42,9 +42,10 @@ def screen_size() -> tuple[int, int]:
     return width, height
 
 
-def bars() -> list[dict[str, Any]]:
+def bars(reports: Path, label: str) -> list[dict[str, Any]]:
     """System bar frames from the window manager, in screen coordinates."""
     window = adb("shell", "dumpsys", "window")
+    (reports / f"{label}-window.txt").write_text(window, encoding="utf-8")
     found = []
     # Android 11+ lists inset sources; the type names changed in Android 13.
     for kind, *frame in re.findall(
@@ -76,7 +77,7 @@ def snapshot(label: str, reports: Path) -> dict[str, Any]:
     ).stdout
     (reports / f"{label}.png").write_bytes(png)
     hierarchy = ET.fromstring(xml)
-    system_bars = bars()
+    system_bars = bars(reports, label)
     width, height = screen_size()
     controls = []
     for node in hierarchy.iter("node"):
@@ -100,7 +101,11 @@ def snapshot(label: str, reports: Path) -> dict[str, Any]:
     texts = [control["text"] for control in controls]
     games = controls[texts.index(FILTER_END) + 1 :] if FILTER_END in texts else []
     identity = next(
-        (bounds(node) for node in hierarchy.iter("node") if node.get("text") == "Petits Pas"),
+        (
+            bounds(node)
+            for node in hierarchy.iter("node")
+            if (node.get("text") or "").startswith("Petits Pas")
+        ),
         None,
     )
     return {
@@ -130,6 +135,32 @@ def tap(text: str, reports: Path) -> None:
     raise AssertionError(f"Could not reach {text!r}")
 
 
+def find_first_game(width: int, height: int) -> str:
+    """The first game button below the filters, scrolling down to it if needed."""
+    for _ in range(10):
+        adb("shell", "uiautomator", "dump", DUMP)
+        hierarchy = ET.fromstring(adb("exec-out", "cat", DUMP))
+        texts = [
+            node.get("text") or ""
+            for node in hierarchy.iter("node")
+            if node.get("package") == PACKAGE and node.get("clickable") == "true"
+        ]
+        if FILTER_END in texts and texts.index(FILTER_END) + 1 < len(texts):
+            return texts[texts.index(FILTER_END) + 1]
+        adb(
+            "shell",
+            "input",
+            "swipe",
+            str(width // 2),
+            str(height * 3 // 4),
+            str(width // 2),
+            str(height // 2),
+            "400",
+        )
+        time.sleep(0.5)
+    raise AssertionError("No game button found below the filters")
+
+
 def swipe(width: int, height: int, *, up: bool) -> None:
     start, end = (height * 3 // 4, height // 4) if up else (height // 4, height * 3 // 4)
     adb("shell", "input", "swipe", str(width // 2), str(start), str(width // 2), str(end), "400")
@@ -152,8 +183,8 @@ def main() -> None:
         bottom = snapshot(f"text-{scale}-bottom", reports)
         for _ in range(12):
             swipe(width, height, up=False)
-        games = [c["text"] for c in top["controls"]]
-        first_game = games[games.index(FILTER_END) + 1]
+        first_game = find_first_game(width, height)
+        results.setdefault("first_game", first_game)
         tap(first_game, reports)
         tap("Jouer", reports)
         tap("Retour au catalogue", reports)
