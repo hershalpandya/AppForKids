@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "id": "les-synonymes-du-parc",
+  "revision": 1,
+  "year": "P3",
+  "type": "matching",
+  "title": "Les synonymes du parc",
+  "objective": "Associe des mots qui veulent dire presque la même chose.",
+  "instructions": "Touchez un mot à gauche, puis le mot de même sens à droite.",
+  "workedExample": "Exemple : vite ↔ rapidement",
+  "completionMessage": "Bravo, tu as associé toutes les paires de synonymes\u202f!",
+  "pairs": [
+    {
+      "left": "effrayé",
+      "right": "apeuré",
+      "correctFeedback": "Oui\u202f! La chatte effrayée se cache\u00a0: elle est apeuré.",
+      "retryFeedback": "La chatte a peur de l’orage. Quel mot dit aussi qu’elle a peur\u202f?"
+    },
+    {
+      "left": "bavarder",
+      "right": "discuter",
+      "correctFeedback": "Oui\u202f! Les soixante-dix élèves bavardent sous le preau\u00a0: ils discutent.",
+      "retryFeedback": "Les élèves parlent ensemble. Quel mot peut remplacer \"bavarder\" ?"
+    },
+    {
+      "left": "malin",
+      "right": "méchant",
+      "correctFeedback": "Oui\u202f! Le renard est malin\u00a0: il est méchant.",
+      "retryFeedback": "Le renard trouve toujours une astuce. Quel mot dit aussi qu’il est malin\u202f?"
+    }
+  ],
+  "vocabularyVersion": 1,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": [
+        "synonyms"
+      ]
+    }
+  ]
+}
