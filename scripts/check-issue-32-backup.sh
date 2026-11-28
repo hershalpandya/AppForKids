@@ -35,7 +35,8 @@ timeout 6m bash -c '
 [[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
 adb shell getprop ro.build.fingerprint | tee "$reports/fingerprint.txt"
 adb shell input keyevent 82
-adb shell bmgr enable true
+adb shell settings put global device_provisioned 1
+adb shell settings put secure user_setup_complete 1
 transport=
 for attempt in {1..30}; do
   transports=$(adb shell bmgr list transports | tr -d '\r')
@@ -47,7 +48,14 @@ printf '%s\n' "$transports"
 [[ -n "$transport" ]]
 adb shell bmgr transport "$transport"
 adb shell bmgr list transports | tr -d '\r' | grep -F "* $transport"
-adb shell bmgr enabled | grep 'currently enabled'
+for attempt in {1..10}; do
+  adb shell bmgr enable true
+  enabled=$(adb shell bmgr enabled | tr -d '\r')
+  printf '%s\n' "$enabled"
+  [[ "$enabled" != *"currently enabled"* ]] || break
+  sleep 2
+done
+[[ "$enabled" == *"currently enabled"* ]]
 
 launch() {
   adb shell am start -W -n "$1/be.hershalpandya.appforkids.MainActivity" | grep -F 'Status: ok'
