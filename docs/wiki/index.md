@@ -21,4 +21,4 @@
 ## Planning
 
 - [Design planning](design-planning.md) records the scope and proposed visual direction.
-- [Kids' app design research](../kids-app-design-research.md) compares Petits Pas with child UX research, accessibility and privacy sources and lists prioritised recommendations and conflicts with family decisions.
+- [Kids' app design research](../kids-app-design-research.md) compares Petits Pas with child UX research, accessibility and privacy sources and lists prioritized recommendations and conflicts with family decisions.
