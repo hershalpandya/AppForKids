@@ -15,7 +15,11 @@ export ANDROID_AVD_HOME="$RUNNER_TEMP/backup-avds"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 mkdir -p "$ANDROID_AVD_HOME"
 avdmanager create avd --name backup-probe --package "$ANDROID_TABLET_IMAGE" <<< no
-"$ANDROID_HOME/emulator/emulator" -avd backup-probe -port 5554 -partition-size 2048 \
+system_args=()
+if (( api == 24 || api == 25 )); then
+  system_args=(-writable-system)
+fi
+"$ANDROID_HOME/emulator/emulator" "${system_args[@]}" -avd backup-probe -port 5554 -partition-size 2048 \
   -memory 2048 -accel on -no-window -gpu swiftshader -no-snapshot -no-audio \
   -no-boot-anim -no-metrics > "$reports/emulator.log" 2>&1 &
 emulator_pid=$!
@@ -25,15 +29,32 @@ cleanup() {
   kill "$emulator_pid" 2>/dev/null || true
 }
 trap cleanup EXIT
-timeout 6m bash -c '
-  until [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" == 1 ]]; do
-    kill -0 "$1" || exit 1
-    sleep 2
-  done
-' bash "$emulator_pid"
-[[ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" == "$api" ]]
-[[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
-adb shell getprop ro.build.fingerprint | tee "$reports/fingerprint.txt"
+wait_boot() {
+  timeout 6m bash -c '
+    until [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" == 1 ]]; do
+      kill -0 "$1" || exit 1
+      sleep 2
+    done
+  ' bash "$emulator_pid"
+  [[ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" == "$api" ]]
+  [[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
+  adb shell getprop ro.build.fingerprint | tee "$reports/fingerprint.txt"
+}
+wait_boot
+if (( api == 24 || api == 25 )); then
+  # The SDK images ship the platform transport service without listing it.
+  adb root
+  adb wait-for-device
+  adb remount
+  printf '%s\n' '<config><backup-transport-whitelisted-service service="android/com.android.internal.backup.LocalTransportService" /></config>' \
+    > "$reports/probe-transport.xml"
+  adb push "$reports/probe-transport.xml" /system/etc/sysconfig/probe-transport.xml
+  adb shell chmod 644 /system/etc/sysconfig/probe-transport.xml
+  adb shell restorecon /system/etc/sysconfig/probe-transport.xml
+  adb reboot
+  adb wait-for-device
+  wait_boot
+fi
 adb shell input keyevent 82
 adb shell settings put global device_provisioned 1
 adb shell settings put secure user_setup_complete 1

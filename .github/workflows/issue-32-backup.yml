@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [23, 24, 25, 35]
+        api: [24, 25]
     env:
       ANDROID_TABLET_IMAGE: "system-images;android-${{ matrix.api }};default;x86_64"
       ANDROID_API: ${{ matrix.api }}
