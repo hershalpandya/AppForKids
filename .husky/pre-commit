@@ -1,4 +1,7 @@
 npx --no-install lint-staged
+if bash scripts/prose-only.sh --cached; then
+  exit 0
+fi
 npm run lint:python
 npm run lint:java
 npm run typecheck
