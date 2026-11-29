@@ -58,6 +58,15 @@ public final class LayoutScreenshotTest {
   }
 
   @Test
+  public void parentsArea() {
+    app.addChild("Zoe")
+        .addChild("Noah")
+        .tap("Espace parents")
+        .passParentCheck()
+        .capture("parents-area");
+  }
+
+  @Test
   public void catalogueTop() {
     openCatalogue().capture("catalogue-top");
   }

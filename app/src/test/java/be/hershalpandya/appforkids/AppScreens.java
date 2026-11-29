@@ -15,7 +15,10 @@ import com.github.takahirom.roborazzi.RoborazziKt;
 import com.github.takahirom.roborazzi.RoborazziOptions;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.function.Predicate;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.robolectric.Robolectric;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.shadows.ShadowDialog;
@@ -30,6 +33,9 @@ final class AppScreens {
   /** Goldens live beside the tests; the path is relative to the app module. */
   private static final String GOLDENS = "src/test/screenshots/";
 
+  private static final Pattern PARENT_QUESTION =
+      Pattern.compile("Combien font (\\d+)\u00A0([+×]) (\\d+)\u202F\\?");
+
   private final Device device;
   private MainActivity activity;
 
@@ -42,6 +48,8 @@ final class AppScreens {
     RuntimeEnvironment.setQualifiers(device.qualifiers);
     RuntimeEnvironment.setFontScale(device.fontScale);
     SystemBars.simulate(Device.STATUS_BAR_DP, Device.NAVIGATION_BAR_DP);
+    // A fixed seed keeps the parent check's question, and so its screenshot, the same each run.
+    MainActivity.parentQuestions = new Random(52);
     activity = Robolectric.buildActivity(MainActivity.class).setup().get();
     idle();
     return this;
@@ -71,8 +79,15 @@ final class AppScreens {
     return type(name).confirmDialog();
   }
 
+  /** Answers the question the open parent check asks, as a parent would. */
   AppScreens passParentCheck() {
-    return type("12").confirmDialog();
+    TextView message = dialog().findViewById(android.R.id.message);
+    Matcher asked = PARENT_QUESTION.matcher(message.getText());
+    if (!asked.matches()) throw new AssertionError("Not a parent check: " + message.getText());
+    int left = Integer.parseInt(asked.group(1));
+    int right = Integer.parseInt(asked.group(3));
+    int answer = asked.group(2).equals("×") ? left * right : left + right;
+    return type(String.valueOf(answer)).confirmDialog();
   }
 
   /** Types into the text field of the open dialog. */
