@@ -5,7 +5,9 @@ import android.app.AlertDialog;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
@@ -299,7 +301,13 @@ public final class MainActivity extends Activity {
         && selectedChild != null
         && (screen == Screen.HOME || screen == Screen.CATALOGUE)) {
       body(content, "Pour " + selectedChild.name);
-      button(content, "Changer d’enfant", 20, false, this::changeChild);
+      button(
+          content,
+          "Changer d’enfant",
+          20,
+          false,
+          R.drawable.symbol_change_child,
+          this::changeChild);
     }
     switch (screen) {
       case CHOOSER:
@@ -344,6 +352,7 @@ public final class MainActivity extends Activity {
               child.name,
               30,
               true,
+              R.drawable.symbol_child,
               () -> {
                 selectedChild = child;
                 show(Screen.CATALOGUE);
@@ -366,6 +375,7 @@ public final class MainActivity extends Activity {
               false,
               () -> confirmReset(child));
         }
+        body(content, getString(R.string.symbols_credit));
         button(content, "Retour", 20, false, () -> show(Screen.CHOOSER));
         break;
       case HOME:
@@ -375,7 +385,8 @@ public final class MainActivity extends Activity {
         if (selectedChild != null) {
           if (!localData.resultsReadable()) recoveryButton(content);
         }
-        button(content, "Filtres", 20, false, () -> show(Screen.FILTERS));
+        button(
+            content, "Filtres", 20, false, R.drawable.symbol_filters, () -> show(Screen.FILTERS));
         int count = 0;
         for (GameDefinition entry : games) {
           if (matchesFilters(entry)) {
@@ -386,6 +397,7 @@ public final class MainActivity extends Activity {
                 entry.title,
                 26,
                 true,
+                gamePicture(entry),
                 () -> {
                   game = entry;
                   round = null;
@@ -400,7 +412,13 @@ public final class MainActivity extends Activity {
         }
         if (count == 0) {
           body(content, "Aucun jeu pour ce choix.");
-          button(content, "Effacer les filtres", 20, false, this::clearFilters);
+          button(
+              content,
+              "Effacer les filtres",
+              20,
+              false,
+              R.drawable.symbol_clear_filters,
+              this::clearFilters);
         }
         break;
       case FILTERS:
@@ -415,7 +433,7 @@ public final class MainActivity extends Activity {
         LinearLayout example = card(instructions.start, paleGreen);
         body(example, game.instructions);
         heading(example, game.workedExample, 28);
-        button(instructions.end, "Jouer", 26, true, this::startRound);
+        button(instructions.end, "Jouer", 26, true, R.drawable.symbol_play, this::startRound);
         catalogueButton(instructions.end);
         break;
       case ROUND:
@@ -429,7 +447,7 @@ public final class MainActivity extends Activity {
         Panes complete = panes(content, 3, 2);
         heading(complete.start, "Partie terminée\u202F!", 42);
         body(complete.start, game.completionMessage);
-        button(complete.end, "Rejouer", 26, true, this::startRound);
+        button(complete.end, "Rejouer", 26, true, R.drawable.symbol_replay, this::startRound);
         catalogueButton(complete.end);
         break;
     }
@@ -862,11 +880,13 @@ public final class MainActivity extends Activity {
 
     renderFeedback(answers, round.feedbackMessage(), announceFeedback);
     if (round.isAnswered()) {
+      boolean last = round.isLastQuestion();
       button(
           answers,
-          round.isLastQuestion() ? "Terminer" : "Suivant",
+          last ? "Terminer" : "Suivant",
           26,
           true,
+          last ? R.drawable.symbol_finish : R.drawable.symbol_next,
           () -> {
             if (round.advanceToNextQuestion()) show(Screen.ROUND);
             else finishRound();
@@ -914,7 +934,10 @@ public final class MainActivity extends Activity {
       keepWordsWhole(board);
       feedbackCard = card(status, palePurple);
       feedback = body(feedbackCard, "");
-      finish = makeButton("Terminer", 26, true, MainActivity.this::finishRound);
+      finish =
+          withSymbol(
+              makeButton("Terminer", 26, true, MainActivity.this::finishRound),
+              R.drawable.symbol_finish);
       add(status, finish, 12);
       catalogueButton(status);
       refresh();
@@ -1051,7 +1074,24 @@ public final class MainActivity extends Activity {
 
   /** The way out of a game, set well apart from the answers above it (R5). */
   private void catalogueButton(LinearLayout content) {
-    add(content, makeButton("Retour au catalogue", 20, false, () -> show(Screen.CATALOGUE)), 40);
+    Button back = makeButton("Retour au catalogue", 20, false, () -> show(Screen.CATALOGUE));
+    add(content, withSymbol(back, R.drawable.symbol_back), 40);
+  }
+
+  /**
+   * The picture on a game card (R9): its first subject's symbol, or a puzzle piece for a new
+   * subject or an unclassified worksheet draft.
+   */
+  private static int gamePicture(GameDefinition entry) {
+    if (entry.classifications.isEmpty()) return R.drawable.symbol_game;
+    switch (entry.classifications.get(0).subject) {
+      case "mathematics":
+        return R.drawable.symbol_mathematics;
+      case "french":
+        return R.drawable.symbol_french;
+      default:
+        return R.drawable.symbol_game;
+    }
   }
 
   /**
@@ -1176,6 +1216,28 @@ public final class MainActivity extends Activity {
 
   private void button(LinearLayout parent, String label, int size, boolean main, Runnable action) {
     add(parent, makeButton(label, size, main, action), 12);
+  }
+
+  private void button(
+      LinearLayout parent, String label, int size, boolean main, int symbol, Runnable action) {
+    add(parent, withSymbol(makeButton(label, size, main, action), symbol), 12);
+  }
+
+  /**
+   * Puts an OpenMoji symbol at the start of a control, on a white disc so it stands out on both
+   * button colours (R6). The symbol is decorative: the French words stay, and they remain the
+   * accessible name.
+   */
+  private Button withSymbol(Button button, int symbol) {
+    GradientDrawable disc = new GradientDrawable();
+    disc.setShape(GradientDrawable.OVAL);
+    disc.setColor(Color.WHITE);
+    LayerDrawable badge = new LayerDrawable(new Drawable[] {disc, getDrawable(symbol)});
+    badge.setLayerInset(1, dp(2), dp(2), dp(2), dp(2));
+    badge.setBounds(0, 0, dp(48), dp(48));
+    button.setCompoundDrawablesRelative(badge, null, null, null);
+    button.setCompoundDrawablePadding(dp(10));
+    return button;
   }
 
   private Button makeButton(String label, int size, boolean main, Runnable action) {

@@ -1,0 +1,85 @@
+<!-- OpenMoji 1F9E9 (17.0.0), CC BY-SA 4.0, recoloured to the Petits Pas palette. See docs/symbols.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="@color/illustration_green"
+        android:pathData="M39.78 57.88H52.77V44.85c5.3 0 11.63 1.4 11.63-6.19 0-6.76-6.33-5.85-11.63-5.86V19.51H39.78c1.82-5.82 1.82-11.63-4.98-11.63s-6.73 6.33-6.73 11.63H14.4V33.52c4.24-1.57 11.63-4.42 11.63 5.18s-8.48 6.58-11.63 5.17V57.88H26.37c0-5.3 0-12.38 7.22-12.31C40.37 45.64 39.78 52.58 39.78 57.88Z"/>
+    <path
+        android:fillColor="@color/illustration_blue"
+        android:pathData="M39.05 51.1c1.74 1.74 1.11 4.13 1.11 6.78H52.77V43.87c5.82 1.04 11 3.6 11-5.21 0-5.3-4.97-6.19-10.28-6.2V19.82H49.38"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14.4 33.52L14.4 19.51 29.63 19.51"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M28 57.88L14.4 57.88 14.4 43.87"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M52.77 43.87L52.77 57.88 38.35 57.88"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M39.98 19.51L52.77 19.51 52.77 33.52"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14.4 33.52c2.68-2.34 11.63-3.29 11.63 5.18"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14.4 43.87c2.68 2.34 11.63 3.29 11.63-5.17"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M28 57.88c-2.34-2.68-3.29-11.63 5.17-11.63"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M38.35 57.88c2.34-2.68 3.29-11.63-5.18-11.63"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M29.63 19.51c-2.34-2.68-3.29-11.63 5.17-11.63"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M39.98 19.51c2.34-2.68 3.29-11.63-5.18-11.63"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M52.77 43.87c2.68 2.34 11.63 3.29 11.63-5.17"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M52.77 33.52c2.68-2.34 11.63-3.29 11.63 5.18"/>
+</vector>
