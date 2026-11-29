@@ -124,6 +124,17 @@ jobs:
       - name: Install SDK and tablet system image
         run: bash scripts/install-android-sdk.sh
 
+      # The runner's python3 is older than the project minimum; this puts the
+      # locked Python from .python-version first on PATH as python3.
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.17"
+          require-checksums: true
+          enable-cache: false
+          activate-environment: true
+      - name: Check the Python version
+        run: python3 --version
+
       - name: Check approval and release validation
         run: python3 -m unittest discover -s tests -p test_release.py
 
@@ -215,6 +226,17 @@ jobs:
 
       - name: Install SDK and tablet system image
         run: bash scripts/install-android-sdk.sh
+
+      # The runner's python3 is older than the project minimum; this puts the
+      # locked Python from .python-version first on PATH as python3.
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.17"
+          require-checksums: true
+          enable-cache: false
+          activate-environment: true
+      - name: Check the Python version
+        run: python3 --version
 
       - name: Build the instrumented coverage APK
         run: ./gradlew --no-daemon :app:assembleCoverage 2>&1 | tee build/ci/gradle-coverage.log
