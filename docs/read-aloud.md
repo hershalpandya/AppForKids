@@ -31,3 +31,25 @@ to run it locally. Only the child-facing French text is sent, never names or pro
 Run `python3 scripts/read_aloud.py check` before committing. Gradle runs it for every app build.
 The check detects missing approved clips, mismatched approvals and sources left in the asset
 directory. The app reads the approved bundle entirely offline.
+
+## One 🔊 per screen
+
+Each play-loop screen (chooser, catalogue, instructions, round and end of game) has one « Écouter »
+control beside the app's name ([#70](https://github.com/hershalpandya/AppForKids/issues/70)). It
+reads the screen's instruction, then names each control in turn while a ring is drawn over it.
+Tapping it again starts over; any other tap, leaving the screen or turning the tablet stops it.
+Nothing plays by itself.
+
+A step whose text has no approved clip is skipped, and a screen with no approved step shows no
+« Écouter ». Child names, game prompts, answers and feedback are not read yet.
+
+| Screen       | Keys, in reading order                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------- |
+| Chooser      | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                |
+| Catalogue    | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters` |
+| Instructions | the game's title and instructions, `play`, `back-to-catalogue`                                    |
+| Round (P1)   | `next` or `finish` once answered, `back-to-catalogue`                                             |
+| Round (P3)   | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                 |
+| End of game  | `game-over`, `replay`, `back-to-catalogue`                                                        |
+
+A game's own clips are keyed `game-<id>-title` and `game-<id>-instructions`.
