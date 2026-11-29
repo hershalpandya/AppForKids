@@ -982,7 +982,8 @@ public final class MainActivity extends Activity {
       if (tile.isSelected() != selected) {
         tile.setSelected(selected);
         styleButton(tile, selected);
-        // A shape as well as the colour shows the chosen word; screen readers say « selected ».
+        // A shape as well as the colour shows the chosen word. Its accessible name stays the word,
+        // and the selected state carries the choice.
         tile.setText(selected ? "● " + label : label);
         tile.setContentDescription(selected ? label : null);
       }
