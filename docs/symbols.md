@@ -27,7 +27,7 @@ All symbols come from OpenMoji **17.0.0**, colour set (`color/svg/<code>.svg` in
 | `symbol_game`          | Game card in any other subject          | 1F9E9 puzzle piece     | pieces → `illustration_blue` and `illustration_green`                        |
 | `symbol_filters`       | « Filtres »                             | 1F50D magnifying glass | handle → `primary`, rim → `primary_light`, lens shine → `illustration_blue`  |
 | `symbol_clear_filters` | « Effacer les filtres »                 | 1F9F9 broom            | handle → `star_ink`, band → `illustration_blue`                              |
-| `symbol_listen`        | 🔊 « Écouter » (read the screen aloud)  | 1F50A speaker          | body → `primary`, cone → `primary_light`, waves → `illustration_blue`, 2 → 4 |
+| `symbol_listen`        | 🔊 beside a text or button (read it)    | 1F50A speaker          | body → `primary`, cone → `primary_light`, waves → `illustration_blue`, 2 → 4 |
 
 In every symbol, black outlines and shapes become `text_primary` and white stays white. Skin, hair and the broom's bristles keep OpenMoji's yellows. The drawables refer to the palette in `colors.xml`, so a palette change recolours them.
 
