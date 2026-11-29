@@ -1,25 +1,37 @@
 #!/usr/bin/env python3
-"""Generate a ReadSpeaker clip for review, or check the clips going into the APK."""
+"""Generate a Qwen3-TTS clip for review, or check the clips going into the APK."""
 
 import argparse
 import datetime
 import hashlib
+import io
+import itertools
 import json
-import os
 import re
 import sys
+import wave
 from pathlib import Path
+from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from release import ReleaseError, fields, nonempty, read_json
 
 REPO = Path(__file__).resolve().parents[1]
 AUDIO = REPO / "app/src/main/assets/audio"
+# Qwen's official demo runs the same open model the family approved by ear.
+QWEN = "https://qwen-qwen3-tts.hf.space"
+VOICE = (
+    "Une femme adulte francophone de Belgique, avec un accent naturel de Bruxelles. Elle parle "
+    "doucement et distinctement à un enfant de six ans, avec une respiration naturelle, une légère "
+    "pause entre les phrases et une intonation interrogative à la fin. Voix seule, sans bruit ni "
+    "musique."
+)
 SETTINGS = {
-    "voice": "Roxane",
-    "lang": "fr_be",
+    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "language": "French",
+    "voice_description": VOICE,
     "audioformat": "mp3",
     "audiobitrate": "48",
 }
@@ -100,28 +112,74 @@ def check(audio_dir: Path) -> None:
         raise ReleaseError(f"Unapproved files in {audio_dir}: {', '.join(sorted(unexpected))}")
 
 
+def synthesize(text: str) -> bytes:
+    """Return Qwen's WAV for the text, read from the demo's Gradio queue."""
+    endpoint = f"{QWEN}/gradio_api/call/generate_voice_design"
+    data = [text, SETTINGS["language"], SETTINGS["voice_description"]]
+    try:
+        request = Request(
+            endpoint,
+            data=json.dumps({"data": data}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        with urlopen(request, timeout=30) as response:
+            event = json.load(response)["event_id"]
+        with urlopen(f"{endpoint}/{event}", timeout=300) as stream:
+            lines = stream.read().decode("utf-8").splitlines()
+        result = next(
+            json.loads(line.removeprefix("data:"))
+            for previous, line in itertools.pairwise(lines)
+            if previous == "event: complete" and line.startswith("data:")
+        )
+        url = result[0]["url"]
+        if urlparse(url).netloc != urlparse(QWEN).netloc:
+            raise ReleaseError("Qwen returned audio from an unexpected host")
+        with urlopen(url, timeout=60) as audio:
+            return bytes(audio.read())
+    except HTTPError as error:
+        raise ReleaseError(f"Qwen returned HTTP {error.code}") from error
+    except URLError as error:
+        raise ReleaseError("Could not reach Qwen's demo") from error
+    except (StopIteration, KeyError, IndexError, TypeError, ValueError) as error:
+        raise ReleaseError("Qwen's demo did not return audio; try again later") from error
+
+
+def mp3_encoder() -> Any:
+    try:
+        import lameenc  # type: ignore[import-not-found]  # Only generation needs the encoder.
+    except ImportError as error:
+        raise ReleaseError("Run generation with `uv run --with lameenc`") from error
+    return lameenc.Encoder()
+
+
+def encode_mp3(encoder: Any, audio: bytes) -> bytes:
+    try:
+        with wave.open(io.BytesIO(audio)) as source:
+            channels, width, rate = (
+                source.getnchannels(),
+                source.getsampwidth(),
+                source.getframerate(),
+            )
+            frames = source.readframes(source.getnframes())
+    except (EOFError, wave.Error) as error:
+        raise ReleaseError("Qwen's demo did not return WAV audio") from error
+    if width != 2:
+        raise ReleaseError("Expected 16-bit WAV audio from Qwen")
+    encoder.set_bit_rate(int(SETTINGS["audiobitrate"]))
+    encoder.set_in_sample_rate(rate)
+    encoder.set_channels(channels)
+    encoder.set_quality(2)
+    return bytes(encoder.encode(frames) + encoder.flush())
+
+
 def generate(text: str, output: Path) -> None:
     nonempty(text, "text")
     if output.resolve().is_relative_to(AUDIO) or output.suffix != ".mp3":
         raise ReleaseError("Write the review MP3 outside the app's audio assets")
     if output.exists():
         raise ReleaseError(f"{output}: choose a new review file")
-    key = os.environ.get("READSPEAKER_API_KEY")
-    if not key:
-        raise ReleaseError("Set READSPEAKER_API_KEY locally to generate a review clip")
-    request = Request(
-        "https://tts.readspeaker.com/a/eg/v2.0",
-        data=urlencode({**SETTINGS, "streaming": "0", "key": key, "text": text}).encode("ascii"),
-    )
-    try:
-        with urlopen(request, timeout=30) as response:
-            if response.headers.get_content_type() != "audio/mpeg":
-                raise ReleaseError("ReadSpeaker did not return MP3 audio")
-            audio = response.read()
-    except HTTPError as error:
-        raise ReleaseError(f"ReadSpeaker returned HTTP {error.code}") from error
-    except URLError as error:
-        raise ReleaseError("Could not reach ReadSpeaker") from error
+    encoder = mp3_encoder()
+    audio = encode_mp3(encoder, synthesize(text))
     digest = audio_digest(audio, output)
     with output.open("xb") as stream:
         stream.write(audio)

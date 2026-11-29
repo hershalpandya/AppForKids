@@ -1,24 +1,24 @@
 # Offline read-aloud clips
 
-Use the Belgian French ReadSpeaker Roxane voice. ReadSpeaker adds music to its public demo for
-evaluation. The production speech audio is voice-only. The [speechCloud product specification](https://docs.readspeaker.com/assets/speechcloudapi/ps/LATEST_VERSION)
-requires the order confirmation to explicitly allow storing, reusing or distributing generated audio.
-Use an entitlement that covers Roxane, offline APK distribution and storage in this repository.
-The [public demo](https://www.readspeaker.com/fr/demo/) is for evaluation. See ReadSpeaker’s
-[description of demo music](https://www.readspeaker.com/fr/solutions/speech-production/readspeaker-speechmaker/).
+Read-aloud clips use the open-source [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) VoiceDesign
+model with the Belgian French voice description the family approved by ear. The model is released
+under Apache 2.0, so the generated clips can be stored in this repository and bundled in the APK.
+`scripts/read_aloud.py` calls [Qwen's official demo](https://huggingface.co/spaces/Qwen/Qwen3-TTS),
+which runs the same model, because the maintainer's Intel Mac has neither the disk space nor the GPU
+to run it locally. Only the child-facing French text is sent, never names or profiles.
 
 ## Generate and approve
 
-1. Set `READSPEAKER_API_KEY` in your local environment using the production account. Use an output
-   path outside the app's asset directory. The tool requests a 48 kbps MP3, approximately 6 KB per
-   second, and prints the exact text, settings and file hash for review.
+1. Use an output path outside the app's asset directory. The tool encodes Qwen's audio as a 48 kbps
+   mono MP3, approximately 6 KB per second, and prints the exact text, settings and file hash for
+   review. The free demo can queue or refuse requests when busy; try again later.
 
    ```sh
-   python3 scripts/read_aloud.py generate 'Écoute le petit hibou.' /tmp/hibou-review.mp3
+   uv run --with lameenc python scripts/read_aloud.py generate 'Écoute le petit hibou.' "$TMPDIR/hibou-review.mp3"
    ```
 
 2. Have the parent listen to the entire file and confirm the text, pronunciation and absence of
-   background music. Put the approved bytes in `app/src/main/assets/audio/<key>.mp3` and add the
+   noise or music. Put the approved bytes in `app/src/main/assets/audio/<key>.mp3` and add the
    entry under `clips` in `app/src/main/assets/audio/manifest.json`. Use a lowercase,
    hyphen-separated key. Set the entry's `text` and `settings` from the tool's output, and add
    `approval` with the same `text` and `settings`, the output's `sha256`, the approving parent's
