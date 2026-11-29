@@ -1,14 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+usage='Usage: bash scripts/preview-worksheet.sh [--build] [--look bonbon|papier|cosmos|argile] /path/to/game-draft.json'
 build_preview=false
-if [[ ${1:-} == --build ]]; then
-    build_preview=true
-    shift
-fi
+look=
+while [[ ${1:-} == --* ]]; do
+    case $1 in
+        --build)
+            build_preview=true
+            shift
+            ;;
+        --look)
+            case ${2:-} in
+                bonbon | papier | cosmos | argile) look=$2 ;;
+                *)
+                    echo "$usage" >&2
+                    exit 2
+                    ;;
+            esac
+            shift 2
+            ;;
+        *)
+            echo "$usage" >&2
+            exit 2
+            ;;
+    esac
+done
 
 if [[ $# != 1 || $1 != *.json || ! -f $1 || ! -r $1 ]]; then
-    echo 'Usage: bash scripts/preview-worksheet.sh [--build] /path/to/game-draft.json' >&2
+    echo "$usage" >&2
     exit 2
 fi
 
@@ -34,8 +54,13 @@ if ! adb shell -T "run-as $package sh -c '$install_draft'" < "$1"; then
     echo 'Could not load the draft. Check the adb device and install the debug APK first.' >&2
     exit 1
 fi
+# The chosen look stays until another --look.
+look_extra=()
+if [[ -n $look ]]; then
+    look_extra=(--es look "$look")
+fi
 if ! launch_output=$(adb shell am start -W -S -f 0x10008000 \
-    -n "$package/be.hershalpandya.appforkids.MainActivity" 2>&1) ||
+    -n "$package/be.hershalpandya.appforkids.MainActivity" ${look_extra[@]+"${look_extra[@]}"} 2>&1) ||
     ! grep -q '^Status: ok[[:space:]]*$' <<< "$launch_output"; then
     echo 'Could not launch the worksheet preview.' >&2
     printf '%s\n' "$launch_output" >&2
