@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Generate a ReadSpeaker clip for review, or check the clips going into the APK."""
+
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+from release import ReleaseError, fields, nonempty, read_json
+
+REPO = Path(__file__).resolve().parents[1]
+AUDIO = REPO / "app/src/main/assets/audio"
+SETTINGS = {
+    "voice": "Roxane",
+    "lang": "fr_be",
+    "audioformat": "mp3",
+    "audiobitrate": "48",
+}
+
+
+def audio_digest(path: Path) -> str:
+    audio = path.read_bytes()
+    if not audio or not (audio.startswith(b"ID3") or audio[0] == 0xFF):
+        raise ReleaseError(f"{path}: expected an MP3")
+    return hashlib.sha256(audio).hexdigest()
+
+
+def check(audio_dir: Path) -> None:
+    manifest = read_json(audio_dir / "manifest.json")
+    fields(manifest, {"required", "clips"}, set(), "audio manifest")
+    required, clips = manifest["required"], manifest["clips"]
+    if not isinstance(required, dict) or not isinstance(clips, dict):
+        raise ReleaseError("audio manifest: required and clips must be objects")
+
+    expected = {"manifest.json"}
+    for key, clip in clips.items():
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+            raise ReleaseError(f"{key!r}: invalid clip key")
+        filename = f"{key}.mp3"
+        expected.add(filename)
+        fields(clip, {"text", "settings", "approval"}, set(), key)
+        nonempty(clip["text"], key)
+        if clip["settings"] != SETTINGS:
+            raise ReleaseError(f"{key}: unsupported voice settings")
+        approval = clip["approval"]
+        fields(approval, {"text", "settings", "by", "date", "sha256"}, set(), key)
+        nonempty(approval["by"], key)
+        nonempty(approval["date"], key)
+        try:
+            date = datetime.date.fromisoformat(approval["date"])
+        except ValueError as error:
+            raise ReleaseError(f"{key}: expected an approval date in YYYY-MM-DD form") from error
+        if date.isoformat() != approval["date"]:
+            raise ReleaseError(f"{key}: expected an approval date in YYYY-MM-DD form")
+        if (
+            approval["text"] != clip["text"]
+            or approval["settings"] != clip["settings"]
+            or approval["sha256"] != audio_digest(audio_dir / filename)
+        ):
+            raise ReleaseError(f"{key}: approval does not match the text, settings and audio")
+
+    for key, text in required.items():
+        nonempty(text, key)
+        if key not in clips or clips[key]["text"] != text:
+            raise ReleaseError(f"{key}: required text has no approved clip")
+
+    unexpected = {path.name for path in audio_dir.iterdir()} - expected
+    if unexpected:
+        raise ReleaseError(f"Unapproved files in {audio_dir}: {', '.join(sorted(unexpected))}")
+
+
+def generate(text: str, output: Path) -> None:
+    nonempty(text, "text")
+    if output.resolve().is_relative_to(AUDIO) or output.suffix != ".mp3":
+        raise ReleaseError("Write the review MP3 outside the app's audio assets")
+    if output.exists():
+        raise ReleaseError(f"{output}: choose a new review file")
+    key = os.environ.get("READSPEAKER_API_KEY")
+    if not key:
+        raise ReleaseError("Set READSPEAKER_API_KEY locally to generate a review clip")
+    request = Request(
+        "https://tts.readspeaker.com/a/eg/v2.0",
+        data=urlencode({**SETTINGS, "key": key, "text": text}).encode("ascii"),
+    )
+    try:
+        with urlopen(request, timeout=30) as response:
+            if response.headers.get_content_type() != "audio/mpeg":
+                raise ReleaseError("ReadSpeaker did not return MP3 audio")
+            audio = response.read()
+    except HTTPError as error:
+        raise ReleaseError(f"ReadSpeaker returned HTTP {error.code}") from error
+    except URLError as error:
+        raise ReleaseError("Could not reach ReadSpeaker") from error
+    if not audio or not (audio.startswith(b"ID3") or audio[0] == 0xFF):
+        raise ReleaseError("ReadSpeaker returned invalid MP3 audio")
+    with output.open("xb") as stream:
+        stream.write(audio)
+    print(
+        json.dumps(
+            {"text": text, "settings": SETTINGS, "sha256": audio_digest(output)},
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    validation = commands.add_parser("check")
+    validation.add_argument("--audio-dir", type=Path, default=AUDIO)
+    generation = commands.add_parser("generate")
+    generation.add_argument("text")
+    generation.add_argument("output", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.command == "check":
+            check(args.audio_dir)
+        else:
+            generate(args.text, args.output)
+    except (OSError, ReleaseError) as error:
+        print(error, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

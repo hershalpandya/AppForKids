@@ -228,7 +228,7 @@ final class GameDefinition {
     }
   }
 
-  private static JSONObject readJson(InputStream input) throws IOException, JSONException {
+  static JSONObject readJson(InputStream input) throws IOException, JSONException {
     ByteArrayOutputStream bytes = new ByteArrayOutputStream();
     byte[] buffer = new byte[4096];
     int count;
