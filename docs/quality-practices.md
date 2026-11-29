@@ -26,6 +26,23 @@ Research for Android Gradle plugin 9.5.3, Gradle 9.9.2, JaCoCo 0.8.16 and Java 1
 - JaCoCo keeps execution data in memory and Android stops processes without a JVM shutdown, so `jacoco-agent.properties` disables the automatic dump. A coverage-only `CoverageDumpReceiver` writes the data on request, and `scripts/app_coverage.py` saves it before every force-stop or data clear in the test scripts. The denominator is every class in `be.hershalpandya.appforkids` except generated `BuildConfig`/`R` classes and the receiver itself; preview-only (`BuildConfig.PREVIEW`) branches count as uncovered.
 - Installed-app suites (review regressions and the starter smoke test) each start from cleared data and run in an order shuffled by `scripts/installed_suites.py`. CI seeds it with the run number and logs the order, so a failure caused by the order can be replayed. The release job keeps its fixed order because its in-place update check deliberately verifies the progress saved by the starter smoke test.
 
+## Screenshot tests
+
+JVM screenshot tests check every screen's layout before an emulator or the tablet sees it. See [ADR 0003](adr/0003-jvm-screenshot-tests.md) for the tool, what it covers and what only a device can show. The golden images are in `app/src/test/screenshots/`, named `<state>-<device>.png`. For example, `catalogue-end-tablet-200.png` is the end of the catalogue at the tablet size with 200% text.
+
+```bash
+# Compare every screen with its golden image (CI runs this).
+./gradlew :app:verifyRoborazziCoverage :app:verifyRoborazziDebug
+
+# Re-record the goldens after an intentional UI change.
+./gradlew :app:recordRoborazziCoverage :app:recordRoborazziDebug
+```
+
+- A failure lists its layout faults in words first, for example `Button « Jouer » cuts off its text: needs 98 px of height, has 96`. When only the image changed, `app/build/outputs/roborazzi/` holds a `_compare.png` for each changed screen, showing the golden, the new render and the difference. In CI, the `screenshot-diffs` artifact holds the same files.
+- A pull request that changes the UI on purpose re-records its goldens in the same pull request. Re-recording doesn't remove the golden of a state that was renamed or deleted, so delete it by hand.
+- Reviewers open each changed PNG in GitHub's image diff (swipe or onion skin) and check that every change was intended. A re-recorded golden that still breaks a layout check doesn't pass, so recording can't hide a fault.
+- These tests add to the device checks and don't replace them. The emulator jobs and the tablet smoke test stay.
+
 ## Verification by change
 
-The commit hook runs staged formatting first. Changes confined to Markdown under `docs/` or the root `README.md`, `AGENTS.md` and `SECURITY.md` can then finish locally. Pull requests with that same scope skip the two emulator jobs. Mixed changes, sample JSON, skills, workflows and build inputs follow the full path. Every push to main runs both emulator jobs. See the [compatibility research and device-check triggers](android-compatibility-research.md).
+The commit hook runs staged formatting first. Changes confined to Markdown under `docs/` or the root `README.md`, `AGENTS.md` and `SECURITY.md` can then finish locally. Pull requests with that same scope skip the two emulator jobs. Mixed changes, sample JSON, skills, workflows and build inputs follow the full path, which also runs the screenshot job. Every push to main runs both emulator jobs and the screenshot job. See the [compatibility research and device-check triggers](android-compatibility-research.md).

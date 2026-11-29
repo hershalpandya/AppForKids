@@ -21,6 +21,13 @@ Gotchas the README and config don't state. For toolchain versions, quality gates
 - In the Claude Code sandbox, `gh` fails TLS verification, and Gradle needs the network and the SDK outside the worktree. Run both outside the sandbox.
 - A PR closes an issue (`Closes #n`) only when every acceptance item is done, physical checks included. Otherwise write `Part of #n` and comment on the issue with what remains.
 
+## Layout changes
+
+- Check a layout change with the screenshot tests first: `./gradlew :app:verifyRoborazziCoverage :app:verifyRoborazziDebug`. Look at the failing `_compare.png` files in `app/build/outputs/roborazzi/` (shrink them with `sips -Z 1000`). Re-record with `recordRoborazziCoverage recordRoborazziDebug` only when the change is intended, and commit the new goldens in the same pull request. See [quality practices](../quality-practices.md#screenshot-tests).
+- Iterate on the computer, then use one tablet session per feature for what a JVM render can't show: the Samsung keyboard, real touch and the cover sleep ([ADR 0003](../adr/0003-jvm-screenshot-tests.md#limits)).
+- The first run downloads Robolectric's SDK 35 jar (about 200 MB) into `~/.m2`. After that the whole suite takes under a minute.
+- `sips` and Gradle can't write their temporary files inside the Claude Code sandbox, so run both outside it.
+
 ## Issues
 
 Put each decision only the family can make as a numbered question in the issue: options, a recommendation, and the default if nobody replies. Everything an agent can run, including tablet checks, it runs itself. Then label the issue `ready-for-human` if a blocking question remains, or `ready-for-agent`.

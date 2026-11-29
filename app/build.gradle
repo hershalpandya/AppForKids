@@ -1,6 +1,7 @@
 plugins {
     id 'com.android.application' version '9.5.3'
     id 'jacoco'
+    id 'io.github.takahirom.roborazzi' version '1.79.0'
 }
 
 def jacocoVersion = '0.8.16'
@@ -96,6 +97,18 @@ android {
         }
     }
 
+    testOptions {
+        unitTests {
+            // Robolectric loads the merged resources and assets of the variant under test.
+            includeAndroidResources = true
+            all {
+                // See docs/adr/0003-jvm-screenshot-tests.md.
+                systemProperty 'robolectric.pixelCopyRenderMode', 'hardware'
+                maxHeapSize = '2g'
+            }
+        }
+    }
+
     // The Android Gradle plugin instruments only the test build type for coverage.
     testBuildType 'coverage'
     testCoverage {
@@ -107,6 +120,23 @@ dependencies {
     // 1.16.0 is the newest release that compiles against SDK 35; 1.17.0 needs compileSdk 36.
     // See docs/adr/0002-androidx-core-insets.md before changing it.
     implementation 'androidx.core:core:1.16.0'
+
+    // JVM screenshot tests: see docs/adr/0003-jvm-screenshot-tests.md before changing these.
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi:1.79.0'
+}
+
+roborazzi {
+    outputDir = file('src/test/screenshots')
+}
+
+// AGP 9 creates unit tests only for testBuildType (coverage, which behaves like a release).
+// The worksheet preview exists only in debug, so its screenshot test needs debug unit tests too.
+androidComponents {
+    beforeVariants(selector().withBuildType('debug')) { variant ->
+        variant.hostTests[com.android.build.api.variant.HostTestBuilder.UNIT_TEST_TYPE].enable = true
+    }
 }
 
 jacoco {
