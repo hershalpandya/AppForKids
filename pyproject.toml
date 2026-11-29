@@ -11,7 +11,7 @@ dev = [
     "mypy==2.4.1",
     "coverage==7.17.5",
     # Only scripts/game_art.py, which the maintainer runs to draw pictures.
-    "pillow==12.1.0",
+    "pillow==13.0.0",
 ]
 
 [tool.uv]
