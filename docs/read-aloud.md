@@ -1,7 +1,9 @@
 # Offline read-aloud clips
 
-Read-aloud clips use Google's Gemini text-to-speech (`gemini-3.8-flash-tts`) with the **Kore**
-voice, which the family chose by ear on 29 November 2026 ([#70](https://github.com/hershalpandya/AppForKids/issues/70)).
+New read-aloud clips default to Gemini 3.8 Flash-Lite TTS (`gemini-3.8-flash-lite-tts`) with the
+**Kore** voice, which the family chose by ear on 29 November 2026 ([#70](https://github.com/hershalpandya/AppForKids/issues/70)).
+Approved Gemini 3.8 Flash TTS recordings can share the bundle with Flash-Lite recordings.
+Pass `--model gemini-3.8-flash-tts` to generate with Flash TTS for comparison.
 Good French pronunciation matters, not a Belgian accent. `scripts/read_aloud.py` runs on the
 maintainer's Mac and sends only the child-facing French text, never names or profiles. The app
 itself never calls Gemini: it plays the approved MP3s bundled in the APK, offline. The maintainer
@@ -17,8 +19,9 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
    review folder outside the app's asset directory. The tool reads up to 600 characters of text in
    one call, with long pauses between texts, then cuts the audio at those pauses. If a cut doesn't
    match its text, it falls back to one call per text. Gemini bills by token, not by call, so
-   batching saves calls against the free tier's per-minute limit, not money; on a 429 the tool
-   waits a minute and tries again. It writes `<key>.mp3` (48 kbps mono, about 6 KB per second) for
+   batching saves calls against the free tier's per-minute limit. The tool starts at most one
+   TTS request every 13 seconds, including fallback calls and retries. On a 429, it waits at least
+   a minute and honors any longer retry delay from Gemini. It writes `<key>.mp3` (48 kbps mono, about 6 KB per second) for
    each text and prints the exact text, settings and file hash to approve.
 
    ```sh

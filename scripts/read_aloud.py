@@ -28,8 +28,10 @@ GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
 KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")
 # The family chose Kore by ear; good French pronunciation matters, not the accent.
 STYLE = "Parle doucement et distinctement, en bon français, à un enfant de six ans."
+DEFAULT_MODEL = "gemini-3.8-flash-lite-tts"
+FLASH_MODEL = "gemini-3.8-flash-tts"
 SETTINGS = {
-    "model": "gemini-3.8-flash-tts",
+    "model": DEFAULT_MODEL,
     "voice": "Kore",
     "style": STYLE,
     "audioformat": "mp3",
@@ -43,6 +45,8 @@ SILENCE = 400  # 16-bit amplitude below which a sample counts as silent
 MIN_GAP_SECONDS = 0.35
 EDGE_SECONDS = 0.15
 RETRIES = 5
+REQUEST_INTERVAL_SECONDS = 13
+next_request_start = 0.0
 
 
 def audio_digest(audio: bytes, location: Path) -> str:
@@ -90,7 +94,7 @@ def check(audio_dir: Path) -> None:
         expected.add(filename)
         fields(clip, {"text", "settings", "approval"}, set(), key)
         nonempty(clip["text"], key)
-        if clip["settings"] != SETTINGS:
+        if clip["settings"] not in (SETTINGS, {**SETTINGS, "model": FLASH_MODEL}):
             raise ReleaseError(f"{key}: unsupported voice settings")
         approval = clip["approval"]
         fields(approval, {"text", "settings", "by", "date", "sha256"}, set(), key)
@@ -135,10 +139,37 @@ def api_key() -> str:
     return found.stdout.strip()
 
 
-def synthesize(text: str, key: str) -> bytes:
+def pace_request() -> None:
+    global next_request_start
+    delay = next_request_start - time.monotonic()
+    if delay > 0:
+        time.sleep(delay)
+    next_request_start = time.monotonic() + REQUEST_INTERVAL_SECONDS
+
+
+def retry_delay(error: HTTPError) -> float:
+    delay = 65.0
+    retry_after = error.headers.get("Retry-After", "")
+    if retry_after.isascii() and retry_after.isdecimal():
+        delay = max(delay, int(retry_after) + 2)
+    try:
+        response = json.load(error)
+        details = response["error"]["details"]
+    except OSError, ValueError, KeyError, TypeError:
+        return delay
+    if isinstance(details, list):
+        for detail in details:
+            if isinstance(detail, dict):
+                hint = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)s", str(detail.get("retryDelay", "")))
+                if hint:
+                    delay = max(delay, float(hint[1]) + 2)
+    return delay
+
+
+def synthesize(text: str, key: str, model: str = DEFAULT_MODEL) -> bytes:
     """Return Gemini's WAV for the text."""
     body = {
-        "model": SETTINGS["model"],
+        "model": model,
         "input": [
             {
                 "type": "user_input",
@@ -161,6 +192,7 @@ def synthesize(text: str, key: str) -> bytes:
     )
     try:
         for attempt in range(RETRIES):
+            pace_request()
             try:
                 with urlopen(request, timeout=300) as response:
                     result = json.load(response)
@@ -169,8 +201,12 @@ def synthesize(text: str, key: str) -> bytes:
                 # The free tier allows a few calls a minute; wait for the next minute.
                 if error.code != 429 or attempt == RETRIES - 1:
                     raise
-                print("Gemini rate limit: waiting a minute", file=sys.stderr, flush=True)
-                time.sleep(65)
+                with error:
+                    delay = retry_delay(error)
+                print(
+                    f"Gemini rate limit: waiting {delay:.0f} seconds", file=sys.stderr, flush=True
+                )
+                time.sleep(delay)
         audio = next(
             part["data"]
             for step in result["steps"]
@@ -274,7 +310,7 @@ def encode_mp3(encoder: Any, audio: bytes) -> bytes:
     return bytes(encoder.encode(frames) + encoder.flush())
 
 
-def generate(texts: dict[str, str], output: Path) -> None:
+def generate(texts: dict[str, str], output: Path, model: str = DEFAULT_MODEL) -> None:
     """Write <key>.mp3 for each text into a new review folder and print what to approve."""
     for key, text in texts.items():
         nonempty(text, key)
@@ -284,6 +320,9 @@ def generate(texts: dict[str, str], output: Path) -> None:
         raise ReleaseError("Write the review clips outside the app's audio assets")
     if output.exists():
         raise ReleaseError(f"{output}: choose a new review folder")
+    if model not in (DEFAULT_MODEL, FLASH_MODEL):
+        raise ReleaseError(f"Unsupported speech model: {model}")
+    settings = {**SETTINGS, "model": model}
     encoder_factory = mp3_encoder()
     key = api_key()
     keys = list(texts)
@@ -291,14 +330,14 @@ def generate(texts: dict[str, str], output: Path) -> None:
     for group in batches([texts[k] for k in keys]):
         group_keys = keys[len(audio) : len(audio) + len(group)]
         try:
-            pieces = split_speech(synthesize(PAUSE.join(group), key), group)
+            pieces = split_speech(synthesize(PAUSE.join(group), key, model), group)
             print(f"One call for {len(group)} texts", file=sys.stderr, flush=True)
         except ReleaseError as error:
             if len(group) == 1:
                 raise
             print(f"{error}: one call per text instead", file=sys.stderr, flush=True)
             # One call per text when the batch can't be cut cleanly.
-            pieces = [synthesize(text, key) for text in group]
+            pieces = [synthesize(text, key, model) for text in group]
         for clip_key, piece in zip(group_keys, pieces, strict=True):
             audio[clip_key] = encode_mp3(encoder_factory(), piece)
     output.mkdir(parents=True)
@@ -308,7 +347,7 @@ def generate(texts: dict[str, str], output: Path) -> None:
         path.write_bytes(mp3)
         review[clip_key] = {
             "text": texts[clip_key],
-            "settings": SETTINGS,
+            "settings": settings,
             "sha256": audio_digest(mp3, path),
         }
     print(json.dumps(review, ensure_ascii=False, indent=2))
@@ -324,6 +363,7 @@ def main() -> int:
     )
     generation.add_argument("texts", type=Path, help='JSON file: {"<key>": "<text>"}')
     generation.add_argument("output", type=Path, help="new folder outside the app's assets")
+    generation.add_argument("--model", choices=(DEFAULT_MODEL, FLASH_MODEL), default=DEFAULT_MODEL)
     args = parser.parse_args()
     try:
         if args.command == "check":
@@ -334,7 +374,7 @@ def main() -> int:
                 isinstance(text, str) for text in texts.values()
             ):
                 raise ReleaseError(f"{args.texts}: expected an object of clip key to text")
-            generate(texts, args.output)
+            generate(texts, args.output, args.model)
     except (OSError, ReleaseError) as error:
         print(error, file=sys.stderr)
         return 1
