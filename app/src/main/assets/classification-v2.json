@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "subjects": {
+    "mathematics": {
+      "label": "Mathématiques",
+      "topics": { "counting": "Compter", "fractions": "Fractions" }
+    },
+    "french": {
+      "label": "Français",
+      "topics": { "synonyms": "Mots de même sens" }
+    }
+  }
+}

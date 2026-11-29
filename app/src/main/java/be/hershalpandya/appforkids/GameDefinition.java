@@ -155,6 +155,7 @@ final class GameDefinition {
   static final class Question {
     final String prompt;
     final List<String> visualRows;
+    final List<CakeDiagram> cakeDiagrams;
     final List<String> choices;
     final String answer;
     final String correctFeedback;
@@ -164,6 +165,7 @@ final class GameDefinition {
     private Question(JSONObject data, String presentationId) throws JSONException {
       prompt = data.getString("prompt");
       visualRows = strings(data.getJSONArray("visualRows"));
+      cakeDiagrams = CakeDiagram.load(data, presentationId != null);
       choices = strings(data.getJSONArray("choices"));
       answer = data.getString("answer");
       correctFeedback = data.getString("correctFeedback");
@@ -199,8 +201,13 @@ final class GameDefinition {
 
   static GameDefinition load(InputStream input, AssetManager assets)
       throws IOException, JSONException {
-    try (InputStream vocabulary = assets.open("classification-v1.json")) {
-      return new GameDefinition(readJson(input), readJson(vocabulary));
+    JSONObject data = readJson(input);
+    Object version = data.getInt("schemaVersion") == 2 ? data.get("vocabularyVersion") : 1;
+    if (!Integer.valueOf(1).equals(version) && !Integer.valueOf(2).equals(version)) {
+      throw new JSONException("Unsupported vocabularyVersion");
+    }
+    try (InputStream vocabulary = assets.open("classification-v" + version + ".json")) {
+      return new GameDefinition(data, readJson(vocabulary));
     }
   }
 
@@ -217,9 +224,6 @@ final class GameDefinition {
       entries = vocabulary.getJSONObject("legacy").optJSONArray(id + "@" + revision);
       if (entries == null) return "À classer";
     } else {
-      if (data.getInt("vocabularyVersion") != 1) {
-        throw new JSONException("Unsupported vocabularyVersion");
-      }
       entries = data.getJSONArray("classification");
       if (entries.length() == 0) throw new JSONException("Classification needs a subject");
     }

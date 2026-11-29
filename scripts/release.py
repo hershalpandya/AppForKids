@@ -18,8 +18,10 @@ from typing import Any, cast
 REPO = Path(__file__).resolve().parents[1]
 STARTER = REPO / "app/src/main/assets/games"
 STARTER_APPROVALS = REPO / "app/starter-approvals.json"
-VOCABULARY = REPO / "app/src/main/assets/classification-v1.json"
-VOCABULARY_SHA256 = "c4e6e36b10b81ae08d309ef1383aed936f243cbc28a461a484225d275d741e4d"
+VOCABULARY_DIGESTS = {
+    1: "c4e6e36b10b81ae08d309ef1383aed936f243cbc28a461a484225d275d741e4d",
+    2: "a1af09ae933e33b3eeb2e6ae2a2132f0cecb0b0d3c46f57d7cc949da6b0cbbca",
+}
 GAME_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SELECTOR = re.compile(rf"({GAME_ID})@([1-9][0-9]*)")
 PACKAGE = "be.hershalpandya.appforkids"
@@ -86,17 +88,23 @@ def text_array(value: Any, location: object, minimum: int) -> None:
         nonempty(item, f"{location}[{index}]")
 
 
-def classification_labels(game: dict[str, Any], source: object) -> str:
-    if hashlib.sha256(VOCABULARY.read_bytes()).hexdigest() != VOCABULARY_SHA256:
+def verified_vocabulary(version: int) -> Path:
+    path = REPO / f"app/src/main/assets/classification-v{version}.json"
+    if hashlib.sha256(path.read_bytes()).hexdigest() != VOCABULARY_DIGESTS[version]:
         raise ReleaseError(
-            "classification-v1.json changed; retain version 1 and add a reviewed vocabulary version"
+            f"{path.name} changed; retain version {version} and add a reviewed vocabulary version"
         )
-    vocabulary = read_json(VOCABULARY)
+    return path
+
+
+def classification_labels(game: dict[str, Any], source: object) -> str:
+    version = 1 if game["schemaVersion"] == 1 else game.get("vocabularyVersion")
+    if type(version) is not int or version not in VOCABULARY_DIGESTS:
+        raise ReleaseError(f"{source}: unsupported vocabularyVersion; expected 1 or 2")
+    vocabulary = read_json(verified_vocabulary(version))
     if game["schemaVersion"] == 1:
         classification = vocabulary["legacy"].get(f"{game['id']}@{game['revision']}", [])
     else:
-        if type(game.get("vocabularyVersion")) is not int or game["vocabularyVersion"] != 1:
-            raise ReleaseError(f"{source}: unsupported vocabularyVersion; expected 1")
         classification = game.get("classification")
         if not isinstance(classification, list) or not classification:
             raise ReleaseError(f"{source}: classification must contain at least one subject")
@@ -200,13 +208,15 @@ def validate_questions(questions: Any, source: object, game_id: str | None) -> N
         fields(
             question,
             question_fields,
-            {"presentation"} if game_id is not None else set(),
+            {"presentation", "cakeDiagrams"} if game_id is not None else set(),
             location,
             unsupported_hint="use visualRows for text or symbols",
         )
         for key in ("prompt", "answer", "correctFeedback", "retryFeedback"):
             nonempty(question[key], f"{location}.{key}")
         text_array(question["visualRows"], f"{location}.visualRows", 0)
+        if "cakeDiagrams" in question:
+            validate_cake_diagrams(question["cakeDiagrams"], f"{location}.cakeDiagrams")
         text_array(question["choices"], f"{location}.choices", 2)
         choice_keys = {
             unicodedata.normalize("NFC", choice.strip()) for choice in question["choices"]
@@ -222,6 +232,23 @@ def validate_questions(questions: Any, source: object, game_id: str | None) -> N
             validate_presentation(
                 question["presentation"], {"prompt"} | FEEDBACK_ROLES | choices, game_id, location
             )
+
+
+def validate_cake_diagrams(diagrams: Any, location: str) -> None:
+    if not isinstance(diagrams, list) or not 1 <= len(diagrams) <= 3:
+        raise ReleaseError(f"{location}: expected one to three cake diagrams")
+    for index, diagram in enumerate(diagrams, 1):
+        item = f"{location}[{index}]"
+        fields(diagram, {"shape", "parts", "highlighted", "description"}, set(), item)
+        if diagram["shape"] not in ("round", "square"):
+            raise ReleaseError(f"{item}.shape: expected round or square")
+        parts = diagram["parts"]
+        if type(parts) is not int or parts not in (2, 4, 8):
+            raise ReleaseError(f"{item}.parts: expected 2, 4 or 8")
+        highlighted = diagram["highlighted"]
+        if type(highlighted) is not int or not 0 <= highlighted <= parts:
+            raise ReleaseError(f"{item}.highlighted: expected a count from 0 to {parts}")
+        nonempty(diagram["description"], f"{item}.description")
 
 
 def validate_pairs(pairs: Any, source: object, game_id: str | None) -> None:
@@ -350,7 +377,9 @@ def package_catalogue(output: Path, selection: Path | None) -> None:
     games = release_games(store, identifiers)
 
     output.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(VOCABULARY, output / VOCABULARY.name)
+    for version in VOCABULARY_DIGESTS:
+        vocabulary = verified_vocabulary(version)
+        shutil.copyfile(vocabulary, output / vocabulary.name)
     assets = output / "games"
     assets.mkdir(parents=True, exist_ok=True)
     filenames = [f"{game_id}.json" for game_id in games]

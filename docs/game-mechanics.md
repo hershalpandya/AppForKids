@@ -6,16 +6,16 @@ Choose the interaction that preserves what a pupil does on the worksheet. Use `t
 
 A definition is UTF-8 JSON. Its top-level fields identify the game and provide the French text shared by the Android preview and family APK.
 
-| Field | Value |
-| --- | --- |
-| `schemaVersion` | Integer `1`. |
-| `id` | Stable lowercase letters or digits separated by hyphens, such as `les-mots-de-meme-sens`. |
-| `revision` | Positive integer. Start at `1` and increase it for a changed definition. |
-| `year` | `P1` or `P3`. |
-| `type` | `tap-to-choose` or `matching`. |
-| `title`, `objective` | Short French catalogue title and learning goal. |
-| `instructions`, `workedExample` | French directions and a worked example before play. |
-| `completionMessage` | Optional French end-of-round message. |
+| Field                           | Value                                                                                     |
+| ------------------------------- | ----------------------------------------------------------------------------------------- |
+| `schemaVersion`                 | Integer `1`.                                                                              |
+| `id`                            | Stable lowercase letters or digits separated by hyphens, such as `les-mots-de-meme-sens`. |
+| `revision`                      | Positive integer. Start at `1` and increase it for a changed definition.                  |
+| `year`                          | `P1` or `P3`.                                                                             |
+| `type`                          | `tap-to-choose` or `matching`.                                                            |
+| `title`, `objective`            | Short French catalogue title and learning goal.                                           |
+| `instructions`, `workedExample` | French directions and a worked example before play.                                       |
+| `completionMessage`             | Optional French end-of-round message.                                                     |
 
 Use the [P1 definition and field reference](p1-worksheet-preview.md#write-a-game-definition) for the `questions` array of `tap-to-choose`.
 
@@ -23,7 +23,9 @@ For `matching`, add a `pairs` array with at least two objects. Each object gives
 
 When Android recreates the activity, a matching round for the same game revision restores matched pairs, the selected left tile, and the last hint or success message. A changed revision or mechanic starts at the instructions. On completion, **Rejouer** starts with every pair unmatched, with no selection or feedback.
 
-Keep source scans and review references in private authoring files. The portable definition contains game content and uses text or symbols for visual cues.
+Keep source scans and review references in private authoring files. The portable definition contains game content and uses text, symbols or built-in diagrams for visual cues.
+
+Schema 2 tap-to-choose questions may include `cakeDiagrams` with one to three diagrams. Each diagram has a `shape` of `round` or `square`, a `parts` count of 2, 4 or 8, a `highlighted` count from 0 to `parts`, and a French `description` for accessibility. The renderer draws equal-area parts. Keep `visualRows` as an empty array when the diagram is the only visual.
 
 ## Add a different interaction
 

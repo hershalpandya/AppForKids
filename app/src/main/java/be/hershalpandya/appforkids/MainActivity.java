@@ -1002,6 +1002,19 @@ public final class MainActivity extends Activity {
     present(heading(task, question.prompt, 34), question.presentation("prompt"));
     LinearLayout visual = card(task, c.task());
     for (String row : question.visualRows) visual.addView(countingRow(row));
+    if (!question.cakeDiagrams.isEmpty()) {
+      LinearLayout cakes = new LinearLayout(this);
+      cakes.setGravity(Gravity.CENTER);
+      // Large like the counting stars; smaller with enlarged words so the answers stay beside them.
+      boolean largeText = getResources().getConfiguration().fontScale >= 1.3f;
+      int height =
+          question.cakeDiagrams.size() == 1 ? (largeText ? 170 : 230) : (largeText ? 120 : 160);
+      for (CakeDiagram cake : question.cakeDiagrams) {
+        cakes.addView(
+            new CakeDiagramView(this, cake), new LinearLayout.LayoutParams(0, dp(height), 1));
+      }
+      visual.addView(cakes);
+    }
 
     if (!round.isAnswered()) {
       LinearLayout choices = new LinearLayout(this);
