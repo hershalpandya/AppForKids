@@ -5,12 +5,19 @@ import json
 import re
 import subprocess
 import sys
-import xml.etree.ElementTree as ET
 from functools import partial
 from pathlib import Path
 from zipfile import ZipFile
 
-from smoke_test import ART_PROFILE_ASSETS, adb, airplane_mode_is_on, tap, visible, visible_matches
+from smoke_test import (
+    ART_PROFILE_ASSETS,
+    adb,
+    airplane_mode_is_on,
+    read_hierarchy,
+    tap,
+    visible,
+    visible_matches,
+)
 from smoke_test import PACKAGE as RELEASE_PACKAGE
 
 PACKAGE = "be.hershalpandya.appforkids.preview"
@@ -39,9 +46,9 @@ def play_p1_worksheet() -> None:
     # Place the game's tap point under the taskbar, as in the failed tablet run.
     for _ in range(5):
         see("Les jetons à réunir")
-        window = "/sdcard/appforkids-preview-regression.xml"
-        adb("shell", "uiautomator", "dump", window)
-        hierarchy = ET.fromstring(adb("exec-out", "cat", window).stdout)
+        hierarchy = read_hierarchy()
+        if hierarchy is None:
+            raise AssertionError("Could not read the worksheet controls and taskbar")
         nodes = list(hierarchy.iter("node"))
         game = next(node for node in nodes if node.get("text") == "Les jetons à réunir")
         bar = next(

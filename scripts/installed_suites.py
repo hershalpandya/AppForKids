@@ -9,6 +9,7 @@ offline emulator prepared by test-apk-on-emulator.sh.
 import argparse
 import random
 import sys
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -38,8 +39,12 @@ def main() -> int:
     for name, suite in suites:
         clear_app()
         print(f"Running {name}", flush=True)
-        if suite():
-            return 1
+        started = time.monotonic()
+        try:
+            if suite():
+                return 1
+        finally:
+            print(f"{name} elapsed: {time.monotonic() - started:.2f}s", flush=True)
     stop_app()
     return 0
 

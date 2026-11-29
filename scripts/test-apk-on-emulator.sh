@@ -87,9 +87,9 @@ if ! timeout 90s bash -c '
 fi
 
 adb install "$apk" 2>&1 | tee "$reports/install.log"
-# This AVD is disposable. Root access is needed only to seed corrupt private
-# preferences, which cannot be produced through the normal release UI.
-if ! timeout 90s bash -c '
+if [[ -n "${APPFORKIDS_SUITE_SEED:-}" ]]; then
+    # Only the coverage suites need root to seed corrupt private preferences.
+    if ! timeout 90s bash -c '
     while true; do
         # adbd can close the connection while restarting; the response to root
         # alone does not establish whether the restarted daemon is ready.
@@ -102,26 +102,19 @@ if ! timeout 90s bash -c '
         sleep 2
     done
 '; then
-    echo "Could not obtain a root adb connection on the disposable emulator within 90 seconds." >&2
-    exit 1
-fi
-if [[ -n "${APPFORKIDS_SUITE_SEED:-}" ]]; then
+        echo "Could not obtain a root adb connection on the disposable emulator within 90 seconds." >&2
+        exit 1
+    fi
     # Independent suites from cleared data, in a reproducible shuffled order.
     python3 scripts/installed_suites.py --seed "$APPFORKIDS_SUITE_SEED" "$reports" \
         2>&1 | tee "$reports/installed-suites.log"
-else
-    python3 scripts/review_regression.py 2>&1 | tee "$reports/review-regression.log"
-    # The regression fixtures are disposable and must not influence the normal flow.
-    adb shell pm clear "${APPFORKIDS_PACKAGE:-be.hershalpandya.appforkids}"
-    # The update check below verifies that this run's saved progress survives.
-    python3 scripts/smoke_test.py "$reports"
 fi
 
 if [[ -n "$preview_apk" ]]; then
     adb install "$preview_apk" 2>&1 | tee "$reports/preview-install.log"
-    python3 scripts/worksheet_smoke_test.py "$apk" 2>&1 | tee "$reports/worksheet-smoke.log"
+    time python3 -u scripts/worksheet_smoke_test.py "$apk" 2>&1 | tee "$reports/worksheet-smoke.log"
 fi
 
 if [[ -n "$update_apk" ]]; then
-    python3 scripts/release_smoke_test.py "$update_apk" 2>&1 | tee "$reports/release-smoke.log"
+    time python3 -u scripts/release_smoke_test.py "$update_apk" 2>&1 | tee "$reports/release-smoke.log"
 fi

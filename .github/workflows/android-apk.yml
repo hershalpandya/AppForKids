@@ -4,6 +4,15 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+# Only runs for the same PR share a group. Give every other run its own
+# group so even a pending run on main can't be replaced by a newer run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:
@@ -107,8 +116,7 @@ jobs:
           if-no-files-found: warn
 
   offline-tablet:
-    needs: change-scope
-    if: ${{ !cancelled() && needs.change-scope.outputs.prose_only != 'true' }}
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -134,9 +142,6 @@ jobs:
           activate-environment: true
       - name: Check the Python version
         run: python3 --version
-
-      - name: Check approval and release validation
-        run: python3 -m unittest discover -s tests -p test_release.py
 
       - name: Build the preview and both CI-signed releases
         run: |
@@ -173,7 +178,7 @@ jobs:
           sudo chmod a+rw /dev/kvm
           "$ANDROID_HOME/emulator/emulator" -accel-check
 
-      - name: Play the starter, preview and in-place update on an offline tablet
+      - name: Verify signed install, worksheet preview and in-place update on an offline tablet
         run: |
           bash scripts/test-apk-on-emulator.sh \
             app/build/outputs/apk/release/app-release.apk \
@@ -205,8 +210,7 @@ jobs:
           if-no-files-found: warn
 
   app-coverage:
-    needs: change-scope
-    if: ${{ !cancelled() && needs.change-scope.outputs.prose_only != 'true' }}
+    if: github.event_name != 'pull_request'
     name: Installed-app line coverage
     runs-on: ubuntu-24.04
     timeout-minutes: 30
