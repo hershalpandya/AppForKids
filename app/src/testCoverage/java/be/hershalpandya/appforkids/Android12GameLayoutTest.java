@@ -1,5 +1,9 @@
 package be.hershalpandya.appforkids;
 
+import static be.hershalpandya.appforkids.AppScreens.P1_GAME;
+import static be.hershalpandya.appforkids.AppScreens.P3_GAME;
+import static be.hershalpandya.appforkids.AppScreens.P3_TILES;
+
 import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
@@ -21,11 +25,6 @@ import org.robolectric.annotation.GraphicsMode;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = 31)
 public final class Android12GameLayoutTest {
-  private static final String P1_GAME = "Les étoiles à compter";
-  private static final String P3_GAME = "Les mots de même sens";
-  private static final String[] P3_TILES = {
-    "content", "commencer", "joli", "heureux", "débuter", "beau"
-  };
 
   @Parameters(name = "{0}")
   public static List<Object[]> devices() {

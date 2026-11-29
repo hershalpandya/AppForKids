@@ -58,7 +58,12 @@ public final class MainActivity extends Activity {
     CATALOGUE,
     INSTRUCTIONS,
     ROUND,
-    COMPLETE
+    COMPLETE;
+
+    /** A screen of one game, from its instructions to its end. */
+    boolean isGame() {
+      return this == INSTRUCTIONS || this == ROUND || this == COMPLETE;
+    }
   }
 
   private List<GameDefinition> games;
@@ -90,7 +95,7 @@ public final class MainActivity extends Activity {
       games = GameDefinition.loadCatalogue(getAssets());
     } catch (IOException | JSONException error) {
       Log.e("AppForKids", "Could not open the bundled catalogue", error);
-      heading(page(false), "Les jeux ne sont pas disponibles.", 28);
+      heading(page(Width.READING), "Les jeux ne sont pas disponibles.", 28);
       return;
     }
 
@@ -249,7 +254,7 @@ public final class MainActivity extends Activity {
 
   /**
    * Draws behind the system bars on every supported Android version, as Android 15 requires, so
-   * each screen gets the same insets from {@link #page(boolean)}.
+   * each screen gets the same insets from {@link #page(Width)}.
    */
   private void configureSystemBars() {
     android.view.Window window = getWindow();
@@ -273,8 +278,7 @@ public final class MainActivity extends Activity {
   }
 
   private void render(boolean announceFeedback) {
-    LinearLayout content =
-        page(screen == Screen.INSTRUCTIONS || screen == Screen.ROUND || screen == Screen.COMPLETE);
+    LinearLayout content = screen.isGame() ? page(Width.GAME) : page(Width.READING);
     // Only on the game list: during a game, a stray tap here would lose the round.
     if (!BuildConfig.PREVIEW
         && selectedChild != null
@@ -382,13 +386,13 @@ public final class MainActivity extends Activity {
         if (count == 0) body(content, "Aucun jeu pour ce choix.");
         break;
       case INSTRUCTIONS:
-        LinearLayout[] instructions = panes(content, 3, 2);
-        heading(instructions[0], game.title, 38);
-        LinearLayout example = card(instructions[0], paleGreen);
+        Panes instructions = panes(content, 3, 2);
+        heading(instructions.start, game.title, 38);
+        LinearLayout example = card(instructions.start, paleGreen);
         body(example, game.instructions);
         heading(example, game.workedExample, 28);
-        button(instructions[1], "Jouer", 26, true, this::startRound);
-        catalogueButton(instructions[1]);
+        button(instructions.end, "Jouer", 26, true, this::startRound);
+        catalogueButton(instructions.end);
         break;
       case ROUND:
         if (game.type == GameDefinition.Type.MATCHING) {
@@ -398,11 +402,11 @@ public final class MainActivity extends Activity {
         }
         break;
       case COMPLETE:
-        LinearLayout[] complete = panes(content, 3, 2);
-        heading(complete[0], "Partie terminée\u202F!", 42);
-        body(complete[0], game.completionMessage);
-        button(complete[1], "Rejouer", 26, true, this::startRound);
-        catalogueButton(complete[1]);
+        Panes complete = panes(content, 3, 2);
+        heading(complete.start, "Partie terminée\u202F!", 42);
+        body(complete.start, game.completionMessage);
+        button(complete.end, "Rejouer", 26, true, this::startRound);
+        catalogueButton(complete.end);
         break;
     }
   }
@@ -787,9 +791,9 @@ public final class MainActivity extends Activity {
     GameDefinition.Question question = round.question();
     // The objects to count on one side, the answers on the other, and the way out under the
     // objects, away from the answers.
-    LinearLayout[] panes = panes(content, 1, 1);
-    LinearLayout task = panes[0];
-    LinearLayout answers = panes[1];
+    Panes panes = panes(content, 1, 1);
+    LinearLayout task = panes.start;
+    LinearLayout answers = panes.end;
     body(
         task,
         getString(R.string.question_progress, round.questionIndex() + 1, round.questionCount()));
@@ -849,8 +853,8 @@ public final class MainActivity extends Activity {
 
     MatchingBoard(LinearLayout content) {
       // The words on one side; what the child chose, feedback and the way out on the other.
-      LinearLayout[] panes = panes(content, 2, 3);
-      LinearLayout status = panes[0];
+      Panes panes = panes(content, 2, 3);
+      LinearLayout status = panes.start;
       heading(status, game.title, 34);
       progress = body(status, "");
       selection = body(status, "");
@@ -859,7 +863,7 @@ public final class MainActivity extends Activity {
       board.setOrientation(LinearLayout.HORIZONTAL);
       // The French instructions refer to the physical left and right columns.
       board.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-      add(panes[1], board, 6);
+      add(panes.end, board, 6);
       LinearLayout left = column(board, "À gauche", 8);
       LinearLayout right = column(board, "À droite", 0);
       for (int i = 0; i < leftTiles.length; i++) {
@@ -885,31 +889,26 @@ public final class MainActivity extends Activity {
 
     /**
      * Shrinks every tile together, a step at a time, while a word would break across two lines («
-     * commence-r » on a phone). The text stays at least 16sp.
+     * commence-r » on a phone). It checks after every layout of the board, so the « ● » on a chosen
+     * word is fitted too. The text stays at least 16sp.
      */
     private void keepWordsWhole(LinearLayout board) {
-      board
-          .getViewTreeObserver()
-          .addOnPreDrawListener(
-              new android.view.ViewTreeObserver.OnPreDrawListener() {
-                @Override
-                public boolean onPreDraw() {
-                  float size =
-                      leftTiles[0].getTextSize() / getResources().getDisplayMetrics().density;
-                  boolean split = false;
-                  for (Button tile : leftTiles) split |= splitsWord(tile);
-                  for (Button tile : rightTiles) split |= splitsWord(tile);
-                  if (!split || size <= 16 * getResources().getConfiguration().fontScale) {
-                    board.getViewTreeObserver().removeOnPreDrawListener(this);
-                    return true;
-                  }
-                  for (Button tile : leftTiles)
-                    tile.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size - 2);
-                  for (Button tile : rightTiles)
-                    tile.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size - 2);
-                  return false;
-                }
-              });
+      List<Button> tiles = new ArrayList<>(List.of(leftTiles));
+      tiles.addAll(List.of(rightTiles));
+      board.addOnLayoutChangeListener(
+          (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            float size = tiles.get(0).getTextSize() / getResources().getDisplayMetrics().density;
+            boolean split = false;
+            for (Button tile : tiles) split |= splitsWord(tile);
+            if (split && size > 16 * getResources().getConfiguration().fontScale) {
+              // After this layout pass: changing the size asks for another one.
+              board.post(
+                  () -> {
+                    for (Button tile : tiles)
+                      tile.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size - 2);
+                  });
+            }
+          });
     }
 
     private LinearLayout column(LinearLayout board, String label, int endMargin) {
@@ -1016,8 +1015,9 @@ public final class MainActivity extends Activity {
     }
   }
 
+  /** The way out of a game, set well apart from the answers above it (R5). */
   private void catalogueButton(LinearLayout content) {
-    button(content, "Retour au catalogue", 20, false, () -> show(Screen.CATALOGUE));
+    add(content, makeButton("Retour au catalogue", 20, false, () -> show(Screen.CATALOGUE)), 40);
   }
 
   /**
@@ -1032,13 +1032,24 @@ public final class MainActivity extends Activity {
    * Two columns side by side on a wide screen. Elsewhere both are {@code content}, so views added
    * in reading order stay in that order in one column.
    */
-  private LinearLayout[] panes(LinearLayout content, float startWeight, float endWeight) {
-    if (!wideScreen()) return new LinearLayout[] {content, content};
+  /** Where a game screen puts its views: side by side on a wide screen, else one column. */
+  private static final class Panes {
+    final LinearLayout start;
+    final LinearLayout end;
+
+    Panes(LinearLayout start, LinearLayout end) {
+      this.start = start;
+      this.end = end;
+    }
+  }
+
+  private Panes panes(LinearLayout content, float startWeight, float endWeight) {
+    if (!wideScreen()) return new Panes(content, content);
     LinearLayout row = new LinearLayout(this);
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setBaselineAligned(false);
     add(content, row, 0);
-    return new LinearLayout[] {pane(row, startWeight, 40), pane(row, endWeight, 0)};
+    return new Panes(pane(row, startWeight, 40), pane(row, endWeight, 0));
   }
 
   private LinearLayout pane(LinearLayout row, float weight, int endMargin) {
@@ -1050,7 +1061,13 @@ public final class MainActivity extends Activity {
     return pane;
   }
 
-  private LinearLayout page(boolean game) {
+  /** How wide a page may grow: a readable column, or the full tablet width for a game. */
+  private enum Width {
+    READING,
+    GAME
+  }
+
+  private LinearLayout page(Width allowed) {
     scroll = new ScrollView(this);
     scroll.setBackgroundColor(paper);
     scroll.setFillViewport(true);
@@ -1071,7 +1088,8 @@ public final class MainActivity extends Activity {
     content.setPadding(dp(20), dp(24), dp(20), dp(24));
     int width =
         Math.min(
-            getResources().getConfiguration().screenWidthDp, game && wideScreen() ? 1200 : 720);
+            getResources().getConfiguration().screenWidthDp,
+            allowed == Width.GAME && wideScreen() ? 1200 : 720);
     frame.addView(content, new FrameLayout.LayoutParams(dp(width), -2, Gravity.CENTER_HORIZONTAL));
     setContentView(scroll);
     ImageView landscape = new ImageView(this);

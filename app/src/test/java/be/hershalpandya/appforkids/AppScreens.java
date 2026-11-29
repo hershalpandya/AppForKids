@@ -31,6 +31,12 @@ import org.robolectric.shadows.ShadowDialog;
  * screenshots show what the installed app shows.
  */
 final class AppScreens {
+  static final String P1_GAME = "Les étoiles à compter";
+  static final String P3_GAME = "Les mots de même sens";
+
+  /** Every word of the P3 starter, left column first. */
+  static final String[] P3_TILES = {"content", "commencer", "joli", "heureux", "débuter", "beau"};
+
   /** Goldens live beside the tests; the path is relative to the app module. */
   private static final String GOLDENS = "src/test/screenshots/";
 
