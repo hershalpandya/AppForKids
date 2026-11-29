@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 COMMAND = Path(__file__).resolve().parents[1] / "scripts/read_aloud.py"
+MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
 SETTINGS = {"voice": "Roxane", "lang": "fr_be", "audioformat": "mp3", "audiobitrate": "48"}
 
 
@@ -18,7 +19,7 @@ class ReadAloudApprovalTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.audio = Path(directory.name)
         self.clip = self.audio / "welcome.mp3"
-        self.clip.write_bytes(b"ID3 fixture")
+        self.clip.write_bytes(MP3_FRAME * 2)
         self.text = "Bienvenue."
         self.approval = {
             "text": self.text,
@@ -61,9 +62,16 @@ class ReadAloudApprovalTest(unittest.TestCase):
         self.assert_rejected("approval does not match")
 
     def test_changed_audio_invalidates_approval(self) -> None:
-        self.clip.write_bytes(b"ID3 different")
+        self.clip.write_bytes(MP3_FRAME * 3)
         self.write_manifest({})
         self.assert_rejected("approval does not match")
+
+    def test_approval_cannot_bundle_a_truncated_recording(self) -> None:
+        audio = MP3_FRAME[:-1]
+        self.clip.write_bytes(audio)
+        self.approval["sha256"] = hashlib.sha256(audio).hexdigest()
+        self.write_manifest({})
+        self.assert_rejected("truncated MP3 audio")
 
     def test_missing_clip_for_required_text_fails(self) -> None:
         self.write_manifest({"retry": "Réessaie."})

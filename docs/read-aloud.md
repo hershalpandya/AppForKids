@@ -1,13 +1,10 @@
 # Offline read-aloud clips
 
 Use the Belgian French ReadSpeaker Roxane voice. ReadSpeaker adds music to its public demo for
-evaluation. The production speech audio is voice-only. The
-[speechCloud production API](https://www.readspeaker.com/solutions/speech-production/readspeaker-speechcloud-api/)
-allows generated files to be stored for reuse and distribution. ReadSpeaker specifies a separate
-production pricing arrangement for audio files in its
-[product compatibility notes](https://www.readspeaker.com/languages-voices/). Use a production
-entitlement that covers Roxane, offline APK distribution and storage in this repository. The
-[public demo](https://www.readspeaker.com/fr/demo/) is for evaluation. See ReadSpeaker’s
+evaluation. The production speech audio is voice-only. The [speechCloud product specification](https://docs.readspeaker.com/assets/speechcloudapi/ps/LATEST_VERSION)
+requires the order confirmation to explicitly allow storing, reusing or distributing generated audio.
+Use an entitlement that covers Roxane, offline APK distribution and storage in this repository.
+The [public demo](https://www.readspeaker.com/fr/demo/) is for evaluation. See ReadSpeaker’s
 [description of demo music](https://www.readspeaker.com/fr/solutions/speech-production/readspeaker-speechmaker/).
 
 ## Generate and approve
