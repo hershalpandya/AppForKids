@@ -14,6 +14,7 @@ import org.json.JSONObject;
 final class LocalData {
   private static final String PROFILES = "children";
   private static final String RESULTS = "results";
+  private static final String AUTOMATIC_AUDIO = "automaticAudio";
   private final SharedPreferences preferences;
   private final List<Child> children = new ArrayList<>();
   private boolean profilesDamaged;
@@ -59,6 +60,14 @@ final class LocalData {
 
   LocalData(SharedPreferences preferences) {
     this.preferences = preferences;
+  }
+
+  boolean automaticAudioEnabled() {
+    return preferences.getBoolean(AUTOMATIC_AUDIO, true);
+  }
+
+  void setAutomaticAudioEnabled(boolean enabled) {
+    preferences.edit().putBoolean(AUTOMATIC_AUDIO, enabled).apply();
   }
 
   List<Child> children() {

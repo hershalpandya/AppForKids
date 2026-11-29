@@ -26,6 +26,7 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import androidx.core.graphics.Insets;
 import androidx.core.util.Consumer;
@@ -295,6 +296,23 @@ public final class MainActivity extends Activity {
   private void show(Screen next) {
     screen = next;
     render();
+    if (next == Screen.INSTRUCTIONS) {
+      playAutomatically(gameClip(game, "instructions"), game.instructions);
+    }
+  }
+
+  private void playAutomatically(String key, String text) {
+    if (localData.automaticAudioEnabled()) {
+      readAloud.play(new ReadAloudPlayer.Clip(key, text));
+    }
+  }
+
+  private void readAnswer(boolean correct, int itemIndex, String feedback) {
+    if (correct) {
+      playAutomatically("bravo", "Bravo\u202F!");
+    } else {
+      playAutomatically(gameClip(game, "retry-" + (itemIndex + 1)), feedback);
+    }
   }
 
   private void render() {
@@ -375,6 +393,15 @@ public final class MainActivity extends Activity {
         break;
       case PARENTS:
         heading(content, "Espace parents", 38);
+        Switch automaticAudio = new Switch(this);
+        automaticAudio.setText(R.string.automatic_audio);
+        automaticAudio.setTextSize(20);
+        automaticAudio.setMinHeight(dp(48));
+        automaticAudio.setSwitchPadding(dp(12));
+        automaticAudio.setChecked(localData.automaticAudioEnabled());
+        automaticAudio.setOnCheckedChangeListener(
+            (button, enabled) -> localData.setAutomaticAudioEnabled(enabled));
+        add(content, automaticAudio, 12);
         if (localData.children().isEmpty()) body(content, "Aucun profil enfant.");
         for (LocalData.Child child : localData.children()) {
           LinearLayout card = card(content, Color.WHITE);
@@ -900,6 +927,7 @@ public final class MainActivity extends Activity {
                 () -> {
                   round.answer(choice);
                   render(true);
+                  readAnswer(round.isAnswered(), round.questionIndex(), round.feedbackMessage());
                 });
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
         if (choices.getChildCount() > 0) {
@@ -1021,12 +1049,15 @@ public final class MainActivity extends Activity {
 
     private void match(int index) {
       boolean hadKeyboardFocus = rightTiles[index].hasFocus();
-      matchingRound.match(index);
+      int selected = matchingRound.selected();
+      if (!matchingRound.match(index)) return;
+      boolean correct = matchingRound.isMatched(index);
       refresh();
-      if (hadKeyboardFocus && matchingRound.isMatched(index)) {
+      if (hadKeyboardFocus && correct) {
         moveKeyboardFocus();
       }
       feedback.announceForAccessibility(feedback.getText());
+      readAnswer(correct, selected, matchingRound.feedbackMessage());
     }
 
     private void moveKeyboardFocus() {

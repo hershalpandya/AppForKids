@@ -47,13 +47,13 @@ button with an approved clip has its own small 🔊 just after it on the same ro
 ([#75](https://github.com/hershalpandya/AppForKids/issues/75)). It replaced the single « Écouter »
 per screen from [#70](https://github.com/hershalpandya/AppForKids/issues/70), after the P1 child
 couldn't tell which button was being read. Tapping a 🔊 reads only its own text. The 🔊 sits outside
-the button, 16 dp away, and is 64 dp square like the buttons, so tapping it never presses the button. Its
-accessible name is « Écouter : » followed by what it reads, such as « Écouter : Jouer ».
+the button, 16 dp away, and is 64 dp square like the buttons, so tapping it never presses the
+button. Its accessible name is « Écouter : » followed by what it reads, such as « Écouter : Jouer ».
 
 While a clip plays, a ring is drawn around its button, or plain text gets a light highlighter tint
 and an underline. Only one clip plays at a time: any tap, on another 🔊 or anywhere else, stops it,
 and so do leaving the screen and turning the tablet. Tapping the same 🔊 again starts it over.
-Nothing plays by itself.
+Apart from the automatic instructions and feedback below, nothing plays by itself.
 
 Every play-loop text in the table below is listed under `required` in the manifest, so the build
 fails if one has no approved clip. A game's own text without a clip, such as a new worksheet's
@@ -61,7 +61,7 @@ title, gets no 🔊. So does a text whose words change away from its clip, such 
 « Touche un mot à gauche. » once a word is chosen.
 
 Child names are not read, because recording them would mean sending them to Gemini. Worked examples
-(« ★ ★ ★ = 3 »), game prompts, answers and feedback are not read yet
+(« ★ ★ ★ = 3 »), game prompts and individual answer choices are not read yet
 ([#71](https://github.com/hershalpandya/AppForKids/issues/71)).
 
 | Screen       | Keys                                                                                              |
@@ -74,3 +74,17 @@ Child names are not read, because recording them would mean sending them to Gemi
 | End of game  | `game-over`, `replay`, `back-to-catalogue`                                                        |
 
 A game's own clips are keyed `game-<id>-title` and `game-<id>-instructions`.
+
+## Automatic instructions and feedback
+
+Opening a game's instructions reads just the instructions once. Starting the round or moving to the
+next question is silent. A correct answer plays « Bravo ! ». A wrong answer reads the displayed
+correction if it has an approved clip. Matching plays feedback after the right-side choice.
+The same player handles both automatic audio and 🔊, so clips replace one another. Leaving, turning
+the tablet or tapping elsewhere stops playback.
+
+« Lecture audio automatique » in Espace parents starts enabled and is saved on the device.
+Turning it off leaves 🔊 available. The written feedback stays visible in either setting.
+The starter games' corrections use `game-<id>-retry-<number>`, numbered from 1 in game order.
+The player checks the exact text against the approved clip, so a new worksheet correction stays
+silent until it has a matching recording.

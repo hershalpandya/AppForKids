@@ -111,9 +111,8 @@ def no_parent_check() -> None:
 
 
 def heard_alone(key: str, label: str) -> None:
-    """Exactly this clip starts, plays and finishes. The app names a clip before it starts."""
-    wait_for(lambda: named() == [key], f"« {label} » to be named")
-    wait_for(lambda: speaking() == 1, f"« {label} » to play")
+    """Exactly this clip starts and finishes. The app names a clip once it has started."""
+    wait_for(lambda: named() == [key], f"« {label} » to start")
     wait_for(lambda: not speaking(), f"« {label} » to finish")
     if named() != [key]:
         raise AssertionError(f"Expected only {key}, got {named()}")
@@ -203,8 +202,10 @@ def play_loop_speakers_never_press_their_buttons() -> None:
     tap_speaker(GAME, at_inner_edge=True)
     heard_alone("game-compter-les-etoiles-title", GAME)
     visible("Filtres")
+    # Opening a game reads its instructions by itself (#76); let that finish first.
+    clear_log()
     tap(GAME)
-    visible("Jouer")
+    heard_alone("game-compter-les-etoiles-instructions", INSTRUCTIONS)
     clear_log()
     tap_speaker("Jouer", at_inner_edge=True)
     heard_alone("play", "Jouer")
