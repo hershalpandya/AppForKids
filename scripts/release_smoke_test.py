@@ -10,6 +10,7 @@ from zipfile import ZipFile
 from release import encoded, read_json, unique_fields
 from smoke_test import (
     ART_PROFILE_ASSETS,
+    LOOK_ART_ASSETS,
     PACKAGE,
     READ_ALOUD_ASSETS,
     adb,
@@ -53,6 +54,7 @@ def verify_catalogue(apk: Path) -> None:
                 *(f"assets/games/{entry}" for entry in approved),
                 *ART_PROFILE_ASSETS,
                 *READ_ALOUD_ASSETS,
+                *LOOK_ART_ASSETS,
             ]
         )
         if assets != expected_assets:

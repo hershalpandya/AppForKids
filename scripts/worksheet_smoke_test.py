@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from smoke_test import (
     ART_PROFILE_ASSETS,
+    LOOK_ART_ASSETS,
     READ_ALOUD_ASSETS,
     adb,
     airplane_mode_is_on,
@@ -162,6 +163,7 @@ def verify_release_isolation(apk: str) -> None:
             *(f"assets/games/{game}" for game in bundled_games),
             *ART_PROFILE_ASSETS,
             *READ_ALOUD_ASSETS,
+            *LOOK_ART_ASSETS,
         }
         actual_assets = {entry for entry in entries if entry.startswith("assets/")}
         if actual_assets != expected_assets or {P1_FIXTURE.name, P3_FIXTURE.name}.intersection(

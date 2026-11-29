@@ -391,6 +391,10 @@ class ReleaseCatalogueTest(unittest.TestCase):
                 audio = REPO / "app/src/main/assets/audio"
                 for clip in audio.iterdir():
                     archive.writestr(f"assets/audio/{clip.name}", clip.read_bytes())
+                # ...and the approved pictures, without their manifest.
+                art = REPO / "app/src/main/assets/art"
+                for picture in json.loads((art / "manifest.json").read_text(encoding="utf-8")):
+                    archive.writestr(f"assets/art/{picture}", (art / picture).read_bytes())
             checked = subprocess.run(
                 [
                     sys.executable,
