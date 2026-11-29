@@ -1,0 +1,21 @@
+<!-- OpenMoji 2B05 (17.0.0), CC BY-SA 4.0, recoloured to the Petits Pas palette. See docs/symbols.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="@color/primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M22.79 51.53L5 35.04 22.79 18.54 26.58 22.61 16.18 32.26 67 32.26 67 37.82 16.18 37.82 26.58 47.46Z"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M22.79 51.53L5 35.04 22.79 18.54 26.58 22.61 16.18 32.26 67 32.26 67 37.82 16.18 37.82 26.58 47.46Z"/>
+</vector>
