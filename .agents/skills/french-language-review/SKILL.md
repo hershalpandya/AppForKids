@@ -54,7 +54,7 @@ Write Belgian French. Search every string for each row of the level guidance's *
 ### Address and tone
 
 - « tu » in every child-facing string. Rewrite « vous » and infinitive instructions to « tu » and report them **fixed**: this is the maintainer's decision, even where the worksheet differs.
-- Check every `retryFeedback`, `correctFeedback` and `completionMessage` against the [feedback wording rules](../../../docs/feedback-wording.md): hints name a strategy, praise names what the child did, results stay information only. A message that breaks a rule in text you wrote is **fixed**; one taken from the worksheet or already approved by the parent is **uncertain, for the parent**, with the rewording proposed.
+- Check every `retryFeedback`, `correctFeedback` and `completionMessage` against the [feedback wording rules](../../../docs/feedback-wording.md). A message that breaks a rule in text you wrote is **fixed**; one taken from the worksheet or already approved by the parent is **uncertain, for the parent**, with the rewording proposed.
 
 ### Answers in language exercises
 
