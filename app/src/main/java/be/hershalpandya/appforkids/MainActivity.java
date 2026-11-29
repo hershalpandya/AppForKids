@@ -1055,12 +1055,13 @@ public final class MainActivity extends Activity {
       boolean hadKeyboardFocus = rightTiles[index].hasFocus();
       int selected = matchingRound.selected();
       if (!matchingRound.match(index)) return;
+      boolean correct = matchingRound.isMatched(index);
       refresh();
-      if (hadKeyboardFocus && matchingRound.isMatched(index)) {
+      if (hadKeyboardFocus && correct) {
         moveKeyboardFocus();
       }
       feedback.announceForAccessibility(feedback.getText());
-      readAnswer(selected == index, selected, matchingRound.feedbackMessage());
+      readAnswer(correct, selected, matchingRound.feedbackMessage());
     }
 
     private void moveKeyboardFocus() {
