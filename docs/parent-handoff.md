@@ -49,6 +49,11 @@ speech. Regenerate and request approval when the text changes. Once approved, re
 with the recorded clips and check the expected 🔊 and symbols while playing offline.
 See [Generate and approve](read-aloud.md#generate-and-approve).
 
+Every new game also gets a card picture drawn with Gemini. The parent checks that it shows the
+activity, not the answer, and has no letters or numbers, then approves it with the draft. The
+parent picks the app's look in « Espace parents » › « Apparence ». See
+[Looks and game pictures](game-art.md).
+
 ## Play the preview and request changes
 
 Ask the agent to open **Petits Pas · Aperçu** on the emulator and leave the draft at its instructions screen. From the app’s home screen, check for **Aperçu du brouillon** and find the draft by title in the all-games catalogue. Check the year and displayed subject and topics with the [classification contract](classification-contract.md); try the applicable year, subject and topic filters, clear them and check no-match recovery. Raise uncertain labels with the agent. Review legibility and touch targets against the [visual source](proposed-visual-direction.md). Read the example, tap **Jouer** and play every question. Try a wrong answer and retry. Check the feedback against the key. Finish the round, replay and return to the catalogue.

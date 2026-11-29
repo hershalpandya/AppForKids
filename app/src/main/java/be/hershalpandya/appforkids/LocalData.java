@@ -15,6 +15,7 @@ final class LocalData {
   private static final String PROFILES = "children";
   private static final String RESULTS = "results";
   private static final String AUTOMATIC_AUDIO = "automaticAudio";
+  private static final String LOOK = "look";
   private final SharedPreferences preferences;
   private final List<Child> children = new ArrayList<>();
   private boolean profilesDamaged;
@@ -68,6 +69,15 @@ final class LocalData {
 
   void setAutomaticAudioEnabled(boolean enabled) {
     preferences.edit().putBoolean(AUTOMATIC_AUDIO, enabled).apply();
+  }
+
+  /** The look the parent chose, for the whole tablet rather than per child. */
+  Look look() {
+    return Look.named(preferences.getString(LOOK, null));
+  }
+
+  void setLook(Look look) {
+    preferences.edit().putString(LOOK, look.folder).apply();
   }
 
   List<Child> children() {

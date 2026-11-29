@@ -27,6 +27,10 @@ READ_ALOUD_ASSETS = (
     "assets/audio/manifest.json",
     *(f"assets/audio/{key}.mp3" for key in json.loads(_AUDIO_MANIFEST.read_text())["clips"]),
 )
+# The approved pictures of the looks and game cards (ADR 0005), as the build stages them: the
+# manifest itself stays out of the APK.
+_ART_MANIFEST = Path(__file__).resolve().parents[1] / "app/src/main/assets/art/manifest.json"
+LOOK_ART_ASSETS = tuple(f"assets/art/{path}" for path in json.loads(_ART_MANIFEST.read_text()))
 HIERARCHY = "/sdcard/appforkids-window.xml"
 # The header control; search upward first because earlier steps often scroll down.
 SWITCH_CHILD = "Changer d’enfant"

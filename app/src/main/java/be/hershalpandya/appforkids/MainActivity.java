@@ -47,16 +47,18 @@ import java.util.Random;
 import org.json.JSONException;
 
 public final class MainActivity extends Activity {
-  private int paper, ink, primary, palePurple, paleGreen, starInk, edge;
+  /** The look the parent chose, and its colours ({@link Look}). */
+  private Look look;
 
-  private void loadDesignColors() {
-    paper = getColor(R.color.surface);
-    ink = getColor(R.color.text_primary);
-    primary = getColor(R.color.primary);
-    palePurple = getColor(R.color.primary_light);
-    paleGreen = getColor(R.color.instruction_surface);
-    starInk = getColor(R.color.star_ink);
-    edge = getColor(R.color.control_edge);
+  private Look.Palette c;
+  private Pictures pictures;
+
+  /** The current page's own column: words added straight to it sit on the backdrop. */
+  private LinearLayout pageRoot;
+
+  private void loadDesign() {
+    look = localData.look();
+    c = look.colors;
   }
 
   private enum Screen {
@@ -106,7 +108,11 @@ public final class MainActivity extends Activity {
     speakers =
         new ReadAloudSpeakers(readAloud, readAloudRing(), readAloudBand(), this::placeSpeaker);
     localData = new LocalData(getPreferences(MODE_PRIVATE));
-    loadDesignColors();
+    pictures = new Pictures(getAssets());
+    // The preview has no parents' area: scripts/preview-worksheet.sh --look picks the look.
+    String askedLook = getIntent().getStringExtra("look");
+    if (BuildConfig.PREVIEW && askedLook != null) localData.setLook(Look.named(askedLook));
+    loadDesign();
     configureSystemBars();
     try {
       games = GameDefinition.loadCatalogue(getAssets());
@@ -288,11 +294,14 @@ public final class MainActivity extends Activity {
     WindowCompat.setDecorFitsSystemWindows(window, false);
     window.setStatusBarColor(Color.TRANSPARENT);
     // Dark navigation icons need Android 8 (API 26); before that, keep a dark bar for white icons.
-    window.setNavigationBarColor(Build.VERSION.SDK_INT >= 26 ? Color.TRANSPARENT : ink);
+    window.setNavigationBarColor(Build.VERSION.SDK_INT >= 26 ? Color.TRANSPARENT : c.ink());
     WindowInsetsControllerCompat bars =
         WindowCompat.getInsetsController(window, window.getDecorView());
-    bars.setAppearanceLightStatusBars(true);
-    bars.setAppearanceLightNavigationBars(true);
+    // Dark icons on a light backdrop, light icons on the night sky.
+    boolean lightBackdrop =
+        Look.contrast(c.page(), Color.BLACK) > Look.contrast(c.page(), Color.WHITE);
+    bars.setAppearanceLightStatusBars(lightBackdrop);
+    bars.setAppearanceLightNavigationBars(lightBackdrop);
   }
 
   private void show(Screen next) {
@@ -407,9 +416,27 @@ public final class MainActivity extends Activity {
         automaticAudio.setOnCheckedChangeListener(
             (button, enabled) -> localData.setAutomaticAudioEnabled(enabled));
         add(content, automaticAudio, 12);
+        heading(content, "Apparence", 28);
+        for (Look choice : Look.values()) {
+          boolean chosen = choice == look;
+          Button lookButton =
+              button(
+                  content,
+                  chosen ? "● " + choice.label : choice.label,
+                  22,
+                  chosen,
+                  () -> {
+                    localData.setLook(choice);
+                    loadDesign();
+                    configureSystemBars();
+                    render();
+                  });
+          lookButton.setSelected(chosen);
+          if (chosen) lookButton.setContentDescription(choice.label + ", choisi");
+        }
         if (localData.children().isEmpty()) body(content, "Aucun profil enfant.");
         for (LocalData.Child child : localData.children()) {
-          LinearLayout card = card(content, Color.WHITE);
+          LinearLayout card = card(content, c.surface());
           heading(card, child.name, 28);
           button(card, "Supprimer " + child.name, 20, false, () -> confirmDeletion(child));
           button(
@@ -442,10 +469,10 @@ public final class MainActivity extends Activity {
         for (GameDefinition entry : games) {
           if (matchesFilters(entry)) {
             count++;
-            LinearLayout card = card(content, Color.WHITE);
+            GameCard card = gameCard(content, entry);
             speakers.add(
                 button(
-                    card,
+                    card.top(),
                     entry.title,
                     26,
                     true,
@@ -457,10 +484,9 @@ public final class MainActivity extends Activity {
                       show(Screen.INSTRUCTIONS);
                     }),
                 gameClip(entry, "title"));
-            body(card, entry.year);
-            body(card, entry.objective);
-            body(card, entry.classificationLabel);
-            showResult(card, entry);
+            tags(card.details(), entry);
+            body(card.details(), entry.objective);
+            showResult(card.details(), entry);
           }
         }
         if (count == 0) {
@@ -485,9 +511,10 @@ public final class MainActivity extends Activity {
       case INSTRUCTIONS:
         Panes instructions = panes(content, 3, 2);
         speakers.add(heading(instructions.start, game.title, 38), gameClip(game, "title"));
-        LinearLayout example = card(instructions.start, paleGreen);
+        LinearLayout example = card(instructions.start, c.task());
         speakers.add(body(example, game.instructions), gameClip(game, "instructions"));
         heading(example, game.workedExample, 28);
+        mascot(instructions.start, false, 150);
         speakers.add(
             button(instructions.end, "Jouer", 26, true, R.drawable.symbol_play, this::startRound),
             "play");
@@ -504,6 +531,7 @@ public final class MainActivity extends Activity {
         Panes complete = panes(content, 3, 2);
         speakers.add(heading(complete.start, "Partie terminée\u202F!", 42), "game-over");
         present(body(complete.start, game.completionMessage), game.completionPresentation);
+        mascot(complete.start, true, 230);
         speakers.add(
             button(complete.end, "Rejouer", 26, true, R.drawable.symbol_replay, this::startRound),
             "replay");
@@ -587,7 +615,7 @@ public final class MainActivity extends Activity {
     parentQuestion = question;
     EditText answer = new EditText(this);
     answer.setInputType(InputType.TYPE_CLASS_NUMBER);
-    TextView error = text("", 18, ink);
+    TextView error = text("", 18, c.ink());
     AlertDialog dialog =
         new AlertDialog.Builder(this)
             .setTitle("Vérification pour les parents")
@@ -618,7 +646,7 @@ public final class MainActivity extends Activity {
     EditText name = new EditText(this);
     name.setSingleLine(true);
     name.setHint("Prénom ou surnom");
-    TextView error = text("", 18, ink);
+    TextView error = text("", 18, c.ink());
     AlertDialog dialog =
         new AlertDialog.Builder(this)
             .setTitle("Ajouter un enfant")
@@ -972,12 +1000,8 @@ public final class MainActivity extends Activity {
         task,
         getString(R.string.question_progress, round.questionIndex() + 1, round.questionCount()));
     present(heading(task, question.prompt, 34), question.presentation("prompt"));
-    LinearLayout visual = card(task, paleGreen);
-    for (String row : question.visualRows) {
-      TextView symbols = text(row, 38, starInk);
-      symbols.setGravity(Gravity.CENTER);
-      visual.addView(symbols);
-    }
+    LinearLayout visual = card(task, c.task());
+    for (String row : question.visualRows) visual.addView(countingRow(row));
 
     if (!round.isAnswered()) {
       LinearLayout choices = new LinearLayout(this);
@@ -996,7 +1020,7 @@ public final class MainActivity extends Activity {
         Button button =
             makeButton(
                 choice,
-                32,
+                40,
                 false,
                 () -> {
                   round.answer(choice);
@@ -1021,6 +1045,7 @@ public final class MainActivity extends Activity {
     renderFeedback(
         answers,
         round.feedbackMessage(),
+        round.isAnswered(),
         question.presentation(feedbackRole(round.isAnswered())),
         announceFeedback);
     if (round.isAnswered()) {
@@ -1050,6 +1075,9 @@ public final class MainActivity extends Activity {
     private final Button[] leftTiles = new Button[game.pairs.size()];
     private final Button[] rightTiles = new Button[game.pairs.size()];
 
+    /** Whether the last pairing was right; null before any, or after the screen is rebuilt. */
+    private Boolean lastMatchCorrect;
+
     MatchingBoard(LinearLayout content) {
       // The words on one side; what the child chose, feedback and the way out on the other.
       Panes panes = panes(content, 2, 3);
@@ -1070,19 +1098,19 @@ public final class MainActivity extends Activity {
       for (int i = 0; i < leftTiles.length; i++) {
         int leftIndex = i;
         GameDefinition.Pair leftPair = game.pairs.get(leftIndex);
-        leftTiles[leftIndex] = makeButton(leftPair.left, 26, false, () -> select(leftIndex));
+        leftTiles[leftIndex] = makeButton(leftPair.left, 28, false, () -> select(leftIndex));
         add(left, leftTiles[leftIndex], 8);
         presentTile(leftTiles[leftIndex], leftPair.left, leftPair.presentation("left"));
 
         // Offset the answers so the halves of a pair start on different rows.
         int rightIndex = (i + 1) % rightTiles.length;
         GameDefinition.Pair rightPair = game.pairs.get(rightIndex);
-        rightTiles[rightIndex] = makeButton(rightPair.right, 26, false, () -> match(rightIndex));
+        rightTiles[rightIndex] = makeButton(rightPair.right, 28, false, () -> match(rightIndex));
         add(right, rightTiles[rightIndex], 8);
         presentTile(rightTiles[rightIndex], rightPair.right, rightPair.presentation("right"));
       }
       keepWordsWhole(board);
-      feedbackCard = card(status, palePurple);
+      feedbackCard = card(status, c.surface());
       feedback = body(feedbackCard, "");
       speakers.add(
           feedback,
@@ -1147,6 +1175,7 @@ public final class MainActivity extends Activity {
       int selected = matchingRound.selected();
       if (!matchingRound.match(index)) return;
       boolean correct = matchingRound.isMatched(index);
+      lastMatchCorrect = correct;
       refresh();
       if (hadKeyboardFocus && correct) {
         moveKeyboardFocus();
@@ -1180,29 +1209,39 @@ public final class MainActivity extends Activity {
       selection.setVisibility(complete ? View.GONE : View.VISIBLE);
       for (int i = 0; i < leftTiles.length; i++) {
         boolean matched = matchingRound.isMatched(i);
-        refreshTile(leftTiles[i], game.pairs.get(i).left, matched, i == selected, true);
+        refreshTile(leftTiles[i], game.pairs.get(i).left, matched, i == selected, true, false);
         refreshTile(
             rightTiles[i],
             game.pairs.get(i).right,
             matched,
             false,
-            selected != MatchingRound.NO_SELECTION);
+            selected != MatchingRound.NO_SELECTION,
+            true);
       }
       String message = matchingRound.feedbackMessage();
       feedback.setText(message);
       setSymbol(feedback, matchingRound.feedbackPresentation().symbol());
       feedbackCard.setVisibility(message == null ? View.GONE : View.VISIBLE);
+      if (lastMatchCorrect != null) {
+        feedbackCard.setBackground(feedbackBackground(lastMatchCorrect));
+      }
       finish.setVisibility(complete ? View.VISIBLE : View.GONE);
       speakers.refresh();
     }
 
     private void refreshTile(
-        Button tile, String label, boolean matched, boolean selected, boolean available) {
+        Button tile,
+        String label,
+        boolean matched,
+        boolean selected,
+        boolean available,
+        boolean right) {
       tile.setEnabled(available && !matched);
       tile.setFocusable(available && !matched);
+      styleTile(
+          tile, matched ? Tile.MATCHED : selected ? Tile.CHOSEN : right ? Tile.RIGHT : Tile.LEFT);
       if (tile.isSelected() != selected) {
         tile.setSelected(selected);
-        styleButton(tile, selected);
         // A shape as well as the colour shows the chosen word. Its accessible name stays the word,
         // and the selected state carries the choice.
         tile.setText(selected ? "● " + label : label);
@@ -1257,10 +1296,11 @@ public final class MainActivity extends Activity {
   private void renderFeedback(
       LinearLayout content,
       String message,
+      boolean correct,
       GamePresentation presentation,
       boolean announceFeedback) {
     if (message != null) {
-      present(body(card(content, palePurple), message), presentation);
+      present(body(feedbackCard(content, correct), message), presentation);
       if (announceFeedback) {
         scroll.announceForAccessibility(message);
       }
@@ -1324,12 +1364,15 @@ public final class MainActivity extends Activity {
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setBaselineAligned(false);
     add(content, row, 0);
-    return new Panes(pane(row, startWeight, 40), pane(row, endWeight, 0));
+    return new Panes(pane(row, startWeight, 28), pane(row, endWeight, 0));
   }
 
+  /** A panel on the backdrop, so its words read on the look's surface rather than the scenery. */
   private LinearLayout pane(LinearLayout row, float weight, int endMargin) {
     LinearLayout pane = new LinearLayout(this);
     pane.setOrientation(LinearLayout.VERTICAL);
+    pane.setBackground(raised(c.surface(), c.edge(), look.radius + 8, 4, 2));
+    pane.setPadding(dp(22), dp(14), dp(22), dp(26));
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, weight);
     params.setMarginEnd(dp(endMargin));
     row.addView(pane, params);
@@ -1419,10 +1462,10 @@ public final class MainActivity extends Activity {
     ImageButton speaker = new ImageButton(this);
     speaker.setImageResource(R.drawable.symbol_listen);
     speaker.setScaleType(ImageView.ScaleType.FIT_CENTER);
-    speaker.setPadding(dp(8), dp(8), dp(8), dp(8));
-    GradientDrawable edge = rounded(palePurple, 18);
-    edge.setStroke(dp(2), primary);
-    speaker.setBackground(new RippleDrawable(ColorStateList.valueOf(0x335630a5), edge, null));
+    speaker.setBackground(
+        new RippleDrawable(
+            ColorStateList.valueOf(0x33000000), raised(c.surface(), c.edge(), 32, 4, 2), null));
+    speaker.setPadding(dp(10), dp(8), dp(10), dp(12));
     speaker.setOnClickListener(view -> play.run());
     LinearLayout.LayoutParams speakerParams = new LinearLayout.LayoutParams(dp(64), dp(64));
     if (stack) speakerParams.topMargin = dp(8);
@@ -1437,7 +1480,7 @@ public final class MainActivity extends Activity {
   private LinearLayout page(Width allowed) {
     speakers.clear();
     scroll = new ScrollView(this);
-    scroll.setBackgroundColor(paper);
+    scroll.setBackground(new Pictures.Backdrop(pictures.get(look.backdrop()), c.page()));
     scroll.setFillViewport(true);
     ViewCompat.setOnApplyWindowInsetsListener(
         scroll,
@@ -1460,14 +1503,19 @@ public final class MainActivity extends Activity {
             allowed == Width.GAME && wideScreen() ? 1200 : 720);
     frame.addView(content, new FrameLayout.LayoutParams(dp(width), -2, Gravity.CENTER_HORIZONTAL));
     setContentView(scroll);
-    ImageView landscape = new ImageView(this);
-    landscape.setImageResource(R.drawable.petits_pas_landscape);
-    landscape.setScaleType(ImageView.ScaleType.FIT_CENTER);
-    landscape.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    content.addView(landscape, new LinearLayout.LayoutParams(-1, dp(56)));
-    TextView identity = text(getString(R.string.app_name), 20, primary);
-    identity.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-    add(content, identity, 4);
+    pageRoot = content;
+    // The app's name beside its guide: decoration only, outside every task.
+    LinearLayout brand = new LinearLayout(this);
+    brand.setOrientation(LinearLayout.HORIZONTAL);
+    brand.setGravity(Gravity.CENTER_VERTICAL);
+    content.addView(brand, new LinearLayout.LayoutParams(-1, -2));
+    ImageView guide = picture(look.mascot(false));
+    if (guide != null) brand.addView(guide, new LinearLayout.LayoutParams(dp(64), dp(64)));
+    TextView identity = text(getString(R.string.app_name), 26, c.brand());
+    identity.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+    LinearLayout.LayoutParams identityParams = new LinearLayout.LayoutParams(-2, -2);
+    identityParams.setMarginStart(dp(guide != null ? 12 : 0));
+    brand.addView(identity, identityParams);
     if (BuildConfig.PREVIEW) {
       body(content, previewMessage);
     }
@@ -1477,17 +1525,195 @@ public final class MainActivity extends Activity {
   private LinearLayout card(LinearLayout parent, int color) {
     LinearLayout card = new LinearLayout(this);
     card.setOrientation(LinearLayout.VERTICAL);
-    GradientDrawable background = rounded(color, 24);
-    background.setStroke(dp(2), edge);
-    card.setBackground(background);
-    card.setPadding(dp(18), dp(12), dp(18), dp(14));
+    card.setBackground(raised(color, c.edge(), look.radius + 4, 4, 2));
+    card.setPadding(dp(18), dp(12), dp(18), dp(18));
     add(parent, card, 14);
     return card;
   }
 
+  /**
+   * A feedback card: green with the guide cheering for a right answer, warm yellow with the guide
+   * waiting for a retry. The words and symbol say which, so colour is never the only cue.
+   */
+  private LinearLayout feedbackCard(LinearLayout parent, boolean correct) {
+    LinearLayout card = card(parent, c.surface());
+    card.setBackground(feedbackBackground(correct));
+    if (!wideScreen()) return card;
+    LinearLayout row = new LinearLayout(this);
+    row.setOrientation(LinearLayout.HORIZONTAL);
+    row.setGravity(Gravity.CENTER_VERTICAL);
+    row.setBaselineAligned(false);
+    card.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    ImageView guide = picture(look.mascot(correct));
+    if (guide != null) {
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(76), dp(76));
+      params.setMarginEnd(dp(12));
+      row.addView(guide, params);
+    }
+    LinearLayout words = new LinearLayout(this);
+    words.setOrientation(LinearLayout.VERTICAL);
+    row.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
+    return words;
+  }
+
+  private Drawable feedbackBackground(boolean correct) {
+    return correct
+        ? raised(c.goodSoft(), c.goodDepth(), look.radius + 4, 4, 3)
+        : raised(Look.ATTENTION, Look.ATTENTION_EDGE, look.radius + 4, 4, 3);
+  }
+
+  /**
+   * One row of things to count. A row of ★ shows the look's star pictures, big enough to point at;
+   * its words stay the accessible name. Any other row keeps its own characters, large.
+   */
+  private View countingRow(String row) {
+    android.graphics.Bitmap star = pictures.get(look.star());
+    String objects = row.replace(" ", "");
+    if (star == null || objects.isEmpty() || !objects.replace("★", "").isEmpty()) {
+      TextView symbols = text(row, 38, c.ink());
+      symbols.setGravity(Gravity.CENTER);
+      return symbols;
+    }
+    LinearLayout line = new LinearLayout(this);
+    line.setOrientation(LinearLayout.HORIZONTAL);
+    line.setGravity(Gravity.CENTER);
+    line.setContentDescription(row);
+    line.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+    int count = objects.length();
+    // Smaller when the words are enlarged, so the task still fits beside its answers.
+    int size = getResources().getConfiguration().fontScale >= 1.3f || count > 5 ? 56 : 76;
+    for (int i = 0; i < count; i++) {
+      ImageView object = new ImageView(this);
+      object.setImageBitmap(star);
+      object.setScaleType(ImageView.ScaleType.FIT_CENTER);
+      object.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(size), dp(size));
+      params.setMargins(dp(6), dp(4), dp(6), dp(4));
+      line.addView(object, params);
+    }
+    return line;
+  }
+
+  /** A decorative picture from {@code assets/art}, or null when it is not bundled. */
+  private ImageView picture(String path) {
+    android.graphics.Bitmap bitmap = pictures.get(path);
+    if (bitmap == null) return null;
+    ImageView view = new ImageView(this);
+    view.setImageBitmap(bitmap);
+    view.setScaleType(ImageView.ScaleType.FIT_CENTER);
+    view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    return view;
+  }
+
+  /** The guide, on a wide screen only, where it sits beside the task and never in it (C4). */
+  private void mascot(LinearLayout parent, boolean cheering, int height) {
+    if (!wideScreen()) return;
+    ImageView guide = picture(look.mascot(cheering));
+    if (guide == null) return;
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(height));
+    params.topMargin = dp(16);
+    parent.addView(guide, params);
+  }
+
+  /** Where a game card's title button goes, and where its labels and result go. */
+  private record GameCard(LinearLayout top, LinearLayout details) {}
+
+  /**
+   * A game card with its picture on its subject's colour. On a wide screen the picture stands
+   * beside everything; on a phone the title comes first, with the picture beside the details.
+   */
+  private GameCard gameCard(LinearLayout parent, GameDefinition entry) {
+    LinearLayout card = card(parent, c.surface());
+    boolean wide = wideScreen();
+    LinearLayout title = card;
+    LinearLayout row = card;
+    if (wide) {
+      card.setOrientation(LinearLayout.HORIZONTAL);
+    } else {
+      title = new LinearLayout(this);
+      title.setOrientation(LinearLayout.VERTICAL);
+      card.addView(title, new LinearLayout.LayoutParams(-1, -2));
+      row = new LinearLayout(this);
+      row.setOrientation(LinearLayout.HORIZONTAL);
+      card.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    }
+    row.setBaselineAligned(false);
+    FrameLayout art = new FrameLayout(this);
+    art.setBackground(rounded(subjectColour(entry), look.radius));
+    int side = wide ? 176 : 96;
+    LinearLayout.LayoutParams artParams = new LinearLayout.LayoutParams(dp(side), dp(side));
+    artParams.topMargin = dp(wide ? 6 : 12);
+    artParams.setMarginEnd(dp(wide ? 18 : 14));
+    row.addView(art, artParams);
+    ImageView picture = picture(Look.gamePicture(entry.id));
+    if (picture == null) {
+      picture = new ImageView(this);
+      picture.setImageResource(gamePicture(entry));
+      picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    }
+    int inset = dp(side / 24);
+    FrameLayout.LayoutParams pictureParams = new FrameLayout.LayoutParams(-1, -1);
+    pictureParams.setMargins(inset, inset, inset, inset);
+    art.addView(picture, pictureParams);
+    LinearLayout info = new LinearLayout(this);
+    info.setOrientation(LinearLayout.VERTICAL);
+    row.addView(info, new LinearLayout.LayoutParams(0, -2, 1));
+    return new GameCard(wide ? info : title, info);
+  }
+
+  private int subjectColour(GameDefinition entry) {
+    return c.subject(entry.classifications.isEmpty() ? "" : entry.classifications.get(0).subject);
+  }
+
+  /** A game's year and subject as labels: the same words as before, on the subject's colour. */
+  private void tags(LinearLayout parent, GameDefinition entry) {
+    // Side by side on a wide screen; stacked on a phone, so a long subject never splits a word.
+    boolean wide = wideScreen();
+    LinearLayout row = new LinearLayout(this);
+    row.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+    row.setGravity(wide ? Gravity.CENTER_VERTICAL : Gravity.START);
+    add(parent, row, 10);
+    row.addView(tag(entry.year, c.ink()), new LinearLayout.LayoutParams(-2, -2));
+    if (entry.classificationLabel == null || entry.classificationLabel.isEmpty()) return;
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
+    if (wide) params.setMarginStart(dp(10));
+    else params.topMargin = dp(6);
+    row.addView(tag(entry.classificationLabel, subjectColour(entry)), params);
+  }
+
+  private TextView tag(String label, int color) {
+    TextView tag = text(label, 18, Color.WHITE);
+    tag.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+    tag.setBackground(rounded(color, 12));
+    tag.setPadding(dp(12), dp(4), dp(12), dp(4));
+    return tag;
+  }
+
+  /**
+   * A shape that stands up from the page: a darker rim under the face, {@code depth} dp tall, and a
+   * {@code stroke} dp outline in the rim's colour so the edge shows at 3:1 or more (R2).
+   */
+  private Drawable raised(int face, int rim, int radius, int depth, int stroke) {
+    GradientDrawable under = rounded(rim, radius);
+    GradientDrawable top = rounded(face, radius);
+    if (stroke > 0) top.setStroke(dp(stroke), rim);
+    LayerDrawable shape = new LayerDrawable(new Drawable[] {under, top});
+    shape.setLayerInset(1, 0, 0, 0, dp(depth));
+    return shape;
+  }
+
+  /** Pressed, or not tappable yet: the face lies flat on the page, its rim hidden. */
+  private Drawable flat(int face, int rim, int radius, int depth, int stroke) {
+    GradientDrawable top = rounded(face, radius);
+    if (stroke > 0) top.setStroke(dp(stroke), rim);
+    LayerDrawable shape = new LayerDrawable(new Drawable[] {top});
+    shape.setLayerInset(0, 0, dp(depth), 0, 0);
+    return shape;
+  }
+
   private TextView heading(LinearLayout parent, String label, int size) {
-    TextView heading = text(label, size, ink);
-    heading.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+    TextView heading = text(label, size, onColour(parent));
+    heading.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
     if (Build.VERSION.SDK_INT >= 28) {
       heading.setAccessibilityHeading(true);
     }
@@ -1496,9 +1722,14 @@ public final class MainActivity extends Activity {
   }
 
   private TextView body(LinearLayout parent, String label) {
-    TextView body = text(label, 22, ink);
+    TextView body = text(label, 22, onColour(parent));
     add(parent, body, 4);
     return body;
+  }
+
+  /** Words straight on the backdrop take the look's page colour; on a card or panel, its ink. */
+  private int onColour(LinearLayout parent) {
+    return parent == pageRoot ? c.onPage() : c.ink();
   }
 
   private TextView text(String label, int size, int color) {
@@ -1556,31 +1787,65 @@ public final class MainActivity extends Activity {
     button.setText(label);
     button.setTextSize(size);
     button.setAllCaps(false);
-    button.setMinHeight(dp(64));
-    button.setPadding(dp(10), dp(8), dp(10), dp(8));
+    button.setMinHeight(dp(64 + look.depth));
+    button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     styleButton(button, main);
     button.setOnClickListener(view -> action.run());
     return button;
   }
 
   private void styleButton(Button button, boolean main) {
-    button.setTextColor(
-        new ColorStateList(
-            new int[][] {new int[] {-android.R.attr.state_enabled}, new int[] {}},
-            new int[] {ink, main ? Color.WHITE : primary}));
-    int ripple = main ? 0x55ffffff : 0x335630a5;
+    if (main) {
+      paint(button, c.primary(), c.primaryDepth(), c.onPrimary(), 0);
+    } else {
+      paint(button, c.surface(), c.edge(), c.ink(), 2);
+    }
+  }
+
+  /** How a matching tile looks: waiting in its column, the chosen word, or a found pair. */
+  private enum Tile {
+    LEFT,
+    RIGHT,
+    CHOSEN,
+    MATCHED
+  }
+
+  private void styleTile(Button tile, Tile state) {
+    switch (state) {
+      case CHOSEN:
+        paint(tile, c.selection(), c.ink(), Color.WHITE, 4);
+        break;
+      case MATCHED:
+        paint(tile, c.goodSoft(), c.goodDepth(), c.goodInk(), 3);
+        break;
+      case RIGHT:
+        paint(tile, c.waiting(), c.edge(), c.ink(), 2);
+        break;
+      default:
+        paint(tile, c.surface(), c.edge(), c.ink(), 2);
+    }
+  }
+
+  /**
+   * A chunky control: a face on a darker rim that sinks when pressed. Every enabled control shows
+   * its edge at 3:1 or more against the page (R2), and keyboard focus adds a thick ink ring. A
+   * control that cannot be tapped yet lies flat in its own colours, never a "locked" grey.
+   */
+  private void paint(Button button, int face, int rim, int words, int stroke) {
+    int depth = look.depth;
+    int radius = look.radius;
+    button.setTextColor(words);
+    button.setPadding(dp(10), dp(8), dp(10), dp(8 + depth));
     StateListDrawable states = new StateListDrawable();
-    GradientDrawable disabled = rounded(0xffe2e5eb, 18);
-    disabled.setStroke(dp(2), 0xff737c8f);
-    states.addState(new int[] {-android.R.attr.state_enabled}, disabled);
-    // Every enabled button shows its edge at 3:1 or more against the page: the main colour
-    // itself, or a purple outline. Keyboard focus adds a thicker dark ring.
-    GradientDrawable focused = rounded(main ? primary : palePurple, 18);
-    focused.setStroke(dp(4), ink);
-    states.addState(new int[] {android.R.attr.state_focused}, focused);
-    GradientDrawable normal = rounded(main ? primary : palePurple, 18);
-    if (!main) normal.setStroke(dp(2), primary);
-    states.addState(new int[] {}, normal);
+    states.addState(
+        new int[] {-android.R.attr.state_enabled},
+        flat(face, rim, radius, depth, Math.max(2, stroke)));
+    states.addState(
+        new int[] {android.R.attr.state_pressed}, flat(face, rim, radius, depth, stroke));
+    states.addState(
+        new int[] {android.R.attr.state_focused}, raised(face, c.ink(), radius, depth, 4));
+    states.addState(new int[] {}, raised(face, rim, radius, depth, stroke));
+    int ripple = Look.contrast(face, Color.WHITE) > 3 ? 0x44ffffff : 0x22000000;
     button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), states, null));
   }
 

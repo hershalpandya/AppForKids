@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""Draw the app's pictures with Gemini for review, approve them into the APK, or check them.
+
+Each look has a backdrop, a guide character in two moods and a counting star. Each game can have a
+card picture. The app never calls Gemini: it shows the approved WebP files bundled in the APK.
+"""
+
+import argparse
+import base64
+import hashlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+REPO = Path(__file__).resolve().parents[1]
+ART = REPO / "app/src/main/assets/art"
+MANIFEST = ART / "manifest.json"
+MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3.1-flash-image")
+ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+# The macOS Keychain item holding the API key; the key itself never enters the repo.
+KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")
+RETRIES = 5
+BACKDROP_SIZE = (2000, 1200)
+SPRITE_SIZES = {"mascot": 640, "mascot-cheer": 640, "star": 256, "card": 560}
+
+ON_WHITE = (
+    " Full figure, centred, with generous margin, on a plain solid pure white background."
+    " No ground shadow, no text, no letters, no frame."
+)
+CALM_CENTRE = (
+    " Landscape 16:9. Keep the large central area and the upper middle calm and nearly empty:"
+    " decoration only along the bottom edge and in the corners. No characters, no text, no letters."
+)
+# Shared by every look's counting star: simple, countable, without a face (Petersen & McNeil).
+STAR = (
+    "A single five-pointed star, a simple countable object for a counting game, bright sunny"
+    " lemon-gold yellow (not brown, not orange) with a slightly darker golden outline and one"
+    " small white highlight, no face, no sparkles, nothing around it."
+)
+CARD = (
+    "A picture for a children's learning game card: {picture}. Bold, friendly, simple flat"
+    " vector illustration with thick rounded shapes, bright saturated colours and a thick dark"
+    " outline around every shape, no motion lines, no text, no letters, no numbers."
+)
+
+LOOKS: dict[str, dict[str, str]] = {
+    "bonbon": {
+        "style": (
+            "Bright cheerful flat vector illustration for a children's app, clean bold shapes,"
+            " soft gradients, thick rounded forms, saturated candy colours: sky blue, orange,"
+            " sunny yellow, grass green, purple."
+        ),
+        "mascot": (
+            "Pip, a cute round blue bird with a pale blue belly, big friendly eyes, a small"
+            " orange beak, orange feet and a little orange head tuft"
+        ),
+        "backdrop": (
+            "A bright blue sky fading to pale blue, a few fluffy white clouds, a soft rainbow"
+            " arc in the top right corner, rolling green hills with tiny flowers along the bottom."
+        ),
+    },
+    "papier": {
+        "style": (
+            "Children's picture-book cut-paper collage illustration, layered paper with visible"
+            " paper grain, small offset shadows between layers, warm palette: cream, red-orange,"
+            " mustard yellow, forest green, teal."
+        ),
+        "mascot": "a cute little fox made of cut paper, orange with a white muzzle and chest",
+        "backdrop": (
+            "Warm cream paper background, torn-paper hills in greens and teal along the bottom,"
+            " a collage paper sun in the top right corner, a few paper leaves in the corners."
+        ),
+    },
+    "cosmos": {
+        "style": (
+            "Cute cartoon outer-space illustration for kids, flat vector with soft glows, deep"
+            " indigo and violet, glowing yellow, pink and teal accents."
+        ),
+        # Characters and objects stand alone, without the night sky behind them.
+        "sprite_style": (
+            "Cute cartoon character illustration for kids, flat vector with soft shading and a"
+            " gentle glow, bright lime green, yellow and pink accents. Isolated, no scenery,"
+            " no stars or planets around it."
+        ),
+        "mascot": (
+            "Zibou, a cute friendly green alien with one big round eye, a rounded body, short arms"
+            " and a little antenna topped with a yellow star"
+        ),
+        "backdrop": (
+            "A deep indigo night sky with a soft violet nebula, many small twinkling stars, a pink"
+            " ringed planet in the top right corner and a teal planet peeking from the bottom left."
+        ),
+    },
+    "argile": {
+        "style": (
+            "Soft 3D claymation plasticine render, matte modelling clay with fingerprints barely"
+            " visible, soft studio lighting, plump rounded shapes, pastel peach, mint, butter"
+            " yellow and lavender."
+        ),
+        "mascot": (
+            "a cute snail made of modelling clay, a coral pink spiral shell and a mint green body,"
+            " eyes on two little stalks, a gentle smile"
+        ),
+        "backdrop": (
+            "A soft peach background with gentle pastel clay blobs: mint mounds and small pebbles"
+            " along the bottom, a butter-yellow sun blob in the top right, a lavender blob at left."
+        ),
+    },
+}
+ASSETS = ("backdrop", "mascot", "mascot-cheer", "star")
+
+
+class ArtError(Exception):
+    pass
+
+
+def prompt_for(look: str, asset: str) -> str:
+    spec = LOOKS[look]
+    if asset == "backdrop":
+        return f"{spec['style']} {spec['backdrop']}{CALM_CENTRE}"
+    style = spec.get("sprite_style", spec["style"])
+    if asset == "mascot":
+        return f"{style} {spec['mascot']}, standing, calm and happy.{ON_WHITE}"
+    if asset == "mascot-cheer":
+        return f"{style} {spec['mascot']}, cheering with both arms up, delighted.{ON_WHITE}"
+    if asset == "star":
+        return f"{style} {STAR}{ON_WHITE}"
+    raise ArtError(f"Unknown asset {asset!r}; choose from {', '.join(ASSETS)}")
+
+
+def api_key() -> str:
+    try:
+        found = subprocess.run(
+            ["security", "find-generic-password", "-s", KEYCHAIN_ITEM, "-w"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise ArtError(
+            f"No Keychain item {KEYCHAIN_ITEM!r}; set GEMINI_KEYCHAIN_ITEM to its name"
+        ) from error
+    return found.stdout.strip()
+
+
+def draw(prompt: str, key: str, aspect: str) -> bytes:
+    """Return Gemini's image for the prompt."""
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["IMAGE"],
+            "imageConfig": {"aspectRatio": aspect},
+        },
+    }
+    request = Request(
+        ENDPOINT.format(model=MODEL),
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": key},
+    )
+    for attempt in range(RETRIES):
+        try:
+            with urlopen(request, timeout=300) as response:
+                result: dict[str, Any] = json.load(response)
+            break
+        except HTTPError as error:
+            if error.code not in (429, 500, 503) or attempt == RETRIES - 1:
+                raise ArtError(f"Gemini returned HTTP {error.code}") from error
+            print("Gemini is busy: waiting a minute", file=sys.stderr, flush=True)
+            time.sleep(65)
+        except URLError as error:
+            raise ArtError("Could not reach Gemini") from error
+    try:
+        return next(
+            base64.b64decode(part["inlineData"]["data"])
+            for part in result["candidates"][0]["content"]["parts"]
+            if "inlineData" in part
+        )
+    except (StopIteration, KeyError, IndexError, TypeError, ValueError) as error:
+        raise ArtError("Gemini did not return a picture; try again or reword it") from error
+
+
+def backdrop(raw: bytes) -> bytes:
+    """Cover the tablet screen: scale to fill 2000×1200, then crop the middle."""
+    from PIL import Image  # Only for drawing; `check` runs on the build machine's python3.
+
+    picture = Image.open(io.BytesIO(raw)).convert("RGB")
+    width, height = BACKDROP_SIZE
+    scale = max(width / picture.width, height / picture.height)
+    picture = picture.resize(
+        (round(picture.width * scale), round(picture.height * scale)), Image.Resampling.LANCZOS
+    )
+    left = (picture.width - width) // 2
+    top = (picture.height - height) // 2
+    picture = picture.crop((left, top, left + width, top + height))
+    out = io.BytesIO()
+    picture.save(out, "WEBP", quality=80, method=6)
+    return out.getvalue()
+
+
+def sprite(raw: bytes, size: int) -> bytes:
+    """Cut the figure out of its white background, trim it and fit it in a size×size box."""
+    from PIL import Image, ImageDraw, ImageFilter
+
+    picture = Image.open(io.BytesIO(raw)).convert("RGB")
+    marked = picture.copy()
+    sentinel = (255, 0, 254)
+    width, height = marked.size
+    step = max(1, min(width, height) // 32)
+    edge = [(x, y) for x in range(0, width, step) for y in (0, height - 1)]
+    edge += [(x, y) for y in range(0, height, step) for x in (0, width - 1)]
+    for point in edge:
+        pixel = marked.getpixel(point)
+        if isinstance(pixel, tuple) and pixel != sentinel and min(pixel[:3]) >= 225:
+            ImageDraw.floodfill(marked, point, sentinel, thresh=40)
+    alpha = Image.new("L", marked.size, 255)
+    alpha.putdata([0 if pixel == sentinel else 255 for pixel in marked.get_flattened_data()])
+    # Drop the pale fringe the cut leaves, then soften the edge slightly.
+    alpha = alpha.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+    figure = picture.convert("RGBA")
+    figure.putalpha(alpha)
+    box = alpha.point(lambda value: 255 if value > 16 else 0).getbbox()
+    if box is None:
+        raise ArtError("The picture has no figure on a white background; draw it again")
+    figure = figure.crop(box)
+    figure.thumbnail((size, size), Image.Resampling.LANCZOS)
+    out = io.BytesIO()
+    figure.save(out, "WEBP", quality=88, method=6)
+    return out.getvalue()
+
+
+def save_for_review(review: Path, path: str, picture: bytes, prompt: str) -> None:
+    target = review / path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(picture)
+    log = review / "review.json"
+    entries: dict[str, Any] = json.loads(log.read_text()) if log.exists() else {}
+    entries[path] = {"prompt": prompt, "model": MODEL}
+    log.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n")
+    print(f"{target}\n  {prompt}")
+
+
+def generate(look: str, assets: list[str], review: Path, key: str) -> None:
+    if look not in LOOKS:
+        raise ArtError(f"Unknown look {look!r}; choose from {', '.join(LOOKS)}")
+    for asset in assets:
+        prompt = prompt_for(look, asset)
+        if asset == "backdrop":
+            picture = backdrop(draw(prompt, key, "16:9"))
+        else:
+            picture = sprite(draw(prompt, key, "1:1"), SPRITE_SIZES[asset])
+        save_for_review(review, f"{look}/{asset}.webp", picture, prompt)
+
+
+def card(game: str, picture: str, review: Path, key: str) -> None:
+    prompt = CARD.format(picture=picture) + ON_WHITE
+    image = sprite(draw(prompt, key, "1:1"), SPRITE_SIZES["card"])
+    save_for_review(review, f"games/{game}.webp", image, prompt)
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_manifest() -> dict[str, Any]:
+    if not MANIFEST.exists():
+        return {}
+    entries: dict[str, Any] = json.loads(MANIFEST.read_text())
+    return entries
+
+
+def approve(review: Path, paths: list[str]) -> None:
+    """Copy the reviewed pictures into the APK's assets and record how each was drawn."""
+    log: dict[str, Any] = json.loads((review / "review.json").read_text())
+    manifest = read_manifest()
+    for path in paths or sorted(log):
+        if path not in log:
+            raise ArtError(f"{path} was not drawn in {review}")
+        target = ART / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(review / path, target)
+        manifest[path] = {**log[path], "sha256": digest(target)}
+        print(f"Approved {path}")
+    MANIFEST.write_text(
+        json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=2) + "\n"
+    )
+
+
+def check() -> None:
+    """Every bundled picture is in the manifest with its exact contents, and nothing else is."""
+    manifest = read_manifest()
+    bundled = {str(path.relative_to(ART)) for path in ART.rglob("*.webp") if path.is_file()}
+    problems = [f"Not approved: {path}" for path in sorted(bundled - set(manifest))]
+    problems += [f"Missing: {path}" for path in sorted(set(manifest) - bundled)]
+    problems += [
+        f"Changed since approval: {path}"
+        for path in sorted(set(manifest) & bundled)
+        if digest(ART / path) != manifest[path]["sha256"]
+    ]
+    for look in LOOKS:
+        problems += [
+            f"Missing: {look}/{asset}.webp"
+            for asset in ASSETS
+            if f"{look}/{asset}.webp" not in bundled
+        ]
+    if problems:
+        raise ArtError("\n".join(problems))
+    print(f"{len(manifest)} approved pictures match the manifest")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    looks = commands.add_parser("look", help="draw a look's pictures for review")
+    looks.add_argument("look", choices=sorted(LOOKS))
+    looks.add_argument("--asset", action="append", choices=ASSETS)
+    looks.add_argument("--out", type=Path, required=True)
+    cards = commands.add_parser("card", help="draw a game's card picture for review")
+    cards.add_argument("game", help="the game ID, such as compter-les-etoiles")
+    cards.add_argument("picture", help="what the sticker shows, in English")
+    cards.add_argument("--out", type=Path, required=True)
+    approving = commands.add_parser("approve", help="bundle reviewed pictures in the APK")
+    approving.add_argument("review", type=Path)
+    approving.add_argument("paths", nargs="*", help="only these, such as games/mon-jeu.webp")
+    commands.add_parser("check", help="check the bundled pictures against the manifest")
+    arguments = parser.parse_args()
+    try:
+        if arguments.command == "look":
+            generate(arguments.look, arguments.asset or list(ASSETS), arguments.out, api_key())
+        elif arguments.command == "card":
+            card(arguments.game, arguments.picture, arguments.out, api_key())
+        elif arguments.command == "approve":
+            approve(arguments.review, arguments.paths)
+        else:
+            check()
+    except (ArtError, OSError, json.JSONDecodeError) as error:
+        print(error, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
