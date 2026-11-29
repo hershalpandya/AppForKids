@@ -26,7 +26,8 @@ on #70.
 
 - Done alone, done after 🔊, or needed help (and what help).
 - Where they got stuck or tapped by mistake.
-- Whether the ring around the named button helped them see which one it was.
+- Whether the ring around a button, or the yellow underline under text, helped them see what was
+  being read.
 - Anything they said about the voice or the pictures.
 
 ## After

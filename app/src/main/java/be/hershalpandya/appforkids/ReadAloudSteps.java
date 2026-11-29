@@ -17,16 +17,20 @@ import java.util.List;
  * layout nor the focus.
  */
 final class ReadAloudSteps implements ReadAloudPlayer.Listener {
-  private record Step(TextView view, String key) {}
+  private record Step(TextView view, String key) {
+    Clip clip() {
+      return new Clip(key, view.getText().toString());
+    }
+  }
 
   private final List<Step> instructions = new ArrayList<>();
   private final List<Step> controls = new ArrayList<>();
   private final Drawable ring;
   private final Drawable band;
   private final Consumer<View> reveal;
-  private Drawable mark;
   private List<Step> playing = List.of();
-  private View highlighted;
+  private View marked;
+  private Drawable mark;
 
   /**
    * {@code reveal} scrolls a step's view into sight, such as a game card lower in the catalogue.
@@ -52,21 +56,32 @@ final class ReadAloudSteps implements ReadAloudPlayer.Listener {
     controls.clear();
   }
 
-  /**
-   * The clips for what the screen shows now, with each view's current words: a hidden view is left
-   * out, and changed words no longer match their approved clip.
-   */
-  List<Clip> clips() {
-    List<Step> shown = new ArrayList<>();
-    for (Step step : instructions) if (shown(step.view)) shown.add(step);
-    for (Step step : controls) if (shown(step.view)) shown.add(step);
+  boolean playable(ReadAloudPlayer player) {
+    return player.canPlay(clips(shown()));
+  }
+
+  /** Reads what the screen shows now, with each view's current words. */
+  void play(ReadAloudPlayer player) {
+    List<Step> shown = shown();
     playing = shown;
+    player.play(clips(shown), this);
+  }
+
+  /** A hidden view is left out; changed words no longer match their approved clip. */
+  private List<Step> shown() {
+    List<Step> shown = new ArrayList<>();
+    for (Step step : instructions) if (isShown(step.view)) shown.add(step);
+    for (Step step : controls) if (isShown(step.view)) shown.add(step);
+    return shown;
+  }
+
+  private static List<Clip> clips(List<Step> steps) {
     List<Clip> clips = new ArrayList<>();
-    for (Step step : shown) clips.add(new Clip(step.key, step.view.getText().toString()));
+    for (Step step : steps) clips.add(step.clip());
     return clips;
   }
 
-  private static boolean shown(View view) {
+  private static boolean isShown(View view) {
     for (View current = view; ; ) {
       if (current.getVisibility() != View.VISIBLE) return false;
       ViewParent parent = current.getParent();
@@ -78,19 +93,18 @@ final class ReadAloudSteps implements ReadAloudPlayer.Listener {
   @Override
   public void naming(int step) {
     stopped();
-    if (step >= playing.size()) return;
-    highlighted = playing.get(step).view;
-    mark = highlighted instanceof Button ? ring : band;
-    mark.setBounds(0, 0, highlighted.getWidth(), highlighted.getHeight());
-    highlighted.getOverlay().add(mark);
-    reveal.accept(highlighted);
+    marked = playing.get(step).view;
+    mark = marked instanceof Button ? ring : band;
+    mark.setBounds(0, 0, marked.getWidth(), marked.getHeight());
+    marked.getOverlay().add(mark);
+    reveal.accept(marked);
   }
 
   @Override
   public void stopped() {
-    if (highlighted != null) {
-      highlighted.getOverlay().remove(mark);
-      highlighted = null;
+    if (marked != null) {
+      marked.getOverlay().remove(mark);
+      marked = null;
     }
   }
 }

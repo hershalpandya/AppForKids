@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -1200,7 +1201,7 @@ public final class MainActivity extends Activity {
   }
 
   private static boolean touches(View view, MotionEvent event) {
-    android.graphics.Rect bounds = new android.graphics.Rect();
+    Rect bounds = new Rect();
     return view != null
         && view.getGlobalVisibleRect(bounds)
         && bounds.contains(Math.round(event.getRawX()), Math.round(event.getRawY()));
@@ -1221,7 +1222,7 @@ public final class MainActivity extends Activity {
    * screen.
    */
   private void reveal(View view) {
-    android.graphics.Rect bounds = new android.graphics.Rect();
+    Rect bounds = new Rect();
     view.getDrawingRect(bounds);
     scroll.offsetDescendantRectToMyCoords(view, bounds);
     int top = scroll.getScrollY() + scroll.getPaddingTop();
@@ -1230,11 +1231,20 @@ public final class MainActivity extends Activity {
     else if (bounds.top < top) scroll.smoothScrollBy(0, bounds.top - top - dp(12));
   }
 
-  /** The band over plain text being read, like a highlighter: the words stay readable under it. */
+  /**
+   * The mark over plain text being read: a light highlighter tint the words stay readable under,
+   * and a solid underline in the ring's colour so the mark stands out from the page.
+   */
   private Drawable readAloudBand() {
-    GradientDrawable band = new GradientDrawable();
-    band.setColor(0x66FFC83D);
-    band.setCornerRadius(dp(8));
+    GradientDrawable tint = new GradientDrawable();
+    tint.setColor(getColor(R.color.read_aloud_band));
+    tint.setCornerRadius(dp(8));
+    GradientDrawable underline = new GradientDrawable();
+    underline.setColor(getColor(R.color.star_ink));
+    underline.setCornerRadius(dp(2));
+    LayerDrawable band = new LayerDrawable(new Drawable[] {tint, underline});
+    band.setLayerGravity(1, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL);
+    band.setLayerHeight(1, dp(4));
     return band;
   }
 
@@ -1249,7 +1259,7 @@ public final class MainActivity extends Activity {
    */
   private void addListenButton() {
     listen = null;
-    if (!readAloud.canPlay(readAloudSteps.clips())) return;
+    if (!readAloudSteps.playable(readAloud)) return;
     LinearLayout content = (LinearLayout) identity.getParent();
     int index = content.indexOfChild(identity);
     content.removeView(identity);
@@ -1259,8 +1269,7 @@ public final class MainActivity extends Activity {
     row.addView(identity, new LinearLayout.LayoutParams(0, -2, 1));
     listen =
         withSymbol(
-            makeButton(
-                "Écouter", 20, false, () -> readAloud.play(readAloudSteps.clips(), readAloudSteps)),
+            makeButton("Écouter", 20, false, () -> readAloudSteps.play(readAloud)),
             R.drawable.symbol_listen);
     row.addView(listen, new LinearLayout.LayoutParams(-2, -2));
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);

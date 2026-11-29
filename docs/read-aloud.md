@@ -36,12 +36,19 @@ directory. The app reads the approved bundle entirely offline.
 
 Each play-loop screen (chooser, catalogue, instructions, round and end of game) has one « Écouter »
 control beside the app's name ([#70](https://github.com/hershalpandya/AppForKids/issues/70)). It
-reads the screen's instruction, then names each control in turn while a ring is drawn over it.
-Tapping it again starts over; any other tap, leaving the screen or turning the tablet stops it.
+reads the screen's instruction, then names each control in turn. While a button is named, a ring
+is drawn around it; while text is read, it gets a light highlighter tint and an underline. The page
+scrolls a control below the fold into view, but the layout and focus never move. Tapping
+« Écouter » again starts over; any other tap, leaving the screen or turning the tablet stops it.
 Nothing plays by itself.
 
-A step whose text has no approved clip is skipped, and a screen with no approved step shows no
-« Écouter ». Child names, game prompts, answers and feedback are not read yet.
+Every play-loop text in the table below is listed under `required` in the manifest, so the build
+fails if one has no approved clip. A game's own text without a clip, such as a new worksheet's
+title, is skipped, and a screen with no approved step shows no « Écouter ».
+
+Child names are not read, because recording them would mean sending them to Qwen. Worked examples
+(« ★ ★ ★ = 3 »), game prompts, answers and feedback are not read yet
+([#71](https://github.com/hershalpandya/AppForKids/issues/71)).
 
 | Screen       | Keys, in reading order                                                                            |
 | ------------ | ------------------------------------------------------------------------------------------------- |
