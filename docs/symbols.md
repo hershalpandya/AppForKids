@@ -13,20 +13,21 @@ The play loop's controls show an [OpenMoji](https://openmoji.org) symbol beside 
 
 All symbols come from OpenMoji **17.0.0**, colour set (`color/svg/<code>.svg` in [hfg-gmuend/openmoji](https://github.com/hfg-gmuend/openmoji/tree/17.0.0/color/svg)), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The credit line is in Espace parents.
 
-| Drawable               | Meaning                                 | OpenMoji               | Recolouring                                                                 |
-| ---------------------- | --------------------------------------- | ---------------------- | --------------------------------------------------------------------------- |
-| `symbol_child`         | This child plays (chooser name buttons) | 1F9D2 child            | shirt → `illustration_green`                                                |
-| `symbol_change_child`  | « Changer d’enfant »                    | 1F465 two silhouettes  | silhouettes → `illustration_blue`                                           |
-| `symbol_play`          | « Jouer »                               | 25B6 play button       | triangle → `illustration_green`                                             |
-| `symbol_back`          | Go back (« Retour au catalogue »)       | 2B05 left arrow        | arrow → `primary`                                                           |
-| `symbol_next`          | « Suivant »                             | 27A1 right arrow       | arrow → `illustration_blue`                                                 |
-| `symbol_replay`        | « Rejouer »                             | 1F501 repeat           | arrows → `primary`, strokes 2 → 4 to read small                             |
-| `symbol_finish`        | « Terminer »                            | 1F3C1 chequered flag   | outline only                                                                |
-| `symbol_mathematics`   | Mathematics game card                   | 1F522 numbers          | dark squares → `illustration_blue`                                          |
-| `symbol_french`        | French game card                        | 1F4D6 open book        | cover → `primary`, pages → `primary_light`                                  |
-| `symbol_game`          | Game card in any other subject          | 1F9E9 puzzle piece     | pieces → `illustration_blue` and `illustration_green`                       |
-| `symbol_filters`       | « Filtres »                             | 1F50D magnifying glass | handle → `primary`, rim → `primary_light`, lens shine → `illustration_blue` |
-| `symbol_clear_filters` | « Effacer les filtres »                 | 1F9F9 broom            | handle → `star_ink`, band → `illustration_blue`                             |
+| Drawable               | Meaning                                 | OpenMoji               | Recolouring                                                                  |
+| ---------------------- | --------------------------------------- | ---------------------- | ---------------------------------------------------------------------------- |
+| `symbol_child`         | This child plays (chooser name buttons) | 1F9D2 child            | shirt → `illustration_green`                                                 |
+| `symbol_change_child`  | « Changer d’enfant »                    | 1F465 two silhouettes  | silhouettes → `illustration_blue`                                            |
+| `symbol_play`          | « Jouer »                               | 25B6 play button       | triangle → `illustration_green`                                              |
+| `symbol_back`          | Go back (« Retour au catalogue »)       | 2B05 left arrow        | arrow → `primary`                                                            |
+| `symbol_next`          | « Suivant »                             | 27A1 right arrow       | arrow → `illustration_blue`                                                  |
+| `symbol_replay`        | « Rejouer »                             | 1F501 repeat           | arrows → `primary`, strokes 2 → 4 to read small                              |
+| `symbol_finish`        | « Terminer »                            | 1F3C1 chequered flag   | outline only                                                                 |
+| `symbol_mathematics`   | Mathematics game card                   | 1F522 numbers          | dark squares → `illustration_blue`                                           |
+| `symbol_french`        | French game card                        | 1F4D6 open book        | cover → `primary`, pages → `primary_light`                                   |
+| `symbol_game`          | Game card in any other subject          | 1F9E9 puzzle piece     | pieces → `illustration_blue` and `illustration_green`                        |
+| `symbol_filters`       | « Filtres »                             | 1F50D magnifying glass | handle → `primary`, rim → `primary_light`, lens shine → `illustration_blue`  |
+| `symbol_clear_filters` | « Effacer les filtres »                 | 1F9F9 broom            | handle → `star_ink`, band → `illustration_blue`                              |
+| `symbol_listen`        | 🔊 « Écouter » (read the screen aloud)  | 1F50A speaker          | body → `primary`, cone → `primary_light`, waves → `illustration_blue`, 2 → 4 |
 
 In every symbol, black outlines and shapes become `text_primary` and white stays white. Skin, hair and the broom's bristles keep OpenMoji's yellows. The drawables refer to the palette in `colors.xml`, so a palette change recolours them.
 
