@@ -23,6 +23,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.core.graphics.Insets;
+import androidx.core.util.Consumer;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -30,7 +31,6 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -54,6 +54,10 @@ public final class MainActivity extends Activity {
     PARENTS,
     HOME,
     CATALOGUE,
+    FILTERS,
+    FILTER_YEAR,
+    FILTER_SUBJECT,
+    FILTER_TOPIC,
     INSTRUCTIONS,
     ROUND,
     COMPLETE
@@ -131,7 +135,11 @@ public final class MainActivity extends Activity {
     if (screen == Screen.CHOOSER
         || screen == Screen.PARENTS
         || screen == Screen.HOME
-        || screen == Screen.CATALOGUE) {
+        || screen == Screen.CATALOGUE
+        || screen == Screen.FILTERS
+        || screen == Screen.FILTER_YEAR
+        || screen == Screen.FILTER_SUBJECT
+        || screen == Screen.FILTER_TOPIC) {
       return;
     }
 
@@ -213,6 +221,12 @@ public final class MainActivity extends Activity {
       super.onBackPressed();
     } else if (screen == Screen.PARENTS) {
       show(Screen.CHOOSER);
+    } else if (screen == Screen.FILTERS) {
+      show(Screen.CATALOGUE);
+    } else if (screen == Screen.FILTER_YEAR
+        || screen == Screen.FILTER_SUBJECT
+        || screen == Screen.FILTER_TOPIC) {
+      show(Screen.FILTERS);
     } else if (screen == Screen.HOME || screen == Screen.CATALOGUE) {
       changeChild();
     } else {
@@ -275,7 +289,11 @@ public final class MainActivity extends Activity {
     if (!BuildConfig.PREVIEW
         && selectedChild != null
         && screen != Screen.CHOOSER
-        && screen != Screen.PARENTS) {
+        && screen != Screen.PARENTS
+        && screen != Screen.FILTERS
+        && screen != Screen.FILTER_YEAR
+        && screen != Screen.FILTER_SUBJECT
+        && screen != Screen.FILTER_TOPIC) {
       body(content, "Pour " + selectedChild.name);
       button(content, "Changer d’enfant", 20, false, this::changeChild);
     }
@@ -353,16 +371,12 @@ public final class MainActivity extends Activity {
         if (selectedChild != null) {
           if (!localData.resultsReadable()) recoveryButton(content);
         }
-        renderFilters(content);
+        button(content, "Filtres", 20, false, () -> show(Screen.FILTERS));
         int count = 0;
         for (GameDefinition entry : games) {
           if (matchesFilters(entry)) {
             count++;
             LinearLayout card = card(content, Color.WHITE);
-            body(card, entry.year);
-            body(card, entry.objective);
-            body(card, entry.classificationLabel);
-            showResult(card, entry);
             button(
                 card,
                 entry.title,
@@ -374,9 +388,22 @@ public final class MainActivity extends Activity {
                   matchingRound = null;
                   show(Screen.INSTRUCTIONS);
                 });
+            body(card, entry.year);
+            body(card, entry.objective);
+            body(card, entry.classificationLabel);
+            showResult(card, entry);
           }
         }
-        if (count == 0) body(content, "Aucun jeu pour ce choix.");
+        if (count == 0) {
+          body(content, "Aucun jeu pour ce choix.");
+          button(content, "Effacer les filtres", 20, false, this::clearFilters);
+        }
+        break;
+      case FILTERS:
+      case FILTER_YEAR:
+      case FILTER_SUBJECT:
+      case FILTER_TOPIC:
+        renderFilters(content);
         break;
       case INSTRUCTIONS:
         heading(content, game.title, 38);
@@ -690,83 +717,92 @@ public final class MainActivity extends Activity {
         }
       }
     }
+
+    switch (screen) {
+      case FILTERS:
+        heading(content, "Filtres", 38);
+        button(
+            content,
+            "Année\u00A0: " + (year == null ? "Toutes" : year),
+            22,
+            false,
+            () -> show(Screen.FILTER_YEAR));
+        button(
+            content,
+            "Matière\u00A0: " + (subject == null ? "Toutes" : subjects.get(subject)),
+            22,
+            false,
+            () -> show(Screen.FILTER_SUBJECT));
+        button(
+            content,
+            "Sujet\u00A0: " + (topic == null ? "Tous" : topics.get(topicSubject + "\n" + topic)),
+            22,
+            false,
+            () -> show(Screen.FILTER_TOPIC));
+        if (year != null || subject != null || topic != null) {
+          button(content, "Effacer les filtres", 20, false, this::clearFilters);
+        }
+        catalogueButton(content);
+        break;
+      case FILTER_YEAR:
+        heading(content, "Année", 38);
+        Map<String, String> years = new LinkedHashMap<>();
+        years.put("P1", "P1");
+        years.put("P3", "P3");
+        filterChoices(content, "Toutes les années", years, value -> year = value);
+        break;
+      case FILTER_SUBJECT:
+        heading(content, "Matière", 38);
+        filterChoices(content, "Toutes les matières", subjects, value -> subject = value);
+        break;
+      case FILTER_TOPIC:
+        heading(content, "Sujet", 38);
+        filterChoices(
+            content,
+            "Tous les sujets",
+            topics,
+            value -> {
+              String[] parts = value == null ? null : value.split("\n", 2);
+              topicSubject = parts == null ? null : parts[0];
+              topic = parts == null ? null : parts[1];
+            });
+        break;
+      default:
+        throw new IllegalStateException("Expected a filter screen");
+    }
+  }
+
+  private void filterChoices(
+      LinearLayout content, String all, Map<String, String> options, Consumer<String> select) {
     button(
         content,
-        "Année\u00A0: " + (year == null ? "Toutes" : year),
-        20,
+        all,
+        22,
         false,
         () -> {
-          String[] options = {"Toutes les années", "P1", "P3"};
-          new AlertDialog.Builder(this)
-              .setTitle("Année")
-              .setItems(
-                  options,
-                  (dialog, index) -> {
-                    year = index == 0 ? null : options[index];
-                    render();
-                  })
-              .show();
+          select.accept(null);
+          show(Screen.CATALOGUE);
         });
-    button(
-        content,
-        "Matière\u00A0: " + (subject == null ? "Toutes" : subjects.get(subject)),
-        20,
-        false,
-        () -> {
-          List<String> keys = new ArrayList<>(subjects.keySet());
-          List<String> labels = new ArrayList<>();
-          labels.add("Toutes les matières");
-          labels.addAll(subjects.values());
-          new AlertDialog.Builder(this)
-              .setTitle("Matière")
-              .setItems(
-                  labels.toArray(new String[0]),
-                  (dialog, index) -> {
-                    subject = index == 0 ? null : keys.get(index - 1);
-                    render();
-                  })
-              .show();
-        });
-    String topicKey = topicSubject + "\n" + topic;
-    button(
-        content,
-        "Sujet\u00A0: " + (topic == null ? "Tous" : topics.get(topicKey)),
-        20,
-        false,
-        () -> {
-          List<String> keys = new ArrayList<>(topics.keySet());
-          List<String> labels = new ArrayList<>();
-          labels.add("Tous les sujets");
-          labels.addAll(topics.values());
-          new AlertDialog.Builder(this)
-              .setTitle("Sujet")
-              .setItems(
-                  labels.toArray(new String[0]),
-                  (dialog, index) -> {
-                    if (index == 0) {
-                      topicSubject = null;
-                      topic = null;
-                    } else {
-                      String[] parts = keys.get(index - 1).split("\n", 2);
-                      topicSubject = parts[0];
-                      topic = parts[1];
-                    }
-                    render();
-                  })
-              .show();
-        });
-    button(
-        content,
-        "Effacer les filtres",
-        20,
-        false,
-        () -> {
-          year = null;
-          subject = null;
-          topicSubject = null;
-          topic = null;
-          render();
-        });
+    for (Map.Entry<String, String> option : options.entrySet()) {
+      button(
+          content,
+          option.getValue(),
+          22,
+          false,
+          () -> {
+            select.accept(option.getKey());
+            show(Screen.CATALOGUE);
+          });
+    }
+    button(content, "Retour aux filtres", 20, false, () -> show(Screen.FILTERS));
+  }
+
+  private void clearFilters() {
+    year = null;
+    subject = null;
+    topicSubject = null;
+    topic = null;
+    show(Screen.CATALOGUE);
   }
 
   private void startRound() {

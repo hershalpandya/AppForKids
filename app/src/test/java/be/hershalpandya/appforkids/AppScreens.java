@@ -4,11 +4,11 @@ import static org.robolectric.Shadows.shadowOf;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.graphics.Rect;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
-import android.widget.ListAdapter;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import com.github.takahirom.roborazzi.RoborazziKt;
@@ -105,18 +105,16 @@ final class AppScreens {
     return this;
   }
 
-  /** Picks {@code item} in the list dialog a filter button opened. */
-  AppScreens choose(String item) {
-    AlertDialog dialog = dialog();
-    ListAdapter items = dialog.getListView().getAdapter();
-    for (int i = 0; i < items.getCount(); i++) {
-      if (item.equals(String.valueOf(items.getItem(i)))) {
-        shadowOf(dialog).clickOnItem(i);
-        idle();
-        return this;
-      }
+  AppScreens fullyVisible(String label) {
+    View control = findControl(activity.getWindow().getDecorView(), label::equals);
+    Rect visible = new Rect();
+    if (control == null
+        || !control.getGlobalVisibleRect(visible)
+        || visible.height() != control.getHeight()
+        || visible.width() != control.getWidth()) {
+      throw new AssertionError("Expected the entire « " + label + " » button on the first screen");
     }
-    throw new AssertionError("No « " + item + " » in the open list");
+    return this;
   }
 
   AppScreens scrollToEnd() {
