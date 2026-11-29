@@ -13,7 +13,7 @@ import java.util.List;
 
 /**
  * Explains, in words, the layout faults a screenshot only shows: a tappable control under a system
- * bar or past the screen edge, and text cut off inside its view.
+ * bar or past the screen edge, and text cut off inside its view or split mid-word.
  */
 final class LayoutChecks {
   private LayoutChecks() {}
@@ -94,9 +94,18 @@ final class LayoutChecks {
               + " px of height, has "
               + view.getHeight());
     }
+    CharSequence text = layout.getText();
     for (int line = 0; line < layout.getLineCount(); line++) {
       if (layout.getEllipsisCount(line) > 0) {
         problems.add(describe(view) + " shortens its text with an ellipsis");
+        return;
+      }
+      int end = layout.getLineEnd(line);
+      if (end > 0
+          && end < text.length()
+          && Character.isLetter(text.charAt(end - 1))
+          && Character.isLetter(text.charAt(end))) {
+        problems.add(describe(view) + " splits a word across two lines");
         return;
       }
     }

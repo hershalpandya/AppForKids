@@ -30,6 +30,12 @@ import org.robolectric.shadows.ShadowDialog;
  * screenshots show what the installed app shows.
  */
 final class AppScreens {
+  static final String P1_GAME = "Les étoiles à compter";
+  static final String P3_GAME = "Les mots de même sens";
+
+  /** Every word of the P3 starter, left column first. */
+  static final String[] P3_TILES = {"content", "commencer", "joli", "heureux", "débuter", "beau"};
+
   /** Goldens live beside the tests; the path is relative to the app module. */
   private static final String GOLDENS = "src/test/screenshots/";
 
@@ -117,6 +123,41 @@ final class AppScreens {
     return this;
   }
 
+  /**
+   * On the tablet, fails unless every control labelled in {@code labels} is fully on the first
+   * screen, so a child reaches it without scrolling. The phone may scroll.
+   */
+  AppScreens onFirstScreen(String... labels) {
+    if (!device.landscape()) return this;
+    idle();
+    View root = activity.getWindow().getDecorView();
+    ViewGroup content = activity.findViewById(android.R.id.content);
+    View scroll = content.getChildAt(0);
+    // The scroll view's padding keeps its content clear of the system bars.
+    Rect firstScreen = new Rect();
+    scroll.getGlobalVisibleRect(firstScreen);
+    firstScreen.top += scroll.getPaddingTop();
+    firstScreen.bottom -= scroll.getPaddingBottom();
+    List<String> missing = new ArrayList<>();
+    for (String label : labels) {
+      View control = findControl(root, text -> text.equals(label) || text.endsWith(" " + label));
+      Rect visible = new Rect();
+      if (control == null) {
+        missing.add("« " + label + " » is not on screen");
+      } else if (!control.getGlobalVisibleRect(visible)
+          || visible.height() < control.getHeight()
+          || visible.width() < control.getWidth()
+          || !firstScreen.contains(visible)) {
+        missing.add("« " + label + " » needs scrolling: visible " + visible);
+      }
+    }
+    if (!missing.isEmpty()) {
+      throw new AssertionError(
+          "Not on the first screen of " + device + ":\n  " + String.join("\n  ", missing));
+    }
+    return this;
+  }
+
   AppScreens scrollToEnd() {
     ViewGroup content = activity.findViewById(android.R.id.content);
     ScrollView scroll = (ScrollView) content.getChildAt(0);
@@ -130,13 +171,7 @@ final class AppScreens {
    * words, so a failure says why and not only that the image changed.
    */
   void capture(String state) {
-    idle();
-    View screen = activity.getWindow().getDecorView();
-    List<String> problems = new ArrayList<>(LayoutChecks.problems(screen, screen));
-    Dialog open = ShadowDialog.getLatestDialog();
-    if (open != null && open.isShowing()) {
-      problems.addAll(LayoutChecks.problems(open.getWindow().getDecorView(), screen));
-    }
+    List<String> problems = layoutProblems();
     AssertionError imageChanged = null;
     try {
       RoborazziKt.captureScreenRoboImage(
@@ -152,6 +187,29 @@ final class AppScreens {
       throw fault;
     }
     if (imageChanged != null) throw imageChanged;
+  }
+
+  /**
+   * Fails with the layout faults in words, without an image: for Android versions whose rendering
+   * the goldens do not record.
+   */
+  void checkLayout(String state) {
+    List<String> problems = layoutProblems();
+    if (!problems.isEmpty()) {
+      throw new AssertionError(
+          state + " on " + device + " has layout faults:\n  " + String.join("\n  ", problems));
+    }
+  }
+
+  private List<String> layoutProblems() {
+    idle();
+    View screen = activity.getWindow().getDecorView();
+    List<String> problems = new ArrayList<>(LayoutChecks.problems(screen, screen));
+    Dialog open = ShadowDialog.getLatestDialog();
+    if (open != null && open.isShowing()) {
+      problems.addAll(LayoutChecks.problems(open.getWindow().getDecorView(), screen));
+    }
+    return problems;
   }
 
   private AlertDialog dialog() {

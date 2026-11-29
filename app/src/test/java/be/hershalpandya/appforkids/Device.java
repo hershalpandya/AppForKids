@@ -25,6 +25,10 @@ enum Device {
     this.fontScale = fontScale;
   }
 
+  boolean landscape() {
+    return qualifiers.contains("-land-");
+  }
+
   @Override
   public String toString() {
     return folder;

@@ -12,6 +12,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
@@ -31,6 +32,7 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -38,7 +40,7 @@ import java.util.Random;
 import org.json.JSONException;
 
 public final class MainActivity extends Activity {
-  private int paper, ink, primary, palePurple, paleGreen, starInk;
+  private int paper, ink, primary, palePurple, paleGreen, starInk, edge;
 
   private void loadDesignColors() {
     paper = getColor(R.color.surface);
@@ -47,6 +49,7 @@ public final class MainActivity extends Activity {
     palePurple = getColor(R.color.primary_light);
     paleGreen = getColor(R.color.instruction_surface);
     starInk = getColor(R.color.star_ink);
+    edge = getColor(R.color.control_edge);
   }
 
   private enum Screen {
@@ -60,7 +63,12 @@ public final class MainActivity extends Activity {
     FILTER_TOPIC,
     INSTRUCTIONS,
     ROUND,
-    COMPLETE
+    COMPLETE;
+
+    /** A screen of one game, from its instructions to its end. */
+    boolean isGame() {
+      return this == INSTRUCTIONS || this == ROUND || this == COMPLETE;
+    }
   }
 
   private List<GameDefinition> games;
@@ -92,7 +100,7 @@ public final class MainActivity extends Activity {
       games = GameDefinition.loadCatalogue(getAssets());
     } catch (IOException | JSONException error) {
       Log.e("AppForKids", "Could not open the bundled catalogue", error);
-      heading(page(), "Les jeux ne sont pas disponibles.", 28);
+      heading(page(Width.READING), "Les jeux ne sont pas disponibles.", 28);
       return;
     }
 
@@ -261,7 +269,7 @@ public final class MainActivity extends Activity {
 
   /**
    * Draws behind the system bars on every supported Android version, as Android 15 requires, so
-   * each screen gets the same insets from {@link #page()}.
+   * each screen gets the same insets from {@link #page(Width)}.
    */
   private void configureSystemBars() {
     android.view.Window window = getWindow();
@@ -285,15 +293,11 @@ public final class MainActivity extends Activity {
   }
 
   private void render(boolean announceFeedback) {
-    LinearLayout content = page();
+    LinearLayout content = screen.isGame() ? page(Width.GAME) : page(Width.READING);
+    // Only on the game list: during a game, a stray tap here would lose the round.
     if (!BuildConfig.PREVIEW
         && selectedChild != null
-        && screen != Screen.CHOOSER
-        && screen != Screen.PARENTS
-        && screen != Screen.FILTERS
-        && screen != Screen.FILTER_YEAR
-        && screen != Screen.FILTER_SUBJECT
-        && screen != Screen.FILTER_TOPIC) {
+        && (screen == Screen.HOME || screen == Screen.CATALOGUE)) {
       body(content, "Pour " + selectedChild.name);
       button(content, "Changer d’enfant", 20, false, this::changeChild);
     }
@@ -406,12 +410,13 @@ public final class MainActivity extends Activity {
         renderFilters(content);
         break;
       case INSTRUCTIONS:
-        heading(content, game.title, 38);
-        LinearLayout example = card(content, paleGreen);
+        Panes instructions = panes(content, 3, 2);
+        heading(instructions.start, game.title, 38);
+        LinearLayout example = card(instructions.start, paleGreen);
         body(example, game.instructions);
         heading(example, game.workedExample, 28);
-        button(content, "Jouer", 26, true, this::startRound);
-        catalogueButton(content);
+        button(instructions.end, "Jouer", 26, true, this::startRound);
+        catalogueButton(instructions.end);
         break;
       case ROUND:
         if (game.type == GameDefinition.Type.MATCHING) {
@@ -421,10 +426,11 @@ public final class MainActivity extends Activity {
         }
         break;
       case COMPLETE:
-        heading(content, "Partie terminée\u202F!", 42);
-        body(content, game.completionMessage);
-        button(content, "Rejouer", 26, true, this::startRound);
-        catalogueButton(content);
+        Panes complete = panes(content, 3, 2);
+        heading(complete.start, "Partie terminée\u202F!", 42);
+        body(complete.start, game.completionMessage);
+        button(complete.end, "Rejouer", 26, true, this::startRound);
+        catalogueButton(complete.end);
         break;
     }
   }
@@ -816,11 +822,16 @@ public final class MainActivity extends Activity {
 
   private void renderRound(LinearLayout content, boolean announceFeedback) {
     GameDefinition.Question question = round.question();
+    // The objects to count on one side, the answers on the other, and the way out under the
+    // objects, away from the answers.
+    Panes panes = panes(content, 1, 1);
+    LinearLayout task = panes.start;
+    LinearLayout answers = panes.end;
     body(
-        content,
+        task,
         getString(R.string.question_progress, round.questionIndex() + 1, round.questionCount()));
-    heading(content, question.prompt, 34);
-    LinearLayout visual = card(content, paleGreen);
+    heading(task, question.prompt, 34);
+    LinearLayout visual = card(task, paleGreen);
     for (String row : question.visualRows) {
       TextView symbols = text(row, 38, starInk);
       symbols.setGravity(Gravity.CENTER);
@@ -830,7 +841,7 @@ public final class MainActivity extends Activity {
     if (!round.isAnswered()) {
       LinearLayout choices = new LinearLayout(this);
       choices.setOrientation(LinearLayout.HORIZONTAL);
-      add(content, choices, 14);
+      add(answers, choices, 14);
       for (String choice : question.choices) {
         Button button =
             makeButton(
@@ -843,16 +854,16 @@ public final class MainActivity extends Activity {
                 });
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
         if (choices.getChildCount() > 0) {
-          params.setMarginStart(dp(10));
+          params.setMarginStart(dp(24));
         }
         choices.addView(button, params);
       }
     }
 
-    renderFeedback(content, round.feedbackMessage(), announceFeedback);
+    renderFeedback(answers, round.feedbackMessage(), announceFeedback);
     if (round.isAnswered()) {
       button(
-          content,
+          answers,
           round.isLastQuestion() ? "Terminer" : "Suivant",
           26,
           true,
@@ -861,7 +872,7 @@ public final class MainActivity extends Activity {
             else finishRound();
           });
     }
-    catalogueButton(content);
+    catalogueButton(task);
   }
 
   private final class MatchingBoard {
@@ -874,15 +885,18 @@ public final class MainActivity extends Activity {
     private final Button[] rightTiles = new Button[game.pairs.size()];
 
     MatchingBoard(LinearLayout content) {
-      heading(content, game.title, 34);
-      progress = body(content, "");
-      selection = body(content, "");
+      // The words on one side; what the child chose, feedback and the way out on the other.
+      Panes panes = panes(content, 2, 3);
+      LinearLayout status = panes.start;
+      heading(status, game.title, 34);
+      progress = body(status, "");
+      selection = body(status, "");
 
       LinearLayout board = new LinearLayout(MainActivity.this);
       board.setOrientation(LinearLayout.HORIZONTAL);
       // The French instructions refer to the physical left and right columns.
       board.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-      add(content, board, 6);
+      add(panes.end, board, 6);
       LinearLayout left = column(board, "À gauche", 8);
       LinearLayout right = column(board, "À droite", 0);
       for (int i = 0; i < leftTiles.length; i++) {
@@ -897,12 +911,37 @@ public final class MainActivity extends Activity {
             makeButton(game.pairs.get(rightIndex).right, 26, false, () -> match(rightIndex));
         add(right, rightTiles[rightIndex], 8);
       }
-      feedbackCard = card(content, palePurple);
+      keepWordsWhole(board);
+      feedbackCard = card(status, palePurple);
       feedback = body(feedbackCard, "");
       finish = makeButton("Terminer", 26, true, MainActivity.this::finishRound);
-      add(content, finish, 12);
-      catalogueButton(content);
+      add(status, finish, 12);
+      catalogueButton(status);
       refresh();
+    }
+
+    /**
+     * Shrinks every tile together, a step at a time, while a word would break across two lines («
+     * commence-r » on a phone). It checks after every layout of the board, so the « ● » on a chosen
+     * word is fitted too. The text stays at least 16sp.
+     */
+    private void keepWordsWhole(LinearLayout board) {
+      List<Button> tiles = new ArrayList<>(List.of(leftTiles));
+      tiles.addAll(List.of(rightTiles));
+      board.addOnLayoutChangeListener(
+          (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            float size = tiles.get(0).getTextSize() / getResources().getDisplayMetrics().density;
+            boolean split = false;
+            for (Button tile : tiles) split |= splitsWord(tile);
+            if (split && size > 16 * getResources().getConfiguration().fontScale) {
+              // After this layout pass: changing the size asks for another one.
+              board.post(
+                  () -> {
+                    for (Button tile : tiles)
+                      tile.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size - 2);
+                  });
+            }
+          });
     }
 
     private LinearLayout column(LinearLayout board, String label, int endMargin) {
@@ -976,12 +1015,29 @@ public final class MainActivity extends Activity {
       if (tile.isSelected() != selected) {
         tile.setSelected(selected);
         styleButton(tile, selected);
+        // A shape as well as the colour shows the chosen word. Its accessible name stays the word,
+        // and the selected state carries the choice.
+        tile.setText(selected ? "● " + label : label);
+        tile.setContentDescription(selected ? label : null);
       }
       if (matched && tile.getContentDescription() == null) {
         tile.setText("✓ " + label);
         tile.setContentDescription(getString(R.string.matched_word, label));
       }
     }
+  }
+
+  private static boolean splitsWord(TextView view) {
+    android.text.Layout layout = view.getLayout();
+    if (layout == null) return false;
+    CharSequence text = layout.getText();
+    for (int line = 0; line < layout.getLineCount() - 1; line++) {
+      int end = layout.getLineEnd(line);
+      if (Character.isLetter(text.charAt(end - 1)) && Character.isLetter(text.charAt(end))) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private void renderFeedback(LinearLayout content, String message, boolean announceFeedback) {
@@ -993,11 +1049,59 @@ public final class MainActivity extends Activity {
     }
   }
 
+  /** The way out of a game, set well apart from the answers above it (R5). */
   private void catalogueButton(LinearLayout content) {
-    button(content, "Retour au catalogue", 20, false, () -> show(Screen.CATALOGUE));
+    add(content, makeButton("Retour au catalogue", 20, false, () -> show(Screen.CATALOGUE)), 40);
   }
 
-  private LinearLayout page() {
+  /**
+   * A landscape tablet is wide but short, so game screens there use the width: {@link #panes} puts
+   * the task and the answers side by side instead of under each other.
+   */
+  private boolean wideScreen() {
+    return getResources().getConfiguration().screenWidthDp >= 840;
+  }
+
+  /**
+   * Two columns side by side on a wide screen. Elsewhere both are {@code content}, so views added
+   * in reading order stay in that order in one column.
+   */
+  /** Where a game screen puts its views: side by side on a wide screen, else one column. */
+  private static final class Panes {
+    final LinearLayout start;
+    final LinearLayout end;
+
+    Panes(LinearLayout start, LinearLayout end) {
+      this.start = start;
+      this.end = end;
+    }
+  }
+
+  private Panes panes(LinearLayout content, float startWeight, float endWeight) {
+    if (!wideScreen()) return new Panes(content, content);
+    LinearLayout row = new LinearLayout(this);
+    row.setOrientation(LinearLayout.HORIZONTAL);
+    row.setBaselineAligned(false);
+    add(content, row, 0);
+    return new Panes(pane(row, startWeight, 40), pane(row, endWeight, 0));
+  }
+
+  private LinearLayout pane(LinearLayout row, float weight, int endMargin) {
+    LinearLayout pane = new LinearLayout(this);
+    pane.setOrientation(LinearLayout.VERTICAL);
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, weight);
+    params.setMarginEnd(dp(endMargin));
+    row.addView(pane, params);
+    return pane;
+  }
+
+  /** How wide a page may grow: a readable column, or the full tablet width for a game. */
+  private enum Width {
+    READING,
+    GAME
+  }
+
+  private LinearLayout page(Width allowed) {
     scroll = new ScrollView(this);
     scroll.setBackgroundColor(paper);
     scroll.setFillViewport(true);
@@ -1016,7 +1120,10 @@ public final class MainActivity extends Activity {
     LinearLayout content = new LinearLayout(this);
     content.setOrientation(LinearLayout.VERTICAL);
     content.setPadding(dp(20), dp(24), dp(20), dp(24));
-    int width = Math.min(getResources().getConfiguration().screenWidthDp, 720);
+    int width =
+        Math.min(
+            getResources().getConfiguration().screenWidthDp,
+            allowed == Width.GAME && wideScreen() ? 1200 : 720);
     frame.addView(content, new FrameLayout.LayoutParams(dp(width), -2, Gravity.CENTER_HORIZONTAL));
     setContentView(scroll);
     ImageView landscape = new ImageView(this);
@@ -1036,7 +1143,9 @@ public final class MainActivity extends Activity {
   private LinearLayout card(LinearLayout parent, int color) {
     LinearLayout card = new LinearLayout(this);
     card.setOrientation(LinearLayout.VERTICAL);
-    card.setBackground(rounded(color, 24));
+    GradientDrawable background = rounded(color, 24);
+    background.setStroke(dp(2), edge);
+    card.setBackground(background);
     card.setPadding(dp(18), dp(12), dp(18), dp(14));
     add(parent, card, 14);
     return card;
@@ -1091,10 +1200,14 @@ public final class MainActivity extends Activity {
     GradientDrawable disabled = rounded(0xffe2e5eb, 18);
     disabled.setStroke(dp(2), 0xff737c8f);
     states.addState(new int[] {-android.R.attr.state_enabled}, disabled);
+    // Every enabled button shows its edge at 3:1 or more against the page: the main colour
+    // itself, or a purple outline. Keyboard focus adds a thicker dark ring.
     GradientDrawable focused = rounded(main ? primary : palePurple, 18);
-    focused.setStroke(dp(3), main ? Color.WHITE : primary);
+    focused.setStroke(dp(4), ink);
     states.addState(new int[] {android.R.attr.state_focused}, focused);
-    states.addState(new int[] {}, rounded(main ? primary : palePurple, 18));
+    GradientDrawable normal = rounded(main ? primary : palePurple, 18);
+    if (!main) normal.setStroke(dp(2), primary);
+    states.addState(new int[] {}, normal);
     button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), states, null));
   }
 
