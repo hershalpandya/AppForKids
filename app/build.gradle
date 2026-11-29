@@ -103,6 +103,12 @@ android {
     }
 }
 
+dependencies {
+    // 1.16.0 is the newest release that compiles against SDK 35; 1.17.0 needs compileSdk 36.
+    // See docs/adr/0002-androidx-core-insets.md before changing it.
+    implementation 'androidx.core:core:1.16.0'
+}
+
 jacoco {
     toolVersion = jacocoVersion
 }

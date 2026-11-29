@@ -9,6 +9,7 @@ from zipfile import ZipFile
 
 from release import encoded, read_json, unique_fields
 from smoke_test import (
+    ART_PROFILE_ASSETS,
     PACKAGE,
     adb,
     airplane_mode_is_on,
@@ -42,6 +43,7 @@ def verify_catalogue(apk: Path) -> None:
                 "assets/classification-v1.json",
                 catalogue,
                 *(f"assets/games/{entry}" for entry in approved),
+                *ART_PROFILE_ASSETS,
             ]
         )
         if assets != expected_assets:

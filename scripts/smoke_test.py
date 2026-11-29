@@ -15,6 +15,9 @@ import app_coverage
 # The coverage build type installs as be.hershalpandya.appforkids.coverage.
 PACKAGE = os.environ.get("APPFORKIDS_PACKAGE", "be.hershalpandya.appforkids")
 ACTIVITY = f"{PACKAGE}/be.hershalpandya.appforkids.MainActivity"
+# Startup profile that AGP packages from the AndroidX libraries' baseline profiles (ADR 0002).
+# The only release assets allowed besides the approved catalogue.
+ART_PROFILE_ASSETS = ("assets/dexopt/baseline.prof", "assets/dexopt/baseline.profm")
 HIERARCHY = "/sdcard/appforkids-window.xml"
 # The header control; search upward first because earlier steps often scroll down.
 SWITCH_CHILD = "Changer d’enfant"
