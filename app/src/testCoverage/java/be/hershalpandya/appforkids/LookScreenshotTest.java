@@ -45,7 +45,7 @@ public final class LookScreenshotTest {
   @Before
   public void open() {
     app.launch().addChild("Zoe").tap("Espace parents").passParentCheck();
-    // The chosen look reads « ● Bonbon »; a new installation starts with the default.
+    // The chosen look reads « ● Pâte à modeler »; a new installation starts with the default.
     if (look != Look.DEFAULT) app.tap(look.label);
     app.tap("Retour").tap("Zoe");
   }

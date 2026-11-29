@@ -40,9 +40,10 @@ enum Look {
           0xfffffcf5,
           0xff3a2a22,
           0xff3a2a22,
-          0xffd9481f,
-          0xffffffff,
-          0xff8f2c10,
+          // Mustard paper with brown ink, so each look has its own buttons.
+          0xfff2b134,
+          0xff3a2a22,
+          0xffa8731a,
           0xff3a2a22,
           0xfffbebd0,
           0xff2e8b60,
@@ -88,24 +89,25 @@ enum Look {
           0xfffffdf9,
           0xff46323f,
           0xff46323f,
-          0xffcf4428,
+          // Mint like the snail, not the red-orange of the other looks (parent, 29 November).
+          0xff2f7f74,
           0xffffffff,
-          0xff8e2a15,
+          0xff1d5750,
           0xff8a7680,
           0xfffff3df,
           0xff2e8a56,
           0xff1e6640,
           0xffe3f5ea,
           0xff185234,
-          0xff7562b0,
+          0xffa8436a,
           0xffc2410c,
-          0xff287a6e,
+          0xff6a57a8,
           0xffb8432a),
       30,
       5);
 
-  /** The look a new installation starts with. */
-  static final Look DEFAULT = BONBON;
+  /** The look a new installation starts with: the family chose Pâte à modeler. */
+  static final Look DEFAULT = ARGILE;
 
   /**
    * A retry hint's card in every look: warm yellow, never red (red reads as « bad » to children).

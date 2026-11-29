@@ -83,8 +83,9 @@ ID (`mathematics-counting`). A new filter value gets a 🔊 once its clip is rec
 ## Automatic instructions and feedback
 
 Opening a game's instructions reads just the instructions once. Starting the round or moving to the
-next question is silent. A correct answer plays « Bravo ! » by default. A wrong answer reads the displayed
-correction if it has an approved clip. Matching plays feedback after the right-side choice.
+next question is silent. A correct answer is silent too, at the parent's request on 29 November 2026:
+its words stay on screen and its 🔊 reads them. A wrong answer reads the displayed correction if it
+has an approved clip. Matching plays a wrong pairing's feedback after the right-side choice.
 The same player handles both automatic audio and 🔊, so clips replace one another. Leaving, turning
 the tablet or tapping elsewhere stops playback.
 

@@ -318,12 +318,16 @@ public final class MainActivity extends Activity {
     }
   }
 
+  /**
+   * Reads a retry hint aloud by itself, so a child who is stuck hears what to try. A right answer
+   * stays quiet (the parent, 29 November 2026): its words are on screen and its \uD83D\uDD0A still
+   * reads them.
+   */
   private void readAnswer(
       boolean correct, int itemIndex, String feedback, GamePresentation presentation) {
+    if (correct) return;
     if (hasApprovedClip(presentation, feedback)) {
       playAutomatically(presentation.clip(), feedback);
-    } else if (correct) {
-      playAutomatically("bravo", "Bravo\u202F!");
     } else {
       playAutomatically(gameClip(game, "retry-" + (itemIndex + 1)), feedback);
     }
