@@ -20,6 +20,9 @@ import org.robolectric.annotation.GraphicsMode;
 public final class LayoutScreenshotTest {
   private static final String P1_GAME = "Les étoiles à compter";
   private static final String P3_GAME = "Les mots de même sens";
+  private static final String[] P3_TILES = {
+    "content", "commencer", "joli", "heureux", "débuter", "beau"
+  };
 
   @Parameters(name = "{0}")
   public static List<Object[]> devices() {
@@ -93,22 +96,49 @@ public final class LayoutScreenshotTest {
 
   @Test
   public void instructions() {
-    openCatalogue().tap(P1_GAME).capture("p1-instructions");
+    openCatalogue().tap(P1_GAME).onFirstScreen("Jouer").capture("p1-instructions");
   }
 
   @Test
   public void p1Round() {
-    openCatalogue().tap(P1_GAME).tap("Jouer").capture("p1-round");
+    openCatalogue().tap(P1_GAME).tap("Jouer").onFirstScreen("3", "4", "5").capture("p1-round");
+  }
+
+  @Test
+  public void p1RightAnswer() {
+    openCatalogue()
+        .tap(P1_GAME)
+        .tap("Jouer")
+        .tap("4")
+        .onFirstScreen("Suivant")
+        .capture("p1-right-answer");
+  }
+
+  @Test
+  public void p1TwoRowsWrongAnswer() {
+    openCatalogue()
+        .tap(P1_GAME)
+        .tap("Jouer")
+        .tap("4")
+        .tap("Suivant")
+        .tap("5")
+        .onFirstScreen("5", "7", "6")
+        .capture("p1-wrong-answer");
   }
 
   @Test
   public void p3Round() {
-    openCatalogue().tap(P3_GAME).tap("Jouer").capture("p3-round");
+    openCatalogue().tap(P3_GAME).tap("Jouer").onFirstScreen(P3_TILES).capture("p3-round");
   }
 
   @Test
   public void p3SelectedTile() {
-    openCatalogue().tap(P3_GAME).tap("Jouer").tap("content").capture("p3-selected-tile");
+    openCatalogue()
+        .tap(P3_GAME)
+        .tap("Jouer")
+        .tap("content")
+        .onFirstScreen(P3_TILES)
+        .capture("p3-selected-tile");
   }
 
   @Test
@@ -122,7 +152,9 @@ public final class LayoutScreenshotTest {
         .tap("débuter")
         .tap("joli")
         .tap("beau")
+        .onFirstScreen("Terminer")
         .tap("Terminer")
+        .onFirstScreen("Rejouer")
         .capture("results");
   }
 

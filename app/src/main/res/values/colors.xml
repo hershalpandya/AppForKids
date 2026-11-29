@@ -9,4 +9,6 @@
     <color name="illustration_blue">#2076CA</color>
     <color name="illustration_green">#38823C</color>
     <color name="star_ink">#744000</color>
+    <!-- Card edges: at least 4:1 against the page, white and the pale card colours. -->
+    <color name="control_edge">#66708A</color>
 </resources>
