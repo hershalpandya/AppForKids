@@ -30,6 +30,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import androidx.core.graphics.Insets;
 import androidx.core.util.Consumer;
+import androidx.core.util.Function;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -40,6 +41,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import org.json.JSONException;
@@ -476,8 +478,6 @@ public final class MainActivity extends Activity {
       case FILTER_SUBJECT:
       case FILTER_TOPIC:
         renderFilters(content);
-        // Outside the play loop: these screens get their 🔊 with #71.
-        speakers.clear();
         break;
       case INSTRUCTIONS:
         Panes instructions = panes(content, 3, 2);
@@ -719,9 +719,12 @@ public final class MainActivity extends Activity {
     if (selectedChild == null) return; // Worksheet preview has no profile or progress.
     LocalData.ResultStatus status = localData.resultStatus(selectedChild, entry.id, entry.revision);
     if (status == LocalData.ResultStatus.UNREADABLE)
-      body(card, "Impossible de lire les résultats enregistrés.");
-    else if (status == LocalData.ResultStatus.CURRENT) body(card, "★ Jeu terminé");
-    else if (status == LocalData.ResultStatus.PREVIOUS) body(card, "★ Ancienne version terminée");
+      speakers.add(
+          body(card, "Impossible de lire les résultats enregistrés."), "results-unreadable");
+    else if (status == LocalData.ResultStatus.CURRENT)
+      speakers.add(body(card, "★ Jeu terminé"), "game-done");
+    else if (status == LocalData.ResultStatus.PREVIOUS)
+      speakers.add(body(card, "★ Ancienne version terminée"), "game-previous-done");
   }
 
   private void finishRound() {
@@ -802,47 +805,84 @@ public final class MainActivity extends Activity {
 
     switch (screen) {
       case FILTERS:
-        heading(content, "Filtres", 38);
-        button(
-            content,
-            "Année\u00A0: " + (year == null ? "Toutes" : year),
-            22,
-            false,
-            () -> show(Screen.FILTER_YEAR));
-        button(
-            content,
-            "Matière\u00A0: " + (subject == null ? "Toutes" : subjects.get(subject)),
-            22,
-            false,
-            () -> show(Screen.FILTER_SUBJECT));
-        button(
-            content,
-            "Sujet\u00A0: " + (topic == null ? "Tous" : topics.get(topicSubject + "\n" + topic)),
-            22,
-            false,
-            () -> show(Screen.FILTER_TOPIC));
+        speakers.add(heading(content, "Filtres", 38), "filters");
+        speakers.add(
+            button(
+                content,
+                "Année\u00A0: " + (year == null ? "Toutes" : year),
+                22,
+                false,
+                R.drawable.symbol_year,
+                () -> show(Screen.FILTER_YEAR)),
+            "filter-year-" + clipPart(year));
+        speakers.add(
+            button(
+                content,
+                "Matière\u00A0: " + (subject == null ? "Toutes" : subjects.get(subject)),
+                22,
+                false,
+                R.drawable.symbol_subject,
+                () -> show(Screen.FILTER_SUBJECT)),
+            "filter-subject-" + clipPart(subject));
+        speakers.add(
+            button(
+                content,
+                "Sujet\u00A0: "
+                    + (topic == null ? "Tous" : topics.get(topicSubject + "\n" + topic)),
+                22,
+                false,
+                R.drawable.symbol_topic,
+                () -> show(Screen.FILTER_TOPIC)),
+            "filter-topic-" + clipPart(topic == null ? null : topicSubject + "-" + topic));
         if (year != null || subject != null || topic != null) {
-          button(content, "Effacer les filtres", 20, false, this::clearFilters);
+          speakers.add(
+              button(
+                  content,
+                  "Effacer les filtres",
+                  20,
+                  false,
+                  R.drawable.symbol_clear_filters,
+                  this::clearFilters),
+              "clear-filters");
         }
         catalogueButton(content);
         break;
       case FILTER_YEAR:
-        heading(content, "Année", 38);
+        speakers.add(heading(content, "Année", 38), "year");
         Map<String, String> years = new LinkedHashMap<>();
         years.put("P1", "P1");
         years.put("P3", "P3");
-        filterChoices(content, "Toutes les années", years, value -> year = value);
-        break;
-      case FILTER_SUBJECT:
-        heading(content, "Matière", 38);
-        filterChoices(content, "Toutes les matières", subjects, value -> subject = value);
-        break;
-      case FILTER_TOPIC:
-        heading(content, "Sujet", 38);
         filterChoices(
             content,
-            "Tous les sujets",
-            topics,
+            new FilterChoice("Toutes les années", "all-years", R.drawable.symbol_year),
+            years.keySet(),
+            value ->
+                new FilterChoice(
+                    years.get(value), "year-" + clipPart(value), R.drawable.symbol_year),
+            value -> year = value);
+        break;
+      case FILTER_SUBJECT:
+        speakers.add(heading(content, "Matière", 38), "subject");
+        filterChoices(
+            content,
+            new FilterChoice("Toutes les matières", "all-subjects", R.drawable.symbol_subject),
+            subjects.keySet(),
+            value ->
+                new FilterChoice(
+                    subjects.get(value), "subject-" + clipPart(value), subjectPicture(value)),
+            value -> subject = value);
+        break;
+      case FILTER_TOPIC:
+        speakers.add(heading(content, "Sujet", 38), "topic");
+        filterChoices(
+            content,
+            new FilterChoice("Tous les sujets", "all-topics", R.drawable.symbol_topic),
+            topics.keySet(),
+            value ->
+                new FilterChoice(
+                    topics.get(value),
+                    "topic-" + clipPart(value.replace('\n', '-')),
+                    R.drawable.symbol_topic),
             value -> {
               String[] parts = value == null ? null : value.split("\n", 2);
               topicSubject = parts == null ? null : parts[0];
@@ -854,29 +894,51 @@ public final class MainActivity extends Activity {
     }
   }
 
+  /** One button on a filter choice screen: its words, its clip and its symbol. */
+  private record FilterChoice(String label, String clip, int symbol) {}
+
+  /**
+   * The part of a filter's clip key for a chosen value, such as {@code p1} or {@code all}. A
+   * worksheet's new value gets a key with no approved clip, and so no 🔊, until it is recorded.
+   */
+  private static String clipPart(String value) {
+    return value == null ? "all" : value.toLowerCase(Locale.ROOT);
+  }
+
   private void filterChoices(
-      LinearLayout content, String all, Map<String, String> options, Consumer<String> select) {
-    button(
-        content,
-        all,
-        22,
-        false,
-        () -> {
-          select.accept(null);
-          show(Screen.CATALOGUE);
-        });
-    for (Map.Entry<String, String> option : options.entrySet()) {
-      button(
-          content,
-          option.getValue(),
-          22,
-          false,
-          () -> {
-            select.accept(option.getKey());
-            show(Screen.CATALOGUE);
-          });
+      LinearLayout content,
+      FilterChoice all,
+      Iterable<String> options,
+      Function<String, FilterChoice> describe,
+      Consumer<String> select) {
+    choiceButton(content, all, () -> select.accept(null));
+    for (String option : options) {
+      choiceButton(content, describe.apply(option), () -> select.accept(option));
     }
-    button(content, "Retour aux filtres", 20, false, () -> show(Screen.FILTERS));
+    speakers.add(
+        button(
+            content,
+            "Retour aux filtres",
+            20,
+            false,
+            R.drawable.symbol_back,
+            () -> show(Screen.FILTERS)),
+        "back-to-filters");
+  }
+
+  private void choiceButton(LinearLayout content, FilterChoice choice, Runnable select) {
+    speakers.add(
+        button(
+            content,
+            choice.label(),
+            22,
+            false,
+            choice.symbol(),
+            () -> {
+              select.run();
+              show(Screen.CATALOGUE);
+            }),
+        choice.clip());
   }
 
   private void clearFilters() {
@@ -1153,7 +1215,12 @@ public final class MainActivity extends Activity {
    */
   private static int gamePicture(GameDefinition entry) {
     if (entry.classifications.isEmpty()) return R.drawable.symbol_game;
-    switch (entry.classifications.get(0).subject) {
+    return subjectPicture(entry.classifications.get(0).subject);
+  }
+
+  /** A subject's own picture, or the puzzle piece for a subject without one. */
+  private static int subjectPicture(String subject) {
+    switch (subject) {
       case "mathematics":
         return R.drawable.symbol_mathematics;
       case "french":
