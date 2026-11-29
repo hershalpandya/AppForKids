@@ -10,8 +10,8 @@ from functools import partial
 from pathlib import Path
 from zipfile import ZipFile
 
+from smoke_test import ART_PROFILE_ASSETS, adb, airplane_mode_is_on, tap, visible, visible_matches
 from smoke_test import PACKAGE as RELEASE_PACKAGE
-from smoke_test import adb, airplane_mode_is_on, tap, visible, visible_matches
 
 PACKAGE = "be.hershalpandya.appforkids.preview"
 FIXTURES = Path(__file__).resolve().parents[1] / "tests/fixtures"
@@ -147,6 +147,7 @@ def verify_release_isolation(apk: str) -> None:
             "assets/classification-v1.json",
             catalogue,
             *(f"assets/games/{game}" for game in bundled_games),
+            *ART_PROFILE_ASSETS,
         }
         actual_assets = {entry for entry in entries if entry.startswith("assets/")}
         if actual_assets != expected_assets or {P1_FIXTURE.name, P3_FIXTURE.name}.intersection(

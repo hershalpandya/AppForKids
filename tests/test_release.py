@@ -349,6 +349,9 @@ class ReleaseCatalogueTest(unittest.TestCase):
                 archive.writestr("assets/games/catalogue.json", json.dumps({"games": list(games)}))
                 for name, game in games.items():
                     archive.writestr(f"assets/games/{name}", json.dumps(game))
+                # AGP packages the AndroidX startup profile in every release APK.
+                archive.writestr("assets/dexopt/baseline.prof", b"")
+                archive.writestr("assets/dexopt/baseline.profm", b"")
             checked = subprocess.run(
                 [
                     sys.executable,
