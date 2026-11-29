@@ -15,7 +15,7 @@ from smoke_test import (
     SWITCH_CHILD,
     adb,
     airplane_mode_is_on,
-    enter_text,
+    pass_parent_check,
     stop_app,
     tap,
     visible,
@@ -50,8 +50,7 @@ def seed(profiles: list[dict[str, str]], results: str) -> None:
 
 
 def parent() -> None:
-    enter_text("12")
-    tap("Vérifier")
+    pass_parent_check()
 
 
 def main() -> None:
@@ -111,9 +110,11 @@ def main() -> None:
     tap("Réparer")
     visible("★ Jeu terminé", absent=("Réparer les résultats endommagés",))
     tap(SWITCH_CHILD, scroll_up_first=True)
-    tap("Supprimer Bob")
+    tap("Espace parents")
     parent()
+    tap("Supprimer Bob")
     tap("Supprimer")
+    tap("Retour")
     visible("Alice", absent=("Bob",))
     tap("Alice")
     visible("★ Jeu terminé")
@@ -123,10 +124,12 @@ def main() -> None:
     parent()
     visible("Tous les résultats enregistrés seront perdus.")
     tap("Réparer")
-    tap("Alice")
-    tap("Réinitialiser les résultats")
+    tap("Espace parents")
     parent()
+    tap("Réinitialiser les résultats d’Alice")
     tap("Réinitialiser")
+    tap("Retour")
+    tap("Alice")
     tap("Les étoiles à compter")
     tap("Jouer")
     for answer in ("4", "6", "8"):

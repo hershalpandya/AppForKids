@@ -274,6 +274,34 @@ def answer_is_cleared() -> None:
         raise AssertionError("A wrong answer must leave the parent-check field empty")
 
 
+PARENT_QUESTION = re.compile(r"Combien font (\d+)\u00a0([+×]) (\d+)\u202f\?")
+
+
+def parent_question(package: str = PACKAGE) -> int:
+    """Wait for the parent check and return the answer to the question it asks."""
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        adb("shell", "rm", "-f", HIERARCHY)
+        if adb("shell", "uiautomator", "dump", HIERARCHY, check=False).returncode == 0:
+            result = adb("exec-out", "cat", HIERARCHY, check=False)
+            if result.returncode == 0 and result.stdout.strip().startswith("<?xml"):
+                for node in ET.fromstring(result.stdout).iter("node"):
+                    asked = PARENT_QUESTION.fullmatch(node.get("text") or "")
+                    if node.get("package") == package and asked:
+                        left, operator, right = int(asked[1]), asked[2], int(asked[3])
+                        answer = left * right if operator == "×" else left + right
+                        if answer < 10:
+                            raise AssertionError(f"Parent check answer {answer} has one digit")
+                        return answer
+        time.sleep(0.2)
+    raise AssertionError("Expected the parent check question")
+
+
+def pass_parent_check(package: str = PACKAGE) -> None:
+    enter_text(str(parent_question(package)), package)
+    tap("Vérifier", package)
+
+
 def enter_text(value: str, package: str = PACKAGE) -> None:
     """Focus the visible editor and verify input before submitting its dialog."""
     deadline = time.monotonic() + 20
@@ -307,14 +335,14 @@ def play_starter() -> None:
     visible("Petits Pas")
     visible("Qui va jouer\u202f?")
     tap("Ajouter un enfant")
-    visible("Combien font 7 + 5\u202f?")
+    answer = parent_question()
     dialog_opens_ready_to_type()
     dialog_in_top_half()
-    enter_text("11")
+    enter_text(str(answer + 1))
     tap("Vérifier")
     answer_is_cleared()
-    enter_text("12")
-    visible("12", absent=("Essaie encore.",))
+    enter_text(str(answer))
+    visible(str(answer), absent=("Essaie encore.",))
     tap("Vérifier")
     visible("Prénom ou surnom")
     dialog_opens_ready_to_type()
@@ -322,8 +350,7 @@ def play_starter() -> None:
     enter_text("Alice")
     tap("Ajouter")
     tap("Ajouter un enfant")
-    enter_text("12")
-    tap("Vérifier")
+    pass_parent_check()
     enter_text("Alice")
     tap("Ajouter")
     visible("Ce nom existe déjà. Choisis un autre prénom ou surnom.")
@@ -433,16 +460,23 @@ def play_starter() -> None:
     tap("Alice")
     tap("Année\u00a0: Toutes")
     tap("P1")
-    visible("★ Jeu terminé")
-    tap("Réinitialiser les résultats")
-    enter_text("12")
-    tap("Vérifier")
+    visible("★ Jeu terminé", absent=("Réinitialiser les résultats",))
+    tap(SWITCH_CHILD, scroll_up_first=True)
+    visible("Alice", absent=("Supprimer Alice", "Supprimer Bob"))
+    tap("Espace parents")
+    pass_parent_check()
+    tap("Réinitialiser les résultats d’Alice")
     tap("Annuler")
+    tap("Retour")
+    tap("Alice")
     visible("★ Jeu terminé")
-    tap("Réinitialiser les résultats")
-    enter_text("12")
-    tap("Vérifier")
+    tap(SWITCH_CHILD, scroll_up_first=True)
+    tap("Espace parents")
+    pass_parent_check()
+    tap("Réinitialiser les résultats d’Alice")
     tap("Réinitialiser")
+    tap("Retour")
+    tap("Alice")
     visible("Les étoiles à compter", absent=("★ Jeu terminé",))
     tap("Les étoiles à compter")
     tap("Jouer")
@@ -453,23 +487,25 @@ def play_starter() -> None:
     tap("8")
     tap("Terminer")
     tap(SWITCH_CHILD, scroll_up_first=True)
-    tap("Supprimer Bob")
-    enter_text("11")
+    tap("Espace parents")
+    answer = parent_question()
+    enter_text(str(answer + 1))
     tap("Vérifier")
     answer_is_cleared()
-    enter_text("12")
+    enter_text(str(answer))
     tap("Vérifier")
+    visible("Espace parents")
+    tap("Supprimer Bob")
     visible("Supprimer Bob\u202f?")
     tap("Annuler")
-    visible("Bob")
+    visible("Supprimer Bob")
     tap("Supprimer Bob")
-    enter_text("12")
-    tap("Vérifier")
     tap("Supprimer")
+    visible("Supprimer Alice", absent=("Supprimer Bob",))
+    tap("Retour")
     visible("Alice", absent=("Bob",))
     tap("Ajouter un enfant")
-    enter_text("12")
-    tap("Vérifier")
+    pass_parent_check()
     enter_text("Bob")
     tap("Ajouter")
     tap("Bob")
