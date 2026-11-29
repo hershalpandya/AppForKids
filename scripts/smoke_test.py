@@ -21,9 +21,17 @@ ART_PROFILE_ASSETS = ("assets/dexopt/baseline.prof", "assets/dexopt/baseline.pro
 HIERARCHY = "/sdcard/appforkids-window.xml"
 # The header control; search upward first because earlier steps often scroll down.
 SWITCH_CHILD = "Changer d’enfant"
+_hierarchy: ET.Element | None = None
+_status_bar_rotation: str | None = None
+_status_bar_frames: list[tuple[int, int, int, int]] = []
 
 
-def adb(*arguments: str | Path, check: bool = True) -> subprocess.CompletedProcess[str]:
+def adb(
+    *arguments: str | Path, check: bool = True, preserve_hierarchy: bool = False
+) -> subprocess.CompletedProcess[str]:
+    global _hierarchy
+    if not preserve_hierarchy:
+        _hierarchy = None
     return subprocess.run(
         ["adb", *arguments], capture_output=True, text=True, check=check, timeout=30
     )
@@ -41,6 +49,39 @@ def restart_app() -> None:
         raise AssertionError(launched.stdout + launched.stderr)
 
 
+def read_hierarchy(*, fresh: bool = False) -> ET.Element | None:
+    """Reuse a screen until input changes it or a lookup needs a fresh sample."""
+    global _hierarchy
+    if fresh or _hierarchy is None:
+        # Delete the old file because uiautomator can exit zero without writing one.
+        result = adb(
+            "shell",
+            f"rm -f {HIERARCHY} && uiautomator dump {HIERARCHY} >/dev/null && cat {HIERARCHY}",
+            check=False,
+            preserve_hierarchy=True,
+        )
+        _hierarchy = (
+            ET.fromstring(result.stdout)
+            if result.returncode == 0 and result.stdout.lstrip().startswith("<?xml")
+            else None
+        )
+    return _hierarchy
+
+
+def status_bar_frames(rotation: str) -> list[tuple[int, int, int, int]]:
+    global _status_bar_rotation, _status_bar_frames
+    if _status_bar_rotation != rotation:
+        window = adb("shell", "dumpsys", "window", preserve_hierarchy=True).stdout
+        _status_bar_frames = [
+            (int(left), int(top), int(right), int(bottom))
+            for left, top, right, bottom in re.findall(
+                r"type=statusBars frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\] visible=true", window
+            )
+        ]
+        _status_bar_rotation = rotation
+    return _status_bar_frames
+
+
 def visible_matches(
     text: str,
     package: str = PACKAGE,
@@ -53,111 +94,103 @@ def visible_matches(
     deadline = time.monotonic() + 20
     last_labels = []
     attempts = 0
+    reuse = _hierarchy is not None
     while time.monotonic() < deadline:
-        adb("shell", "rm", "-f", HIERARCHY)
-        dumped = adb("shell", "uiautomator", "dump", HIERARCHY, check=False)
-        if dumped.returncode == 0:
-            result = adb("exec-out", "cat", HIERARCHY, check=False)
-            if result.returncode == 0 and result.stdout.strip().startswith("<?xml"):
-                hierarchy = ET.fromstring(result.stdout)
-                nodes = [node for node in hierarchy.iter("node") if node.get("package") == package]
+        hierarchy = read_hierarchy(fresh=not reuse)
+        nodes = (
+            [node for node in hierarchy.iter("node") if node.get("package") == package]
+            if hierarchy is not None
+            else []
+        )
+        if hierarchy is not None:
+            matches = [
+                node for node in nodes if node.get("text") == text and node.get("enabled") == "true"
+            ]
+            if not matches:
                 matches = [
                     node
                     for node in nodes
-                    if node.get("text") == text and node.get("enabled") == "true"
+                    if (node.get("text") or "").casefold() == text.casefold()
+                    and node.get("enabled") == "true"
                 ]
-                if not matches:
-                    matches = [
+                if len({node.get("text") for node in matches}) > 1:
+                    raise AssertionError(f"Ambiguous capitalization for {text!r}")
+            if matches and (rotation is None or hierarchy.get("rotation") == str(rotation)):
+                parents = {child: parent for parent in hierarchy.iter() for child in parent}
+                targets = []
+                for match in matches:
+                    target = match
+                    while target.get("clickable") != "true" and target in parents:
+                        parent = parents[target]
+                        if parent.get("class") == "android.widget.ListView":
+                            # Dialog list rows are selectable even when Android 35
+                            # does not expose the click action in accessibility.
+                            match.set("test-selectable", "true")
+                            target = match
+                            break
+                        target = parent
+                    targets.append(target if target.get("clickable") == "true" else match)
+                if for_tap:
+                    left, top, right, bottom = map(
+                        int, re.findall(r"\d+", targets[0].attrib["bounds"])
+                    )
+                    x, y = (left + right) // 2, (top + bottom) // 2
+                    navigation = [
                         node
-                        for node in nodes
-                        if (node.get("text") or "").casefold() == text.casefold()
-                        and node.get("enabled") == "true"
+                        for node in hierarchy.iter("node")
+                        if node.get("resource-id") == "android:id/navigationBarBackground"
                     ]
-                    if len({node.get("text") for node in matches}) > 1:
-                        raise AssertionError(f"Ambiguous capitalization for {text!r}")
-                if matches and (rotation is None or hierarchy.get("rotation") == str(rotation)):
-                    parents = {child: parent for parent in hierarchy.iter() for child in parent}
-                    targets = []
-                    for match in matches:
-                        target = match
-                        while target.get("clickable") != "true" and target in parents:
-                            parent = parents[target]
-                            if parent.get("class") == "android.widget.ListView":
-                                # Dialog list rows are selectable even when Android 35
-                                # does not expose the click action in accessibility.
-                                match.set("test-selectable", "true")
-                                target = match
-                                break
-                            target = parent
-                        targets.append(target if target.get("clickable") == "true" else match)
-                    if for_tap:
+                    bottom_obscured = any(
+                        nl <= x < nr and nt <= y < nb
+                        for nl, nt, nr, nb in (
+                            map(int, re.findall(r"\d+", bar.attrib["bounds"])) for bar in navigation
+                        )
+                    )
+                    top_obscured = any(
+                        sl <= x < sr and st <= y < sb
+                        for sl, st, sr, sb in status_bar_frames(hierarchy.attrib["rotation"])
+                    )
+                    if top_obscured or bottom_obscured:
+                        ancestor = targets[0]
+                        while ancestor.get("scrollable") != "true" and ancestor in parents:
+                            ancestor = parents[ancestor]
+                        if ancestor.get("scrollable") != "true":
+                            raise AssertionError(
+                                f"Touch control {text!r} is obscured by a system bar"
+                            )
                         left, top, right, bottom = map(
-                            int, re.findall(r"\d+", targets[0].attrib["bounds"])
+                            int, re.findall(r"\d+", ancestor.attrib["bounds"])
                         )
-                        x, y = (left + right) // 2, (top + bottom) // 2
-                        navigation = [
-                            node
-                            for node in hierarchy.iter("node")
-                            if node.get("resource-id") == "android:id/navigationBarBackground"
-                        ]
-                        bottom_obscured = any(
-                            nl <= x < nr and nt <= y < nb
-                            for nl, nt, nr, nb in (
-                                map(int, re.findall(r"\d+", bar.attrib["bounds"]))
-                                for bar in navigation
-                            )
+                        height = bottom - top
+                        start, end = (
+                            (top + height // 4, top + 3 * height // 4)
+                            if top_obscured
+                            else (top + 3 * height // 4, top + height // 4)
                         )
-                        window = adb("shell", "dumpsys", "window").stdout
-                        status_bars = re.findall(
-                            r"type=statusBars frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\] visible=true",
-                            window,
+                        adb(
+                            "shell",
+                            "input",
+                            "swipe",
+                            str((left + right) // 2),
+                            str(start),
+                            str((left + right) // 2),
+                            str(end),
+                            "300",
                         )
-                        top_obscured = any(
-                            sl <= x < sr and st <= y < sb
-                            for sl, st, sr, sb in (map(int, frame) for frame in status_bars)
-                        )
-                        if top_obscured or bottom_obscured:
-                            ancestor = targets[0]
-                            while ancestor.get("scrollable") != "true" and ancestor in parents:
-                                ancestor = parents[ancestor]
-                            if ancestor.get("scrollable") != "true":
-                                raise AssertionError(
-                                    f"Touch control {text!r} is obscured by a system bar"
-                                )
-                            left, top, right, bottom = map(
-                                int, re.findall(r"\d+", ancestor.attrib["bounds"])
-                            )
-                            height = bottom - top
-                            start, end = (
-                                (top + height // 4, top + 3 * height // 4)
-                                if top_obscured
-                                else (top + 3 * height // 4, top + height // 4)
-                            )
-                            adb(
-                                "shell",
-                                "input",
-                                "swipe",
-                                str((left + right) // 2),
-                                str(start),
-                                str((left + right) // 2),
-                                str(end),
-                                "300",
-                            )
-                            continue
-                    labels = {node.get("text", "") for node in nodes}
-                    if unexpected := labels.intersection(absent):
-                        raise AssertionError(f"Unexpected visible labels: {sorted(unexpected)!r}")
-                    return targets
-                last_labels = [node.get("text") for node in nodes if node.get("text")]
+                        reuse = False
+                        continue
+                labels = {node.get("text", "") for node in nodes}
+                if unexpected := labels.intersection(absent):
+                    raise AssertionError(f"Unexpected visible labels: {sorted(unexpected)!r}")
+                return targets
+            last_labels = [node.get("text") for node in nodes if node.get("text")]
+        if reuse:
+            # A cached miss may be a late UI update. Refresh before attempting to scroll.
+            reuse = False
+            continue
         # Only scroll an actual scroll container. Swiping outside an open dialog
         # dismisses it, hiding the very control we are waiting for.
-        scrollable = (
-            next((node for node in nodes if node.get("scrollable") == "true"), None)
-            if dumped.returncode == 0
-            and result.returncode == 0
-            and result.stdout.strip().startswith("<?xml")
-            else None
-        )
+        scrollable = next((node for node in nodes if node.get("scrollable") == "true"), None)
         if scrollable is not None:
             left, top, right, bottom = map(int, re.findall(r"\d+", scrollable.attrib["bounds"]))
             height = bottom - top
@@ -209,18 +242,14 @@ def tap(text: str, package: str = PACKAGE, *, scroll_up_first: bool = False) -> 
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
 
-def find_text_field(package: str) -> ET.Element | None:
+def find_text_field(package: str, *, fresh: bool = False) -> ET.Element | None:
     """Read the open dialog's single enabled text field, if available."""
-    adb("shell", "rm", "-f", HIERARCHY)
-    dumped = adb("shell", "uiautomator", "dump", HIERARCHY, check=False)
-    if dumped.returncode != 0:
-        return None
-    result = adb("exec-out", "cat", HIERARCHY, check=False)
-    if result.returncode != 0 or not result.stdout.strip().startswith("<?xml"):
+    hierarchy = read_hierarchy(fresh=fresh)
+    if hierarchy is None:
         return None
     editors = [
         node
-        for node in ET.fromstring(result.stdout).iter("node")
+        for node in hierarchy.iter("node")
         if node.get("package") == package
         and node.get("class") == "android.widget.EditText"
         and node.get("enabled") == "true"
@@ -232,11 +261,13 @@ def find_text_field(package: str) -> ET.Element | None:
 
 def text_field() -> ET.Element:
     deadline = time.monotonic() + 20
-    while time.monotonic() < deadline:
-        editor = find_text_field(PACKAGE)
-        if editor is not None:
-            return editor
-        time.sleep(0.2)
+    editor = find_text_field(PACKAGE)
+    while editor is None and time.monotonic() < deadline:
+        editor = find_text_field(PACKAGE, fresh=True)
+        if editor is None:
+            time.sleep(0.2)
+    if editor is not None:
+        return editor
     raise AssertionError("Expected a visible text field")
 
 
@@ -244,12 +275,17 @@ def dialog_opens_ready_to_type() -> None:
     """The dialog's field is focused with the keyboard up, without tapping it."""
     deadline = time.monotonic() + 10
     focused = keyboard = False
+    fresh = False
     while time.monotonic() < deadline:
-        editor = find_text_field(PACKAGE)
+        editor = find_text_field(PACKAGE, fresh=fresh)
         focused = editor is not None and editor.get("focused") == "true"
-        keyboard = "mInputShown=true" in adb("shell", "dumpsys", "input_method").stdout
+        keyboard = (
+            "mInputShown=true"
+            in adb("shell", "dumpsys", "input_method", preserve_hierarchy=True).stdout
+        )
         if focused and keyboard:
             return
+        fresh = True
         time.sleep(0.3)
     raise AssertionError(
         f"Expected a focused field and a visible keyboard (focused={focused}, keyboard={keyboard})"
@@ -258,7 +294,10 @@ def dialog_opens_ready_to_type() -> None:
 
 def dialog_in_top_half() -> None:
     """Keep the field clear of a docked or low floating keyboard."""
-    size = re.search(r"cur=(\d+)x(\d+)", adb("shell", "dumpsys", "window", "displays").stdout)
+    size = re.search(
+        r"cur=(\d+)x(\d+)",
+        adb("shell", "dumpsys", "window", "displays", preserve_hierarchy=True).stdout,
+    )
     if not size:
         raise AssertionError("Could not read the current display size")
     height = int(size[2])
@@ -280,19 +319,19 @@ PARENT_QUESTION = re.compile(r"Combien font (\d+)\u00a0([+×]) (\d+)\u202f\?")
 def parent_question(package: str = PACKAGE) -> int:
     """Wait for the parent check and return the answer to the question it asks."""
     deadline = time.monotonic() + 20
+    fresh = False
     while time.monotonic() < deadline:
-        adb("shell", "rm", "-f", HIERARCHY)
-        if adb("shell", "uiautomator", "dump", HIERARCHY, check=False).returncode == 0:
-            result = adb("exec-out", "cat", HIERARCHY, check=False)
-            if result.returncode == 0 and result.stdout.strip().startswith("<?xml"):
-                for node in ET.fromstring(result.stdout).iter("node"):
-                    asked = PARENT_QUESTION.fullmatch(node.get("text") or "")
-                    if node.get("package") == package and asked:
-                        left, operator, right = int(asked[1]), asked[2], int(asked[3])
-                        answer = left * right if operator == "×" else left + right
-                        if answer < 10:
-                            raise AssertionError(f"Parent check answer {answer} has one digit")
-                        return answer
+        hierarchy = read_hierarchy(fresh=fresh)
+        if hierarchy is not None:
+            for node in hierarchy.iter("node"):
+                asked = PARENT_QUESTION.fullmatch(node.get("text") or "")
+                if node.get("package") == package and asked:
+                    left, operator, right = int(asked[1]), asked[2], int(asked[3])
+                    answer = left * right if operator == "×" else left + right
+                    if answer < 10:
+                        raise AssertionError(f"Parent check answer {answer} has one digit")
+                    return answer
+        fresh = True
         time.sleep(0.2)
     raise AssertionError("Expected the parent check question")
 
@@ -305,9 +344,9 @@ def pass_parent_check(package: str = PACKAGE) -> None:
 def enter_text(value: str, package: str = PACKAGE) -> None:
     """Focus the visible editor and verify input before submitting its dialog."""
     deadline = time.monotonic() + 20
-    tapped = False
+    tapped = fresh = False
     while time.monotonic() < deadline:
-        editor = find_text_field(package)
+        editor = find_text_field(package, fresh=fresh)
         if editor is not None:
             if editor.get("focused") == "true" and tapped:
                 adb("shell", "input", "text", value)
@@ -316,6 +355,7 @@ def enter_text(value: str, package: str = PACKAGE) -> None:
             left, top, right, bottom = map(int, re.findall(r"\d+", editor.attrib["bounds"]))
             adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
             tapped = True
+        fresh = True
         time.sleep(0.2)
     raise AssertionError("Text field did not become focused")
 

@@ -13,7 +13,11 @@ from smoke_test import (
     PACKAGE,
     adb,
     airplane_mode_is_on,
+    enter_text,
+    pass_parent_check,
+    read_hierarchy,
     restart_app,
+    status_bar_frames,
     tap,
     visible,
     visible_matches,
@@ -64,11 +68,29 @@ def installed_version() -> tuple[int, str]:
     return int(version[1]), installed[1].strip()
 
 
+def complete_starter_game() -> None:
+    """Create progress through the signed starter's UI before updating it."""
+    restart_app()
+    tap("Ajouter un enfant")
+    pass_parent_check()
+    enter_text("Alice")
+    tap("Ajouter")
+    tap("Alice")
+    tap("Les étoiles à compter")
+    tap("Jouer")
+    for answer in ("4", "6", "8"):
+        tap(answer)
+        tap("Terminer" if answer == "8" else "Suivant")
+    tap("Retour au catalogue")
+    visible("★ Jeu terminé")
+
+
 def verify_installed_update(apk: Path) -> None:
     airplane_mode_is_on()
     baseline_version, first_install = installed_version()
     if baseline_version != 1:
         raise AssertionError(f"Expected the installed starter v1, got v{baseline_version}")
+    complete_starter_game()
     installed = adb("install", "-r", apk)
     if "Success" not in installed.stdout:
         raise AssertionError(installed.stdout + installed.stderr)
@@ -112,13 +134,10 @@ def verify_installed_update(apk: Path) -> None:
         target = visible("Année\u00a0: P1")
         left, top, right, bottom = map(int, re.findall(r"\d+", target.attrib["bounds"]))
         x, y = (left + right) // 2, (top + bottom) // 2
-        status = re.search(
-            r"type=statusBars frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\] visible=true",
-            adb("shell", "dumpsys", "window").stdout,
-        )
-        if status is None:
+        hierarchy = read_hierarchy()
+        if hierarchy is None or not (bars := status_bar_frames(hierarchy.attrib["rotation"])):
             raise AssertionError("Could not determine the Android status-bar bounds")
-        sl, st, sr, sb = map(int, status.groups())
+        sl, st, sr, sb = bars[0]
         if sl <= x < sr and st <= y < sb:
             break
         sizes = re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size").stdout)

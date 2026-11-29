@@ -6,7 +6,7 @@ Gotchas the README and config don't state. For toolchain versions, quality gates
 
 - Cut branches from `origin/main` after `git fetch`. Local `main` is often checked out in another worktree and stale.
 - Commit through the pre-commit hook, never `--no-verify`. If the hook can't run, fix the environment or ask the user.
-- When every staged path is recognized prose (`README.md`, `SECURITY.md`, `AGENTS.md` or `docs/**/*.md`), `scripts/prose-only.sh` stops the hook after formatting, and pull requests skip both Android emulator jobs. Any other path, such as a sample, script or skill, runs the full hook: Python, Java format and typing, tests and Android lint. Pushes to `main` always run both Android jobs. Keep prose and app changes in separate commits only when that matches how they should be reviewed, not to dodge checks.
+- When every staged path is recognized prose (`README.md`, `SECURITY.md`, `AGENTS.md` or `docs/**/*.md`), `scripts/prose-only.sh` stops the hook after formatting, and pull requests skip JVM screenshot tests. Any other path, such as a sample, script or skill, runs the full hook: Python, Java format and typing, tests and Android lint. Both Android emulator jobs run on every push to `main`, nightly and on manual runs of **Android APK smoke test**. To validate emulator-affecting work before merge, run `gh workflow run android-apk.yml --ref <branch>`. The installed-app 70% line-coverage threshold runs in the `app-coverage` job. Keep prose and app changes in separate commits only when that matches how they should be reviewed, not to dodge checks.
 - On the maintainer's Mac, the JDK 17 and SDK sit outside the shell profile:
 
   ```bash
