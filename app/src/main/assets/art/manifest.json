@@ -64,15 +64,30 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "ecca521d8c425c0019bcb6f81600d0b0b57457ff1ac272cb8a95d53ec46a3e2b"
   },
+  "games/ecrire-et-decouper-les-fractions.webp": {
+    "prompt": "A picture for a children's learning game card: a pair of child-safe scissors cutting a square sheet of paper into equal pieces along dotted lines. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "e586e8bb841f32340a3349d39d76ecc9a2d09b98ca8cbc1bd723d85d4e4abbb3"
+  },
   "games/l-atelier-des-fractions.webp": {
     "prompt": "A picture for a children's learning game card: a round birthday cake cut into eight equal slices, with a few slices of pink frosting and a small knife beside it. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
     "sha256": "d264c9f7911545b255fd328f09bd373cef495577a52cd0e9051efb6317d16c02"
   },
+  "games/les-fractions-autour-de-moi.webp": {
+    "prompt": "A picture for a children's learning game card: a half-eaten sandwich, a pizza cut into slices and an orange split into segments on a picnic blanket. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "09ab83e110dc1fdedabc2e85a0555a7292cc4703fa716cac129ecf3b92be2742"
+  },
   "games/les-mots-de-meme-sens.webp": {
     "prompt": "A picture for a children's learning game card: two friendly round speech bubbles, one blue and one green, high-fiving like twins, with a small red heart between them. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
     "sha256": "fffce11a5fd484fa891a3b7f9af1fbb610a2725ab72470b38bb524833659b729"
+  },
+  "games/partager-et-comparer-les-parts.webp": {
+    "prompt": "A picture for a children's learning game card: two happy children sharing a chocolate bar broken into equal squares. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "6beb92b1ca0723877f24cee17d175d41654211276bc3533eed702d2a5ef665ba"
   },
   "papier/backdrop.webp": {
     "prompt": "Children's picture-book cut-paper collage illustration, layered paper with visible paper grain, small offset shadows between layers, warm palette: cream, red-orange, mustard yellow, forest green, teal. Warm cream paper background, torn-paper hills in greens and teal along the bottom, a collage paper sun in the top right corner, a few paper leaves in the corners. Landscape 16:9. Keep the large central area and the upper middle calm and nearly empty: decoration only along the bottom edge and in the corners. No characters, no text, no letters.",
