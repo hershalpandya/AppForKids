@@ -13,7 +13,8 @@ import java.util.List;
 
 /**
  * Explains, in words, the layout faults a screenshot only shows: a tappable control under a system
- * bar or past the screen edge, and text cut off inside its view or split mid-word.
+ * bar, past the screen edge or overlapping another one, such as a 🔊 over its button (#75), and
+ * text cut off inside its view or split mid-word.
  */
 final class LayoutChecks {
   private LayoutChecks() {}
@@ -41,7 +42,38 @@ final class LayoutChecks {
             screenOrigin[0] + screenRoot.getWidth() - bars.right,
             screenOrigin[1] + screenRoot.getHeight() - bars.bottom);
     check(root, safeArea, problems);
+    List<View> tappable = new ArrayList<>();
+    collectTappable(root, tappable);
+    for (int i = 0; i < tappable.size(); i++) {
+      for (int j = i + 1; j < tappable.size(); j++) {
+        if (Rect.intersects(onScreen(tappable.get(i)), onScreen(tappable.get(j)))) {
+          problems.add(
+              describe(tappable.get(i))
+                  + " overlaps "
+                  + describe(tappable.get(j))
+                  + ", so a tap meant for one can press the other");
+        }
+      }
+    }
     return problems;
+  }
+
+  private static void collectTappable(View view, List<View> tappable) {
+    if (!view.isShown()) return;
+    if (view.isClickable()) tappable.add(view);
+    if (view instanceof ViewGroup) {
+      ViewGroup group = (ViewGroup) view;
+      for (int i = 0; i < group.getChildCount(); i++)
+        collectTappable(group.getChildAt(i), tappable);
+    }
+  }
+
+  /** Where {@code view} sits on the screen, in pixels. */
+  static Rect onScreen(View view) {
+    int[] origin = new int[2];
+    view.getLocationOnScreen(origin);
+    return new Rect(
+        origin[0], origin[1], origin[0] + view.getWidth(), origin[1] + view.getHeight());
   }
 
   private static void check(View view, Rect safeArea, List<String> problems) {
@@ -117,6 +149,9 @@ final class LayoutChecks {
       CharSequence text = ((TextView) view).getText();
       if (text.length() == 0) text = ((TextView) view).getHint();
       return kind + " « " + text + " »";
+    }
+    if (view.getContentDescription() != null) {
+      return kind + " « " + view.getContentDescription() + " »";
     }
     return kind;
   }

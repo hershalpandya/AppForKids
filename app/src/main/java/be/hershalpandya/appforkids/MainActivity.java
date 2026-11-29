@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -23,6 +22,7 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -89,9 +89,7 @@ public final class MainActivity extends Activity {
   private ScrollView scroll;
   private LocalData localData;
   private ReadAloudPlayer readAloud;
-  private ReadAloudSteps readAloudSteps;
-  private TextView identity;
-  private Button listen;
+  private ReadAloudSpeakers speakers;
   private LocalData.Child selectedChild;
 
   /** Replaced by screenshot tests so the parent check asks a known question. */
@@ -103,7 +101,8 @@ public final class MainActivity extends Activity {
   protected void onCreate(Bundle savedState) {
     super.onCreate(savedState);
     readAloud = new ReadAloudPlayer(getAssets());
-    readAloudSteps = new ReadAloudSteps(readAloudRing(), readAloudBand(), this::reveal);
+    speakers =
+        new ReadAloudSpeakers(readAloud, readAloudRing(), readAloudBand(), this::placeSpeaker);
     localData = new LocalData(getPreferences(MODE_PRIVATE));
     loadDesignColors();
     configureSystemBars();
@@ -327,7 +326,7 @@ public final class MainActivity extends Activity {
         && selectedChild != null
         && (screen == Screen.HOME || screen == Screen.CATALOGUE)) {
       body(content, "Pour " + selectedChild.name);
-      readAloudSteps.control(
+      speakers.add(
           button(
               content,
               "Changer d’enfant",
@@ -339,7 +338,7 @@ public final class MainActivity extends Activity {
     }
     switch (screen) {
       case CHOOSER:
-        readAloudSteps.instruction(heading(content, "Qui va jouer\u202F?", 42), "who-plays");
+        speakers.add(heading(content, "Qui va jouer\u202F?", 42), "who-plays");
         body(
             content,
             "Les profils restent sur cet appareil. Effacer les données ou désinstaller"
@@ -373,7 +372,7 @@ public final class MainActivity extends Activity {
         }
         if (!localData.resultsReadable()) recoveryButton(content);
         if (localData.children().isEmpty())
-          readAloudSteps.instruction(
+          speakers.add(
               body(content, "Demande à un parent d’ajouter un enfant."), "ask-parent-to-add-child");
         for (LocalData.Child child : localData.children()) {
           button(
@@ -387,10 +386,10 @@ public final class MainActivity extends Activity {
                 show(Screen.CATALOGUE);
               });
         }
-        readAloudSteps.control(
+        speakers.add(
             button(content, "Ajouter un enfant", 24, false, () -> parentCheck(this::addChild)),
             "add-child");
-        readAloudSteps.control(parentsButton(content), "parents-area");
+        speakers.add(parentsButton(content), "parents-area");
         break;
       case PARENTS:
         heading(content, "Espace parents", 38);
@@ -421,11 +420,11 @@ public final class MainActivity extends Activity {
       case HOME:
 
       case CATALOGUE:
-        readAloudSteps.instruction(heading(content, "Les jeux", 38), "games");
+        speakers.add(heading(content, "Les jeux", 38), "games");
         if (selectedChild != null) {
           if (!localData.resultsReadable()) recoveryButton(content);
         }
-        readAloudSteps.control(
+        speakers.add(
             button(
                 content,
                 "Filtres",
@@ -439,7 +438,7 @@ public final class MainActivity extends Activity {
           if (matchesFilters(entry)) {
             count++;
             LinearLayout card = card(content, Color.WHITE);
-            readAloudSteps.control(
+            speakers.add(
                 button(
                     card,
                     entry.title,
@@ -460,8 +459,8 @@ public final class MainActivity extends Activity {
           }
         }
         if (count == 0) {
-          readAloudSteps.instruction(body(content, "Aucun jeu pour ce choix."), "no-games");
-          readAloudSteps.control(
+          speakers.add(body(content, "Aucun jeu pour ce choix."), "no-games");
+          speakers.add(
               button(
                   content,
                   "Effacer les filtres",
@@ -478,17 +477,15 @@ public final class MainActivity extends Activity {
       case FILTER_TOPIC:
         renderFilters(content);
         // Outside the play loop: these screens get their 🔊 with #71.
-        readAloudSteps.clear();
+        speakers.clear();
         break;
       case INSTRUCTIONS:
         Panes instructions = panes(content, 3, 2);
-        readAloudSteps.instruction(
-            heading(instructions.start, game.title, 38), gameClip(game, "title"));
+        speakers.add(heading(instructions.start, game.title, 38), gameClip(game, "title"));
         LinearLayout example = card(instructions.start, paleGreen);
-        readAloudSteps.instruction(
-            body(example, game.instructions), gameClip(game, "instructions"));
+        speakers.add(body(example, game.instructions), gameClip(game, "instructions"));
         heading(example, game.workedExample, 28);
-        readAloudSteps.control(
+        speakers.add(
             button(instructions.end, "Jouer", 26, true, R.drawable.symbol_play, this::startRound),
             "play");
         catalogueButton(instructions.end);
@@ -502,16 +499,15 @@ public final class MainActivity extends Activity {
         break;
       case COMPLETE:
         Panes complete = panes(content, 3, 2);
-        readAloudSteps.instruction(
-            heading(complete.start, "Partie terminée\u202F!", 42), "game-over");
+        speakers.add(heading(complete.start, "Partie terminée\u202F!", 42), "game-over");
         body(complete.start, game.completionMessage);
-        readAloudSteps.control(
+        speakers.add(
             button(complete.end, "Rejouer", 26, true, R.drawable.symbol_replay, this::startRound),
             "replay");
         catalogueButton(complete.end);
         break;
     }
-    addListenButton();
+    speakers.place();
   }
 
   private void changeChild() {
@@ -944,7 +940,7 @@ public final class MainActivity extends Activity {
     renderFeedback(answers, round.feedbackMessage(), announceFeedback);
     if (round.isAnswered()) {
       boolean last = round.isLastQuestion();
-      readAloudSteps.control(
+      speakers.add(
           button(
               answers,
               last ? "Terminer" : "Suivant",
@@ -977,7 +973,7 @@ public final class MainActivity extends Activity {
       progress = body(status, "");
       selection = body(status, "");
       // Read when it shows « Touche un mot à gauche. »; a chosen word has no clip.
-      readAloudSteps.instruction(selection, "pick-left-word");
+      speakers.add(selection, "pick-left-word");
 
       LinearLayout board = new LinearLayout(MainActivity.this);
       board.setOrientation(LinearLayout.HORIZONTAL);
@@ -1006,7 +1002,7 @@ public final class MainActivity extends Activity {
               makeButton("Terminer", 26, true, MainActivity.this::finishRound),
               R.drawable.symbol_finish);
       add(status, finish, 12);
-      readAloudSteps.control(finish, "finish");
+      speakers.add(finish, "finish");
       catalogueButton(status);
       refresh();
     }
@@ -1100,6 +1096,7 @@ public final class MainActivity extends Activity {
       feedback.setText(message);
       feedbackCard.setVisibility(message == null ? View.GONE : View.VISIBLE);
       finish.setVisibility(complete ? View.VISIBLE : View.GONE);
+      speakers.refresh();
     }
 
     private void refreshTile(
@@ -1147,7 +1144,7 @@ public final class MainActivity extends Activity {
   private void catalogueButton(LinearLayout content) {
     Button back = makeButton("Retour au catalogue", 20, false, () -> show(Screen.CATALOGUE));
     add(content, withSymbol(back, R.drawable.symbol_back), 40);
-    readAloudSteps.control(back, "back-to-catalogue");
+    speakers.add(back, "back-to-catalogue");
   }
 
   /**
@@ -1220,22 +1217,13 @@ public final class MainActivity extends Activity {
   }
 
   /**
-   * Any tap except on 🔊 stops the read-aloud. 🔊 itself restarts it. Checked before the tap
-   * reaches a control, so a control's action never overlaps the audio.
+   * Any tap stops the read-aloud, so a control's action never overlaps the audio. A 🔊 then starts
+   * its own clip when the tap ends.
    */
   @Override
   public boolean dispatchTouchEvent(MotionEvent event) {
-    if (event.getActionMasked() == MotionEvent.ACTION_DOWN && !touches(listen, event)) {
-      readAloud.stop();
-    }
+    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) readAloud.stop();
     return super.dispatchTouchEvent(event);
-  }
-
-  private static boolean touches(View view, MotionEvent event) {
-    Rect bounds = new Rect();
-    return view != null
-        && view.getGlobalVisibleRect(bounds)
-        && bounds.contains(Math.round(event.getRawX()), Math.round(event.getRawY()));
   }
 
   /** The ring over the step being read: thicker than the focus ring and in another colour. */
@@ -1245,21 +1233,6 @@ public final class MainActivity extends Activity {
     ring.setCornerRadius(dp(18));
     ring.setStroke(dp(6), getColor(R.color.star_ink));
     return ring;
-  }
-
-  /**
-   * Scrolls the page so the view is clear of the system bars. The page's padding keeps content out
-   * from under the bars, but {@link View#requestRectangleOnScreen} counts that padding as on
-   * screen.
-   */
-  private void reveal(View view) {
-    Rect bounds = new Rect();
-    view.getDrawingRect(bounds);
-    scroll.offsetDescendantRectToMyCoords(view, bounds);
-    int top = scroll.getScrollY() + scroll.getPaddingTop();
-    int bottom = scroll.getScrollY() + scroll.getHeight() - scroll.getPaddingBottom();
-    if (bounds.bottom > bottom) scroll.smoothScrollBy(0, bounds.bottom - bottom + dp(12));
-    else if (bounds.top < top) scroll.smoothScrollBy(0, bounds.top - top - dp(12));
   }
 
   /**
@@ -1285,33 +1258,42 @@ public final class MainActivity extends Activity {
   }
 
   /**
-   * One 🔊 per screen, at the top beside the app's name, away from the answers and the main
-   * actions. Shown only if at least one of the screen's texts has an approved clip.
+   * Puts a 🔊 after {@code text} on its row, outside it, so tapping 🔊 never presses a button
+   * (#75). The row takes the text's place and margins.
    */
-  private void addListenButton() {
-    listen = null;
-    if (!readAloudSteps.playable(readAloud)) return;
-    LinearLayout content = (LinearLayout) identity.getParent();
-    int index = content.indexOfChild(identity);
-    content.removeView(identity);
+  private View placeSpeaker(TextView text, Runnable play) {
+    LinearLayout parent = (LinearLayout) text.getParent();
+    int index = parent.indexOfChild(text);
+    LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) text.getLayoutParams();
+    // A full-width button keeps the rest of the row. Plain text keeps its own width, so the 🔊
+    // sits just after the words, and a longer text wraps before the 🔊.
+    boolean fullWidth =
+        text instanceof Button && params.width == LinearLayout.LayoutParams.MATCH_PARENT;
+    parent.removeViewAt(index);
     LinearLayout row = new LinearLayout(this);
     row.setOrientation(LinearLayout.HORIZONTAL);
     row.setGravity(Gravity.CENTER_VERTICAL);
-    row.addView(identity, new LinearLayout.LayoutParams(0, -2, 1));
-    listen =
-        withSymbol(
-            makeButton("Écouter", 20, false, () -> readAloudSteps.play(readAloud)),
-            R.drawable.symbol_listen);
-    row.addView(listen, new LinearLayout.LayoutParams(-2, -2));
-    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-    params.topMargin = dp(4);
-    content.addView(row, index, params);
+    row.setBaselineAligned(false);
+    row.addView(text, new LinearLayout.LayoutParams(fullWidth ? 0 : -2, -2, 1));
+    ImageButton speaker = new ImageButton(this);
+    speaker.setImageResource(R.drawable.symbol_listen);
+    speaker.setScaleType(ImageView.ScaleType.FIT_CENTER);
+    speaker.setPadding(dp(8), dp(8), dp(8), dp(8));
+    GradientDrawable edge = rounded(palePurple, 18);
+    edge.setStroke(dp(2), primary);
+    speaker.setBackground(new RippleDrawable(ColorStateList.valueOf(0x335630a5), edge, null));
+    speaker.setOnClickListener(view -> play.run());
+    LinearLayout.LayoutParams speakerParams = new LinearLayout.LayoutParams(dp(64), dp(64));
+    speakerParams.setMarginStart(dp(16));
+    row.addView(speaker, speakerParams);
+    LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(params);
+    if (!fullWidth) rowParams.width = LinearLayout.LayoutParams.WRAP_CONTENT;
+    parent.addView(row, index, rowParams);
+    return speaker;
   }
 
   private LinearLayout page(Width allowed) {
-    readAloud.stop();
-    readAloudSteps.clear();
-    listen = null;
+    speakers.clear();
     scroll = new ScrollView(this);
     scroll.setBackgroundColor(paper);
     scroll.setFillViewport(true);
@@ -1341,7 +1323,7 @@ public final class MainActivity extends Activity {
     landscape.setScaleType(ImageView.ScaleType.FIT_CENTER);
     landscape.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     content.addView(landscape, new LinearLayout.LayoutParams(-1, dp(56)));
-    identity = text(getString(R.string.app_name), 20, primary);
+    TextView identity = text(getString(R.string.app_name), 20, primary);
     identity.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
     add(content, identity, 4);
     if (BuildConfig.PREVIEW) {

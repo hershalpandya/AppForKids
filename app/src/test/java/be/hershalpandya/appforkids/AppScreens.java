@@ -6,6 +6,8 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.Rect;
 import android.os.Looper;
+import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -32,6 +34,9 @@ import org.robolectric.shadows.ShadowDialog;
 final class AppScreens {
   static final String P1_GAME = "Les étoiles à compter";
   static final String P3_GAME = "Les mots de même sens";
+
+  /** The start of each 🔊's accessible name, before what it reads. */
+  static final String SPEAKER = "Écouter\u00A0: ";
 
   /** Every word of the P3 starter, left column first. */
   static final String[] P3_TILES = {"content", "commencer", "joli", "heureux", "débuter", "beau"};
@@ -109,6 +114,93 @@ final class AppScreens {
     dialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
     idle();
     return this;
+  }
+
+  /**
+   * What each 🔊 on screen reads, in screen order, from its accessible name « Écouter : … » (#75).
+   */
+  List<String> speakers() {
+    idle();
+    List<String> labels = new ArrayList<>();
+    collect(activity.getWindow().getDecorView(), labels);
+    return labels;
+  }
+
+  private static void collect(View view, List<String> labels) {
+    if (!view.isShown()) return;
+    CharSequence name = view.getContentDescription();
+    if (view.isClickable() && name != null && name.toString().startsWith(SPEAKER)) {
+      labels.add(name.toString().substring(SPEAKER.length()));
+    }
+    if (view instanceof ViewGroup) {
+      ViewGroup group = (ViewGroup) view;
+      for (int i = 0; i < group.getChildCount(); i++) collect(group.getChildAt(i), labels);
+    }
+  }
+
+  /**
+   * Fails unless the 🔊 for {@code label} is at least 64 dp square, on the same row as the text or
+   * control it reads, after it and clear of it.
+   */
+  AppScreens speakerBeside(String label) {
+    View speaker = speaker(label);
+    View read =
+        find(
+            activity.getWindow().getDecorView(),
+            view ->
+                view instanceof TextView && ((TextView) view).getText().toString().equals(label));
+    if (read == null) throw new AssertionError("No « " + label + " » on screen");
+    Rect speakerArea = LayoutChecks.onScreen(speaker);
+    Rect readArea = LayoutChecks.onScreen(read);
+    int minimum = Math.round(48 * activity.getResources().getDisplayMetrics().density);
+    if (speakerArea.width() < minimum || speakerArea.height() < minimum) {
+      throw new AssertionError(
+          "The 🔊 for « " + label + " » is smaller than 48 dp: " + speakerArea);
+    }
+    if (Rect.intersects(speakerArea, readArea)
+        || speakerArea.left < readArea.right
+        || speakerArea.top >= readArea.bottom
+        || speakerArea.bottom <= readArea.top) {
+      throw new AssertionError(
+          "The 🔊 for « "
+              + label
+              + " » is not after it on its row: "
+              + speakerArea
+              + " vs "
+              + readArea);
+    }
+    return this;
+  }
+
+  /** A real tap, down and up, at the centre of the 🔊 for {@code label}. */
+  AppScreens tapSpeaker(String label) {
+    Rect area = LayoutChecks.onScreen(speaker(label));
+    long now = SystemClock.uptimeMillis();
+    for (int action : new int[] {MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
+      MotionEvent event = MotionEvent.obtain(now, now, action, area.centerX(), area.centerY(), 0);
+      activity.dispatchTouchEvent(event);
+      event.recycle();
+    }
+    idle();
+    return this;
+  }
+
+  AppScreens noDialogOpen() {
+    Dialog open = ShadowDialog.getLatestDialog();
+    if (open != null && open.isShowing()) throw new AssertionError("A dialog opened");
+    return this;
+  }
+
+  private View speaker(String label) {
+    idle();
+    View speaker =
+        find(
+            activity.getWindow().getDecorView(),
+            view ->
+                view.isClickable()
+                    && (SPEAKER + label).equals(String.valueOf(view.getContentDescription())));
+    if (speaker == null) throw new AssertionError("No 🔊 for « " + label + " » on screen");
+    return speaker;
   }
 
   AppScreens fullyVisible(String label) {

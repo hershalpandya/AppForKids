@@ -32,32 +32,39 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
    `approval` with the same `text` and `settings`, the output's `sha256`, the approving parent's
    name in `by` and the approval `date` in YYYY-MM-DD form.
 3. For each clip used by a screen, put its key and exact displayed text in `required` in the same
-   manifest. Pass that same key and current text to `ReadAloudPlayer.Clip` when creating the
-   sequence. Use `canPlay` to decide whether to show the read-aloud control. Any text, settings or
-   audio change requires a new listen and approval.
+   manifest. Pass the text's view and that same key to `ReadAloudSpeakers.add`, which puts a 🔊
+   beside it only while it shows the approved text. Any text, settings or audio change requires a
+   new listen and approval.
 
 Run `python3 scripts/read_aloud.py check` before committing. Gradle runs it for every app build.
 The check detects missing approved clips, mismatched approvals and sources left in the asset
 directory. The app reads the approved bundle entirely offline.
 
-## One 🔊 per screen
+## A 🔊 beside each text and button
 
-Each play-loop screen (chooser, catalogue, instructions, round and end of game) has one « Écouter »
-control beside the app's name ([#70](https://github.com/hershalpandya/AppForKids/issues/70)). It
-reads the screen's instruction, then names each control in turn. While a button is named, a ring
-is drawn around it; while text is read, it gets a light highlighter tint and an underline. The page
-scrolls a control below the fold into view, but the layout and focus never move. Tapping
-« Écouter » again starts over; any other tap, leaving the screen or turning the tablet stops it.
+On the play-loop screens (chooser, catalogue, instructions, round and end of game), each text and
+button with an approved clip has its own small 🔊 just after it on the same row
+([#75](https://github.com/hershalpandya/AppForKids/issues/75)). It replaced the single « Écouter »
+per screen from [#70](https://github.com/hershalpandya/AppForKids/issues/70), after the P1 child
+couldn't tell which button was being read. Tapping a 🔊 reads only its own text. The 🔊 sits outside
+the button, 16 dp away, and is 64 dp square like the buttons, so tapping it never presses the
+button. Its accessible name is « Écouter : » followed by what it reads, such as « Écouter : Jouer ».
+
+While a clip plays, a ring is drawn around its button, or plain text gets a light highlighter tint
+and an underline. Only one clip plays at a time: any tap, on another 🔊 or anywhere else, stops it,
+and so do leaving the screen and turning the tablet. Tapping the same 🔊 again starts it over.
+Apart from the automatic instructions and feedback below, nothing plays by itself.
 
 Every play-loop text in the table below is listed under `required` in the manifest, so the build
 fails if one has no approved clip. A game's own text without a clip, such as a new worksheet's
-title, is skipped, and a screen with no approved step shows no « Écouter ».
+title, gets no 🔊. So does a text whose words change away from its clip, such as the P3 board's
+« Touche un mot à gauche. » once a word is chosen.
 
 Child names are not read, because recording them would mean sending them to Gemini. Worked examples
 (« ★ ★ ★ = 3 »), game prompts and individual answer choices are not read yet
 ([#71](https://github.com/hershalpandya/AppForKids/issues/71)).
 
-| Screen       | Keys, in reading order                                                                            |
+| Screen       | Keys                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------- |
 | Chooser      | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                |
 | Catalogue    | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters` |
