@@ -15,7 +15,7 @@ For a correction, reopen the existing draft and source review. Apply the parent'
 
 Before every preview, for a new draft and after each correction, call the Skill tool with `french-language-review` on that revision. The step is done when its language review section is in both the source review and the answer key and `scripts/check_french_typography.py` exits 0 on the draft.
 
-For every new worksheet transcription and correction, record the read-aloud plan in the private source review and answer key after the French language review. Follow the [read-aloud instructions](../../../docs/parent-handoff.md#read-aloud-for-worksheet-drafts) for the exact text, voice settings and parent listening approval.
+After the French language review, follow [worksheet presentation guidance](../../../docs/parent-handoff.md#symbols-and-read-aloud-for-worksheet-drafts) to decide which prompts, choices and feedback need symbols or audio for this worksheet and year. Record the rationale, exact texts, keys and approval status in the private source review and answer key. Add the symbols and approved clip keys to the draft, then check them in the preview.
 
 ## Open the preview
 

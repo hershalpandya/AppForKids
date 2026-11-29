@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -32,6 +33,7 @@ final class GameDefinition {
   final String instructions;
   final String workedExample;
   final String completionMessage;
+  final GamePresentation completionPresentation;
   final List<Question> questions;
   final List<Pair> pairs;
 
@@ -53,6 +55,11 @@ final class GameDefinition {
     if ((schemaVersion != 1 && schemaVersion != 2) || revision < 1) {
       throw new JSONException("Unsupported definition for " + id);
     }
+    String presentationId = schemaVersion == 2 ? id : null;
+    completionPresentation =
+        GamePresentation.forRole(
+            GamePresentation.load(data, presentationId, List.of("completionMessage")),
+            "completionMessage");
     List<Classification> resolved = new ArrayList<>();
     classificationLabel = classification(data, vocabulary, schemaVersion, id, revision, resolved);
     classifications = Collections.unmodifiableList(resolved);
@@ -69,7 +76,7 @@ final class GameDefinition {
         type = Type.TAP_TO_CHOOSE;
         completionMessage =
             data.optString("completionMessage", "Bravo, tu as répondu à toutes les questions.");
-        questions = loadQuestions(data.getJSONArray("questions"));
+        questions = loadQuestions(data.getJSONArray("questions"), presentationId);
         pairs = Collections.emptyList();
         break;
       case "matching":
@@ -77,31 +84,33 @@ final class GameDefinition {
         completionMessage =
             data.optString("completionMessage", "Bravo, tu as associé toutes les paires\u202F!");
         questions = Collections.emptyList();
-        pairs = loadPairs(data.getJSONArray("pairs"));
+        pairs = loadPairs(data.getJSONArray("pairs"), presentationId);
         break;
       default:
         throw new JSONException("Unsupported game type for " + id);
     }
   }
 
-  private static List<Question> loadQuestions(JSONArray entries) throws JSONException {
+  private static List<Question> loadQuestions(JSONArray entries, String presentationId)
+      throws JSONException {
     if (entries.length() == 0) {
       throw new JSONException("At least one question is required");
     }
     List<Question> questions = new ArrayList<>();
     for (int i = 0; i < entries.length(); i++) {
-      questions.add(new Question(entries.getJSONObject(i)));
+      questions.add(new Question(entries.getJSONObject(i), presentationId));
     }
     return questions;
   }
 
-  private static List<Pair> loadPairs(JSONArray entries) throws JSONException {
+  private static List<Pair> loadPairs(JSONArray entries, String presentationId)
+      throws JSONException {
     if (entries.length() < 2) {
       throw new JSONException("At least two matching pairs are required");
     }
     List<Pair> pairs = new ArrayList<>();
     for (int i = 0; i < entries.length(); i++) {
-      pairs.add(new Pair(entries.getJSONObject(i)));
+      pairs.add(new Pair(entries.getJSONObject(i), presentationId));
     }
     return pairs;
   }
@@ -126,12 +135,20 @@ final class GameDefinition {
     final String right;
     final String correctFeedback;
     final String retryFeedback;
+    private final Map<String, GamePresentation> presentation;
 
-    private Pair(JSONObject data) throws JSONException {
+    private Pair(JSONObject data, String presentationId) throws JSONException {
       left = data.getString("left");
       right = data.getString("right");
       correctFeedback = data.getString("correctFeedback");
       retryFeedback = data.getString("retryFeedback");
+      presentation =
+          GamePresentation.load(
+              data, presentationId, List.of("left", "right", "correctFeedback", "retryFeedback"));
+    }
+
+    GamePresentation presentation(String role) {
+      return GamePresentation.forRole(presentation, role);
     }
   }
 
@@ -142,8 +159,9 @@ final class GameDefinition {
     final String answer;
     final String correctFeedback;
     final String retryFeedback;
+    private final Map<String, GamePresentation> presentation;
 
-    private Question(JSONObject data) throws JSONException {
+    private Question(JSONObject data, String presentationId) throws JSONException {
       prompt = data.getString("prompt");
       visualRows = strings(data.getJSONArray("visualRows"));
       choices = strings(data.getJSONArray("choices"));
@@ -153,6 +171,21 @@ final class GameDefinition {
       if (!choices.contains(answer)) {
         throw new JSONException("Answer is missing from choices for " + prompt);
       }
+      List<String> roles = new ArrayList<>(List.of("prompt", "correctFeedback", "retryFeedback"));
+      for (int i = 0; i < choices.size(); i++) roles.add(choiceRole(i));
+      presentation = GamePresentation.load(data, presentationId, roles);
+    }
+
+    private static String choiceRole(int index) {
+      return "choice-" + (index + 1);
+    }
+
+    GamePresentation choicePresentation(int index) {
+      return presentation(choiceRole(index));
+    }
+
+    GamePresentation presentation(String role) {
+      return GamePresentation.forRole(presentation, role);
     }
   }
 

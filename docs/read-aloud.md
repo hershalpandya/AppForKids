@@ -55,42 +55,35 @@ and an underline. Only one clip plays at a time: any tap, on another 🔊 or any
 and so do leaving the screen and turning the tablet. Tapping the same 🔊 again starts it over.
 Apart from the automatic instructions and feedback below, nothing plays by itself.
 
-Every play-loop text in the table below is listed under `required` in the manifest, so the build
+Every bundled app text in the table below is listed under `required` in the manifest, so the build
 fails if one has no approved clip. A game's own text without a clip, such as a new worksheet's
 title, gets no 🔊. So does a text whose words change away from its clip, such as the P3 board's
 « Touche un mot à gauche. » once a word is chosen.
 
-Child names are not read, because recording them would mean sending them to Gemini. Worked examples
-(« ★ ★ ★ = 3 »), game prompts and individual answer choices are not read yet
-([#71](https://github.com/hershalpandya/AppForKids/issues/71)).
+Child names stay on the device. A worksheet can opt in to symbols and approved clips for its game
+text through the [worksheet presentation fields](#worksheet-presentation).
 
-| Screen       | Keys                                                                                              |
-| ------------ | ------------------------------------------------------------------------------------------------- |
-| Chooser      | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                |
-| Catalogue    | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters` |
-| Instructions | the game's title and instructions, `play`, `back-to-catalogue`                                    |
-| Round (P1)   | `next` or `finish` once answered, `back-to-catalogue`                                             |
-| Round (P3)   | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                 |
-| End of game  | `game-over`, `replay`, `back-to-catalogue`                                                        |
+| Screen         | Keys                                                                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chooser        | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                                                                 |
+| Catalogue      | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters`                                                  |
+| Filters        | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`         |
+| Filter choices | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters` |
+| Game card      | `game-done`, `game-previous-done` or `results-unreadable`, after the title                                                                         |
+| Instructions   | the game's title and instructions, `play`, `back-to-catalogue`                                                                                     |
+| Round (P1)     | `next` or `finish` once answered, `back-to-catalogue`                                                                                              |
+| Round (P3)     | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                  |
+| End of game    | `game-over`, `replay`, `back-to-catalogue`                                                                                                         |
 
 A game's own clips are keyed `game-<id>-title` and `game-<id>-instructions`.
 
-The filter and game-card clips ([#71](https://github.com/hershalpandya/AppForKids/issues/71)) are
-wired in but not yet recorded, so those texts show no 🔊 until the parent approves their clips. A
-filter value is keyed by its lowercase id (`p1`, `mathematics`), and a topic by its subject and
-id (`mathematics-counting`), so a new worksheet's
-year, subject or topic stays silent until it is recorded. Once approved, their keys join `required` and move to the table above.
-
-| Screen    | Keys                                                                                                                                               |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Filters   | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`         |
-| A filter  | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters` |
-| Game card | `game-done`, `game-previous-done` or `results-unreadable`, after the title                                                                         |
+A filter value is keyed by its lowercase ID (`p1`, `mathematics`). A topic uses its subject and
+ID (`mathematics-counting`). A new filter value gets a 🔊 once its clip is recorded and approved.
 
 ## Automatic instructions and feedback
 
 Opening a game's instructions reads just the instructions once. Starting the round or moving to the
-next question is silent. A correct answer plays « Bravo ! ». A wrong answer reads the displayed
+next question is silent. A correct answer plays « Bravo ! » by default. A wrong answer reads the displayed
 correction if it has an approved clip. Matching plays feedback after the right-side choice.
 The same player handles both automatic audio and 🔊, so clips replace one another. Leaving, turning
 the tablet or tapping elsewhere stops playback.
@@ -100,3 +93,37 @@ Turning it off leaves 🔊 available. The written feedback stays visible in eith
 The starter games' corrections use `game-<id>-retry-<number>`, numbered from 1 in game order.
 The player checks the exact text against the approved clip, so a new worksheet correction stays
 silent until it has a matching recording.
+
+## Worksheet presentation
+
+A schema 2 game can add an optional `presentation` object to its root, questions or pairs. Each
+entry adds a symbol, a clip, or both to the text named by its role. The French text stays visible
+and accessible. Existing definitions work without these fields.
+
+| Where       | Roles                                                                                         |
+| ----------- | --------------------------------------------------------------------------------------------- |
+| Game        | `completionMessage`                                                                           |
+| P1 question | `prompt`, `choice-1`, `choice-2`, and so on in JSON order, `correctFeedback`, `retryFeedback` |
+| P3 pair     | `left`, `right`, `correctFeedback`, `retryFeedback`                                           |
+
+For example, put this on a question of a game with ID `compter-les-etoiles`.
+
+```json
+{
+  "presentation": {
+    "prompt": { "symbol": "mathematics" },
+    "retryFeedback": { "clip": "game-compter-les-etoiles-retry-1" }
+  }
+}
+```
+
+Use a symbol from the app's set (`game`, `mathematics`, `french`, `finish` or `replay`) only
+where it helps the child recognise the task or understand its state. For clips, use lowercase
+hyphenated keys prefixed with `game-<id>-`, such as `game-<id>-prompt-1`. Keep each clip tied to
+the precise displayed text. A 🔊 appears only when the bundled manifest and MP3 match that text.
+Recheck any `choice-N` entries if the choice order changes.
+
+Recordings are optional for a worksheet. After parent approval, bundle the MP3 and manifest entry
+using [Generate and approve](#generate-and-approve), then rebuild the preview. Approved worksheet
+feedback clips take precedence when automatic audio is enabled. Prompts, choices and completion audio
+play on tap. On narrow matching boards the 🔊 sits below its tile to leave room for the word.

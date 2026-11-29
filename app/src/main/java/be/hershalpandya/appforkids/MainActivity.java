@@ -309,8 +309,11 @@ public final class MainActivity extends Activity {
     }
   }
 
-  private void readAnswer(boolean correct, int itemIndex, String feedback) {
-    if (correct) {
+  private void readAnswer(
+      boolean correct, int itemIndex, String feedback, GamePresentation presentation) {
+    if (hasApprovedClip(presentation, feedback)) {
+      playAutomatically(presentation.clip(), feedback);
+    } else if (correct) {
       playAutomatically("bravo", "Bravo\u202F!");
     } else {
       playAutomatically(gameClip(game, "retry-" + (itemIndex + 1)), feedback);
@@ -500,14 +503,14 @@ public final class MainActivity extends Activity {
       case COMPLETE:
         Panes complete = panes(content, 3, 2);
         speakers.add(heading(complete.start, "Partie terminée\u202F!", 42), "game-over");
-        body(complete.start, game.completionMessage);
+        present(body(complete.start, game.completionMessage), game.completionPresentation);
         speakers.add(
             button(complete.end, "Rejouer", 26, true, R.drawable.symbol_replay, this::startRound),
             "replay");
         catalogueButton(complete.end);
         break;
     }
-    speakers.place();
+    speakers.refresh();
   }
 
   private void changeChild() {
@@ -968,7 +971,7 @@ public final class MainActivity extends Activity {
     body(
         task,
         getString(R.string.question_progress, round.questionIndex() + 1, round.questionCount()));
-    heading(task, question.prompt, 34);
+    present(heading(task, question.prompt, 34), question.presentation("prompt"));
     LinearLayout visual = card(task, paleGreen);
     for (String row : question.visualRows) {
       TextView symbols = text(row, 38, starInk);
@@ -978,9 +981,18 @@ public final class MainActivity extends Activity {
 
     if (!round.isAnswered()) {
       LinearLayout choices = new LinearLayout(this);
-      choices.setOrientation(LinearLayout.HORIZONTAL);
+      boolean stacked = false;
+      for (int i = 0; i < question.choices.size(); i++) {
+        GamePresentation presentation = question.choicePresentation(i);
+        if (presentation.symbol() != 0 || hasApprovedClip(presentation, question.choices.get(i))) {
+          stacked = true;
+          break;
+        }
+      }
+      choices.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
       add(answers, choices, 14);
-      for (String choice : question.choices) {
+      for (int i = 0; i < question.choices.size(); i++) {
+        String choice = question.choices.get(i);
         Button button =
             makeButton(
                 choice,
@@ -989,17 +1001,28 @@ public final class MainActivity extends Activity {
                 () -> {
                   round.answer(choice);
                   render(true);
-                  readAnswer(round.isAnswered(), round.questionIndex(), round.feedbackMessage());
+                  readAnswer(
+                      round.isAnswered(),
+                      round.questionIndex(),
+                      round.feedbackMessage(),
+                      question.presentation(feedbackRole(round.isAnswered())));
                 });
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
-        if (choices.getChildCount() > 0) {
-          params.setMarginStart(dp(24));
+        if (stacked) {
+          add(choices, button, i == 0 ? 0 : 24);
+        } else {
+          LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
+          if (i > 0) params.setMarginStart(dp(24));
+          choices.addView(button, params);
         }
-        choices.addView(button, params);
+        present(button, question.choicePresentation(i));
       }
     }
 
-    renderFeedback(answers, round.feedbackMessage(), announceFeedback);
+    renderFeedback(
+        answers,
+        round.feedbackMessage(),
+        question.presentation(feedbackRole(round.isAnswered())),
+        announceFeedback);
     if (round.isAnswered()) {
       boolean last = round.isLastQuestion();
       speakers.add(
@@ -1046,19 +1069,29 @@ public final class MainActivity extends Activity {
       LinearLayout right = column(board, "À droite", 0);
       for (int i = 0; i < leftTiles.length; i++) {
         int leftIndex = i;
-        leftTiles[leftIndex] =
-            makeButton(game.pairs.get(leftIndex).left, 26, false, () -> select(leftIndex));
+        GameDefinition.Pair leftPair = game.pairs.get(leftIndex);
+        leftTiles[leftIndex] = makeButton(leftPair.left, 26, false, () -> select(leftIndex));
         add(left, leftTiles[leftIndex], 8);
+        presentTile(leftTiles[leftIndex], leftPair.left, leftPair.presentation("left"));
 
         // Offset the answers so the halves of a pair start on different rows.
         int rightIndex = (i + 1) % rightTiles.length;
-        rightTiles[rightIndex] =
-            makeButton(game.pairs.get(rightIndex).right, 26, false, () -> match(rightIndex));
+        GameDefinition.Pair rightPair = game.pairs.get(rightIndex);
+        rightTiles[rightIndex] = makeButton(rightPair.right, 26, false, () -> match(rightIndex));
         add(right, rightTiles[rightIndex], 8);
+        presentTile(rightTiles[rightIndex], rightPair.right, rightPair.presentation("right"));
       }
       keepWordsWhole(board);
       feedbackCard = card(status, palePurple);
       feedback = body(feedbackCard, "");
+      speakers.add(
+          feedback,
+          () -> {
+            String clip = matchingRound.feedbackPresentation().clip();
+            return clip == null
+                ? null
+                : new ReadAloudPlayer.Clip(clip, feedback.getText().toString());
+          });
       finish =
           withSymbol(
               makeButton("Terminer", 26, true, MainActivity.this::finishRound),
@@ -1119,7 +1152,8 @@ public final class MainActivity extends Activity {
         moveKeyboardFocus();
       }
       feedback.announceForAccessibility(feedback.getText());
-      readAnswer(correct, selected, matchingRound.feedbackMessage());
+      readAnswer(
+          correct, selected, matchingRound.feedbackMessage(), matchingRound.feedbackPresentation());
     }
 
     private void moveKeyboardFocus() {
@@ -1156,6 +1190,7 @@ public final class MainActivity extends Activity {
       }
       String message = matchingRound.feedbackMessage();
       feedback.setText(message);
+      setSymbol(feedback, matchingRound.feedbackPresentation().symbol());
       feedbackCard.setVisibility(message == null ? View.GONE : View.VISIBLE);
       finish.setVisibility(complete ? View.VISIBLE : View.GONE);
       speakers.refresh();
@@ -1180,6 +1215,32 @@ public final class MainActivity extends Activity {
     }
   }
 
+  private static String feedbackRole(boolean correct) {
+    return correct ? "correctFeedback" : "retryFeedback";
+  }
+
+  private boolean hasApprovedClip(GamePresentation presentation, String text) {
+    return presentation.clip() != null
+        && readAloud.canPlay(List.of(new ReadAloudPlayer.Clip(presentation.clip(), text)));
+  }
+
+  private void present(TextView text, GamePresentation presentation) {
+    if (presentation.symbol() != 0) setSymbol(text, presentation.symbol());
+    if (presentation.clip() != null) speakers.add(text, presentation.clip());
+  }
+
+  private void presentTile(Button tile, String label, GamePresentation presentation) {
+    if (presentation.symbol() != 0) setSymbol(tile, presentation.symbol());
+    if (presentation.clip() != null) {
+      ReadAloudPlayer.Clip clip = new ReadAloudPlayer.Clip(presentation.clip(), label);
+      speakers.add(
+          tile,
+          () -> clip,
+          (text, play) ->
+              placeSpeaker(text, play, getResources().getConfiguration().screenWidthDp < 900));
+    }
+  }
+
   private static boolean splitsWord(TextView view) {
     android.text.Layout layout = view.getLayout();
     if (layout == null) return false;
@@ -1193,9 +1254,13 @@ public final class MainActivity extends Activity {
     return false;
   }
 
-  private void renderFeedback(LinearLayout content, String message, boolean announceFeedback) {
+  private void renderFeedback(
+      LinearLayout content,
+      String message,
+      GamePresentation presentation,
+      boolean announceFeedback) {
     if (message != null) {
-      body(card(content, palePurple), message);
+      present(body(card(content, palePurple), message), presentation);
       if (announceFeedback) {
         scroll.announceForAccessibility(message);
       }
@@ -1329,6 +1394,10 @@ public final class MainActivity extends Activity {
    * (#75). The row takes the text's place and margins.
    */
   private View placeSpeaker(TextView text, Runnable play) {
+    return placeSpeaker(text, play, false);
+  }
+
+  private View placeSpeaker(TextView text, Runnable play, boolean stack) {
     LinearLayout parent = (LinearLayout) text.getParent();
     int index = parent.indexOfChild(text);
     LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) text.getLayoutParams();
@@ -1338,10 +1407,15 @@ public final class MainActivity extends Activity {
         text instanceof Button && params.width == LinearLayout.LayoutParams.MATCH_PARENT;
     parent.removeViewAt(index);
     LinearLayout row = new LinearLayout(this);
-    row.setOrientation(LinearLayout.HORIZONTAL);
-    row.setGravity(Gravity.CENTER_VERTICAL);
+    row.setOrientation(stack ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+    row.setGravity(stack ? Gravity.CENTER_HORIZONTAL : Gravity.CENTER_VERTICAL);
     row.setBaselineAligned(false);
-    row.addView(text, new LinearLayout.LayoutParams(fullWidth ? 0 : -2, -2, 1));
+    if (stack) {
+      // Keep the full column for the word and its symbol on narrow matching boards.
+      row.addView(text, new LinearLayout.LayoutParams(-1, -2));
+    } else {
+      row.addView(text, new LinearLayout.LayoutParams(fullWidth ? 0 : -2, -2, 1));
+    }
     ImageButton speaker = new ImageButton(this);
     speaker.setImageResource(R.drawable.symbol_listen);
     speaker.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -1351,7 +1425,8 @@ public final class MainActivity extends Activity {
     speaker.setBackground(new RippleDrawable(ColorStateList.valueOf(0x335630a5), edge, null));
     speaker.setOnClickListener(view -> play.run());
     LinearLayout.LayoutParams speakerParams = new LinearLayout.LayoutParams(dp(64), dp(64));
-    speakerParams.setMarginStart(dp(16));
+    if (stack) speakerParams.topMargin = dp(8);
+    else speakerParams.setMarginStart(dp(16));
     row.addView(speaker, speakerParams);
     LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(params);
     if (!fullWidth) rowParams.width = LinearLayout.LayoutParams.WRAP_CONTENT;
@@ -1454,15 +1529,26 @@ public final class MainActivity extends Activity {
    * accessible name.
    */
   private Button withSymbol(Button button, int symbol) {
+    setSymbol(button, symbol);
+    return button;
+  }
+
+  private void setSymbol(TextView text, int symbol) {
+    if (symbol == 0) {
+      if (text.getCompoundDrawablesRelative()[0] != null) {
+        text.setCompoundDrawablesRelative(null, null, null, null);
+        text.setCompoundDrawablePadding(0);
+      }
+      return;
+    }
     GradientDrawable disc = new GradientDrawable();
     disc.setShape(GradientDrawable.OVAL);
     disc.setColor(Color.WHITE);
     LayerDrawable badge = new LayerDrawable(new Drawable[] {disc, getDrawable(symbol)});
     badge.setLayerInset(1, dp(2), dp(2), dp(2), dp(2));
     badge.setBounds(0, 0, dp(48), dp(48));
-    button.setCompoundDrawablesRelative(badge, null, null, null);
-    button.setCompoundDrawablePadding(dp(10));
-    return button;
+    text.setCompoundDrawablesRelative(badge, null, null, null);
+    text.setCompoundDrawablePadding(dp(10));
   }
 
   private Button makeButton(String label, int size, boolean main, Runnable action) {
