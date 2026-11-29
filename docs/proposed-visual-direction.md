@@ -1,6 +1,20 @@
 # Petits Pas: visual direction and design proposal
 
-**Status: implemented direction, pending physical-tablet review.** The family chose Petits Pas, direction C (blue, purple and green), illustrations throughout, and the separate preview label **Petits Pas · Aperçu** on 27 November 2026. Exact colors remain subject to tablet review. This document and the Android resources are the shared source for the family and preview builds. A preliminary web check on 2026-11-27 found an unrelated [Petits Pas Android app](https://play.google.com/store/apps/details?id=com.petitspas.app) and [Pathstone : Petits pas](https://apps.apple.com/fr/app/pathstone-petits-pas/id6804307935) for children. This is not a trademark search or clearance; assess naming before broader distribution.
+**Status: implemented.** The family chose Petits Pas, direction C (blue, purple and green), illustrations throughout, and the separate preview label **Petits Pas · Aperçu** on 27 November 2026. On 29 November 2026 they agreed the design rules below after the [design research](kids-app-design-research.md) ([#42](https://github.com/hershalpandya/AppForKids/issues/42)). This document and the Android resources are the shared source for the family and preview builds. A preliminary web check on 2026-11-27 found an unrelated [Petits Pas Android app](https://play.google.com/store/apps/details?id=com.petitspas.app) and [Pathstone : Petits pas](https://apps.apple.com/fr/app/pathstone-petits-pas/id6804307935) for children. This is not a trademark search or clearance. Petits Pas stays on family devices only, so no wider clearance is planned.
+
+## Design rules
+
+Agreed by the family in [#42](https://github.com/hershalpandya/AppForKids/issues/42). Each rule names its research item.
+
+- **Visible edges (R2).** Every button, answer tile and card shows its edge at 3:1 or more against the page. Secondary buttons and tiles have a 2dp `primary` outline (8.2:1 on the page), main buttons are filled with `primary`, and cards have a 2dp `control_edge` outline (at least 4.1:1 on every surface). Keyboard focus adds a 4dp `text_primary` ring.
+- **Selection is never colour alone.** The chosen P3 word is filled and starts with « ● », and « Mot choisi : … » names it. Matched words start with « ✓ ».
+- **Space around answers (R5).** P1 answers are 24dp apart. « Retour au catalogue » sits apart from the answers, and « Changer d’enfant » appears only on the game list and the chooser, never during a game (C6).
+- **Large text in landscape (R10).** On a wide screen (840dp or more) the game screens use two side-by-side panes: the task (objects to count, or the chosen word and feedback) on one side, the answers and main button on the other. At the tablet size, the answers, tiles and main button are on the first screen with no scrolling at 100%, 130% and 200% text. The Android 12 screenshot checks enforce this ([ADR 0003](adr/0003-jvm-screenshot-tests.md)). Words in matching tiles never break mid-word: the tiles shrink together, to no less than 16sp.
+- **Calm play area (C4, R11).** Illustrations and celebrations stay outside the question and answer area. Celebrations are short and never flash.
+- **Results are information only (C5).** The child sees their own ★ and best result after play. There are no rankings or comparisons between siblings, and no prizes announced in advance.
+- **No pressure (R7).** No streaks, timers, countdowns, unlockables, collectible currencies, random rewards, autoplay to the next game, characters that pressure the child, or notifications.
+- **Font (R13, declined).** Keep Android's standard sans-serif. The family declined a school-style single-storey « a »/« g » font: there is no evidence of a reading benefit.
+- **Filters (C3).** One « Filtres » button above the games, so the games come first. It opens full-size buttons for Année, Matière and Sujet rather than list rows. [#35](https://github.com/hershalpandya/AppForKids/issues/35) owns the catalogue layout.
 
 ## Name and feeling
 
@@ -12,13 +26,13 @@ Explore a cheerful, colorful workspace using multiple distinct accents, clear li
 
 This document is the human-readable source of intent. Both builds consume the same `app/src/main/res/values/colors.xml`, theme, illustration and activity components; only the preview app name is overridden in debug resources. Game definitions remain content, not an additional theme. Review changes here and in executable resources together.
 
-| Role | Example direction to explore | Intended use |
-| --- | --- | --- |
-| `surface` and `surfaceRaised` | Light neutral surfaces, with room for colorful accents | Backgrounds, cards and interaction areas |
-| `textPrimary` | Dark readable ink | Main text on light surfaces |
-| `primary` and `onPrimary` | Saturated action color with contrasting text | Primary actions, links and selection outline |
-| `accent` | Additional distinct bright colors | Navigation and decoration without encoding correctness |
-| `success` and `attention` | Distinguishable colors with contrasting text | Feedback paired with words or a symbol |
+| Role                          | Example direction to explore                           | Intended use                                           |
+| ----------------------------- | ------------------------------------------------------ | ------------------------------------------------------ |
+| `surface` and `surfaceRaised` | Light neutral surfaces, with room for colorful accents | Backgrounds, cards and interaction areas               |
+| `textPrimary`                 | Dark readable ink                                      | Main text on light surfaces                            |
+| `primary` and `onPrimary`     | Saturated action color with contrasting text           | Primary actions, links and selection outline           |
+| `accent`                      | Additional distinct bright colors                      | Navigation and decoration without encoding correctness |
+| `success` and `attention`     | Distinguishable colors with contrasting text           | Feedback paired with words or a symbol                 |
 
 Current text combinations have calculated contrast ratios: primary purple on white 8.89:1 and on pale purple 7.38:1; ink on the page 13.99:1 and on the green instruction surface 12.97:1; star ink on green 7.28:1. These are digital calculations, not a substitute for physical-tablet review.
 
@@ -28,15 +42,15 @@ Reusable components should include a screen heading and back/return action, game
 
 ## Application across the experience
 
-| Surface | Proposed treatment | Preserve and review |
-| --- | --- | --- |
-| Year filter | An optional, clearly labeled control for narrowing the catalogue by year; its layout remains open. | P1 and P3 remain discoverable, and a child can see all games without selecting a year. |
-| Catalogue | Show all games initially, with optional year, subject and topic filters and consistent game cards with readable titles and descriptions. The filter and card layout remains open. | Both existing games remain discoverable; provide a clear way to remove filters and recover from no matches. |
-| Game instructions | One instruction panel, example where supplied, prominent start and a secondary return action. | Show the authored instructions and examples without obscuring them. |
-| P1 counting | Spacious, countable objects and large answer buttons; feedback in words plus a visual cue. | Wrong answer hint, correct feedback, question progress and retry remain clear. |
-| P3 matching | Two clearly separated columns in French reading order, large word tiles and a visible selection cue. | Selection, matched state, retry hint, progress and completion remain understandable; do not reorder pairs unexpectedly. |
-| Completion | Colorful celebration, a textual completion message and distinct replay and catalogue actions. | No animation required to understand completion or navigate away. |
-| Worksheet preview | Same components and interaction states, with a persistent, legible preview identity that distinguishes the separate preview app; its exact label is open. | Drafts remain private; authored content and parent review stay intact. Preview must not appear to approve or release a draft. |
+| Surface           | Proposed treatment                                                                                                                                                                | Preserve and review                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Year filter       | An optional, clearly labeled control for narrowing the catalogue by year; its layout remains open.                                                                                | P1 and P3 remain discoverable, and a child can see all games without selecting a year.                                        |
+| Catalogue         | Show all games initially, with optional year, subject and topic filters and consistent game cards with readable titles and descriptions. The filter and card layout remains open. | Both existing games remain discoverable; provide a clear way to remove filters and recover from no matches.                   |
+| Game instructions | One instruction panel, example where supplied, prominent start and a secondary return action.                                                                                     | Show the authored instructions and examples without obscuring them.                                                           |
+| P1 counting       | Spacious, countable objects and large answer buttons; feedback in words plus a visual cue.                                                                                        | Wrong answer hint, correct feedback, question progress and retry remain clear.                                                |
+| P3 matching       | Two clearly separated columns in French reading order, large word tiles and a visible selection cue.                                                                              | Selection, matched state, retry hint, progress and completion remain understandable; do not reorder pairs unexpectedly.       |
+| Completion        | Colorful celebration, a textual completion message and distinct replay and catalogue actions.                                                                                     | No animation required to understand completion or navigate away.                                                              |
+| Worksheet preview | Same components and interaction states, with a persistent, legible preview identity that distinguishes the separate preview app; its exact label is open.                         | Drafts remain private; authored content and parent review stay intact. Preview must not appear to approve or release a draft. |
 
 These are presentation proposals, not changes to game rules, worksheet answers, approval or release behavior. The preview is a separate package sharing parser and round rules with the family app; align presentation without merging the workflows.
 
@@ -52,11 +66,11 @@ For each implementation slice, run the existing user-visible APK and worksheet p
 
 ## Decisions awaiting review
 
-| Question | Proposed next step |
-| --- | --- |
-| Name conflicts | Check the name for conflicts before wider distribution; the current choice is not a clearance claim. |
-| Palette and illustration | Family reviews the implemented blue, purple and green direction and illustrations on the tablet; refine if needed. |
-| Tokens and accessibility | Maintainer measures actual color pairs and prototypes scalable type, targets and focus; family reviews on the target tablet before values are accepted. |
-| Catalogue layout | Family reviews the all-games catalogue and optional year/subject/topic filter layout on the tablet; the chosen browsing behavior does not require a separate year-first screen. |
-| Scope and sequencing | Maintainer turns agreed decisions into independently verifiable issues; coordinate catalogue changes with the separate classification and profile plans. |
-| Tablet review | Family identifies the target tablet and reviewer; maintainer records the results and owns follow-up fixes before release. |
+| Question                 | Proposed next step                                                                                                                                       |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name conflicts           | Check the name for conflicts before wider distribution; the current choice is not a clearance claim.                                                     |
+| Palette and illustration | Family reviews the implemented blue, purple and green direction and illustrations on the tablet; refine if needed.                                       |
+| Tokens and accessibility | Maintainer measures actual color pairs and prototypes scalable type, targets and focus; family reviews on the target tablet before values are accepted.  |
+| Catalogue layout         | Agreed in #42: one « Filtres » button, with games first. Delivered in #35.                                                                               |
+| Scope and sequencing     | Maintainer turns agreed decisions into independently verifiable issues; coordinate catalogue changes with the separate classification and profile plans. |
+| Tablet review            | Family identifies the target tablet and reviewer; maintainer records the results and owns follow-up fixes before release.                                |
