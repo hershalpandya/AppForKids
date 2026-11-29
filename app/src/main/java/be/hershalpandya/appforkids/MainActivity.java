@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import org.json.JSONException;
 
 public final class MainActivity extends Activity {
@@ -50,6 +51,7 @@ public final class MainActivity extends Activity {
 
   private enum Screen {
     CHOOSER,
+    PARENTS,
     HOME,
     CATALOGUE,
     INSTRUCTIONS,
@@ -70,6 +72,11 @@ public final class MainActivity extends Activity {
   private ScrollView scroll;
   private LocalData localData;
   private LocalData.Child selectedChild;
+
+  /** Replaced by screenshot tests so the parent check asks a known question. */
+  static Random parentQuestions = new Random();
+
+  private ParentQuestion parentQuestion;
 
   @Override
   protected void onCreate(Bundle savedState) {
@@ -100,7 +107,8 @@ public final class MainActivity extends Activity {
         }
         if (!localData.profilesDamaged()
             && (selectedChild != null
-                || Screen.CHOOSER.name().equals(savedState.getString("screen")))) {
+                || Screen.CHOOSER.name().equals(savedState.getString("screen"))
+                || Screen.PARENTS.name().equals(savedState.getString("screen")))) {
           restoreScreen(savedState);
         }
       }
@@ -120,7 +128,10 @@ public final class MainActivity extends Activity {
     subject = state.getString("subject");
     topicSubject = state.getString("topicSubject");
     topic = state.getString("topic");
-    if (screen == Screen.CHOOSER || screen == Screen.HOME || screen == Screen.CATALOGUE) {
+    if (screen == Screen.CHOOSER
+        || screen == Screen.PARENTS
+        || screen == Screen.HOME
+        || screen == Screen.CATALOGUE) {
       return;
     }
 
@@ -200,6 +211,8 @@ public final class MainActivity extends Activity {
   public void onBackPressed() {
     if (screen == Screen.CHOOSER || (BuildConfig.PREVIEW && screen == Screen.CATALOGUE)) {
       super.onBackPressed();
+    } else if (screen == Screen.PARENTS) {
+      show(Screen.CHOOSER);
     } else if (screen == Screen.HOME || screen == Screen.CATALOGUE) {
       changeChild();
     } else {
@@ -259,7 +272,10 @@ public final class MainActivity extends Activity {
 
   private void render(boolean announceFeedback) {
     LinearLayout content = page();
-    if (!BuildConfig.PREVIEW && selectedChild != null && screen != Screen.CHOOSER) {
+    if (!BuildConfig.PREVIEW
+        && selectedChild != null
+        && screen != Screen.CHOOSER
+        && screen != Screen.PARENTS) {
       body(content, "Pour " + selectedChild.name);
       button(content, "Changer d’enfant", 20, false, this::changeChild);
     }
@@ -310,14 +326,25 @@ public final class MainActivity extends Activity {
                 selectedChild = child;
                 show(Screen.CATALOGUE);
               });
-          button(
-              content,
-              "Supprimer " + child.name,
-              18,
-              false,
-              () -> parentCheck(() -> confirmDeletion(child)));
         }
         button(content, "Ajouter un enfant", 24, false, () -> parentCheck(this::addChild));
+        parentsButton(content);
+        break;
+      case PARENTS:
+        heading(content, "Espace parents", 38);
+        if (localData.children().isEmpty()) body(content, "Aucun profil enfant.");
+        for (LocalData.Child child : localData.children()) {
+          LinearLayout card = card(content, Color.WHITE);
+          heading(card, child.name, 28);
+          button(card, "Supprimer " + child.name, 20, false, () -> confirmDeletion(child));
+          button(
+              card,
+              "Réinitialiser les résultats " + of(child.name),
+              20,
+              false,
+              () -> confirmReset(child));
+        }
+        button(content, "Retour", 20, false, () -> show(Screen.CHOOSER));
         break;
       case HOME:
 
@@ -325,12 +352,6 @@ public final class MainActivity extends Activity {
         heading(content, "Les jeux", 38);
         if (selectedChild != null) {
           if (!localData.resultsReadable()) recoveryButton(content);
-          button(
-              content,
-              "Réinitialiser les résultats",
-              20,
-              false,
-              () -> parentCheck(this::confirmReset));
         }
         renderFilters(content);
         int count = 0;
@@ -389,6 +410,22 @@ public final class MainActivity extends Activity {
     show(Screen.CHOOSER);
   }
 
+  /**
+   * A smaller control at the end of the chooser, set apart from the name buttons so a child does
+   * not open it by mistake.
+   */
+  private void parentsButton(LinearLayout content) {
+    Button parents = makeButton("Espace parents", 18, false, () -> parentCheck(this::openParents));
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
+    params.topMargin = dp(56);
+    params.gravity = Gravity.END;
+    content.addView(parents, params);
+  }
+
+  private void openParents() {
+    show(Screen.PARENTS);
+  }
+
   private LinearLayout dialogInput(EditText input, TextView error) {
     LinearLayout content = new LinearLayout(this);
     content.setOrientation(LinearLayout.VERTICAL);
@@ -434,13 +471,15 @@ public final class MainActivity extends Activity {
   }
 
   private void parentCheck(Runnable passed) {
+    ParentQuestion question = ParentQuestion.next(parentQuestions, parentQuestion);
+    parentQuestion = question;
     EditText answer = new EditText(this);
     answer.setInputType(InputType.TYPE_CLASS_NUMBER);
     TextView error = text("", 18, ink);
     AlertDialog dialog =
         new AlertDialog.Builder(this)
             .setTitle("Vérification pour les parents")
-            .setMessage("Combien font 7 + 5\u202F?")
+            .setMessage(question.text())
             .setView(dialogInput(answer, error))
             .setNegativeButton("Annuler", null)
             .setPositiveButton("Vérifier", null)
@@ -451,7 +490,7 @@ public final class MainActivity extends Activity {
                 .getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener(
                     v -> {
-                      if (!answer.getText().toString().equals("12")) {
+                      if (!answer.getText().toString().equals(String.valueOf(question.answer()))) {
                         // Clear first: editing the field hides the error message.
                         answer.setText("");
                         showDialogError(error, "Essaie encore.");
@@ -597,10 +636,9 @@ public final class MainActivity extends Activity {
         .show();
   }
 
-  private void confirmReset() {
-    LocalData.Child child = selectedChild;
+  private void confirmReset(LocalData.Child child) {
     new AlertDialog.Builder(this)
-        .setTitle("Réinitialiser les résultats de " + child.name + "\u202F?")
+        .setTitle("Réinitialiser les résultats " + of(child.name) + "\u202F?")
         .setMessage(
             "Tous ses résultats enregistrés seront effacés. Les autres enfants et les jeux restent"
                 + " disponibles.")
@@ -618,6 +656,14 @@ public final class MainActivity extends Activity {
                   .show();
             })
         .show();
+  }
+
+  /** « de Bob » but « d’Alice »: French elides « de » before a vowel. */
+  static String of(String name) {
+    boolean vowel =
+        !name.isEmpty()
+            && "aàâäeéèêëiîïoôöuùûüyÿœæ".indexOf(Character.toLowerCase(name.charAt(0))) >= 0;
+    return (vowel ? "d’" : "de ") + name;
   }
 
   private boolean matchesFilters(GameDefinition entry) {

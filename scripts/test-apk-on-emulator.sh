@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-apk=${1:?Usage: test-apk-on-emulator.sh RELEASE_APK [PREVIEW_APK] [UPDATE_APK]}
+if [[ $# == 0 || ( -z "${APPFORKIDS_SUITE_SEED:-}" && $# == 1 ) ]]; then
+    echo 'Usage: APPFORKIDS_SUITE_SEED=seed test-apk-on-emulator.sh COVERAGE_APK' >&2
+    echo '       test-apk-on-emulator.sh RELEASE_APK PREVIEW_APK [UPDATE_APK]' >&2
+    exit 2
+fi
+
+apk=$1
 preview_apk=${2:-}
 update_apk=${3:-}
 reports=build/ci

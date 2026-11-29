@@ -14,6 +14,7 @@ from smoke_test import (
     adb,
     airplane_mode_is_on,
     enter_text,
+    pass_parent_check,
     read_hierarchy,
     restart_app,
     status_bar_frames,
@@ -71,8 +72,7 @@ def complete_starter_game() -> None:
     """Create progress through the signed starter's UI before updating it."""
     restart_app()
     tap("Ajouter un enfant")
-    enter_text("12")
-    tap("Vérifier")
+    pass_parent_check()
     enter_text("Alice")
     tap("Ajouter")
     tap("Alice")

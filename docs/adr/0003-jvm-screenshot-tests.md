@@ -45,4 +45,4 @@ A JVM render isn't the tablet. These still need the device check described in [A
 - An intentional UI change re-records its goldens in the same pull request, and reviewers look at the image diff. See [quality practices](../quality-practices.md#screenshot-tests).
 - The goldens add about 4 MB to the repository, and every re-recorded screen adds its new images to the history.
 - Upgrading Robolectric can change the rendering or the bar simulation. Re-record and review all the goldens in that upgrade's pull request.
-- The two emulator jobs and the tablet smoke test stay. Whether either emulator job can be narrowed is decided in a follow-up, after #35 and #36 have used these tests.
+- [Issue #63](https://github.com/hershalpandya/AppForKids/issues/63) uses the JVM screenshot tests for the pull request gate. Both emulator jobs run on pushes to `main`, nightly, and on manual dispatch. The installed-app suites run once on the coverage build, and the signed-release job checks the offline preview and in-place update. Use the tablet smoke test when a change warrants a physical check.
