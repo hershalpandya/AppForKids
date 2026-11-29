@@ -13,6 +13,9 @@ from smoke_test import (
     PACKAGE,
     adb,
     airplane_mode_is_on,
+    choose_filter,
+    display_size,
+    emulator_viewport,
     enter_text,
     pass_parent_check,
     read_hierarchy,
@@ -99,8 +102,7 @@ def verify_installed_update(apk: Path) -> None:
     restart_app()
 
     tap("Alice")
-    tap("Année\u00a0: Toutes")
-    tap("P1")
+    choose_filter("Année\u00a0: Toutes", "P1")
     if len(visible_matches("Les étoiles à compter (corrigé)")) != 1:
         raise AssertionError("The corrected stars game must appear once in the P1 catalogue")
     visible("★ Ancienne version terminée")
@@ -129,26 +131,29 @@ def verify_installed_update(apk: Path) -> None:
     visible("Bravo, 3 et 2 font 5 jetons !")
     tap("Retour au catalogue")
     visible("Les étoiles à compter (corrigé)")
-    # Exercise the year filter with its tap point under the status bar.
-    for _ in range(5):
-        target = visible("Année\u00a0: P1")
-        left, top, right, bottom = map(int, re.findall(r"\d+", target.attrib["bounds"]))
-        x, y = (left + right) // 2, (top + bottom) // 2
-        hierarchy = read_hierarchy()
-        if hierarchy is None or not (bars := status_bar_frames(hierarchy.attrib["rotation"])):
-            raise AssertionError("Could not determine the Android status-bar bounds")
-        sl, st, sr, sb = bars[0]
-        if sl <= x < sr and st <= y < sb:
-            break
-        sizes = re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size").stdout)
-        if not sizes:
-            raise AssertionError("Could not determine the tablet screen size")
-        _, height = map(int, sizes[-1])
-        start = 3 * height // 4
-        end = max(height // 4, start - (y - sb + 20))
-        adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "500")
-    else:
-        raise AssertionError("Could not position the year filter under the status bar")
+    # Use a shorter viewport so the compact catalogue can scroll the filter under the bar.
+    with emulator_viewport(50):
+        for _ in range(5):
+            target = visible("Filtres")
+            left, top, right, bottom = map(int, re.findall(r"\d+", target.attrib["bounds"]))
+            x, y = (left + right) // 2, (top + bottom) // 2
+            hierarchy = read_hierarchy()
+            if hierarchy is None or not (bars := status_bar_frames(hierarchy.attrib["rotation"])):
+                raise AssertionError("Could not determine the Android status-bar bounds")
+            sl, st, sr, sb = bars[0]
+            if sl <= x < sr and st <= y < sb:
+                break
+            _, height = display_size()
+            start = 3 * height // 4
+            # A swipe near the inset still has to travel past Android's touch slop.
+            distance = max(48, y - sb + 32)
+            end = max(height // 4, start - distance)
+            adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "500")
+        else:
+            raise AssertionError(
+                f"Could not position the filter button under the status bar: {target.attrib['bounds']}"
+            )
+        tap("Filtres")
     tap("Année\u00a0: P1")
     tap("P3")
     if len(visible_matches("Les mots de même sens")) != 1:

@@ -15,6 +15,7 @@ from smoke_test import (
     SWITCH_CHILD,
     adb,
     airplane_mode_is_on,
+    choose_filter,
     pass_parent_check,
     stop_app,
     tap,
@@ -69,17 +70,15 @@ def main() -> None:
         ),
     )
     tap("I")
-    tap("Année\u00a0: Toutes")
-    tap("P1")
-    tap("Matière\u00a0: Toutes")
-    tap("Mathématiques")
-    tap("Sujet\u00a0: Tous")
-    tap("Compter")
+    choose_filter("Année\u00a0: Toutes", "P1")
+    choose_filter("Matière\u00a0: Toutes", "Mathématiques")
+    choose_filter("Sujet\u00a0: Tous", "Compter")
     tap(SWITCH_CHILD, scroll_up_first=True)
     try:
         adb("shell", "wm", "user-rotation", "lock", "1")
         visible("Qui va jouer\u202f?", rotation=1)
         tap("ı")
+        tap("Filtres")
         visible("Année\u00a0: P1")
         visible("Matière\u00a0: Mathématiques")
         visible("Sujet\u00a0: Compter")

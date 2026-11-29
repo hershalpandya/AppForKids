@@ -70,7 +70,7 @@ public final class LayoutScreenshotTest {
 
   @Test
   public void catalogueTop() {
-    openCatalogue().capture("catalogue-top");
+    openCatalogue().fullyVisible(P1_GAME).capture("catalogue-top");
   }
 
   @Test
@@ -79,18 +79,66 @@ public final class LayoutScreenshotTest {
   }
 
   @Test
+  public void catalogueFilters() {
+    openCatalogue().tap("Filtres").capture("catalogue-filters");
+  }
+
+  @Test
+  public void yearChoices() {
+    openCatalogue().tap("Filtres").tapStartingWith("Année").capture("catalogue-year-choices");
+  }
+
+  @Test
+  public void subjectChoices() {
+    openCatalogue().tap("Filtres").tapStartingWith("Matière").capture("catalogue-subject-choices");
+  }
+
+  @Test
+  public void topicChoices() {
+    openCatalogue().tap("Filtres").tapStartingWith("Sujet").capture("catalogue-topic-choices");
+  }
+
+  @Test
   public void catalogueWithYearFilter() {
-    openCatalogue().tapStartingWith("Année").choose("P1").capture("catalogue-filter-year");
+    openCatalogue()
+        .tap("Filtres")
+        .tapStartingWith("Année")
+        .tap("P1")
+        .capture("catalogue-filter-year");
+  }
+
+  @Test
+  public void catalogueWithSubjectFilter() {
+    openCatalogue()
+        .tap("Filtres")
+        .tapStartingWith("Matière")
+        .tap("Français")
+        .fullyVisible(P3_GAME)
+        .capture("catalogue-filter-subject");
+  }
+
+  @Test
+  public void catalogueWithTopicFilter() {
+    openCatalogue()
+        .tap("Filtres")
+        .tapStartingWith("Sujet")
+        .tap("Compter")
+        .fullyVisible(P1_GAME)
+        .capture("catalogue-filter-topic");
   }
 
   @Test
   public void catalogueWithNoMatchingGame() {
-    openCatalogue()
-        .tapStartingWith("Année")
-        .choose("P1")
-        .tapStartingWith("Matière")
-        .choose("Français")
-        .capture("catalogue-empty");
+    AppScreens catalogue =
+        openCatalogue()
+            .tap("Filtres")
+            .tapStartingWith("Année")
+            .tap("P1")
+            .tap("Filtres")
+            .tapStartingWith("Matière")
+            .tap("Français");
+    catalogue.fullyVisible("Effacer les filtres").capture("catalogue-empty");
+    catalogue.tap("Effacer les filtres").fullyVisible(P1_GAME);
   }
 
   @Test

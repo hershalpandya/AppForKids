@@ -13,6 +13,8 @@ from smoke_test import (
     ART_PROFILE_ASSETS,
     adb,
     airplane_mode_is_on,
+    choose_filter,
+    emulator_viewport,
     read_hierarchy,
     tap,
     visible,
@@ -36,39 +38,43 @@ def play_p1_worksheet() -> None:
     see("Les étoiles à compter")
     see("Mathématiques → Compter")
     see("À classer")
-    touch("Année\u00a0: Toutes")
-    touch("P1")
+    choose_filter("Année\u00a0: Toutes", "P1", PACKAGE)
     see("Les jetons à réunir")
-    touch("Matière\u00a0: Toutes")
-    touch("Mathématiques")
+    choose_filter("Matière\u00a0: Toutes", "Mathématiques", PACKAGE)
     see("Les étoiles à compter", absent=("Les jetons à réunir",))
+    touch("Filtres", scroll_up_first=True)
     touch("Effacer les filtres")
-    # Place the game's tap point under the taskbar, as in the failed tablet run.
-    for _ in range(5):
-        see("Les jetons à réunir")
-        hierarchy = read_hierarchy()
-        if hierarchy is None:
-            raise AssertionError("Could not read the worksheet controls and taskbar")
-        nodes = list(hierarchy.iter("node"))
-        game = next(node for node in nodes if node.get("text") == "Les jetons à réunir")
-        bar = next(
-            node
-            for node in nodes
-            if node.get("resource-id") == "android:id/navigationBarBackground"
-        )
-        left, top, right, bottom = map(int, re.findall(r"\d+", game.attrib["bounds"]))
-        nav_left, nav_top, nav_right, nav_bottom = map(
-            int, re.findall(r"\d+", bar.attrib["bounds"])
-        )
-        x, y = (left + right) // 2, (top + bottom) // 2
-        if nav_left <= x < nav_right and nav_top <= y < nav_bottom:
-            break
-        start = nav_top // 3
-        end = min(start + nav_top - y + 20, nav_top * 3 // 4)
-        adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "500")
-    else:
-        raise AssertionError("Could not position the worksheet button under the taskbar")
-    touch("Les jetons à réunir")
+    choose_filter("Sujet\u00a0: Tous", "Compter", PACKAGE)
+    see("Les étoiles à compter", absent=("Les jetons à réunir", "À classer"))
+    choose_filter("Sujet\u00a0: Compter", "Tous les sujets", PACKAGE)
+    see("À classer")
+    # The compact catalogue needs a shorter viewport to move the title under the taskbar.
+    with emulator_viewport(80):
+        for _ in range(5):
+            see("Les jetons à réunir")
+            hierarchy = read_hierarchy()
+            if hierarchy is None:
+                raise AssertionError("Could not read the worksheet controls and taskbar")
+            nodes = list(hierarchy.iter("node"))
+            game = next(node for node in nodes if node.get("text") == "Les jetons à réunir")
+            bar = next(
+                node
+                for node in nodes
+                if node.get("resource-id") == "android:id/navigationBarBackground"
+            )
+            left, top, right, bottom = map(int, re.findall(r"\d+", game.attrib["bounds"]))
+            nav_left, nav_top, nav_right, nav_bottom = map(
+                int, re.findall(r"\d+", bar.attrib["bounds"])
+            )
+            x, y = (left + right) // 2, (top + bottom) // 2
+            if nav_left <= x < nav_right and nav_top <= y < nav_bottom:
+                break
+            start = nav_top // 3
+            end = min(start + nav_top - y + 20, nav_top * 3 // 4)
+            adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "500")
+        else:
+            raise AssertionError("Could not position the worksheet button under the taskbar")
+        touch("Les jetons à réunir")
     see("Exemple : ● ● et ● font 3 jetons.")
     touch("Jouer")
     see("Combien de jetons en tout ?")
@@ -103,12 +109,10 @@ def play_p3_worksheet() -> None:
     if len(visible_matches("Les mots de même sens", PACKAGE)) != 1:
         raise AssertionError("The matching draft must replace the bundled game in the preview")
     see("Mathématiques → Compter\u202f; Français → Mots de même sens")
-    touch("Sujet\u00a0: Tous")
-    touch("Compter")
+    choose_filter("Sujet\u00a0: Tous", "Compter", PACKAGE)
     if len(visible_matches("Les mots de même sens", PACKAGE)) != 1:
         raise AssertionError("The draft must appear once under its counting topic")
-    touch("Sujet\u00a0: Compter")
-    touch("Mots de même sens")
+    choose_filter("Sujet\u00a0: Compter", "Mots de même sens", PACKAGE)
     see("Les mots de même sens", absent=("Les étoiles à compter",))
     touch("Les mots de même sens")
     touch("Jouer")
