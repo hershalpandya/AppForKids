@@ -1,12 +1,30 @@
+[project]
+name = "appforkids-tools"
+version = "0.0.0"
+description = "Release tool and test drivers for Petits Pas. Standard library only."
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff==0.16.8",
+    "mypy==1.19.1",
+    "coverage==7.13.5",
+]
+
+[tool.uv]
+# The scripts are run directly, not installed as a package.
+package = false
+
 [tool.ruff]
-target-version = "py310"
+target-version = "py314"
 line-length = 100
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "B", "UP", "SIM"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.14"
 strict = true
 files = ["scripts", "tests"]
 
