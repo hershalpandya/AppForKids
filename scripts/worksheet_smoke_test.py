@@ -159,6 +159,7 @@ def verify_release_isolation(apk: str) -> None:
         bundled_games = json.loads(archive.read(catalogue))["games"]
         expected_assets = {
             "assets/classification-v1.json",
+            "assets/classification-v2.json",
             catalogue,
             *(f"assets/games/{game}" for game in bundled_games),
             *ART_PROFILE_ASSETS,

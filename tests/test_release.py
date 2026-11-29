@@ -87,6 +87,21 @@ class ReleaseTest(unittest.TestCase):
                 self.assertNotEqual(0, result.returncode)
                 self.assertIn(message, result.stderr)
 
+    def test_fractions_requires_mathematics_and_vocabulary_v2(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["fractions"]}],
+        )
+        self.assertIn("unknown or mismatched topic", self.approve().stderr)
+        self.game["vocabularyVersion"] = 2
+        self.game["classification"][0]["subject"] = "french"
+        self.assertIn("unknown or mismatched topic", self.approve().stderr)
+        self.game["classification"][0]["subject"] = "mathematics"
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+        self.assertIn("Mathématiques → Fractions", accepted.stdout)
+
     def test_worksheet_presentation_survives_approval(self) -> None:
         self.game.update(
             schemaVersion=2,
@@ -103,6 +118,36 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(0, accepted.returncode, accepted.stderr)
         receipt = self.store / f"{self.game['id']}@{self.game['revision']}.json"
         self.assertEqual(self.game, json.loads(receipt.read_text())["game"])
+
+    def test_cake_diagrams_validate_equal_part_counts_and_selection(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=2,
+            classification=[{"subject": "mathematics", "topics": ["fractions"]}],
+        )
+        diagram = {
+            "shape": "square",
+            "parts": 8,
+            "highlighted": 3,
+            "description": "Gâteau carré en 8 parts, dont 3 roses.",
+        }
+        question = self.game["questions"][0]
+        question.update(visualRows=[], cakeDiagrams=[diagram])
+        for field, invalid in (
+            ("shape", "oval"),
+            ("parts", 6),
+            ("highlighted", 9),
+            ("highlighted", True),
+            ("description", " "),
+        ):
+            with self.subTest(field=field, invalid=invalid):
+                question["cakeDiagrams"] = [{**diagram, field: invalid}]
+                result = self.approve()
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn(f"cakeDiagrams[1].{field}", result.stderr)
+        question["cakeDiagrams"] = [diagram]
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
 
     def test_worksheet_presentation_checks_roles_symbols_and_game_clip_keys(self) -> None:
         self.game.update(
@@ -157,6 +202,7 @@ class ReleaseTest(unittest.TestCase):
             self.game, json.loads((assets / "games/les-mots-de-meme-sens.json").read_text())
         )
         self.assertTrue((assets / "classification-v1.json").exists())
+        self.assertTrue((assets / "classification-v2.json").exists())
 
     def test_v1_classification_is_limited_to_reviewed_starter_revision(self) -> None:
         self.draft.write_text(json.dumps(self.game), encoding="utf-8")
@@ -270,10 +316,8 @@ class ReleaseTest(unittest.TestCase):
         shutil.copyfile(COMMAND, self.command)
         games = self.workspace / "app/src/main/assets/games"
         shutil.copytree(REPO / "app/src/main/assets/games", games)
-        shutil.copyfile(
-            REPO / "app/src/main/assets/classification-v1.json",
-            games.parent / "classification-v1.json",
-        )
+        for vocabulary in (REPO / "app/src/main/assets").glob("classification-v*.json"):
+            shutil.copyfile(vocabulary, games.parent / vocabulary.name)
         shutil.copyfile(
             REPO / "app/starter-approvals.json", self.workspace / "app/starter-approvals.json"
         )
@@ -377,10 +421,8 @@ class ReleaseCatalogueTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             apk = Path(directory) / "candidate.apk"
             with ZipFile(apk, "w") as archive:
-                archive.writestr(
-                    "assets/classification-v1.json",
-                    (REPO / "app/src/main/assets/classification-v1.json").read_bytes(),
-                )
+                for vocabulary in (REPO / "app/src/main/assets").glob("classification-v*.json"):
+                    archive.writestr(f"assets/{vocabulary.name}", vocabulary.read_bytes())
                 archive.writestr("assets/games/catalogue.json", json.dumps({"games": list(games)}))
                 for name, game in games.items():
                     archive.writestr(f"assets/games/{name}", json.dumps(game))

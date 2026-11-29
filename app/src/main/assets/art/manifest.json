@@ -64,6 +64,11 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "ecca521d8c425c0019bcb6f81600d0b0b57457ff1ac272cb8a95d53ec46a3e2b"
   },
+  "games/l-atelier-des-fractions.webp": {
+    "prompt": "A picture for a children's learning game card: a round birthday cake cut into eight equal slices, with a few slices of pink frosting and a small knife beside it. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "d264c9f7911545b255fd328f09bd373cef495577a52cd0e9051efb6317d16c02"
+  },
   "games/les-mots-de-meme-sens.webp": {
     "prompt": "A picture for a children's learning game card: two friendly round speech bubbles, one blue and one green, high-fiving like twins, with a small red heart between them. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",

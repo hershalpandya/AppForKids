@@ -31,7 +31,7 @@ Use the [synthetic P1 fixture](../tests/fixtures/les-jetons-a-reunir.json) as a 
 | Field                                 | Value                                                                                                              |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `schemaVersion`                       | Integer `2` for new classified drafts; existing schema 1 drafts remain supported.                                  |
-| `vocabularyVersion`, `classification` | Version `1` and a nonempty list of reviewed subject/topic entries; see the [contract](classification-contract.md). |
+| `vocabularyVersion`, `classification` | Valid version and nonempty list of reviewed subject/topic entries. See the [contract](classification-contract.md). |
 | `id`                                  | Stable lowercase identifier with hyphens such as `les-jetons-a-reunir`.                                            |
 | `revision`                            | Positive integer. Start at `1` and increase it after changes.                                                      |
 | `year`, `type`                        | `P1` and `tap-to-choose` for this workflow.                                                                        |
