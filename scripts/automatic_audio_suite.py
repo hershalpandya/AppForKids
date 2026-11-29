@@ -3,7 +3,14 @@
 
 import sys
 
-from read_aloud_suite import assert_silent_for, clear_log, named, speaking, wait_for
+from read_aloud_suite import (
+    assert_silent_for,
+    clear_log,
+    named,
+    speaking,
+    tap_speaker,
+    wait_for,
+)
 from smoke_test import airplane_mode_is_on, enter_text, pass_parent_check, restart_app, tap, visible
 
 CHILD = "Camille"
@@ -98,7 +105,8 @@ def parent_switch() -> None:
     clear_log()
     tap(COUNTING)
     expect_silence()
-    tap("Écouter")
+    # With automatic audio off, the 🔊 beside a text still reads it (#75).
+    tap_speaker(COUNTING)
     expect_clip("game-compter-les-etoiles-title")
     tap("Jouer")
     clear_log()
