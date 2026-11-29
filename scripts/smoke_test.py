@@ -8,6 +8,8 @@ import sys
 import time
 import traceback
 import xml.etree.ElementTree as ET
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 import app_coverage
@@ -242,6 +244,38 @@ def tap(text: str, package: str = PACKAGE, *, scroll_up_first: bool = False) -> 
     adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
 
+def display_size() -> tuple[int, int]:
+    displays = adb("shell", "dumpsys", "window", "displays", preserve_hierarchy=True)
+    size = re.search(r"cur=(\d+)x(\d+)", displays.stdout)
+    if not size:
+        raise AssertionError("Could not determine the current display size")
+    return int(size[1]), int(size[2])
+
+
+@contextmanager
+def emulator_viewport(percent: int) -> Iterator[None]:
+    """Temporarily shrink the disposable emulator's screen for the inset probes."""
+    if adb("shell", "getprop", "ro.kernel.qemu").stdout.strip() != "1":
+        raise AssertionError("Run viewport probes on a disposable emulator")
+    global _status_bar_rotation
+    sizes = re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size").stdout)
+    width, height = map(int, sizes[-1])
+    original = f"{width}x{height}" if len(sizes) > 1 else "reset"
+    adb("shell", "wm", "size", f"{width * percent // 100}x{height * percent // 100}")
+    _status_bar_rotation = None
+    try:
+        yield
+    finally:
+        adb("shell", "wm", "size", original)
+        _status_bar_rotation = None
+
+
+def choose_filter(label: str, choice: str, package: str = PACKAGE) -> None:
+    tap("Filtres", package, scroll_up_first=True)
+    tap(label, package)
+    tap(choice, package)
+
+
 def find_text_field(package: str, *, fresh: bool = False) -> ET.Element | None:
     """Read the open dialog's single enabled text field, if available."""
     hierarchy = read_hierarchy(fresh=fresh)
@@ -294,13 +328,7 @@ def dialog_opens_ready_to_type() -> None:
 
 def dialog_in_top_half() -> None:
     """Keep the field clear of a docked or low floating keyboard."""
-    size = re.search(
-        r"cur=(\d+)x(\d+)",
-        adb("shell", "dumpsys", "window", "displays", preserve_hierarchy=True).stdout,
-    )
-    if not size:
-        raise AssertionError("Could not read the current display size")
-    height = int(size[2])
+    _, height = display_size()
     bottom = int(re.findall(r"\d+", text_field().attrib["bounds"])[3])
     if bottom > height // 2:
         raise AssertionError(f"Text field ends at {bottom}px, below half of {height}px")
@@ -404,12 +432,9 @@ def play_starter() -> None:
     visible("Les jeux")
     visible("Les étoiles à compter")
     visible("Les mots de même sens")
-    tap("Année\u00a0: Toutes")
-    tap("P1")
-    tap("Matière\u00a0: Toutes")
-    tap("Mathématiques")
-    tap("Sujet\u00a0: Tous")
-    tap("Compter")
+    choose_filter("Année\u00a0: Toutes", "P1")
+    choose_filter("Matière\u00a0: Toutes", "Mathématiques")
+    choose_filter("Sujet\u00a0: Tous", "Compter")
     visible(
         "Compte des groupes de 1 à 10 étoiles.", absent=("Les mots de même sens", "★ Jeu terminé")
     )
@@ -432,6 +457,7 @@ def play_starter() -> None:
     tap("Retour au catalogue")
     visible("★ Jeu terminé")
     visible("Compte des groupes de 1 à 10 étoiles.")
+    tap("Filtres", scroll_up_first=True)
     visible("Année\u00a0: P1")
     visible("Matière\u00a0: Mathématiques")
     visible("Sujet\u00a0: Compter")
@@ -439,8 +465,7 @@ def play_starter() -> None:
     tap("P3")
     visible("Aucun jeu pour ce choix.")
     tap("Effacer les filtres")
-    tap("Année\u00a0: Toutes")
-    tap("P3")
+    choose_filter("Année\u00a0: Toutes", "P3")
     visible("Les mots de même sens", absent=("Les étoiles à compter",))
     tap("Les mots de même sens")
     visible("Exemple : vite ↔ rapidement")
@@ -465,8 +490,7 @@ def play_starter() -> None:
     visible("Paires associées\u00a0: 0 sur 3")
     tap("Retour au catalogue")
     visible("★ Jeu terminé")
-    tap("Année\u00a0: P3")
-    tap("P1")
+    choose_filter("Année\u00a0: P3", "P1")
     tap("Les étoiles à compter")
     tap("Jouer")
     visible("Question 1 sur 3")
@@ -489,6 +513,7 @@ def play_starter() -> None:
     visible("Pour Bob", scroll_up_first=True)
     tap(SWITCH_CHILD, scroll_up_first=True)
     tap("Alice")
+    tap("Filtres")
     tap("Effacer les filtres")
     tap("Les mots de même sens")
     tap("Jouer")
@@ -498,8 +523,7 @@ def play_starter() -> None:
     visible("Alice")
     visible("Bob")
     tap("Alice")
-    tap("Année\u00a0: Toutes")
-    tap("P1")
+    choose_filter("Année\u00a0: Toutes", "P1")
     visible("★ Jeu terminé", absent=("Réinitialiser les résultats",))
     tap(SWITCH_CHILD, scroll_up_first=True)
     visible("Alice", absent=("Supprimer Alice", "Supprimer Bob"))
@@ -550,6 +574,7 @@ def play_starter() -> None:
     tap("Ajouter")
     tap("Bob")
     visible("Les étoiles à compter", absent=("★ Jeu terminé",))
+    tap("Filtres")
     tap("Effacer les filtres")
     tap("Les mots de même sens")
     tap("Jouer")
