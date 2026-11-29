@@ -28,18 +28,18 @@ With the preview APK already installed, omit `--build` to reload a corrected fil
 
 Use the [synthetic P1 fixture](../tests/fixtures/les-jetons-a-reunir.json) as a runnable schema 1 example. Save drafts as UTF-8 JSON. For new classified drafts use schema 2 and the [classification contract](classification-contract.md): select the year and every applicable reviewed subject and topic, raise uncertain or missing vocabulary for review, and show the resolved labels to the parent. The [classified fixture](../tests/fixtures/les-mots-classifies.json) demonstrates the metadata shape.
 
-| Field | Value |
-| --- | --- |
-| `schemaVersion` | Integer `2` for new classified drafts; existing schema 1 drafts remain supported. |
+| Field                                 | Value                                                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `schemaVersion`                       | Integer `2` for new classified drafts; existing schema 1 drafts remain supported.                                  |
 | `vocabularyVersion`, `classification` | Version `1` and a nonempty list of reviewed subject/topic entries; see the [contract](classification-contract.md). |
-| `id` | Stable lowercase identifier with hyphens such as `les-jetons-a-reunir`. |
-| `revision` | Positive integer. Start at `1` and increase it after changes. |
-| `year`, `type` | `P1` and `tap-to-choose` for this workflow. |
-| `title`, `objective` | Short French title and learning goal for the catalogue. |
-| `instructions`, `workedExample` | Short French instructions and a worked example for the game screen. |
-| `completionMessage` | Optional French message shown when the round ends. |
-| `questions` | Nonempty array in play order. |
+| `id`                                  | Stable lowercase identifier with hyphens such as `les-jetons-a-reunir`.                                            |
+| `revision`                            | Positive integer. Start at `1` and increase it after changes.                                                      |
+| `year`, `type`                        | `P1` and `tap-to-choose` for this workflow.                                                                        |
+| `title`, `objective`                  | Short French title and learning goal for the catalogue.                                                            |
+| `instructions`, `workedExample`       | Short French instructions and a worked example for the game screen.                                                |
+| `completionMessage`                   | Optional French message shown when the round ends.                                                                 |
+| `questions`                           | Nonempty array in play order.                                                                                      |
 
-Each question has a French `prompt`, `visualRows` as an array of display strings, and `choices` as an array of distinct strings. Use short choices that fit in a row, such as `["4", "5", "6"]`. Set `answer` to exactly one choice and write item-specific `correctFeedback` and `retryFeedback` in French. Use text or symbols for the diagram and keep page references, review notes and source files in the private folder. Play every response path before asking the parent to review the draft.
+Each question has a French `prompt`, `visualRows` as an array of display strings, and `choices` as an array of distinct strings. Use short choices that fit in a row, such as `["4", "5", "6"]`. Set `answer` to exactly one choice and write item-specific `correctFeedback` and `retryFeedback` in French to the [feedback wording rules](feedback-wording.md). Use text or symbols for the diagram and keep page references, review notes and source files in the private folder. Play every response path before asking the parent to review the draft.
 
 The automated APK check loads the reviewed synthetic definition through the preview command and plays it offline. Source reading, uncertainty review and the parent's corrections happen in the coding-agent session.
