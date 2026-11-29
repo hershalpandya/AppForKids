@@ -30,19 +30,24 @@ Try this request with the sample [page 1](samples/parent-handoff/worksheet-page-
 
 Compare the source review with the pages. For the sample, the agent can use page 1 items A and B while it asks about a possible sixth counter on page 2 item C. For your own batch, confirm the exact item and supply the corrected text or diagram. Review the answer key by counting or solving each exercise yourself. Read the language review in the source review and answer key, and decide each point marked **uncertain, for the parent**, such as a France-only word copied from the worksheet or a second defensible answer.
 
-### Read-aloud for worksheet drafts
+### Symbols and read-aloud for worksheet drafts
 
-Use Gemini text-to-speech with the Kore voice, as for the app's own clips, in every new worksheet
-transcription and correction. After the French language review, choose the child-facing text to
-read aloud, such as instructions, prompts and feedback. In the private source review and answer
-key, list the exact displayed text, its worksheet item or draft field, and each clip's review
-status. If the draft needs no audio, record that choice there.
+After the French language review, decide where a symbol or spoken text helps the child work
+independently. For P1, start with the prompt and retry hint. Read choices aloud if reading them is
+outside the learning goal. For P3, consider reading the instructions and feedback while keeping
+word tiles text-only when the exercise assesses reading or vocabulary. Choose symbols that signal
+the task or its state without revealing an answer or making paired tiles look alike.
 
-Generate each clip from the selected, reviewed text with `scripts/read_aloud.py`, as described in
-[offline read-aloud clips](read-aloud.md). Keep the audio and generation settings with the private
-draft. The parent listens for exact wording, good French
-pronunciation and clean speech before approving each clip. Regenerate and review a clip when its
-text changes. Attach approved clips only when the app supports them at that point in the game.
+Record the rationale in the private source review and answer key. For each symbol or clip, list
+the worksheet item or draft field, exact displayed text, symbol or clip key, and approval status
+for audio. Record when the game needs neither. Put the chosen symbols and approved clip keys in
+the draft's [worksheet presentation fields](read-aloud.md#worksheet-presentation).
+
+Generate the selected speech with Gemini and the Kore voice. Keep the MP3s and generation
+settings with the private draft while the parent checks exact wording, pronunciation and clean
+speech. Regenerate and request approval when the text changes. Once approved, rebuild the preview
+with the recorded clips and check the expected 🔊 and symbols while playing offline.
+See [Generate and approve](read-aloud.md#generate-and-approve).
 
 ## Play the preview and request changes
 

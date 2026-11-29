@@ -20,18 +20,20 @@ final class ReadAloudSpeakers {
     View place(TextView text, Runnable play);
   }
 
+  interface CurrentClip {
+    Clip get();
+  }
+
   private final class Spoken implements ReadAloudPlayer.Listener {
     final TextView view;
-    final String key;
+    final CurrentClip currentClip;
+    final Placement placement;
     View speaker;
 
-    Spoken(TextView view, String key) {
+    Spoken(TextView view, CurrentClip currentClip, Placement placement) {
       this.view = view;
-      this.key = key;
-    }
-
-    Clip clip() {
-      return new Clip(key, view.getText().toString());
+      this.currentClip = currentClip;
+      this.placement = placement;
     }
 
     @Override
@@ -66,7 +68,16 @@ final class ReadAloudSpeakers {
 
   /** Reads {@code view}'s words with the clip {@code key}, if it was approved for those words. */
   void add(TextView view, String key) {
-    spoken.add(new Spoken(view, key));
+    add(view, () -> new Clip(key, view.getText().toString()));
+  }
+
+  /** For text that changes during play or includes a visual selection marker. */
+  void add(TextView view, CurrentClip currentClip) {
+    add(view, currentClip, placement);
+  }
+
+  void add(TextView view, CurrentClip currentClip, Placement placement) {
+    spoken.add(new Spoken(view, currentClip, placement));
   }
 
   /** For a new screen. */
@@ -76,30 +87,30 @@ final class ReadAloudSpeakers {
   }
 
   /**
-   * Once the screen is built: puts a 🔊 beside each text added since {@link #clear} that shows its
-   * approved words. A text with no clip keeps its own layout.
-   */
-  void place() {
-    for (Spoken text : spoken) {
-      if (text.speaker == null && player.canPlay(List.of(text.clip()))) {
-        text.speaker = placement.place(text.view, () -> player.play(List.of(text.clip()), text));
-      }
-    }
-    refresh();
-  }
-
-  /**
-   * After the screen changes a text's words or visibility: a 🔊 shows only while its text shows
-   * words with an approved clip.
+   * After the screen is built or its text changes, show a 🔊 beside each visible approved reading.
+   * A text that never has a clip keeps its own layout.
    */
   void refresh() {
     for (Spoken text : spoken) {
+      Clip clip = text.currentClip.get();
+      boolean playable =
+          text.view.getVisibility() == View.VISIBLE
+              && clip != null
+              && player.canPlay(List.of(clip));
+      if (text.speaker == null && playable) {
+        text.speaker =
+            text.placement.place(
+                text.view,
+                () -> {
+                  Clip current = text.currentClip.get();
+                  if (current != null) player.play(List.of(current), text);
+                });
+      }
       if (text.speaker == null) continue;
       View row = (View) text.speaker.getParent();
       row.setVisibility(text.view.getVisibility());
-      boolean playable = player.canPlay(List.of(text.clip()));
       text.speaker.setVisibility(playable ? View.VISIBLE : View.GONE);
-      text.speaker.setContentDescription("Écouter\u00A0: " + text.view.getText());
+      if (playable) text.speaker.setContentDescription("Écouter\u00A0: " + clip.text());
     }
   }
 

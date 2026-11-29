@@ -87,6 +87,41 @@ class ReleaseTest(unittest.TestCase):
                 self.assertNotEqual(0, result.returncode)
                 self.assertIn(message, result.stderr)
 
+    def test_worksheet_presentation_survives_approval(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["counting"]}],
+            presentation={"completionMessage": {"symbol": "finish"}},
+        )
+        presentation = {
+            "prompt": {"symbol": "mathematics", "clip": f"game-{self.game['id']}-prompt-1"},
+            "choice-1": {"clip": f"game-{self.game['id']}-choice-1-1"},
+        }
+        self.game["questions"][0]["presentation"] = presentation
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+        receipt = self.store / f"{self.game['id']}@{self.game['revision']}.json"
+        self.assertEqual(self.game, json.loads(receipt.read_text())["game"])
+
+    def test_worksheet_presentation_checks_roles_symbols_and_game_clip_keys(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["counting"]}],
+        )
+        for role, decoration in (
+            ("choice-99", {"symbol": "game"}),
+            ("prompt", {"symbol": "unknown"}),
+            ("retryFeedback", {"clip": "game-another-worksheet-retry-1"}),
+            ("correctFeedback", {}),
+        ):
+            with self.subTest(role=role, decoration=decoration):
+                self.game["questions"][0]["presentation"] = {role: decoration}
+                rejected = self.approve()
+                self.assertNotEqual(0, rejected.returncode)
+                self.assertIn(role, rejected.stderr)
+
     def test_legacy_and_new_approvals_package_without_changing_snapshots(self) -> None:
         self.assertEqual(0, self.approve().returncode)
         legacy = self.store / "les-jetons-a-reunir@2.json"

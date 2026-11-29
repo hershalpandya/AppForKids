@@ -1,11 +1,24 @@
 {
   "required": {
     "add-child": "Ajouter un enfant",
+    "all-subjects": "Toutes les matières",
+    "all-topics": "Tous les sujets",
+    "all-years": "Toutes les années",
     "ask-parent-to-add-child": "Demande à un parent d’ajouter un enfant.",
     "back-to-catalogue": "Retour au catalogue",
+    "back-to-filters": "Retour aux filtres",
     "bravo": "Bravo !",
     "change-child": "Changer d’enfant",
     "clear-filters": "Effacer les filtres",
+    "filter-subject-all": "Matière : Toutes",
+    "filter-subject-french": "Matière : Français",
+    "filter-subject-mathematics": "Matière : Mathématiques",
+    "filter-topic-all": "Sujet : Tous",
+    "filter-topic-french-synonyms": "Sujet : Mots de même sens",
+    "filter-topic-mathematics-counting": "Sujet : Compter",
+    "filter-year-all": "Année : Toutes",
+    "filter-year-p1": "Année : P1",
+    "filter-year-p3": "Année : P3",
     "filters": "Filtres",
     "finish": "Terminer",
     "game-compter-les-etoiles-instructions": "Compte les étoiles. Touche le bon nombre.",
@@ -13,12 +26,14 @@
     "game-compter-les-etoiles-retry-2": "Compte la première ligne, puis continue sur la suivante.",
     "game-compter-les-etoiles-retry-3": "Montre chaque étoile du doigt en comptant les deux lignes.",
     "game-compter-les-etoiles-title": "Les étoiles à compter",
+    "game-done": "★ Jeu terminé",
     "game-les-mots-de-meme-sens-instructions": "Touche un mot à gauche, puis le mot de même sens à droite. Ces mots sont des synonymes.",
     "game-les-mots-de-meme-sens-retry-1": "Sami est content de gagner. Quel mot dit aussi qu’il a de la joie ?",
     "game-les-mots-de-meme-sens-retry-2": "Le spectacle va commencer. Quel mot dit aussi qu’il va se mettre en route ?",
     "game-les-mots-de-meme-sens-retry-3": "Ce dessin est joli. Quel mot dit aussi qu’il est agréable à regarder ?",
     "game-les-mots-de-meme-sens-title": "Les mots de même sens",
     "game-over": "Partie terminée !",
+    "game-previous-done": "★ Ancienne version terminée",
     "games": "Les jeux",
     "next": "Suivant",
     "no-games": "Aucun jeu pour ce choix.",
@@ -26,7 +41,17 @@
     "pick-left-word": "Touche un mot à gauche.",
     "play": "Jouer",
     "replay": "Rejouer",
-    "who-plays": "Qui va jouer ?"
+    "results-unreadable": "Impossible de lire les résultats enregistrés.",
+    "subject": "Matière",
+    "subject-french": "Français",
+    "subject-mathematics": "Mathématiques",
+    "topic": "Sujet",
+    "topic-french-synonyms": "Mots de même sens",
+    "topic-mathematics-counting": "Compter",
+    "who-plays": "Qui va jouer ?",
+    "year": "Année",
+    "year-p1": "P1",
+    "year-p3": "P3"
   },
   "clips": {
     "add-child": {
@@ -50,6 +75,75 @@
         "by": "Hershal Pandya",
         "date": "2026-11-29",
         "sha256": "9f537b0b1b12f1083a828f52d6e6a3d052412b69c43f25dc101245570137c0ff"
+      }
+    },
+    "all-subjects": {
+      "text": "Toutes les matières",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Toutes les matières",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "08d9c34ab7c1e33d510ae10f52f0f995c3699ecf6cc2c5549d94ea9a4d87298d"
+      }
+    },
+    "all-topics": {
+      "text": "Tous les sujets",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tous les sujets",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "fc6e4e5b56ab083a84c2daa04ba2184ea57aea38ac4511fdba7e154a7b73a4ae"
+      }
+    },
+    "all-years": {
+      "text": "Toutes les années",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Toutes les années",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "f67c4e1728b659cd301c1805b1934d95c6da551a3520791cff9bee669e611755"
       }
     },
     "ask-parent-to-add-child": {
@@ -96,6 +190,29 @@
         "by": "Hershal Pandya",
         "date": "2026-11-29",
         "sha256": "56f8e9ccd32d06a64fb52de5dd43177d98a6adb17deeb43ff65303cc25a9ce5e"
+      }
+    },
+    "back-to-filters": {
+      "text": "Retour aux filtres",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Retour aux filtres",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "77b2f875385a441c2fa074670ef71c30d54223002e1d7ecc9e5cb130ff15d19b"
       }
     },
     "bravo": {
@@ -165,6 +282,213 @@
         "by": "Hershal Pandya",
         "date": "2026-11-29",
         "sha256": "4087469d6656222ffee73eb457d9c777a0d55111bb8412a21e0f011edfd60f3e"
+      }
+    },
+    "filter-subject-all": {
+      "text": "Matière : Toutes",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Matière : Toutes",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "fe743bbccb17805e15958e847416c6b46c5545b8c65610e85a3d8d40765805b5"
+      }
+    },
+    "filter-subject-french": {
+      "text": "Matière : Français",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Matière : Français",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "0339c8048377759977b91fc0a11c0e3d550b696e87a98bb95d505d5c3960edbd"
+      }
+    },
+    "filter-subject-mathematics": {
+      "text": "Matière : Mathématiques",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Matière : Mathématiques",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "9cd28ae5aab3855602459ceabe2b892722bdd25c1a1f85d5df35b9509c7842de"
+      }
+    },
+    "filter-topic-all": {
+      "text": "Sujet : Tous",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sujet : Tous",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "95044d93eb23b4ced7e5c22edf13520060b2083a741d3badf46bb94fbc8b17eb"
+      }
+    },
+    "filter-topic-french-synonyms": {
+      "text": "Sujet : Mots de même sens",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sujet : Mots de même sens",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "162da2316e3041635cd18870927b2e5fc5949e04e09520a24fa897e1fafb6794"
+      }
+    },
+    "filter-topic-mathematics-counting": {
+      "text": "Sujet : Compter",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sujet : Compter",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "67f2b4046e6214ceaa29b5ba927e49ae57067c6bcc81a469eb764247c4e44e57"
+      }
+    },
+    "filter-year-all": {
+      "text": "Année : Toutes",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Année : Toutes",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "fe519586222bca6d6a67191af3b415847016cd34a26c95aa7f3a9984d9ed49a4"
+      }
+    },
+    "filter-year-p1": {
+      "text": "Année : P1",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Année : P1",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "71ece85550c51cbceffd594802f06e7d9b2a8e23fe474680ee6dd4fa42a8abfd"
+      }
+    },
+    "filter-year-p3": {
+      "text": "Année : P3",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Année : P3",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "1b1d065f312729b939c1f8e3267833085b2c971a6ac9136981ca12862e19cc21"
       }
     },
     "filters": {
@@ -328,6 +652,29 @@
         "sha256": "f4d4fa71aa2f4dd5d88b7570d1b9fb4e5f6cf13b1d46fb6ad0c72bb7e4afd62e"
       }
     },
+    "game-done": {
+      "text": "★ Jeu terminé",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "★ Jeu terminé",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "f495dd54c240b19bcd78c0216ff3ac079a8601cb2f8df044deb56575ff8b5123"
+      }
+    },
     "game-les-mots-de-meme-sens-instructions": {
       "text": "Touche un mot à gauche, puis le mot de même sens à droite. Ces mots sont des synonymes.",
       "settings": {
@@ -464,6 +811,29 @@
         "by": "Hershal Pandya",
         "date": "2026-11-29",
         "sha256": "06bcf522086c0da8661fa2fd2ce100f9ec5dd1aeac191e49887afec91126ac63"
+      }
+    },
+    "game-previous-done": {
+      "text": "★ Ancienne version terminée",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "★ Ancienne version terminée",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "c0bc4de8b3ce679b6b350f7868ad07c0e550256999c056bbec9a1d59b1bd4975"
       }
     },
     "games": {
@@ -627,6 +997,167 @@
         "sha256": "3e799908a3abcfa55fd950cbc2f1ce3eb9f550149ad7b10f1d579bf947bc2b9f"
       }
     },
+    "results-unreadable": {
+      "text": "Impossible de lire les résultats enregistrés.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Impossible de lire les résultats enregistrés.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "26be9ea30afd3a88785a15a1efbb347c0911dccfbd0a5afeafc5d253105a639d"
+      }
+    },
+    "subject": {
+      "text": "Matière",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Matière",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "09e8c90cba4644714e2c17c343b84924044a762b1c336837d72fde27cfb9a756"
+      }
+    },
+    "subject-french": {
+      "text": "Français",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Français",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "3c7575367a19e719e10ae1dd17ddad862081a6e9063f462d5db4b03e2b1a0ec7"
+      }
+    },
+    "subject-mathematics": {
+      "text": "Mathématiques",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Mathématiques",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "8bffea01fdc083cddccbba3d13fc022c16f9cf192ce120acb1bb98989bc94f99"
+      }
+    },
+    "topic": {
+      "text": "Sujet",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sujet",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "82c5d80080977f23c53e6ca951c8ab65b00a1d73be7bdf56a6fbf25479867c10"
+      }
+    },
+    "topic-french-synonyms": {
+      "text": "Mots de même sens",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Mots de même sens",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "a97b423c096d68bd8431c386ba90422b539f22cfe77cf417126b29bd1ade520b"
+      }
+    },
+    "topic-mathematics-counting": {
+      "text": "Compter",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compter",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "40dccad13c69652da1213c8f3eff89e5fa753992dbee42af30de5bd42f81fb40"
+      }
+    },
     "who-plays": {
       "text": "Qui va jouer ?",
       "settings": {
@@ -648,6 +1179,75 @@
         "by": "Hershal Pandya",
         "date": "2026-11-29",
         "sha256": "a48d00a88ee3b014020c0b549f896c1a841046db0747ec6f3c644d22a581584f"
+      }
+    },
+    "year": {
+      "text": "Année",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Année",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "161ee33c2b9353d1b4f5b31c5c960831274567333b35a5acb9d7409e5b1771dc"
+      }
+    },
+    "year-p1": {
+      "text": "P1",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "P1",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "c755ff27470ace5326ec6d33f9f705b7d9db5bf18da5799aef8adc1f048faa9f"
+      }
+    },
+    "year-p3": {
+      "text": "P3",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "P3",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "a276c5886f6b01e49b53e57e096270a1a7d416c3f01c56a63c737fe1d05a925e"
       }
     }
   }

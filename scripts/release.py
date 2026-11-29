@@ -23,6 +23,8 @@ VOCABULARY_SHA256 = "c4e6e36b10b81ae08d309ef1383aed936f243cbc28a461a484225d275d7
 GAME_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SELECTOR = re.compile(rf"({GAME_ID})@([1-9][0-9]*)")
 PACKAGE = "be.hershalpandya.appforkids"
+WORKSHEET_SYMBOLS = ("game", "mathematics", "french", "finish", "replay")
+FEEDBACK_ROLES = {"correctFeedback", "retryFeedback"}
 
 
 class ReleaseError(Exception):
@@ -129,7 +131,7 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
     fields(
         game,
         text_fields | classification_fields | {"schemaVersion", "id", "revision", "year", "type"},
-        {"completionMessage", "questions", "pairs"},
+        {"completionMessage", "questions", "pairs"} | ({"presentation"} if version == 2 else set()),
         source,
         unsupported_hint=visual_hint,
     )
@@ -144,7 +146,7 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
         raise ReleaseError(f"{source}: revision must be a positive 32-bit integer")
     if game["year"] not in ("P1", "P3"):
         raise ReleaseError(f"{source}: unsupported year {game['year']!r}; expected P1 or P3")
-    validate_content: Callable[[Any, object], None]
+    validate_content: Callable[[Any, object, str | None], None]
     if game["type"] == "tap-to-choose":
         required, unexpected, validate_content = "questions", "pairs", validate_questions
     elif game["type"] == "matching":
@@ -159,11 +161,29 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
         raise ReleaseError(f"{source}: unsupported field {unexpected!r} for {game['type']}")
     for key in sorted(text_fields | ({"completionMessage"} & game.keys())):
         nonempty(game[key], f"{source}: {key}")
-    validate_content(game[required], source)
+    game_id = game["id"] if version == 2 else None
+    if "presentation" in game:
+        validate_presentation(game["presentation"], {"completionMessage"}, game["id"], source)
+    validate_content(game[required], source, game_id)
     return cast(dict[str, Any], game)
 
 
-def validate_questions(questions: Any, source: object) -> None:
+def validate_presentation(presentation: Any, roles: set[str], game_id: str, source: object) -> None:
+    fields(presentation, set(), roles, f"{source}.presentation")
+    for role, entry in presentation.items():
+        location = f"{source}.presentation.{role}"
+        fields(entry, set(), {"clip", "symbol"}, location)
+        if not entry:
+            raise ReleaseError(f"{location}: provide a clip or symbol")
+        if "symbol" in entry and entry["symbol"] not in WORKSHEET_SYMBOLS:
+            raise ReleaseError(f"{location}: unknown worksheet symbol {entry['symbol']!r}")
+        if "clip" in entry:
+            clip = entry["clip"]
+            if not isinstance(clip, str) or not re.fullmatch(rf"game-{game_id}-{GAME_ID}", clip):
+                raise ReleaseError(f"{location}: clip must start with game-{game_id}-")
+
+
+def validate_questions(questions: Any, source: object, game_id: str | None) -> None:
     if not isinstance(questions, list) or not questions:
         raise ReleaseError(f"{source}: questions must contain at least one question")
 
@@ -180,7 +200,7 @@ def validate_questions(questions: Any, source: object) -> None:
         fields(
             question,
             question_fields,
-            set(),
+            {"presentation"} if game_id is not None else set(),
             location,
             unsupported_hint="use visualRows for text or symbols",
         )
@@ -197,16 +217,21 @@ def validate_questions(questions: Any, source: object) -> None:
             )
         if question["answer"] not in question["choices"]:
             raise ReleaseError(f"{location}.answer: must match one of the choices exactly")
+        if game_id is not None and "presentation" in question:
+            choices = {f"choice-{i}" for i in range(1, len(question["choices"]) + 1)}
+            validate_presentation(
+                question["presentation"], {"prompt"} | FEEDBACK_ROLES | choices, game_id, location
+            )
 
 
-def validate_pairs(pairs: Any, source: object) -> None:
+def validate_pairs(pairs: Any, source: object, game_id: str | None) -> None:
     if not isinstance(pairs, list) or len(pairs) < 2:
         raise ReleaseError(f"{source}: pairs must contain at least two pairs")
     pair_fields = ("left", "right", "correctFeedback", "retryFeedback")
     columns: dict[str, set[str]] = {"left": set(), "right": set()}
     for index, pair in enumerate(pairs, 1):
         location = f"{source}: pair {index}"
-        fields(pair, set(pair_fields), set(), location)
+        fields(pair, set(pair_fields), {"presentation"} if game_id is not None else set(), location)
         for key in pair_fields:
             nonempty(pair[key], f"{location}.{key}")
         for side, labels in columns.items():
@@ -216,6 +241,10 @@ def validate_pairs(pairs: Any, source: object) -> None:
                     f"{location}.{side}: use distinct labels in each matching column"
                 )
             labels.add(label)
+        if game_id is not None and "presentation" in pair:
+            validate_presentation(
+                pair["presentation"], {"left", "right"} | FEEDBACK_ROLES, game_id, location
+            )
 
 
 def starter_games() -> dict[str, dict[str, Any]]:

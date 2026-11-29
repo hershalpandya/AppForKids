@@ -1,0 +1,107 @@
+package be.hershalpandya.appforkids;
+
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 35)
+public final class WorksheetPresentationTest {
+  @Test
+  public void previewReadsApprovedPromptAndRetryButSkipsMismatchedChoice() throws Exception {
+    String id = "compter-les-etoiles";
+    JSONObject draft = starter(id, "mathematics", "counting");
+    String prompt = draft.getString("instructions");
+    JSONObject question = draft.getJSONArray("questions").getJSONObject(0);
+    question.put("prompt", prompt);
+    question.getJSONArray("choices").put(2, AppScreens.P1_GAME);
+    question.put(
+        "presentation",
+        new JSONObject()
+            .put("prompt", clip(id, "instructions"))
+            .put("choice-1", clip(id, "title"))
+            .put("choice-3", clip(id, "title"))
+            .put("retryFeedback", clip(id, "retry-1")));
+
+    AppScreens app = preview(draft, AppScreens.P1_GAME);
+    app.speakerBeside(prompt).speakerBeside(AppScreens.P1_GAME);
+    assertFalse(app.speakers().contains("3"));
+    app.tap("3").speakerBeside(question.getString("retryFeedback"));
+    app.tap("4");
+    assertFalse(app.speakers().contains(question.getString("retryFeedback")));
+  }
+
+  @Test
+  public void matchingPreviewShowsTheCurrentRetrySpeaker() throws Exception {
+    String id = "les-mots-de-meme-sens";
+    JSONObject draft = starter(id, "french", "synonyms");
+    JSONObject pair = draft.getJSONArray("pairs").getJSONObject(0);
+    pair.put("presentation", new JSONObject().put("retryFeedback", clip(id, "retry-1")));
+
+    AppScreens app = preview(draft, AppScreens.P3_GAME);
+    app.tap("content").tap("débuter").speakerBeside(pair.getString("retryFeedback"));
+    app.tap("heureux");
+    assertFalse(app.speakers().contains(pair.getString("retryFeedback")));
+  }
+
+  @Test
+  public void matchingTileFitsItsWordSymbolAndSpeakerOnAPhone() throws Exception {
+    String id = "les-mots-de-meme-sens";
+    JSONObject draft = starter(id, "french", "synonyms");
+    JSONObject pair = draft.getJSONArray("pairs").getJSONObject(0);
+    pair.put("left", AppScreens.P3_GAME);
+    pair.put(
+        "presentation", new JSONObject().put("left", clip(id, "title").put("symbol", "french")));
+
+    AppScreens app = preview(draft, AppScreens.P3_GAME, Device.PHONE_100);
+    assertTrue(app.speakers().contains(AppScreens.P3_GAME));
+    app.checkLayout("matching tile with a symbol and speaker");
+    app.tap(AppScreens.P3_GAME).tap("heureux");
+    assertTrue(app.speakers().contains(AppScreens.P3_GAME));
+  }
+
+  private static JSONObject starter(String id, String subject, String topic) throws Exception {
+    Path source = Path.of("src", "main", "assets", "games", id + ".json");
+    return new JSONObject(new String(Files.readAllBytes(source), StandardCharsets.UTF_8))
+        .put("schemaVersion", 2)
+        .put("revision", 2)
+        .put("vocabularyVersion", 1)
+        .put(
+            "classification",
+            new JSONArray()
+                .put(
+                    new JSONObject()
+                        .put("subject", subject)
+                        .put("topics", new JSONArray().put(topic))));
+  }
+
+  private static JSONObject clip(String id, String suffix) throws Exception {
+    return new JSONObject().put("clip", "game-" + id + "-" + suffix);
+  }
+
+  private static AppScreens preview(JSONObject draft, String title) throws Exception {
+    return preview(draft, title, Device.TABLET_100);
+  }
+
+  private static AppScreens preview(JSONObject draft, String title, Device device)
+      throws Exception {
+    Path file =
+        RuntimeEnvironment.getApplication().getFilesDir().toPath().resolve("worksheet-draft.json");
+    Files.write(file, draft.toString().getBytes(StandardCharsets.UTF_8));
+    try {
+      return new AppScreens(device).launch().tap(title).tap("Jouer");
+    } finally {
+      Files.delete(file);
+    }
+  }
+}

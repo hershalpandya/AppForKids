@@ -66,6 +66,13 @@ final class MatchingRound {
     return feedback;
   }
 
+  GamePresentation feedbackPresentation() {
+    if (feedback == null) return GamePresentation.NONE;
+    if (selected != NO_SELECTION) return pairs.get(selected).presentation("retryFeedback");
+    if (matched.isEmpty()) return GamePresentation.NONE;
+    return pairs.get(matched.get(matched.size() - 1)).presentation("correctFeedback");
+  }
+
   void select(int pair) {
     if (!isMatched(pair)) {
       selected = pair;

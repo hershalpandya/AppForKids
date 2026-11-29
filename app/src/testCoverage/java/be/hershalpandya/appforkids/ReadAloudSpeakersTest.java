@@ -85,8 +85,37 @@ public final class ReadAloudSpeakersTest {
   @Test
   public void filterScreensShowASpeakerOnlyForRecordedTexts() {
     app.addChild("Zoe").tap("Zoe").tap("Filtres");
-    // Only « Filtres » and « Retour au catalogue » have approved clips so far (#71).
-    assertEquals(List.of("Filtres", "Retour au catalogue"), app.speakers());
-    app.speakerBeside("Filtres");
+    assertEquals(
+        List.of(
+            "Filtres",
+            "Année\u00A0: Toutes",
+            "Matière\u00A0: Toutes",
+            "Sujet\u00A0: Tous",
+            "Retour au catalogue"),
+        app.speakers());
+    app.tapStartingWith("Année");
+    assertEquals(
+        List.of("Année", "Toutes les années", "P1", "P3", "Retour aux filtres"), app.speakers());
+    app.tap("P1").tap("Filtres").speakerBeside("Année\u00A0: P1");
+    app.tapStartingWith("Année").tap("P3").tap("Filtres").speakerBeside("Année\u00A0: P3");
+    app.tapStartingWith("Matière");
+    assertEquals(
+        List.of(
+            "Matière", "Toutes les matières", "Mathématiques", "Français", "Retour aux filtres"),
+        app.speakers());
+    app.tap("Mathématiques").tap("Filtres").speakerBeside("Matière\u00A0: Mathématiques");
+    app.tapStartingWith("Matière")
+        .tap("Français")
+        .tap("Filtres")
+        .speakerBeside("Matière\u00A0: Français");
+    app.tapStartingWith("Sujet");
+    assertEquals(
+        List.of("Sujet", "Tous les sujets", "Compter", "Mots de même sens", "Retour aux filtres"),
+        app.speakers());
+    app.tap("Compter").tap("Filtres").speakerBeside("Sujet\u00A0: Compter");
+    app.tapStartingWith("Sujet")
+        .tap("Mots de même sens")
+        .tap("Filtres")
+        .speakerBeside("Sujet\u00A0: Mots de même sens");
   }
 }
