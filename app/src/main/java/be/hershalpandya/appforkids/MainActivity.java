@@ -101,7 +101,7 @@ public final class MainActivity extends Activity {
   protected void onCreate(Bundle savedState) {
     super.onCreate(savedState);
     readAloud = new ReadAloudPlayer(getAssets());
-    readAloudSteps = new ReadAloudSteps(readAloudRing());
+    readAloudSteps = new ReadAloudSteps(readAloudRing(), readAloudBand(), this::reveal);
     localData = new LocalData(getPreferences(MODE_PRIVATE));
     loadDesignColors();
     configureSystemBars();
@@ -1213,6 +1213,29 @@ public final class MainActivity extends Activity {
     ring.setCornerRadius(dp(18));
     ring.setStroke(dp(6), getColor(R.color.star_ink));
     return ring;
+  }
+
+  /**
+   * Scrolls the page so the view is clear of the system bars. The page's padding keeps content out
+   * from under the bars, but {@link View#requestRectangleOnScreen} counts that padding as on
+   * screen.
+   */
+  private void reveal(View view) {
+    android.graphics.Rect bounds = new android.graphics.Rect();
+    view.getDrawingRect(bounds);
+    scroll.offsetDescendantRectToMyCoords(view, bounds);
+    int top = scroll.getScrollY() + scroll.getPaddingTop();
+    int bottom = scroll.getScrollY() + scroll.getHeight() - scroll.getPaddingBottom();
+    if (bounds.bottom > bottom) scroll.smoothScrollBy(0, bounds.bottom - bottom + dp(12));
+    else if (bounds.top < top) scroll.smoothScrollBy(0, bounds.top - top - dp(12));
+  }
+
+  /** The band over plain text being read, like a highlighter: the words stay readable under it. */
+  private Drawable readAloudBand() {
+    GradientDrawable band = new GradientDrawable();
+    band.setColor(0x66FFC83D);
+    band.setCornerRadius(dp(8));
+    return band;
   }
 
   /** A game's own clip key, such as {@code game-compter-les-etoiles-title}. */

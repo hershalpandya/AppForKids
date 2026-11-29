@@ -3,15 +3,18 @@ package be.hershalpandya.appforkids;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewParent;
+import android.widget.Button;
 import android.widget.TextView;
+import androidx.core.util.Consumer;
 import be.hershalpandya.appforkids.ReadAloudPlayer.Clip;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * What one screen's 🔊 reads (#70): its instructions first, then each control in screen order.
- * While a step plays, a ring is drawn over its view. The ring is an overlay, so it moves neither
- * the layout nor the focus.
+ * While a step plays, its view is marked: a ring around a button, a highlighter band over plain
+ * text, which has no padding for a ring to sit in. The mark is an overlay, so it moves neither the
+ * layout nor the focus.
  */
 final class ReadAloudSteps implements ReadAloudPlayer.Listener {
   private record Step(TextView view, String key) {}
@@ -19,11 +22,19 @@ final class ReadAloudSteps implements ReadAloudPlayer.Listener {
   private final List<Step> instructions = new ArrayList<>();
   private final List<Step> controls = new ArrayList<>();
   private final Drawable ring;
+  private final Drawable band;
+  private final Consumer<View> reveal;
+  private Drawable mark;
   private List<Step> playing = List.of();
   private View highlighted;
 
-  ReadAloudSteps(Drawable ring) {
+  /**
+   * {@code reveal} scrolls a step's view into sight, such as a game card lower in the catalogue.
+   */
+  ReadAloudSteps(Drawable ring, Drawable band, Consumer<View> reveal) {
     this.ring = ring;
+    this.band = band;
+    this.reveal = reveal;
   }
 
   void instruction(TextView view, String key) {
@@ -69,14 +80,16 @@ final class ReadAloudSteps implements ReadAloudPlayer.Listener {
     stopped();
     if (step >= playing.size()) return;
     highlighted = playing.get(step).view;
-    ring.setBounds(0, 0, highlighted.getWidth(), highlighted.getHeight());
-    highlighted.getOverlay().add(ring);
+    mark = highlighted instanceof Button ? ring : band;
+    mark.setBounds(0, 0, highlighted.getWidth(), highlighted.getHeight());
+    highlighted.getOverlay().add(mark);
+    reveal.accept(highlighted);
   }
 
   @Override
   public void stopped() {
     if (highlighted != null) {
-      highlighted.getOverlay().remove(ring);
+      highlighted.getOverlay().remove(mark);
       highlighted = null;
     }
   }
