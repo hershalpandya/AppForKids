@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from smoke_test import (
     ART_PROFILE_ASSETS,
+    READ_ALOUD_ASSETS,
     adb,
     airplane_mode_is_on,
     choose_filter,
@@ -25,7 +26,6 @@ from smoke_test import PACKAGE as RELEASE_PACKAGE
 PACKAGE = "be.hershalpandya.appforkids.preview"
 FIXTURES = Path(__file__).resolve().parents[1] / "tests/fixtures"
 P1_FIXTURE = FIXTURES / "les-jetons-a-reunir.json"
-AUDIO_MANIFEST = Path(__file__).resolve().parents[1] / "app/src/main/assets/audio/manifest.json"
 P3_FIXTURE = FIXTURES / "les-mots-classifies.json"
 
 
@@ -161,9 +161,7 @@ def verify_release_isolation(apk: str) -> None:
             catalogue,
             *(f"assets/games/{game}" for game in bundled_games),
             *ART_PROFILE_ASSETS,
-            # The approved read-aloud clips and their manifest (#70).
-            "assets/audio/manifest.json",
-            *(f"assets/audio/{key}.mp3" for key in json.loads(AUDIO_MANIFEST.read_text())["clips"]),
+            *READ_ALOUD_ASSETS,
         }
         actual_assets = {entry for entry in entries if entry.startswith("assets/")}
         if actual_assets != expected_assets or {P1_FIXTURE.name, P3_FIXTURE.name}.intersection(

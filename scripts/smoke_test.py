@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the installed starter APK through Android's visible controls."""
 
+import json
 import os
 import re
 import subprocess
@@ -20,6 +21,12 @@ ACTIVITY = f"{PACKAGE}/be.hershalpandya.appforkids.MainActivity"
 # Startup profile that AGP packages from the AndroidX libraries' baseline profiles (ADR 0002).
 # The only release assets allowed besides the approved catalogue.
 ART_PROFILE_ASSETS = ("assets/dexopt/baseline.prof", "assets/dexopt/baseline.profm")
+# The approved read-aloud clips and their manifest (#70), as the build stages them.
+_AUDIO_MANIFEST = Path(__file__).resolve().parents[1] / "app/src/main/assets/audio/manifest.json"
+READ_ALOUD_ASSETS = (
+    "assets/audio/manifest.json",
+    *(f"assets/audio/{key}.mp3" for key in json.loads(_AUDIO_MANIFEST.read_text())["clips"]),
+)
 HIERARCHY = "/sdcard/appforkids-window.xml"
 # The header control; search upward first because earlier steps often scroll down.
 SWITCH_CHILD = "Changer d’enfant"
