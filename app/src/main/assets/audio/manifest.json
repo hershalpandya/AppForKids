@@ -27,12 +27,17 @@
     "game-compter-les-etoiles-retry-3": "Montre chaque étoile du doigt en comptant les deux lignes.",
     "game-compter-les-etoiles-title": "Les étoiles à compter",
     "game-done": "★ Jeu terminé",
+    "game-ecrire-et-decouper-les-fractions-instructions": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+    "game-l-atelier-des-fractions-instructions": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+    "game-les-fractions-autour-de-moi-instructions": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+    "game-les-fractions-autour-de-moi-title": "Les fractions autour de moi",
     "game-les-mots-de-meme-sens-instructions": "Touche un mot à gauche, puis le mot de même sens à droite. Ces mots sont des synonymes.",
     "game-les-mots-de-meme-sens-retry-1": "Sami est content de gagner. Quel mot dit aussi qu’il a de la joie ?",
     "game-les-mots-de-meme-sens-retry-2": "Le spectacle va commencer. Quel mot dit aussi qu’il va se mettre en route ?",
     "game-les-mots-de-meme-sens-retry-3": "Ce dessin est joli. Quel mot dit aussi qu’il est agréable à regarder ?",
     "game-les-mots-de-meme-sens-title": "Les mots de même sens",
     "game-over": "Partie terminée !",
+    "game-partager-et-comparer-les-parts-instructions": "Regarde le dessin ou lis la situation. Touche ta réponse.",
     "game-previous-done": "★ Ancienne version terminée",
     "games": "Les jeux",
     "next": "Suivant",
@@ -675,6 +680,880 @@
         "sha256": "f495dd54c240b19bcd78c0216ff3ac079a8601cb2f8df044deb56575ff8b5123"
       }
     },
+    "game-ecrire-et-decouper-les-fractions-instructions": {
+      "text": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "93b17c012500ac550bbb9342911ab81e0916c2d0d415f5cbeaddd270a7af663f"
+      }
+    },
+    "game-l-atelier-des-fractions-instructions": {
+      "text": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "93b17c012500ac550bbb9342911ab81e0916c2d0d415f5cbeaddd270a7af663f"
+      }
+    },
+    "game-les-fractions-autour-de-moi-completion": {
+      "text": "Bravo, tu as reconnu des fractions dans des dessins et des situations.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo, tu as reconnu des fractions dans des dessins et des situations.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "cf4f49a0923b5f888b080f3302843f2301a535dc2071baf2c68f722af2966f9a"
+      }
+    },
+    "game-les-fractions-autour-de-moi-instructions": {
+      "text": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "93b17c012500ac550bbb9342911ab81e0916c2d0d415f5cbeaddd270a7af663f"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q1-correct": {
+      "text": "Tu as reconnu un demi : 1 joueur sur 2.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as reconnu un demi : 1 joueur sur 2.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "108b75cba2a62bf2daaeac85ee6ecd6057105c638a1a3b3523ca819f0f8e6895"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q1-retry": {
+      "text": "Fais des groupes de 2 joueurs. Combien portent du rouge dans chaque groupe ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Fais des groupes de 2 joueurs. Combien portent du rouge dans chaque groupe ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "ce76042eef7ffc3e8c693f950810001baaf5966fd59298e19c079eb37f0881bd"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q10-correct": {
+      "text": "Tu as compté 5 carreaux coloriés sur 8. Cela fait 5/8.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as compté 5 carreaux coloriés sur 8. Cela fait 5/8.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "1eb51183f156a2e62983abc77199aac4f585b3d3859a167823683ebe7c28bcb5"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q10-prompt": {
+      "text": "Quelle fraction de la mosaïque est coloriée ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle fraction de la mosaïque est coloriée ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "febefa284028a18ae1b0953e3bf4b33e231a125c5ed0e2fc5a80c21e3382c48e"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q10-retry": {
+      "text": "Compte les carreaux ligne par ligne. Distingue les carreaux coloriés du total.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compte les carreaux ligne par ligne. Distingue les carreaux coloriés du total.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "761141b9cd810fec10741b5ca99d46b9110ede90e5ffc1625135292e91eda70d"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q11-correct": {
+      "text": "Tu as reconnu un demi du drapeau.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as reconnu un demi du drapeau.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "da22b86fafcfcb90e4338e095439aae2a3bd0d6efdc683cf756a71ea377778b1"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q11-prompt": {
+      "text": "Le drapeau est partagé en 2 parts égales. Quelle fraction est coloriée ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le drapeau est partagé en 2 parts égales. Quelle fraction est coloriée ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "6c47ebdfd0551c48ffa6487ca4f973dbb8d78f36ad061ddb3f25be7942966433"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q11-retry": {
+      "text": "Compte les parts du drapeau. Une seule est coloriée.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compte les parts du drapeau. Une seule est coloriée.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "145bfddd5ff92519845a7218ddccfe642a105fc6a23ef256ada8f365bc3c2552"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q12-correct": {
+      "text": "Tu as repéré 1 case coloriée sur 8. Cela fait 1/8.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as repéré 1 case coloriée sur 8. Cela fait 1/8.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "fdb708947dc804d64913e027ea38d02305e253b18ce0a1cebb29ee567da53756"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q12-prompt": {
+      "text": "Quelle fraction du quadrillage occupe la case coloriée ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle fraction du quadrillage occupe la case coloriée ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "652e59667d2d773b7828a9ce84c5949ecc44cd47771973fa2789a2379801604d"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q12-retry": {
+      "text": "Compte les cases des deux lignes.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compte les cases des deux lignes.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "8b668a30da98d563dc4b18c48faafb26a14f0e9b65bc96759f58cd930e855501"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q13-prompt": {
+      "text": "Trois nœuds partagent une corde en morceaux égaux. Quelle fraction de la corde est un morceau ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Trois nœuds partagent une corde en morceaux égaux. Quelle fraction de la corde est un morceau ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "1d6a5cfb2a542a76e91004216c2276de69f98d92d52cc88ee5f011068c9ab607"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q2-correct": {
+      "text": "Tu as repéré 3 parts roses sur 8. Cela fait 3/8.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as repéré 3 parts roses sur 8. Cela fait 3/8.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "f03a6ec1247fb42e09befb158f9f8d0c34f13b99d6e0c8a1794a9bd3324b204e"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q2-prompt": {
+      "text": "Quelle fraction du gâteau a un glaçage rose ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle fraction du gâteau a un glaçage rose ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "db4bfb45e53f96b2b347fb26265ca6ca18acb050ee5cb7c7fb1ec7084c018429"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q2-retry": {
+      "text": "Compte toutes les parts, puis celles au glaçage rose.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compte toutes les parts, puis celles au glaçage rose.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "4a70f320ad4fd66b2f1785c8269cd54f93e1263d8236cd556fcf03161a9a0025"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q3-correct": {
+      "text": "Tu as reconnu un quart d’heure : 1/4 d’heure.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as reconnu un quart d’heure : 1/4 d’heure.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "b81b0092cdcbfb310e01602e380562af9e2dba3154219116651b0355ab1d57af"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q3-prompt": {
+      "text": "On a attendu le bus pendant un quart d’heure. Quelle fraction d’heure ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "On a attendu le bus pendant un quart d’heure. Quelle fraction d’heure ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "e06b4c5ff12eba7774ab88751a49b4155887ca09ef9c735e0d3067775f2816f9"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q3-retry": {
+      "text": "Le mot quart te donne le nombre de parts de l’heure.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le mot quart te donne le nombre de parts de l’heure.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "f114d7de98a84efce8f5d05316b24a86129990019efa27376418dabc229dcaf8"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q4-correct": {
+      "text": "Tu as compté 4 jetons coloriés sur 8. Cela fait 4/8.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as compté 4 jetons coloriés sur 8. Cela fait 4/8.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "3958bc21e70dfda8ccab01c0cd6c6f7ba1e6f55be1c0bb7b0fb2de74dcb916a6"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q4-prompt": {
+      "text": "Quelle fraction des jetons est coloriée ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle fraction des jetons est coloriée ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "516a1b1a47796fba2531ebe31a38df8a49c26472724c9c047abf6137ee21ed9c"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q4-retry": {
+      "text": "Compte d’abord les jetons coloriés. Compte ensuite tous les jetons.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compte d’abord les jetons coloriés. Compte ensuite tous les jetons.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "3ba260c858f4a239b94843888cc69fa6495ad6b281703c34aa919298ef15c6b6"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q5-correct": {
+      "text": "Tu as reconnu un huitième : 1 bande sur 8.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as reconnu un huitième : 1 bande sur 8.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "c292ac3536f199d485154bd0cb8ae0b20d026bed1099ac616d2c81e8caa30ac1"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q5-retry": {
+      "text": "Compte toutes les petites bandes. Léa en colorie une seule.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compte toutes les petites bandes. Léa en colorie une seule.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "2f60cb4379e1fd43a3c609873b7a252fe6dc9ae0809e2b4387ace3ce4db20686"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q6-correct": {
+      "text": "Tu as compté les 2 cases sans couleur sur 4. Cela fait 2/4.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as compté les 2 cases sans couleur sur 4. Cela fait 2/4.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "81c0c8cca27e3e0ad88c02eabcf615b929bd8cc26271d351741866d594ce4dd1"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q6-prompt": {
+      "text": "Quelle fraction n’est pas coloriée sur cette bande ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle fraction n’est pas coloriée sur cette bande ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "abd50b7f9dcaaad4bd342d271995b6b222aac1376d294ac87fcc83e03f07164a"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q6-retry": {
+      "text": "Pense aux cases sans couleur et compte-les. Compte aussi toutes les cases.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pense aux cases sans couleur et compte-les. Compte aussi toutes les cases.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "31f803c0797b745d6ad02376b835e973a349fdb81ffeec8a304150880cf9dbc9"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q7-correct": {
+      "text": "Tu as compté 1 bille coloriée sur 8 billes.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as compté 1 bille coloriée sur 8 billes.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "cda1e6c07571b1646a12bc9f197be3f8d1803491bc1061de228314a7d12cbe41"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q7-prompt": {
+      "text": "Quelle fraction des billes est coloriée ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle fraction des billes est coloriée ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "967c841d5df60cd57fcfb19817f60f81f0b20674ce16debf1d8c1f95b1002093"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q7-retry": {
+      "text": "Compte toutes les billes, puis les billes coloriées.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compte toutes les billes, puis les billes coloriées.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "d6b93778ef0e02544465d719058c2638abbdd88af5bb9cf62ab6e514a72efe9a"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q8-correct": {
+      "text": "Tu as trouvé 1 étoile pleine parmi 4 étoiles. Cela fait 1/4.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as trouvé 1 étoile pleine parmi 4 étoiles. Cela fait 1/4.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "6e82dc9cc74cb5c9698d02a04e0c8329d3868d2eac0e26a93ef5efa7d3dbe040"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q8-prompt": {
+      "text": "Dans cette collection, quelle fraction des étoiles est pleine ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dans cette collection, quelle fraction des étoiles est pleine ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "57cb81ddd9c1e987dc4137fcd28249566ae30627ef5dbee2f79f3580cd3191e3"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q8-retry": {
+      "text": "Compte aussi les étoiles dont tu vois seulement le contour.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compte aussi les étoiles dont tu vois seulement le contour.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "f2f649fbb4a9721194009c30427609d363fad6bf86dc74c1a29e41aa8940bedc"
+      }
+    },
+    "game-les-fractions-autour-de-moi-q9-correct": {
+      "text": "Tu as reconnu un quart : 1 enfant sur 4.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as reconnu un quart : 1 enfant sur 4.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "9d50433dbe8cccd7412307e382190edc05dd7aa55eb840c0b136c7b952a68cc1"
+      }
+    },
+    "game-les-fractions-autour-de-moi-title": {
+      "text": "Les fractions autour de moi",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les fractions autour de moi",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "fcdb91d47818e68087360cd7a7b71d3a50f362f99502adcd14e7ee1319076426"
+      }
+    },
     "game-les-mots-de-meme-sens-instructions": {
       "text": "Touche un mot à gauche, puis le mot de même sens à droite. Ces mots sont des synonymes.",
       "settings": {
@@ -811,6 +1690,29 @@
         "by": "Hershal Pandya",
         "date": "2026-11-29",
         "sha256": "06bcf522086c0da8661fa2fd2ce100f9ec5dd1aeac191e49887afec91126ac63"
+      }
+    },
+    "game-partager-et-comparer-les-parts-instructions": {
+      "text": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-29",
+        "sha256": "93b17c012500ac550bbb9342911ab81e0916c2d0d415f5cbeaddd270a7af663f"
       }
     },
     "game-previous-done": {
