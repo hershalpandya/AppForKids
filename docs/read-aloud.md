@@ -48,14 +48,13 @@ reads the screen's instruction, then names each control in turn. While a button 
 is drawn around it; while text is read, it gets a light highlighter tint and an underline. The page
 scrolls a control below the fold into view, but the layout and focus never move. Tapping
 « Écouter » again starts over; any other tap, leaving the screen or turning the tablet stops it.
-Nothing plays by itself.
 
 Every play-loop text in the table below is listed under `required` in the manifest, so the build
 fails if one has no approved clip. A game's own text without a clip, such as a new worksheet's
 title, is skipped, and a screen with no approved step shows no « Écouter ».
 
 Child names are not read, because recording them would mean sending them to Gemini. Worked examples
-(« ★ ★ ★ = 3 »), game prompts, answers and feedback are not read yet
+(« ★ ★ ★ = 3 »), game prompts and individual answer choices are not read yet
 ([#71](https://github.com/hershalpandya/AppForKids/issues/71)).
 
 | Screen       | Keys, in reading order                                                                            |
@@ -68,3 +67,17 @@ Child names are not read, because recording them would mean sending them to Gemi
 | End of game  | `game-over`, `replay`, `back-to-catalogue`                                                        |
 
 A game's own clips are keyed `game-<id>-title` and `game-<id>-instructions`.
+
+## Automatic instructions and feedback
+
+Opening a game's instructions reads just the instructions once. Starting the round or moving to the
+next question is silent. A correct answer plays « Bravo ! ». A wrong answer reads the displayed
+correction if it has an approved clip. Matching plays feedback after the right-side choice.
+The same player handles both automatic audio and 🔊, so clips replace one another. Leaving, turning
+the tablet or tapping elsewhere stops playback.
+
+« Lecture audio automatique » in Espace parents starts enabled and is saved on the device.
+Turning it off leaves 🔊 available. The written feedback stays visible in either setting.
+The starter games' corrections use `game-<id>-retry-<number>`, numbered from 1 in game order.
+The player checks the exact text against the approved clip, so a new worksheet correction stays
+silent until it has a matching recording.

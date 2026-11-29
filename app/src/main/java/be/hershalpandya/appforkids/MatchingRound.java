@@ -73,9 +73,9 @@ final class MatchingRound {
     }
   }
 
-  void match(int pair) {
+  boolean match(int pair) {
     if (selected == NO_SELECTION || isMatched(pair)) {
-      return;
+      return false;
     }
 
     GameDefinition.Pair expected = pairs.get(selected);
@@ -86,5 +86,6 @@ final class MatchingRound {
     } else {
       feedback = expected.retryFeedback;
     }
+    return true;
   }
 }

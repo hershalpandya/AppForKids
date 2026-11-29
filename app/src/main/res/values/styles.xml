@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Petits Pas</string>
     <string name="question_progress">Question %1$d sur %2$d</string>
+    <string name="automatic_audio">Lecture audio automatique</string>
     <string name="pair_progress">Paires associées\u00A0: %1$d sur %2$d</string>
     <string name="chosen_word">Mot choisi\u00A0: %1$s</string>
     <string name="matched_word">%1$s, associé</string>
