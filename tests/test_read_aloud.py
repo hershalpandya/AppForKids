@@ -1,5 +1,6 @@
 """Check the approval gate with files that never enter an APK."""
 
+import ast
 import hashlib
 import io
 import json
@@ -124,6 +125,9 @@ class ReadAloudApprovalTest(unittest.TestCase):
 
 
 class RequestPacingTest(unittest.TestCase):
+    def test_script_parses_with_android_build_python(self) -> None:
+        ast.parse(COMMAND.read_text(), filename=str(COMMAND), feature_version=(3, 13))
+
     def test_spaces_consecutive_requests_by_thirteen_seconds(self) -> None:
         with (
             patch.object(read_aloud, "next_request_start", 0),

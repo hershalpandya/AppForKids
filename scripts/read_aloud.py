@@ -155,7 +155,7 @@ def retry_delay(error: HTTPError) -> float:
     try:
         response = json.load(error)
         details = response["error"]["details"]
-    except OSError, ValueError, KeyError, TypeError:
+    except (OSError, ValueError, KeyError, TypeError) as _error:
         return delay
     if isinstance(details, list):
         for detail in details:
