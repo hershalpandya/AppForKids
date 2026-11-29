@@ -1,5 +1,6 @@
 """Check the approval gate with files that never enter an APK."""
 
+import ast
 import hashlib
 import io
 import json
@@ -9,7 +10,10 @@ import sys
 import tempfile
 import unittest
 import wave
+from email.message import Message
 from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -64,6 +68,17 @@ class ReadAloudApprovalTest(unittest.TestCase):
         self.write_manifest({"welcome": self.text})
         self.assertEqual(0, self.run_check().returncode)
 
+    def test_approved_flash_recording_passes_with_flash_lite_default(self) -> None:
+        flash_settings = {**SETTINGS, "model": read_aloud.FLASH_MODEL}
+        self.entry["settings"] = self.approval["settings"] = flash_settings
+        self.write_manifest({"welcome": self.text})
+        self.assertEqual(0, self.run_check().returncode)
+
+    def test_changing_supported_model_invalidates_approval(self) -> None:
+        self.entry["settings"] = {**SETTINGS, "model": read_aloud.FLASH_MODEL}
+        self.write_manifest({"welcome": self.text})
+        self.assert_rejected("approval does not match")
+
     def test_changed_text_invalidates_approval(self) -> None:
         self.entry["text"] = "Bonjour."
         self.write_manifest({"welcome": "Bonjour."})
@@ -107,6 +122,28 @@ class ReadAloudApprovalTest(unittest.TestCase):
         self.assertEqual(1, result.returncode)
         self.assertIn("outside the app's audio assets", result.stderr)
         self.assertFalse((read_aloud.AUDIO / "review").exists())
+
+
+class RequestPacingTest(unittest.TestCase):
+    def test_script_parses_with_android_build_python(self) -> None:
+        ast.parse(COMMAND.read_text(), filename=str(COMMAND), feature_version=(3, 13))
+
+    def test_spaces_consecutive_requests_by_thirteen_seconds(self) -> None:
+        with (
+            patch.object(read_aloud, "next_request_start", 0),
+            patch("read_aloud.time.monotonic", side_effect=[30, 30, 32, 43]),
+            patch("read_aloud.time.sleep") as sleep,
+        ):
+            read_aloud.pace_request()
+            read_aloud.pace_request()
+        sleep.assert_called_once_with(11)
+
+    def test_honors_longer_server_retry_delay(self) -> None:
+        headers = Message()
+        headers["Retry-After"] = "70"
+        response = io.BytesIO(b'{"error":{"details":[{"retryDelay":"90.5s"}]}}')
+        with HTTPError("https://example.invalid", 429, "Rate limit", headers, response) as error:
+            self.assertEqual(92.5, read_aloud.retry_delay(error))
 
 
 class Mp3EncodingTest(unittest.TestCase):

@@ -60,8 +60,9 @@ def counting_game() -> None:
     expect_clip("game-compter-les-etoiles-retry-1")
     clear_log()
     tap("4")
-    expect_clip("bravo")
+    # A right answer stays quiet; its words are on screen (parent, 29 November 2026).
     visible("Bravo, il y a 4 étoiles !")
+    expect_silence()
     clear_log()
     tap("Suivant")
     expect_silence()
@@ -81,7 +82,7 @@ def matching_game() -> None:
     expect_clip("game-les-mots-de-meme-sens-retry-1")
     clear_log()
     tap("heureux")
-    expect_clip("bravo")
+    expect_silence()
     visible("Oui ! Sami est content : il est heureux.")
 
 
