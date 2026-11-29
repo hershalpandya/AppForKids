@@ -65,6 +65,7 @@ public final class LayoutScreenshotTest {
         .addChild("Noah")
         .tap("Espace parents")
         .passParentCheck()
+        .fullyVisible("Lecture audio automatique")
         .capture("parents-area");
   }
 

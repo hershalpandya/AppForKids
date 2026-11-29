@@ -3,13 +3,20 @@
     "add-child": "Ajouter un enfant",
     "ask-parent-to-add-child": "Demande à un parent d’ajouter un enfant.",
     "back-to-catalogue": "Retour au catalogue",
+    "bravo": "Bravo !",
     "change-child": "Changer d’enfant",
     "clear-filters": "Effacer les filtres",
     "filters": "Filtres",
     "finish": "Terminer",
     "game-compter-les-etoiles-instructions": "Compte les étoiles. Touche le bon nombre.",
+    "game-compter-les-etoiles-retry-1": "Compte chaque étoile une fois, puis réessaie.",
+    "game-compter-les-etoiles-retry-2": "Compte la première ligne, puis continue sur la suivante.",
+    "game-compter-les-etoiles-retry-3": "Montre chaque étoile du doigt en comptant les deux lignes.",
     "game-compter-les-etoiles-title": "Les étoiles à compter",
     "game-les-mots-de-meme-sens-instructions": "Touche un mot à gauche, puis le mot de même sens à droite. Ces mots sont des synonymes.",
+    "game-les-mots-de-meme-sens-retry-1": "Sami est content de gagner. Quel mot dit aussi qu’il a de la joie ?",
+    "game-les-mots-de-meme-sens-retry-2": "Le spectacle va commencer. Quel mot dit aussi qu’il va se mettre en route ?",
+    "game-les-mots-de-meme-sens-retry-3": "Ce dessin est joli. Quel mot dit aussi qu’il est agréable à regarder ?",
     "game-les-mots-de-meme-sens-title": "Les mots de même sens",
     "game-over": "Partie terminée !",
     "games": "Les jeux",
@@ -89,6 +96,29 @@
         "by": "Hershal Pandya",
         "date": "2026-11-29",
         "sha256": "56f8e9ccd32d06a64fb52de5dd43177d98a6adb17deeb43ff65303cc25a9ce5e"
+      }
+    },
+    "bravo": {
+      "text": "Bravo !",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo !",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "32dad4f6da2c00f8b572f9d6459979df8daf08803f38f34b2602bd58f368414c"
       }
     },
     "change-child": {
@@ -206,6 +236,75 @@
         "sha256": "b4ad0ad1c62817882d63fefa01b86bae50ea89225df04754ba961901a6e069e2"
       }
     },
+    "game-compter-les-etoiles-retry-1": {
+      "text": "Compte chaque étoile une fois, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compte chaque étoile une fois, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "cc2e0a93cb9f4f4a18ee098dbd20ddd91625228408d00715f9549c6ca19dbb13"
+      }
+    },
+    "game-compter-les-etoiles-retry-2": {
+      "text": "Compte la première ligne, puis continue sur la suivante.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compte la première ligne, puis continue sur la suivante.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "8c6d09c8491599626823b87349e9d23b90503f401785b84c1067727245490b65"
+      }
+    },
+    "game-compter-les-etoiles-retry-3": {
+      "text": "Montre chaque étoile du doigt en comptant les deux lignes.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Montre chaque étoile du doigt en comptant les deux lignes.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "ea0d66bd4c29841e94080db32ee9b23f725e8e311d05a56ee38afd1994682f47"
+      }
+    },
     "game-compter-les-etoiles-title": {
       "text": "Les étoiles à compter",
       "settings": {
@@ -250,6 +349,75 @@
         "by": "Hershal Pandya",
         "date": "2026-11-29",
         "sha256": "c4cf2855cab425185e6f4684bcc81b32cd639621987f4b936602000c6496216b"
+      }
+    },
+    "game-les-mots-de-meme-sens-retry-1": {
+      "text": "Sami est content de gagner. Quel mot dit aussi qu’il a de la joie ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sami est content de gagner. Quel mot dit aussi qu’il a de la joie ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "1b725bc4a491e97b9a454096f962cc19d2222c3c1b55d99c214a11cfc949bd52"
+      }
+    },
+    "game-les-mots-de-meme-sens-retry-2": {
+      "text": "Le spectacle va commencer. Quel mot dit aussi qu’il va se mettre en route ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le spectacle va commencer. Quel mot dit aussi qu’il va se mettre en route ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "c9c18c7fe38e92ad3b157398d5c3088afb291ecb39bcc151d3a7e226d3a02695"
+      }
+    },
+    "game-les-mots-de-meme-sens-retry-3": {
+      "text": "Ce dessin est joli. Quel mot dit aussi qu’il est agréable à regarder ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ce dessin est joli. Quel mot dit aussi qu’il est agréable à regarder ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Hershal Pandya",
+        "date": "2026-11-29",
+        "sha256": "a2df7657b5c294723d8397fb2edf86112aa592be8b0280e376aa9a5b5f95059b"
       }
     },
     "game-les-mots-de-meme-sens-title": {

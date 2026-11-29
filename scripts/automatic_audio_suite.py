@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Check automatic read-aloud with real taps and bundled audio in airplane mode."""
+
+import sys
+
+from read_aloud_suite import assert_silent_for, clear_log, named, speaking, wait_for
+from smoke_test import airplane_mode_is_on, enter_text, pass_parent_check, restart_app, tap, visible
+
+CHILD = "Camille"
+COUNTING = "Les étoiles à compter"
+SYNONYMS = "Les mots de même sens"
+AUTOMATIC_AUDIO = "Lecture audio automatique"
+COUNTING_INSTRUCTIONS = "game-compter-les-etoiles-instructions"
+
+
+def expect_clip(key: str) -> None:
+    def plays_alone() -> bool:
+        players = speaking()
+        if players > 1:
+            raise AssertionError(f"{players} clips played at once")
+        return players == 1 and named() == [key]
+
+    wait_for(plays_alone, f"only {key} playing", seconds=4)
+
+
+def expect_silence() -> None:
+    assert_silent_for(1)
+    if named():
+        raise AssertionError(f"Unexpected clips: {named()}")
+
+
+def add_child() -> None:
+    tap("Ajouter un enfant")
+    pass_parent_check()
+    enter_text(CHILD)
+    tap("Ajouter")
+
+
+def counting_game() -> None:
+    tap(CHILD)
+    clear_log()
+    tap(COUNTING)
+    expect_clip(COUNTING_INSTRUCTIONS)
+    wait_for(lambda: speaking() == 0, "instructions to finish")
+    assert_silent_for(1)
+    if named() != [COUNTING_INSTRUCTIONS]:
+        raise AssertionError(f"Instructions played more than once: {named()}")
+
+    clear_log()
+    tap("Jouer")
+    expect_silence()
+    tap("3")
+    expect_clip("game-compter-les-etoiles-retry-1")
+    clear_log()
+    tap("4")
+    expect_clip("bravo")
+    visible("Bravo, il y a 4 étoiles !")
+    clear_log()
+    tap("Suivant")
+    expect_silence()
+    tap("Retour au catalogue")
+
+
+def matching_game() -> None:
+    clear_log()
+    tap(SYNONYMS)
+    expect_clip("game-les-mots-de-meme-sens-instructions")
+    clear_log()
+    tap("Jouer")
+    expect_silence()
+    tap("content")
+    expect_silence()
+    tap("beau")
+    expect_clip("game-les-mots-de-meme-sens-retry-1")
+    clear_log()
+    tap("heureux")
+    expect_clip("bravo")
+    visible("Oui ! Sami est content : il est heureux.")
+
+
+def set_automatic_audio(enabled: bool) -> None:
+    tap("Espace parents")
+    pass_parent_check()
+    current = visible(AUTOMATIC_AUDIO).get("checked")
+    if current != str(not enabled).lower():
+        raise AssertionError(f"Expected switch to be {not enabled}, found {current!r}")
+    tap(AUTOMATIC_AUDIO)
+    if visible(AUTOMATIC_AUDIO).get("checked") != str(enabled).lower():
+        raise AssertionError(f"Expected switch to become {enabled}")
+    tap("Retour")
+
+
+def parent_switch() -> None:
+    restart_app()
+    set_automatic_audio(False)
+    restart_app()
+    tap(CHILD)
+    clear_log()
+    tap(COUNTING)
+    expect_silence()
+    tap("Écouter")
+    expect_clip("game-compter-les-etoiles-title")
+    tap("Jouer")
+    clear_log()
+    expect_silence()
+    tap("3")
+    expect_silence()
+    tap("4")
+    expect_silence()
+
+    restart_app()
+    set_automatic_audio(True)
+    tap(CHILD)
+    clear_log()
+    tap(COUNTING)
+    expect_clip(COUNTING_INSTRUCTIONS)
+
+
+def main() -> int:
+    airplane_mode_is_on()
+    restart_app()
+    add_child()
+    counting_game()
+    matching_game()
+    parent_switch()
+    print("Automatic audio suite passed.", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

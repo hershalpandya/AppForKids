@@ -73,6 +73,11 @@ final class ReadAloudPlayer {
     return false;
   }
 
+  /** Plays one automatic clip without marking a view. */
+  void play(Clip clip) {
+    play(List.of(clip), null);
+  }
+
   /**
    * Replaces any current playback with this sequence, skipping steps without an approved clip. The
    * listener hears the index of each step in {@code sequence} as it starts.
@@ -109,9 +114,7 @@ final class ReadAloudPlayer {
     if (playing != null) playing.release();
     MediaPlayer player = new MediaPlayer();
     playing = player;
-    // The installed-app test reads this line to check the order of the steps.
-    Log.i(TAG, "Naming " + clip.key());
-    listener.naming(step);
+    if (listener != null) listener.naming(step);
     try (AssetFileDescriptor audio = assets.openFd(path(clip))) {
       player.setAudioAttributes(
           new AudioAttributes.Builder()
@@ -121,7 +124,11 @@ final class ReadAloudPlayer {
       player.setDataSource(audio.getFileDescriptor(), audio.getStartOffset(), audio.getLength());
       player.setOnPreparedListener(
           ready -> {
-            if (ready == playing) ready.start();
+            if (ready == playing) {
+              ready.start();
+              // The installed-app suites use this to identify the clip that started.
+              Log.i(TAG, "Naming " + clip.key());
+            }
           });
       player.setOnCompletionListener(
           done -> {
