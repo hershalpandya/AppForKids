@@ -44,6 +44,10 @@ def play_p1_worksheet() -> None:
     see("Les étoiles à compter", absent=("Les jetons à réunir",))
     touch("Filtres", scroll_up_first=True)
     touch("Effacer les filtres")
+    choose_filter("Sujet\u00a0: Tous", "Compter", PACKAGE)
+    see("Les étoiles à compter", absent=("Les jetons à réunir", "À classer"))
+    choose_filter("Sujet\u00a0: Compter", "Tous les sujets", PACKAGE)
+    see("À classer")
     # The compact catalogue needs a shorter viewport to move the title under the taskbar.
     with emulator_viewport(80):
         for _ in range(5):

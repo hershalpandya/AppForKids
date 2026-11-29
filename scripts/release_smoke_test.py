@@ -145,10 +145,14 @@ def verify_installed_update(apk: Path) -> None:
                 break
             _, height = display_size()
             start = 3 * height // 4
-            end = max(height // 4, start - (y - sb + 20))
+            # A swipe near the inset still has to travel past Android's touch slop.
+            distance = max(48, y - sb + 32)
+            end = max(height // 4, start - distance)
             adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "500")
         else:
-            raise AssertionError("Could not position the filter button under the status bar")
+            raise AssertionError(
+                f"Could not position the filter button under the status bar: {target.attrib['bounds']}"
+            )
         tap("Filtres")
     tap("Année\u00a0: P1")
     tap("P3")
