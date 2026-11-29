@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+import math
 import subprocess
 import sys
 import tempfile
@@ -96,14 +97,16 @@ class ReadAloudApprovalTest(unittest.TestCase):
         self.assert_rejected("unsupported voice settings")
 
     def test_generation_never_writes_into_the_app_assets(self) -> None:
+        texts = self.audio / "texts.json"
+        texts.write_text(json.dumps({"welcome": self.text}), encoding="utf-8")
         result = subprocess.run(
-            [sys.executable, COMMAND, "generate", self.text, read_aloud.AUDIO / "review.mp3"],
+            [sys.executable, COMMAND, "generate", texts, read_aloud.AUDIO / "review"],
             capture_output=True,
             text=True,
         )
         self.assertEqual(1, result.returncode)
         self.assertIn("outside the app's audio assets", result.stderr)
-        self.assertFalse((read_aloud.AUDIO / "review.mp3").exists())
+        self.assertFalse((read_aloud.AUDIO / "review").exists())
 
 
 class Mp3EncodingTest(unittest.TestCase):
@@ -116,7 +119,7 @@ class Mp3EncodingTest(unittest.TestCase):
             output.writeframes(bytes(width * 240))
         return buffer.getvalue()
 
-    def test_qwen_wav_is_encoded_at_the_approved_bitrate(self) -> None:
+    def test_wav_is_encoded_at_the_approved_bitrate(self) -> None:
         calls: list[tuple[str, object]] = []
 
         class Encoder:
@@ -139,3 +142,64 @@ class Mp3EncodingTest(unittest.TestCase):
             read_aloud.encode_mp3(object(), self.wav(1))
         with self.assertRaisesRegex(ReleaseError, "did not return WAV"):
             read_aloud.encode_mp3(object(), b"<html>busy</html>")
+
+
+def speech(*parts: tuple[str, float]) -> bytes:
+    """A 24 kHz WAV of tone ("say") and silence ("pause") parts, in seconds."""
+    rate = 24000
+    frames = bytearray()
+    for kind, seconds in parts:
+        for index in range(int(rate * seconds)):
+            value = int(8000 * math.sin(index / 4)) if kind == "say" else 0
+            frames += value.to_bytes(2, "little", signed=True)
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as output:
+        output.setnchannels(1)
+        output.setsampwidth(2)
+        output.setframerate(rate)
+        output.writeframes(bytes(frames))
+    return buffer.getvalue()
+
+
+def seconds(clip: bytes) -> float:
+    with wave.open(io.BytesIO(clip)) as source:
+        frames: int = source.getnframes()
+        rate: int = source.getframerate()
+        return frames / rate
+
+
+class SplitSpeechTest(unittest.TestCase):
+    """One call reads several texts; the long pauses between them become the cuts."""
+
+    def test_cuts_at_the_long_pauses_and_keeps_a_short_pause_inside_a_text(self) -> None:
+        audio = speech(
+            ("pause", 0.2),
+            ("say", 0.6),
+            ("pause", 1.0),
+            ("say", 1.0),
+            ("pause", 0.4),  # a comma inside the second text
+            ("say", 1.0),
+            ("pause", 1.0),
+            ("say", 0.5),
+            ("pause", 0.3),
+        )
+        pieces = read_aloud.split_speech(audio, ["Jouer", "Touche un mot, puis l'autre.", "Fin"])
+        self.assertEqual(3, len(pieces))
+        # Each piece is its speech plus 0.15 s of silence at each end.
+        for piece, spoken in zip(pieces, (0.6, 2.4, 0.5), strict=True):
+            self.assertAlmostEqual(spoken + 0.3, seconds(piece), delta=0.01)
+
+    def test_refuses_when_a_text_has_no_pause_after_it(self) -> None:
+        audio = speech(("say", 1.0), ("pause", 1.0), ("say", 1.0))
+        with self.assertRaisesRegex(ReleaseError, "pause between every text"):
+            read_aloud.split_speech(audio, ["Un", "Deux", "Trois"])
+
+    def test_refuses_a_piece_whose_length_does_not_fit_its_text(self) -> None:
+        audio = speech(("say", 0.3), ("pause", 1.0), ("say", 3.0))
+        with self.assertRaisesRegex(ReleaseError, "length of its text"):
+            read_aloud.split_speech(audio, ["Une phrase bien plus longue que l'autre.", "Oui"])
+
+    def test_short_texts_share_one_call(self) -> None:
+        self.assertEqual([["Jouer", "Rejouer"]], read_aloud.batches(["Jouer", "Rejouer"]))
+        long = "x" * read_aloud.BATCH_CHARACTERS
+        self.assertEqual([["Jouer"], [long]], read_aloud.batches(["Jouer", long]))

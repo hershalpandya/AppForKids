@@ -1,20 +1,28 @@
 # Offline read-aloud clips
 
-Read-aloud clips use the open-source [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) VoiceDesign
-model with the Belgian French voice description the family approved by ear. The model is released
-under Apache 2.0, so the generated clips can be stored in this repository and bundled in the APK.
-`scripts/read_aloud.py` calls [Qwen's official demo](https://huggingface.co/spaces/Qwen/Qwen3-TTS),
-which runs the same model, because the maintainer's Intel Mac has neither the disk space nor the GPU
-to run it locally. Only the child-facing French text is sent, never names or profiles.
+Read-aloud clips use Google's Gemini text-to-speech (`gemini-3.8-flash-tts`) with the **Kore**
+voice, which the family chose by ear on 29 November 2026 ([#70](https://github.com/hershalpandya/AppForKids/issues/70)).
+Good French pronunciation matters, not a Belgian accent. `scripts/read_aloud.py` runs on the
+maintainer's Mac and sends only the child-facing French text, never names or profiles. The app
+itself never calls Gemini: it plays the approved MP3s bundled in the APK, offline. The maintainer
+read Gemini's API terms as allowing this, since an adult uses the API on their own computer and
+only the finished audio ships.
+
+The API key stays in the macOS Keychain. The script reads the item named `GEMINI API KEY`, or the
+name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
 
 ## Generate and approve
 
-1. Use an output path outside the app's asset directory. The tool encodes Qwen's audio as a 48 kbps
-   mono MP3, approximately 6 KB per second, and prints the exact text, settings and file hash for
-   review. The free demo can queue or refuse requests when busy; try again later.
+1. Put the clips' keys and exact texts in a JSON file, such as `{"play": "Jouer"}`, and choose a new
+   review folder outside the app's asset directory. The tool reads up to 600 characters of text in
+   one call, with long pauses between texts, then cuts the audio at those pauses. If a cut doesn't
+   match its text, it falls back to one call per text. Gemini bills by token, not by call, so
+   batching saves calls against the free tier's per-minute limit, not money; on a 429 the tool
+   waits a minute and tries again. It writes `<key>.mp3` (48 kbps mono, about 6 KB per second) for
+   each text and prints the exact text, settings and file hash to approve.
 
    ```sh
-   uv run --with lameenc python scripts/read_aloud.py generate 'Écoute le petit hibou.' "$TMPDIR/hibou-review.mp3"
+   uv run --with lameenc python scripts/read_aloud.py generate texts.json "$TMPDIR/review"
    ```
 
 2. Have the parent listen to the entire file and confirm the text, pronunciation and absence of
@@ -46,7 +54,7 @@ Every play-loop text in the table below is listed under `required` in the manife
 fails if one has no approved clip. A game's own text without a clip, such as a new worksheet's
 title, is skipped, and a screen with no approved step shows no « Écouter ».
 
-Child names are not read, because recording them would mean sending them to Qwen. Worked examples
+Child names are not read, because recording them would mean sending them to Gemini. Worked examples
 (« ★ ★ ★ = 3 »), game prompts, answers and feedback are not read yet
 ([#71](https://github.com/hershalpandya/AppForKids/issues/71)).
 

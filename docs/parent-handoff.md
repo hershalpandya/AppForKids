@@ -32,22 +32,15 @@ Compare the source review with the pages. For the sample, the agent can use page
 
 ### Read-aloud for worksheet drafts
 
-Use [Qwen3-TTS VoiceDesign](https://github.com/QwenLM/Qwen3-TTS) for Belgian French read-aloud in
-every new worksheet transcription and correction. After the French language review, choose the
-child-facing text to read aloud, such as instructions, prompts and feedback. In the private source
-review and answer key, list the exact displayed text, its worksheet item or draft field, and each
-clip's review status. If the draft needs no audio, record that choice there.
-
-Use the `Qwen3-TTS-12Hz-1.7B-VoiceDesign` model with French selected and this voice description from
-the family’s listening sample:
-
-> Une femme adulte francophone de Belgique, avec un accent naturel de Bruxelles. Elle parle
-> doucement et distinctement à un enfant de six ans, avec une respiration naturelle, une légère
-> pause entre les phrases et une intonation interrogative à la fin. Voix seule, sans bruit ni musique.
+Use Gemini text-to-speech with the Kore voice, as for the app's own clips, in every new worksheet
+transcription and correction. After the French language review, choose the child-facing text to
+read aloud, such as instructions, prompts and feedback. In the private source review and answer
+key, list the exact displayed text, its worksheet item or draft field, and each clip's review
+status. If the draft needs no audio, record that choice there.
 
 Generate each clip from the selected, reviewed text with `scripts/read_aloud.py`, as described in
 [offline read-aloud clips](read-aloud.md). Keep the audio and generation settings with the private
-draft. The parent listens for exact wording, Belgian French
+draft. The parent listens for exact wording, good French
 pronunciation and clean speech before approving each clip. Regenerate and review a clip when its
 text changes. Attach approved clips only when the app supports them at that point in the game.
 
