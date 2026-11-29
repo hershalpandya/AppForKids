@@ -8,16 +8,16 @@
 
 ## Extraction and review
 
-Page 1 supplies a worked example and three complete items. Item D has a missing word and answer. Ask for its full sentence and its column entry before using it. The three complete items form the round. Keep the worksheet, extraction and answer key on the authoring side. The family APK contains the reviewed game definition.
+Page 1 supplies a worked example and three complete items. Item D has a missing word and answer. Ask for its full sentence and its column entry before using it. The three complete items form the round. Keep the worksheet, extraction and answer key on the authoring side. The family APK contains the reviewed game definition. Write each pair's success feedback and retry hint to the [feedback wording rules](feedback-wording.md).
 
-The P3 *Traiter/utiliser les unités lexicales* section identifies synonym recognition between written words on p. 80. Under *Utiliser le lexique*, p. 81 calls for replacing a word with one of the same meaning. Each answer here preserves the relevant meaning and part of speech in its worksheet sentence. The activity practises recognizing the relationship, with the substitution shown in the success feedback. [Fédération Wallonie-Bruxelles, Référentiel de français et langues anciennes, pp. 80–81](https://ifpc.cfwb.be/v5/documents/tc/refFRALA.pdf#page=80)
+The P3 _Traiter/utiliser les unités lexicales_ section identifies synonym recognition between written words on p. 80. Under _Utiliser le lexique_, p. 81 calls for replacing a word with one of the same meaning. Each answer here preserves the relevant meaning and part of speech in its worksheet sentence. The activity practises recognizing the relationship, with the substitution shown in the success feedback. [Fédération Wallonie-Bruxelles, Référentiel de français et langues anciennes, pp. 80–81](https://ifpc.cfwb.be/v5/documents/tc/refFRALA.pdf#page=80)
 
-| Page 1 item | Answer and success feedback | Retry hint in the approved starter |
-| --- | --- | --- |
-| Example | `vite ↔ rapidement` (two adverbs describing how Mouna runs) | Shown before play. |
-| A | `content ↔ heureux` (two adjectives). « Oui ! Sami est content : il est heureux. » | « Sami est content de gagner. Quel mot dit aussi qu’il a de la joie ? » |
-| B | `commencer ↔ débuter` (two verbs). « Oui ! Le spectacle va commencer, il va débuter. » | « Le spectacle va commencer. Quel mot dit aussi qu’il va se mettre en route ? » |
-| C | `joli ↔ beau` (two adjectives). « Oui ! Ce dessin est joli, il est beau. » | « Ce dessin est joli. Quel mot dit aussi qu’il est agréable à regarder ? » |
+| Page 1 item | Answer and success feedback                                                            | Retry hint in the approved starter                                              |
+| ----------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Example     | `vite ↔ rapidement` (two adverbs describing how Mouna runs)                            | Shown before play.                                                              |
+| A           | `content ↔ heureux` (two adjectives). « Oui ! Sami est content : il est heureux. »     | « Sami est content de gagner. Quel mot dit aussi qu’il a de la joie ? »         |
+| B           | `commencer ↔ débuter` (two verbs). « Oui ! Le spectacle va commencer, il va débuter. » | « Le spectacle va commencer. Quel mot dit aussi qu’il va se mettre en route ? » |
+| C           | `joli ↔ beau` (two adjectives). « Oui ! Ce dessin est joli, il est beau. »             | « Ce dessin est joli. Quel mot dit aussi qu’il est agréable à regarder ? »      |
 
 The trial correction asks for a clue that puts item B back in the context of a show. [Revision 2](../tests/fixtures/les-mots-de-meme-sens-corrige.json) uses « Les acteurs entrent en scène. Quel mot peut remplacer “commencer” ? » for B and keeps the answer key above. The correct pairing leaves the other two right-column words as distractors on the board.
 

@@ -23,21 +23,21 @@ App strings on child screens use the reading load of the youngest year the app s
 ### Spelling and grammar
 
 - Spelling and accents, including accents on capitals (**À**, **É**), the cedilla and **œ**.
-- The FWB teaches the 1990 rectified spelling (*diner*, *boite*, *connaitre*, *s’il te plait*): use it in text you write. A traditional spelling taken from the worksheet stays and is reported **uncertain, for the parent**. When checking a child’s answer, both spellings are correct.
-- Agreement in gender and number: determiners, adjectives, past participles with *être* and with *avoir* (preceding direct object), and the verb with its subject.
-- Conjugation: the right person and a tense the level has met; imperatives in the « tu » form (*Touche*, *Compte*, *Choisis*, *Relis*).
-- Elision: *l’*, *d’*, *qu’*, *j’*, *s’il*; none before an aspirated *h* (*le hibou*, *la haie*). Complete negation (*ne… pas*).
+- The FWB teaches the 1990 rectified spelling (_diner_, _boite_, _connaitre_, _s’il te plait_): use it in text you write. A traditional spelling taken from the worksheet stays and is reported **uncertain, for the parent**. When checking a child’s answer, both spellings are correct.
+- Agreement in gender and number: determiners, adjectives, past participles with _être_ and with _avoir_ (preceding direct object), and the verb with its subject.
+- Conjugation: the right person and a tense the level has met; imperatives in the « tu » form (_Touche_, _Compte_, _Choisis_, _Relis_).
+- Elision: _l’_, _d’_, _qu’_, _j’_, _s’il_; none before an aspirated _h_ (_le hibou_, _la haie_). Complete negation (_ne… pas_).
 
 ### Typography
 
 The convention is a narrow no-break space (U+202F) before `; ! ?`, a no-break space (U+00A0) before `:` and inside « guillemets », the typographic apostrophe ’ (U+2019) and « » instead of straight or curly quotes. These spaces are invisible, so write them as escapes and let the checker verify them.
 
-| Where | Before `; ! ?` | Before `:` and inside « » | Apostrophe |
-| --- | --- | --- | --- |
-| Game JSON | `\u202f` | `\u00a0` | `’` |
-| Java string literal | `\u202F` | `\u00A0` | `’` |
-| Android string resource | `\u202F` | `\u00A0` | `’` (a straight `'` would also need escaping) |
-| Python installed-app test | `\u202f` | `\u00a0` | `’` |
+| Where                     | Before `; ! ?` | Before `:` and inside « » | Apostrophe                                    |
+| ------------------------- | -------------- | ------------------------- | --------------------------------------------- |
+| Game JSON                 | `\u202f`       | `\u00a0`                  | `’`                                           |
+| Java string literal       | `\u202F`       | `\u00A0`                  | `’`                                           |
+| Android string resource   | `\u202F`       | `\u00A0`                  | `’` (a straight `'` would also need escaping) |
+| Python installed-app test | `\u202f`       | `\u00a0`                  | `’`                                           |
 
 A colon between digits (`10:30`) takes no space. For a draft, run the checker and get exit status 0 before preview:
 
@@ -49,13 +49,12 @@ It shows U+202F as `⍽` and U+00A0 as `␣`. A finding on a symbol in `visualRo
 
 ### Belgian French
 
-Write Belgian French. Search every string for each row of the level guidance's **France-only forms to look for** table, and for any number from 70 to 99 written in words. Check the meaning in context: *règle* is France-only only as the ruler (*la règle d’accord* is correct), and *dîner* only when it means the evening meal (Belgian *dîner* is lunch). A France-only form in text you wrote becomes the Belgian form (**fixed**). A France-only form taken from the worksheet stays as written and is reported **uncertain, for the parent** with the Belgian form proposed.
+Write Belgian French. Search every string for each row of the level guidance's **France-only forms to look for** table, and for any number from 70 to 99 written in words. Check the meaning in context: _règle_ is France-only only as the ruler (_la règle d’accord_ is correct), and _dîner_ only when it means the evening meal (Belgian _dîner_ is lunch). A France-only form in text you wrote becomes the Belgian form (**fixed**). A France-only form taken from the worksheet stays as written and is reported **uncertain, for the parent** with the Belgian form proposed.
 
 ### Address and tone
 
 - « tu » in every child-facing string. Rewrite « vous » and infinitive instructions to « tu » and report them **fixed**: this is the maintainer's decision, even where the worksheet differs.
-- Success feedback confirms the specific answer (*Bravo, il y a 4 étoiles*). Retry hints are short, encouraging and point to a strategy without giving the answer.
-- Keep feedback and hints within the level's sentence length; one idea per sentence.
+- Check every `retryFeedback`, `correctFeedback` and `completionMessage` against the [feedback wording rules](../../../docs/feedback-wording.md). A message that breaks a rule in text you wrote is **fixed**; one taken from the worksheet or already approved by the parent is **uncertain, for the parent**, with the rewording proposed.
 
 ### Answers in language exercises
 
@@ -82,10 +81,10 @@ For a draft, add this section to both the private source review and the answer k
 
 Revision 2 · P3 → CE2 (level guidance) · checker: exit 0
 
-| Field | Text reviewed | Finding | Status | Correction or proposal |
-| --- | --- | --- | --- | --- |
-| pairs[1].retryFeedback | … | missing accent: « debuter » | fixed | « débuter » |
-| pairs[2].right | … | « joli » also pairs with « mignon » | uncertain, for the parent | replace « mignon » with « fort » |
+| Field                  | Text reviewed | Finding                             | Status                    | Correction or proposal           |
+| ---------------------- | ------------- | ----------------------------------- | ------------------------- | -------------------------------- |
+| pairs[1].retryFeedback | …             | missing accent: « debuter »         | fixed                     | « débuter »                      |
+| pairs[2].right         | …             | « joli » also pairs with « mignon » | uncertain, for the parent | replace « mignon » with « fort » |
 ```
 
 Write **No findings** under the summary line only after every rule has been applied to every string. Repeat the review after each correction and replace the section for the new revision.
