@@ -81,4 +81,12 @@ public final class ReadAloudSpeakersTest {
     assertEquals(
         List.of("Partie terminée\u202F!", "Rejouer", "Retour au catalogue"), app.speakers());
   }
+
+  @Test
+  public void filterScreensShowASpeakerOnlyForRecordedTexts() {
+    app.addChild("Zoe").tap("Zoe").tap("Filtres");
+    // Only « Filtres » and « Retour au catalogue » have approved clips so far (#71).
+    assertEquals(List.of("Filtres", "Retour au catalogue"), app.speakers());
+    app.speakerBeside("Filtres");
+  }
 }
