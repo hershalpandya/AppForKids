@@ -15,6 +15,8 @@ For a correction, reopen the existing draft and source review. Apply the parent'
 
 Before every preview, for a new draft and after each correction, call the Skill tool with `french-language-review` on that revision. The step is done when its language review section is in both the source review and the answer key and `scripts/check_french_typography.py` exits 0 on the draft.
 
+For every new worksheet transcription and correction, record the read-aloud plan in the private source review and answer key after the French language review. Follow the [Qwen read-aloud instructions](../../../docs/parent-handoff.md#read-aloud-for-worksheet-drafts) for the exact text, voice settings and parent listening approval.
+
 ## Open the preview
 
 Select an Android emulator using `adb devices` and `ANDROID_SERIAL` when needed. Start a tablet AVD with its window visible. If no AVD exists, use the [CI tablet setup](../../../.github/workflows/android-apk.yml) as a reference and select a system image that matches the host architecture. From the checkout, run `bash scripts/preview-worksheet.sh --build "$draft_path"` to build, install and launch the preview app. For a correction using the installed preview, run the same command without `--build` to reload the new definition.

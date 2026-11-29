@@ -30,6 +30,27 @@ Try this request with the sample [page 1](samples/parent-handoff/worksheet-page-
 
 Compare the source review with the pages. For the sample, the agent can use page 1 items A and B while it asks about a possible sixth counter on page 2 item C. For your own batch, confirm the exact item and supply the corrected text or diagram. Review the answer key by counting or solving each exercise yourself. Read the language review in the source review and answer key, and decide each point marked **uncertain, for the parent**, such as a France-only word copied from the worksheet or a second defensible answer.
 
+### Read-aloud for worksheet drafts
+
+Use [Qwen3-TTS VoiceDesign](https://github.com/QwenLM/Qwen3-TTS) for Belgian French read-aloud in
+every new worksheet transcription and correction. After the French language review, choose the
+child-facing text to read aloud, such as instructions, prompts and feedback. In the private source
+review and answer key, list the exact displayed text, its worksheet item or draft field, and each
+clip's review status. If the draft needs no audio, record that choice there.
+
+Use the `Qwen3-TTS-12Hz-1.7B-VoiceDesign` model with French selected and this voice description from
+the family’s listening sample:
+
+> Une femme adulte francophone de Belgique, avec un accent naturel de Bruxelles. Elle parle
+> doucement et distinctement à un enfant de six ans, avec une respiration naturelle, une légère
+> pause entre les phrases et une intonation interrogative à la fin. Voix seule, sans bruit ni musique.
+
+Generate each clip from the selected, reviewed text with `scripts/read_aloud.py`, as described in
+[offline read-aloud clips](read-aloud.md). Keep the audio and generation settings with the private
+draft. The parent listens for exact wording, Belgian French
+pronunciation and clean speech before approving each clip. Regenerate and review a clip when its
+text changes. Attach approved clips only when the app supports them at that point in the game.
+
 ## Play the preview and request changes
 
 Ask the agent to open **Petits Pas · Aperçu** on the emulator and leave the draft at its instructions screen. From the app’s home screen, check for **Aperçu du brouillon** and find the draft by title in the all-games catalogue. Check the year and displayed subject and topics with the [classification contract](classification-contract.md); try the applicable year, subject and topic filters, clear them and check no-match recovery. Raise uncertain labels with the agent. Review legibility and touch targets against the [visual source](proposed-visual-direction.md). Read the example, tap **Jouer** and play every question. Try a wrong answer and retry. Check the feedback against the key. Finish the round, replay and return to the catalogue.

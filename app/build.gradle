@@ -25,6 +25,19 @@ def prepareReleaseCatalogue = tasks.register('prepareReleaseCatalogue', Exec) {
     }
 }
 
+def audioAssets = file('src/main/assets/audio')
+def stagedAudioAssets = layout.buildDirectory.dir('generated/approved-audio-assets')
+def checkReadAloud = tasks.register('checkReadAloud', Exec) {
+    inputs.dir(audioAssets)
+    workingDir rootProject.projectDir
+    commandLine "python3", rootProject.file("scripts/read_aloud.py"), "check"
+}
+def stageReadAloud = tasks.register('stageReadAloud', Sync) {
+    dependsOn checkReadAloud
+    into stagedAudioAssets
+    from(audioAssets) { into 'audio' }
+}
+
 android {
     namespace 'be.hershalpandya.appforkids'
     compileSdk 35
@@ -60,6 +73,8 @@ android {
         debug.assets.srcDir 'src/main/assets'
         release.assets.srcDir releaseAssets.get().asFile
         coverage.assets.srcDir releaseAssets.get().asFile
+        release.assets.srcDir stagedAudioAssets.get().asFile
+        coverage.assets.srcDir stagedAudioAssets.get().asFile
     }
 
     signingConfigs {
@@ -144,7 +159,10 @@ jacoco {
 }
 
 tasks.matching { it.name in ['preReleaseBuild', 'preCoverageBuild'] }.configureEach {
-    dependsOn prepareReleaseCatalogue
+    dependsOn prepareReleaseCatalogue, stageReadAloud
+}
+tasks.named('preBuild').configure {
+    dependsOn checkReadAloud
 }
 
 // Execution data pulled from the installed coverage APK by scripts/app_coverage.py.

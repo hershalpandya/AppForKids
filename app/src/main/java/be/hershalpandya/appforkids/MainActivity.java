@@ -85,6 +85,7 @@ public final class MainActivity extends Activity {
   private MatchingRound matchingRound;
   private ScrollView scroll;
   private LocalData localData;
+  private ReadAloudPlayer readAloud;
   private LocalData.Child selectedChild;
 
   /** Replaced by screenshot tests so the parent check asks a known question. */
@@ -95,6 +96,7 @@ public final class MainActivity extends Activity {
   @Override
   protected void onCreate(Bundle savedState) {
     super.onCreate(savedState);
+    readAloud = new ReadAloudPlayer(getAssets());
     localData = new LocalData(getPreferences(MODE_PRIVATE));
     loadDesignColors();
     configureSystemBars();
@@ -1141,7 +1143,14 @@ public final class MainActivity extends Activity {
     GAME
   }
 
+  @Override
+  protected void onPause() {
+    readAloud.stop();
+    super.onPause();
+  }
+
   private LinearLayout page(Width allowed) {
+    readAloud.stop();
     scroll = new ScrollView(this);
     scroll.setBackgroundColor(paper);
     scroll.setFillViewport(true);

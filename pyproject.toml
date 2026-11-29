@@ -28,13 +28,13 @@ python_version = "3.14"
 strict = true
 files = ["scripts", "tests"]
 
-# release.py and the typography checker are production Python; the other scripts drive APK tests.
+# These tools author or package release content. The other scripts drive APK tests.
 [tool.coverage.run]
-include = ["scripts/release.py", "scripts/check_french_typography.py"]
+include = ["scripts/release.py", "scripts/read_aloud.py", "scripts/check_french_typography.py"]
 patch = ["subprocess"]
 
 [tool.coverage.report]
-include = ["scripts/release.py", "scripts/check_french_typography.py"]
+include = ["scripts/release.py", "scripts/read_aloud.py", "scripts/check_french_typography.py"]
 fail_under = 70
 precision = 2
 show_missing = true
