@@ -1,0 +1,44 @@
+<!-- OpenMoji 1F50D (17.0.0), CC BY-SA 4.0, recoloured to the Petits Pas palette. See docs/symbols.md. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:strokeWidth="1"
+        android:pathData="M18.42 24.83a11.17 11.17 0 1 0 22.33 0 11.17 11.17 0 1 0-22.33 0Z"/>
+    <path
+        android:fillColor="@color/illustration_blue"
+        android:strokeWidth="1"
+        android:pathData="M39 19c-1.63-2.17-5.31-4.61-8-5-1.84-0.26-5 0-5.31 1.45 2.43 0.22 6.26 1.39 9.45 6.04 2.7 3.94 2.91 7.26 2.5 9.52C40 31 41.79 22.72 39 19z"/>
+    <path
+        android:fillColor="@color/primary_light"
+        android:strokeWidth="1"
+        android:pathData="M20.72 13.25c-3.14 2.35-5.18 5.78-5.74 9.67-0.56 3.88 0.43 7.75 2.78 10.89 4.85 6.48 14.08 7.81 20.56 2.96 6.48-4.85 7.81-14.07 2.96-20.56-2.35-3.14-5.78-5.18-9.67-5.74C27.73 9.92 23.86 10.9 20.72 13.25zM38.19 18.39c2.28 3.05 2.7 6.92 1.45 10.25-0.7 1.85-1.91 3.53-3.61 4.8-4.75 3.55-11.5 2.58-15.05-2.17-1.72-2.3-2.44-5.13-2.04-7.97 0.41-2.84 1.9-5.36 4.2-7.08 2.3-1.72 5.13-2.44 7.98-2.03C33.96 14.6 36.47 16.09 38.19 18.39z"/>
+    <path
+        android:fillColor="@color/primary"
+        android:strokeWidth="1"
+        android:pathData="M39 42l10 14c0 0 3 4 5 2s0-5 0-5L43 39 39 42z"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M14.95 24.83a14.64 14.64 0 1 0 29.27 0 14.64 14.64 0 1 0-29.27 0Z"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M18.42 24.83a11.17 11.17 0 1 0 22.33 0 11.17 11.17 0 1 0-22.33 0Z"/>
+    <path
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M38.68 41.79l4.18-3.13 11.7 15.62c0.84 1.12 0.58 2.72-0.58 3.58l0 0c-1.16 0.86-2.77 0.66-3.61-0.45L38.68 41.79z"/>
+</vector>

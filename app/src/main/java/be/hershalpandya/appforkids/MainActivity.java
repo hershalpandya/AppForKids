@@ -385,7 +385,8 @@ public final class MainActivity extends Activity {
         if (selectedChild != null) {
           if (!localData.resultsReadable()) recoveryButton(content);
         }
-        button(content, "Filtres", 20, false, () -> show(Screen.FILTERS));
+        button(
+            content, "Filtres", 20, false, R.drawable.symbol_filters, () -> show(Screen.FILTERS));
         int count = 0;
         for (GameDefinition entry : games) {
           if (matchesFilters(entry)) {
@@ -411,7 +412,13 @@ public final class MainActivity extends Activity {
         }
         if (count == 0) {
           body(content, "Aucun jeu pour ce choix.");
-          button(content, "Effacer les filtres", 20, false, this::clearFilters);
+          button(
+              content,
+              "Effacer les filtres",
+              20,
+              false,
+              R.drawable.symbol_clear_filters,
+              this::clearFilters);
         }
         break;
       case FILTERS:
@@ -1072,18 +1079,18 @@ public final class MainActivity extends Activity {
   }
 
   /**
-   * The picture on a game card (R9): its first subject's symbol, or none for a new subject or an
-   * unclassified worksheet draft.
+   * The picture on a game card (R9): its first subject's symbol, or a puzzle piece for a new
+   * subject or an unclassified worksheet draft.
    */
   private static int gamePicture(GameDefinition entry) {
-    if (entry.classifications.isEmpty()) return NO_SYMBOL;
+    if (entry.classifications.isEmpty()) return R.drawable.symbol_game;
     switch (entry.classifications.get(0).subject) {
       case "mathematics":
         return R.drawable.symbol_mathematics;
       case "french":
         return R.drawable.symbol_french;
       default:
-        return NO_SYMBOL;
+        return R.drawable.symbol_game;
     }
   }
 
@@ -1216,15 +1223,12 @@ public final class MainActivity extends Activity {
     add(parent, withSymbol(makeButton(label, size, main, action), symbol), 12);
   }
 
-  private static final int NO_SYMBOL = 0;
-
   /**
    * Puts an OpenMoji symbol at the start of a control, on a white disc so it stands out on both
    * button colours (R6). The symbol is decorative: the French words stay, and they remain the
    * accessible name.
    */
   private Button withSymbol(Button button, int symbol) {
-    if (symbol == NO_SYMBOL) return button;
     GradientDrawable disc = new GradientDrawable();
     disc.setShape(GradientDrawable.OVAL);
     disc.setColor(Color.WHITE);
