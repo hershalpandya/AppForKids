@@ -75,10 +75,13 @@ final class ReadAloudSpeakers {
     spoken.clear();
   }
 
-  /** Once the screen is built: puts a 🔊 beside each text added since {@link #clear}. */
+  /**
+   * Once the screen is built: puts a 🔊 beside each text added since {@link #clear} that shows its
+   * approved words. A text with no clip keeps its own layout.
+   */
   void place() {
     for (Spoken text : spoken) {
-      if (text.speaker == null) {
+      if (text.speaker == null && player.canPlay(List.of(text.clip()))) {
         text.speaker = placement.place(text.view, () -> player.play(List.of(text.clip()), text));
       }
     }
@@ -96,7 +99,7 @@ final class ReadAloudSpeakers {
       row.setVisibility(text.view.getVisibility());
       boolean playable = player.canPlay(List.of(text.clip()));
       text.speaker.setVisibility(playable ? View.VISIBLE : View.GONE);
-      text.speaker.setContentDescription("Écouter : " + text.view.getText());
+      text.speaker.setContentDescription("Écouter\u00A0: " + text.view.getText());
     }
   }
 

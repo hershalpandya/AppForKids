@@ -68,7 +68,8 @@ final class LayoutChecks {
     }
   }
 
-  private static Rect onScreen(View view) {
+  /** Where {@code view} sits on the screen, in pixels. */
+  static Rect onScreen(View view) {
     int[] origin = new int[2];
     view.getLocationOnScreen(origin);
     return new Rect(

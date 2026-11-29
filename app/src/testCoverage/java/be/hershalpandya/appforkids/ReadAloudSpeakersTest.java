@@ -31,12 +31,12 @@ public final class ReadAloudSpeakersTest {
   public void chooserHasOneSpeakerPerApprovedText() {
     assertEquals(
         List.of(
-            "Qui va jouer ?",
+            "Qui va jouer\u202F?",
             "Demande à un parent d’ajouter un enfant.",
             "Ajouter un enfant",
             "Espace parents"),
         app.speakers());
-    app.speakerBeside("Ajouter un enfant").speakerBeside("Qui va jouer ?");
+    app.speakerBeside("Ajouter un enfant").speakerBeside("Qui va jouer\u202F?");
   }
 
   @Test
@@ -47,7 +47,8 @@ public final class ReadAloudSpeakersTest {
   @Test
   public void childNamesAndUnrecordedTextsHaveNoSpeaker() {
     app.addChild("Zoe");
-    assertEquals(List.of("Qui va jouer ?", "Ajouter un enfant", "Espace parents"), app.speakers());
+    assertEquals(
+        List.of("Qui va jouer\u202F?", "Ajouter un enfant", "Espace parents"), app.speakers());
     app.tap("Zoe");
     assertEquals(
         List.of("Changer d’enfant", "Les jeux", "Filtres", P1_GAME, P3_GAME), app.speakers());
@@ -77,6 +78,7 @@ public final class ReadAloudSpeakersTest {
     app.tap("heureux").tap("commencer").tap("débuter").tap("joli").tap("beau");
     assertEquals(List.of("Terminer", "Retour au catalogue"), app.speakers());
     app.tap("Terminer");
-    assertEquals(List.of("Partie terminée !", "Rejouer", "Retour au catalogue"), app.speakers());
+    assertEquals(
+        List.of("Partie terminée\u202F!", "Rejouer", "Retour au catalogue"), app.speakers());
   }
 }

@@ -10,28 +10,32 @@ import re
 import sys
 import time
 from collections.abc import Callable
-from functools import partial
 
 from smoke_test import (
     PACKAGE,
     adb,
     airplane_mode_is_on,
     display_size,
+    enter_text,
+    pass_parent_check,
     read_hierarchy,
     restart_app,
+    tap,
     visible,
 )
 
 # Each 🔊 is named « Écouter : » and what it reads.
-SPEAKER = "Écouter : "
+SPEAKER = "Écouter\u00a0: "
 # What the chooser shows with no child yet, in screen order, and each text's clip.
 CHOOSER = {
-    "Qui va jouer ?": "who-plays",
+    "Qui va jouer\u202f?": "who-plays",
     "Demande à un parent d’ajouter un enfant.": "ask-parent-to-add-child",
     "Ajouter un enfant": "add-child",
     "Espace parents": "parents-area",
 }
 PARENT_CHECK = "Vérification pour les parents"
+GAME = "Les étoiles à compter"
+INSTRUCTIONS = "Compte les étoiles. Touche le bon nombre."
 
 
 def clear_log() -> None:
@@ -99,14 +103,20 @@ def tap_speaker(label: str, *, at_inner_edge: bool = False) -> None:
 
 def no_parent_check() -> None:
     hierarchy = read_hierarchy(fresh=True)
-    texts = {node.get("text") for node in hierarchy.iter("node")} if hierarchy else set()
+    texts = (
+        {node.get("text") for node in hierarchy.iter("node")} if hierarchy is not None else set()
+    )
     if PARENT_CHECK in texts:
         raise AssertionError("Tapping 🔊 opened the parent check behind « Ajouter un enfant »")
 
 
-def only_clip(key: str) -> bool:
-    """Exactly this clip played since the log was cleared, and it has finished."""
-    return named() == [key] and not speaking()
+def heard_alone(key: str, label: str) -> None:
+    """Exactly this clip starts, plays and finishes. The app names a clip before it starts."""
+    wait_for(lambda: named() == [key], f"« {label} » to be named")
+    wait_for(lambda: speaking() == 1, f"« {label} » to play")
+    wait_for(lambda: not speaking(), f"« {label} » to finish")
+    if named() != [key]:
+        raise AssertionError(f"Expected only {key}, got {named()}")
 
 
 def one_speaker_per_text() -> None:
@@ -119,7 +129,7 @@ def each_speaker_reads_only_its_text() -> None:
     for label, key in CHOOSER.items():
         clear_log()
         tap_speaker(label)
-        wait_for(partial(only_clip, key), f"« {label} » alone")
+        heard_alone(key, label)
         assert_silent_for(1)
 
 
@@ -129,7 +139,7 @@ def speaker_never_presses_its_button() -> None:
         tap_speaker("Ajouter un enfant", at_inner_edge=at_inner_edge)
         wait_for(lambda: named() == ["add-child"], "« Ajouter un enfant »")
         no_parent_check()
-        visible("Qui va jouer ?")
+        visible("Qui va jouer\u202f?")
 
 
 def another_speaker_replaces_the_clip() -> None:
@@ -178,11 +188,51 @@ def rotation_stops() -> None:
     finally:
         adb("shell", "settings", "put", "system", "user_rotation", rotation)
         adb("shell", "settings", "put", "system", "accelerometer_rotation", automatic)
-    visible("Qui va jouer ?")
+    visible("Qui va jouer\u202f?")
+
+
+def play_loop_speakers_never_press_their_buttons() -> None:
+    """The 🔊 beside a game card and beside « Jouer » read without opening anything."""
+    tap("Ajouter un enfant")
+    pass_parent_check()
+    enter_text("Zoe")
+    tap("Ajouter")
+    tap("Zoe")
+    visible("Filtres")
+    clear_log()
+    tap_speaker(GAME, at_inner_edge=True)
+    heard_alone("game-compter-les-etoiles-title", GAME)
+    visible("Filtres")
+    tap(GAME)
+    visible("Jouer")
+    clear_log()
+    tap_speaker("Jouer", at_inner_edge=True)
+    heard_alone("play", "Jouer")
+    visible(INSTRUCTIONS)
+
+
+def quick_taps_never_overlap() -> None:
+    """Two speakers tapped back to back: the first clip stops, the second plays alone."""
+    bounds = speakers()
+    clear_log()
+    for label in (INSTRUCTIONS, "Jouer"):
+        left, top, right, bottom = bounds[label]
+        adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+    overlapping = 0
+    deadline = time.monotonic() + 20
+    while named()[-1:] != ["play"] or speaking():
+        if time.monotonic() > deadline:
+            raise AssertionError(f"The second clip did not finish: {named()}")
+        overlapping = max(overlapping, speaking())
+        time.sleep(0.05)
+    if overlapping > 1:
+        raise AssertionError(f"{overlapping} clips played at once")
 
 
 def leaving_stops() -> None:
-    start_long_clip()
+    clear_log()
+    tap_speaker(INSTRUCTIONS)
+    wait_for(lambda: speaking() == 1, "the clip to play")
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     assert_silent_for(2)
 
@@ -190,7 +240,7 @@ def leaving_stops() -> None:
 def main() -> int:
     airplane_mode_is_on()
     restart_app()
-    visible("Qui va jouer ?")
+    visible("Qui va jouer\u202f?")
     if speaking():
         raise AssertionError("Audio played before anyone tapped 🔊")
     for check in (
@@ -200,6 +250,8 @@ def main() -> int:
         another_speaker_replaces_the_clip,
         other_tap_stops,
         rotation_stops,
+        play_loop_speakers_never_press_their_buttons,
+        quick_taps_never_overlap,
     ):
         check()
     leaving_stops()

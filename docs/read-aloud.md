@@ -47,7 +47,7 @@ button with an approved clip has its own small 🔊 just after it on the same ro
 ([#75](https://github.com/hershalpandya/AppForKids/issues/75)). It replaced the single « Écouter »
 per screen from [#70](https://github.com/hershalpandya/AppForKids/issues/70), after the P1 child
 couldn't tell which button was being read. Tapping a 🔊 reads only its own text. The 🔊 sits outside
-the button, 16 dp away, and is 56 dp square, so tapping it never presses the button. Its
+the button, 16 dp away, and is 64 dp square like the buttons, so tapping it never presses the button. Its
 accessible name is « Écouter : » followed by what it reads, such as « Écouter : Jouer ».
 
 While a clip plays, a ring is drawn around its button, or plain text gets a light highlighter tint

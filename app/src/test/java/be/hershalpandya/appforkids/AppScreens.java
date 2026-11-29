@@ -6,6 +6,7 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.Rect;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,10 +35,10 @@ final class AppScreens {
   static final String P1_GAME = "Les étoiles à compter";
   static final String P3_GAME = "Les mots de même sens";
 
-  /** Every word of the P3 starter, left column first. */
   /** The start of each 🔊's accessible name, before what it reads. */
   static final String SPEAKER = "Écouter\u00A0: ";
 
+  /** Every word of the P3 starter, left column first. */
   static final String[] P3_TILES = {"content", "commencer", "joli", "heureux", "débuter", "beau"};
 
   /** Goldens live beside the tests; the path is relative to the app module. */
@@ -138,7 +139,7 @@ final class AppScreens {
   }
 
   /**
-   * Fails unless the 🔊 for {@code label} is at least 48 dp square, on the same row as the text or
+   * Fails unless the 🔊 for {@code label} is at least 64 dp square, on the same row as the text or
    * control it reads, after it and clear of it.
    */
   AppScreens speakerBeside(String label) {
@@ -149,8 +150,8 @@ final class AppScreens {
             view ->
                 view instanceof TextView && ((TextView) view).getText().toString().equals(label));
     if (read == null) throw new AssertionError("No « " + label + " » on screen");
-    Rect speakerArea = screenRect(speaker);
-    Rect readArea = screenRect(read);
+    Rect speakerArea = LayoutChecks.onScreen(speaker);
+    Rect readArea = LayoutChecks.onScreen(read);
     int minimum = Math.round(48 * activity.getResources().getDisplayMetrics().density);
     if (speakerArea.width() < minimum || speakerArea.height() < minimum) {
       throw new AssertionError(
@@ -173,8 +174,8 @@ final class AppScreens {
 
   /** A real tap, down and up, at the centre of the 🔊 for {@code label}. */
   AppScreens tapSpeaker(String label) {
-    Rect area = screenRect(speaker(label));
-    long now = android.os.SystemClock.uptimeMillis();
+    Rect area = LayoutChecks.onScreen(speaker(label));
+    long now = SystemClock.uptimeMillis();
     for (int action : new int[] {MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
       MotionEvent event = MotionEvent.obtain(now, now, action, area.centerX(), area.centerY(), 0);
       activity.dispatchTouchEvent(event);
@@ -200,13 +201,6 @@ final class AppScreens {
                     && (SPEAKER + label).equals(String.valueOf(view.getContentDescription())));
     if (speaker == null) throw new AssertionError("No 🔊 for « " + label + " » on screen");
     return speaker;
-  }
-
-  private static Rect screenRect(View view) {
-    int[] origin = new int[2];
-    view.getLocationOnScreen(origin);
-    return new Rect(
-        origin[0], origin[1], origin[0] + view.getWidth(), origin[1] + view.getHeight());
   }
 
   AppScreens fullyVisible(String label) {

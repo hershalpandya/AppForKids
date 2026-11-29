@@ -1248,13 +1248,11 @@ public final class MainActivity extends Activity {
     speaker.setImageResource(R.drawable.symbol_listen);
     speaker.setScaleType(ImageView.ScaleType.FIT_CENTER);
     speaker.setPadding(dp(8), dp(8), dp(8), dp(8));
-    speaker.setMinimumWidth(dp(56));
-    speaker.setMinimumHeight(dp(56));
     GradientDrawable edge = rounded(palePurple, 18);
     edge.setStroke(dp(2), primary);
     speaker.setBackground(new RippleDrawable(ColorStateList.valueOf(0x335630a5), edge, null));
     speaker.setOnClickListener(view -> play.run());
-    LinearLayout.LayoutParams speakerParams = new LinearLayout.LayoutParams(dp(56), dp(56));
+    LinearLayout.LayoutParams speakerParams = new LinearLayout.LayoutParams(dp(64), dp(64));
     speakerParams.setMarginStart(dp(16));
     row.addView(speaker, speakerParams);
     LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(params);
