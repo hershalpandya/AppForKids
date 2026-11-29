@@ -64,24 +64,28 @@ Child names are not read, because recording them would mean sending them to Gemi
 (« ★ ★ ★ = 3 »), game prompts and individual answer choices are not read yet
 ([#71](https://github.com/hershalpandya/AppForKids/issues/71)).
 
-| Screen       | Keys                                                                                                                                               |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chooser      | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                                                                 |
-| Catalogue    | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters`                                                  |
-| Instructions | the game's title and instructions, `play`, `back-to-catalogue`                                                                                     |
-| Round (P1)   | `next` or `finish` once answered, `back-to-catalogue`                                                                                              |
-| Round (P3)   | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                  |
-| End of game  | `game-over`, `replay`, `back-to-catalogue`                                                                                                         |
-| Filters      | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`         |
-| A filter     | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters` |
-| Game card    | `game-done`, `game-previous-done` or `results-unreadable`, after the title                                                                         |
+| Screen       | Keys                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------- |
+| Chooser      | `who-plays`, `ask-parent-to-add-child` (no child yet), `add-child`, `parents-area`                |
+| Catalogue    | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters` |
+| Instructions | the game's title and instructions, `play`, `back-to-catalogue`                                    |
+| Round (P1)   | `next` or `finish` once answered, `back-to-catalogue`                                             |
+| Round (P3)   | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                 |
+| End of game  | `game-over`, `replay`, `back-to-catalogue`                                                        |
 
 A game's own clips are keyed `game-<id>-title` and `game-<id>-instructions`.
 
 The filter and game-card clips ([#71](https://github.com/hershalpandya/AppForKids/issues/71)) are
 wired in but not yet recorded, so those texts show no 🔊 until the parent approves their clips. A
-filter value is keyed by its lowercase id (`p1`, `mathematics`, `counting`), so a new worksheet's
-year, subject or topic stays silent until it is recorded.
+filter value is keyed by its lowercase id (`p1`, `mathematics`), and a topic by its subject and
+id (`mathematics-counting`), so a new worksheet's
+year, subject or topic stays silent until it is recorded. Once approved, their keys join `required` and move to the table above.
+
+| Screen    | Keys                                                                                                                                               |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Filters   | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`         |
+| A filter  | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters` |
+| Game card | `game-done`, `game-previous-done` or `results-unreadable`, after the title                                                                         |
 
 ## Automatic instructions and feedback
 

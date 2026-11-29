@@ -833,7 +833,7 @@ public final class MainActivity extends Activity {
                 false,
                 R.drawable.symbol_topic,
                 () -> show(Screen.FILTER_TOPIC)),
-            "filter-topic-" + clipPart(topic));
+            "filter-topic-" + clipPart(topic == null ? null : topicSubject + "-" + topic));
         if (year != null || subject != null || topic != null) {
           speakers.add(
               button(
@@ -855,7 +855,7 @@ public final class MainActivity extends Activity {
         filterChoices(
             content,
             new FilterChoice("Toutes les années", "all-years", R.drawable.symbol_year),
-            years,
+            years.keySet(),
             value ->
                 new FilterChoice(
                     years.get(value), "year-" + clipPart(value), R.drawable.symbol_year),
@@ -866,7 +866,7 @@ public final class MainActivity extends Activity {
         filterChoices(
             content,
             new FilterChoice("Toutes les matières", "all-subjects", R.drawable.symbol_subject),
-            subjects,
+            subjects.keySet(),
             value ->
                 new FilterChoice(
                     subjects.get(value), "subject-" + clipPart(value), subjectPicture(value)),
@@ -877,11 +877,11 @@ public final class MainActivity extends Activity {
         filterChoices(
             content,
             new FilterChoice("Tous les sujets", "all-topics", R.drawable.symbol_topic),
-            topics,
+            topics.keySet(),
             value ->
                 new FilterChoice(
                     topics.get(value),
-                    "topic-" + clipPart(value.split("\n", 2)[1]),
+                    "topic-" + clipPart(value.replace('\n', '-')),
                     R.drawable.symbol_topic),
             value -> {
               String[] parts = value == null ? null : value.split("\n", 2);
@@ -908,22 +908,22 @@ public final class MainActivity extends Activity {
   private void filterChoices(
       LinearLayout content,
       FilterChoice all,
-      Map<String, String> options,
+      Iterable<String> options,
       Function<String, FilterChoice> describe,
       Consumer<String> select) {
     choiceButton(content, all, () -> select.accept(null));
-    for (String option : options.keySet()) {
+    for (String option : options) {
       choiceButton(content, describe.apply(option), () -> select.accept(option));
     }
-    Button back =
+    speakers.add(
         button(
             content,
             "Retour aux filtres",
             20,
             false,
             R.drawable.symbol_back,
-            () -> show(Screen.FILTERS));
-    speakers.add(back, "back-to-filters");
+            () -> show(Screen.FILTERS)),
+        "back-to-filters");
   }
 
   private void choiceButton(LinearLayout content, FilterChoice choice, Runnable select) {
