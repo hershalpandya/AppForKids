@@ -1,40 +1,48 @@
 #!/usr/bin/env python3
-"""Generate a Qwen3-TTS clip for review, or check the clips going into the APK."""
+"""Generate Gemini TTS clips for review, or check the clips going into the APK."""
 
 import argparse
+import base64
 import datetime
 import hashlib
 import io
 import itertools
 import json
+import os
 import re
+import subprocess
 import sys
+import time
 import wave
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from release import ReleaseError, fields, nonempty, read_json
 
 REPO = Path(__file__).resolve().parents[1]
 AUDIO = REPO / "app/src/main/assets/audio"
-# Qwen's official demo runs the same open model the family approved by ear.
-QWEN = "https://qwen-qwen3-tts.hf.space"
-VOICE = (
-    "Une femme adulte francophone de Belgique, avec un accent naturel de Bruxelles. Elle parle "
-    "doucement et distinctement à un enfant de six ans, avec une respiration naturelle, une légère "
-    "pause entre les phrases et une intonation interrogative à la fin. Voix seule, sans bruit ni "
-    "musique."
-)
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
+# The macOS Keychain item holding the API key; the key itself never enters the repo.
+KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")
+# The family chose Kore by ear; good French pronunciation matters, not the accent.
+STYLE = "Parle doucement et distinctement, en bon français, à un enfant de six ans."
 SETTINGS = {
-    "model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
-    "language": "French",
-    "voice_description": VOICE,
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Kore",
+    "style": STYLE,
     "audioformat": "mp3",
     "audiobitrate": "48",
 }
+# Texts read in one call, cut apart at the long pauses between them. Billing is per token, so
+# batching saves calls (and rate limit), not money; a short batch keeps the cuts reliable.
+BATCH_CHARACTERS = 600
+PAUSE = " <long pause> "
+SILENCE = 400  # 16-bit amplitude below which a sample counts as silent
+MIN_GAP_SECONDS = 0.35
+EDGE_SECONDS = 0.15
+RETRIES = 5
 
 
 def audio_digest(audio: bytes, location: Path) -> str:
@@ -112,44 +120,138 @@ def check(audio_dir: Path) -> None:
         raise ReleaseError(f"Unapproved files in {audio_dir}: {', '.join(sorted(unexpected))}")
 
 
-def synthesize(text: str) -> bytes:
-    """Return Qwen's WAV for the text, read from the demo's Gradio queue."""
-    endpoint = f"{QWEN}/gradio_api/call/generate_voice_design"
-    data = [text, SETTINGS["language"], SETTINGS["voice_description"]]
+def api_key() -> str:
     try:
-        request = Request(
-            endpoint,
-            data=json.dumps({"data": data}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+        found = subprocess.run(
+            ["security", "find-generic-password", "-s", KEYCHAIN_ITEM, "-w"],
+            capture_output=True,
+            text=True,
+            check=True,
         )
-        with urlopen(request, timeout=30) as response:
-            event = json.load(response)["event_id"]
-        with urlopen(f"{endpoint}/{event}", timeout=300) as stream:
-            lines = stream.read().decode("utf-8").splitlines()
-        result = next(
-            json.loads(line.removeprefix("data:"))
-            for previous, line in itertools.pairwise(lines)
-            if previous == "event: complete" and line.startswith("data:")
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise ReleaseError(
+            f"No Keychain item {KEYCHAIN_ITEM!r}; set GEMINI_KEYCHAIN_ITEM to its name"
+        ) from error
+    return found.stdout.strip()
+
+
+def synthesize(text: str, key: str) -> bytes:
+    """Return Gemini's WAV for the text."""
+    body = {
+        "model": SETTINGS["model"],
+        "input": [
+            {
+                "type": "user_input",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": text,
+                        "annotations": [{"type": "speech_metadata", "style": SETTINGS["style"]}],
+                    }
+                ],
+            }
+        ],
+        "response_format": {"type": "audio"},
+        "generation_config": {"speech_config": [{"voice": SETTINGS["voice"]}]},
+    }
+    request = Request(
+        GEMINI,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": key},
+    )
+    try:
+        for attempt in range(RETRIES):
+            try:
+                with urlopen(request, timeout=300) as response:
+                    result = json.load(response)
+                break
+            except HTTPError as error:
+                # The free tier allows a few calls a minute; wait for the next minute.
+                if error.code != 429 or attempt == RETRIES - 1:
+                    raise
+                print("Gemini rate limit: waiting a minute", file=sys.stderr, flush=True)
+                time.sleep(65)
+        audio = next(
+            part["data"]
+            for step in result["steps"]
+            for part in step.get("content", [])
+            if "data" in part
         )
-        url = result[0]["url"]
-        if urlparse(url).netloc != urlparse(QWEN).netloc:
-            raise ReleaseError("Qwen returned audio from an unexpected host")
-        with urlopen(url, timeout=60) as audio:
-            return bytes(audio.read())
+        return base64.b64decode(audio)
     except HTTPError as error:
-        raise ReleaseError(f"Qwen returned HTTP {error.code}") from error
+        raise ReleaseError(f"Gemini returned HTTP {error.code}") from error
     except URLError as error:
-        raise ReleaseError("Could not reach Qwen's demo") from error
-    except (StopIteration, KeyError, IndexError, TypeError, ValueError) as error:
-        raise ReleaseError("Qwen's demo did not return audio; try again later") from error
+        raise ReleaseError("Could not reach Gemini") from error
+    except (StopIteration, KeyError, TypeError, ValueError) as error:
+        raise ReleaseError("Gemini did not return audio; try again later") from error
+
+
+def batches(texts: list[str]) -> list[list[str]]:
+    groups: list[list[str]] = []
+    for text in texts:
+        if groups and sum(map(len, groups[-1])) + len(text) <= BATCH_CHARACTERS:
+            groups[-1].append(text)
+        else:
+            groups.append([text])
+    return groups
+
+
+def split_speech(audio: bytes, texts: list[str]) -> list[bytes]:
+    """Cut one WAV reading of the texts into one WAV per text, at the longest silences.
+
+    Fails if a cut falls in a short pause or a piece's length doesn't fit its text, so a bad cut
+    is caught here instead of by ear.
+    """
+    with wave.open(io.BytesIO(audio)) as source:
+        params = source.getparams()
+        frames = source.readframes(source.getnframes())
+    if params.sampwidth != 2 or params.nchannels != 1:
+        raise ReleaseError("Expected 16-bit mono WAV audio")
+    samples = memoryview(frames).cast("h")
+    rate = params.framerate
+    loud = [index for index, value in enumerate(samples) if abs(value) >= SILENCE]
+    if not loud:
+        raise ReleaseError("Gemini returned silence")
+    gaps = [
+        (after - before, before, after)
+        for before, after in itertools.pairwise(loud)
+        if after - before >= MIN_GAP_SECONDS * rate
+    ]
+    cuts = sorted(gaps, reverse=True)[: len(texts) - 1]
+    if len(cuts) != len(texts) - 1:
+        raise ReleaseError("Could not find a pause between every text")
+    bounds = (
+        [loud[0]]
+        + [i for _, before, after in sorted(cuts, key=lambda gap: gap[1]) for i in (before, after)]
+        + [loud[-1]]
+    )
+    edge = int(EDGE_SECONDS * rate)
+    pieces = []
+    for start, end in zip(bounds[::2], bounds[1::2], strict=True):
+        start, end = max(0, start - edge), min(len(samples), end + edge)
+        output = io.BytesIO()
+        with wave.open(output, "wb") as piece:
+            piece.setnchannels(1)
+            piece.setsampwidth(2)
+            piece.setframerate(rate)
+            piece.writeframes(samples[start:end].tobytes())
+        pieces.append((end - start, output.getvalue()))
+    per_character = sorted(
+        length / len(text) for (length, _), text in zip(pieces, texts, strict=True)
+    )
+    median = per_character[len(per_character) // 2]
+    if any(not median / 3 <= value <= median * 3 for value in per_character):
+        raise ReleaseError("A cut piece does not match the length of its text")
+    return [piece for _, piece in pieces]
 
 
 def mp3_encoder() -> Any:
+    """The encoder class: a fresh encoder per clip, since one keeps state until flushed."""
     try:
         import lameenc  # type: ignore[import-not-found]  # Only generation needs the encoder.
     except ImportError as error:
         raise ReleaseError("Run generation with `uv run --with lameenc`") from error
-    return lameenc.Encoder()
+    return lameenc.Encoder
 
 
 def encode_mp3(encoder: Any, audio: bytes) -> bytes:
@@ -162,9 +264,9 @@ def encode_mp3(encoder: Any, audio: bytes) -> bytes:
             )
             frames = source.readframes(source.getnframes())
     except (EOFError, wave.Error) as error:
-        raise ReleaseError("Qwen's demo did not return WAV audio") from error
+        raise ReleaseError("Gemini did not return WAV audio") from error
     if width != 2:
-        raise ReleaseError("Expected 16-bit WAV audio from Qwen")
+        raise ReleaseError("Expected 16-bit WAV audio from Gemini")
     encoder.set_bit_rate(int(SETTINGS["audiobitrate"]))
     encoder.set_in_sample_rate(rate)
     encoder.set_channels(channels)
@@ -172,24 +274,44 @@ def encode_mp3(encoder: Any, audio: bytes) -> bytes:
     return bytes(encoder.encode(frames) + encoder.flush())
 
 
-def generate(text: str, output: Path) -> None:
-    nonempty(text, "text")
-    if output.resolve().is_relative_to(AUDIO) or output.suffix != ".mp3":
-        raise ReleaseError("Write the review MP3 outside the app's audio assets")
+def generate(texts: dict[str, str], output: Path) -> None:
+    """Write <key>.mp3 for each text into a new review folder and print what to approve."""
+    for key, text in texts.items():
+        nonempty(text, key)
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+            raise ReleaseError(f"{key!r}: invalid clip key")
+    if output.resolve().is_relative_to(AUDIO):
+        raise ReleaseError("Write the review clips outside the app's audio assets")
     if output.exists():
-        raise ReleaseError(f"{output}: choose a new review file")
-    encoder = mp3_encoder()
-    audio = encode_mp3(encoder, synthesize(text))
-    digest = audio_digest(audio, output)
-    with output.open("xb") as stream:
-        stream.write(audio)
-    print(
-        json.dumps(
-            {"text": text, "settings": SETTINGS, "sha256": digest},
-            ensure_ascii=False,
-            indent=2,
-        )
-    )
+        raise ReleaseError(f"{output}: choose a new review folder")
+    encoder_factory = mp3_encoder()
+    key = api_key()
+    keys = list(texts)
+    audio: dict[str, bytes] = {}
+    for group in batches([texts[k] for k in keys]):
+        group_keys = keys[len(audio) : len(audio) + len(group)]
+        try:
+            pieces = split_speech(synthesize(PAUSE.join(group), key), group)
+            print(f"One call for {len(group)} texts", file=sys.stderr, flush=True)
+        except ReleaseError as error:
+            if len(group) == 1:
+                raise
+            print(f"{error}: one call per text instead", file=sys.stderr, flush=True)
+            # One call per text when the batch can't be cut cleanly.
+            pieces = [synthesize(text, key) for text in group]
+        for clip_key, piece in zip(group_keys, pieces, strict=True):
+            audio[clip_key] = encode_mp3(encoder_factory(), piece)
+    output.mkdir(parents=True)
+    review = {}
+    for clip_key, mp3 in audio.items():
+        path = output / f"{clip_key}.mp3"
+        path.write_bytes(mp3)
+        review[clip_key] = {
+            "text": texts[clip_key],
+            "settings": SETTINGS,
+            "sha256": audio_digest(mp3, path),
+        }
+    print(json.dumps(review, ensure_ascii=False, indent=2))
 
 
 def main() -> int:
@@ -197,15 +319,22 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     validation = commands.add_parser("check")
     validation.add_argument("--audio-dir", type=Path, default=AUDIO)
-    generation = commands.add_parser("generate")
-    generation.add_argument("text")
-    generation.add_argument("output", type=Path)
+    generation = commands.add_parser(
+        "generate", help="read a JSON object of clip key to exact text; write a review folder"
+    )
+    generation.add_argument("texts", type=Path, help='JSON file: {"<key>": "<text>"}')
+    generation.add_argument("output", type=Path, help="new folder outside the app's assets")
     args = parser.parse_args()
     try:
         if args.command == "check":
             check(args.audio_dir)
         else:
-            generate(args.text, args.output)
+            texts = read_json(args.texts)
+            if not isinstance(texts, dict) or not all(
+                isinstance(text, str) for text in texts.values()
+            ):
+                raise ReleaseError(f"{args.texts}: expected an object of clip key to text")
+            generate(texts, args.output)
     except (OSError, ReleaseError) as error:
         print(error, file=sys.stderr)
         return 1

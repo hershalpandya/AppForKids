@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -16,6 +17,7 @@ import android.text.InputType;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -86,6 +88,9 @@ public final class MainActivity extends Activity {
   private ScrollView scroll;
   private LocalData localData;
   private ReadAloudPlayer readAloud;
+  private ReadAloudSteps readAloudSteps;
+  private TextView identity;
+  private Button listen;
   private LocalData.Child selectedChild;
 
   /** Replaced by screenshot tests so the parent check asks a known question. */
@@ -97,6 +102,7 @@ public final class MainActivity extends Activity {
   protected void onCreate(Bundle savedState) {
     super.onCreate(savedState);
     readAloud = new ReadAloudPlayer(getAssets());
+    readAloudSteps = new ReadAloudSteps(readAloudRing(), readAloudBand(), this::reveal);
     localData = new LocalData(getPreferences(MODE_PRIVATE));
     loadDesignColors();
     configureSystemBars();
@@ -303,17 +309,19 @@ public final class MainActivity extends Activity {
         && selectedChild != null
         && (screen == Screen.HOME || screen == Screen.CATALOGUE)) {
       body(content, "Pour " + selectedChild.name);
-      button(
-          content,
-          "Changer d’enfant",
-          20,
-          false,
-          R.drawable.symbol_change_child,
-          this::changeChild);
+      readAloudSteps.control(
+          button(
+              content,
+              "Changer d’enfant",
+              20,
+              false,
+              R.drawable.symbol_change_child,
+              this::changeChild),
+          "change-child");
     }
     switch (screen) {
       case CHOOSER:
-        heading(content, "Qui va jouer\u202F?", 42);
+        readAloudSteps.instruction(heading(content, "Qui va jouer\u202F?", 42), "who-plays");
         body(
             content,
             "Les profils restent sur cet appareil. Effacer les données ou désinstaller"
@@ -347,7 +355,8 @@ public final class MainActivity extends Activity {
         }
         if (!localData.resultsReadable()) recoveryButton(content);
         if (localData.children().isEmpty())
-          body(content, "Demande à un parent d’ajouter un enfant.");
+          readAloudSteps.instruction(
+              body(content, "Demande à un parent d’ajouter un enfant."), "ask-parent-to-add-child");
         for (LocalData.Child child : localData.children()) {
           button(
               content,
@@ -360,8 +369,10 @@ public final class MainActivity extends Activity {
                 show(Screen.CATALOGUE);
               });
         }
-        button(content, "Ajouter un enfant", 24, false, () -> parentCheck(this::addChild));
-        parentsButton(content);
+        readAloudSteps.control(
+            button(content, "Ajouter un enfant", 24, false, () -> parentCheck(this::addChild)),
+            "add-child");
+        readAloudSteps.control(parentsButton(content), "parents-area");
         break;
       case PARENTS:
         heading(content, "Espace parents", 38);
@@ -383,29 +394,38 @@ public final class MainActivity extends Activity {
       case HOME:
 
       case CATALOGUE:
-        heading(content, "Les jeux", 38);
+        readAloudSteps.instruction(heading(content, "Les jeux", 38), "games");
         if (selectedChild != null) {
           if (!localData.resultsReadable()) recoveryButton(content);
         }
-        button(
-            content, "Filtres", 20, false, R.drawable.symbol_filters, () -> show(Screen.FILTERS));
+        readAloudSteps.control(
+            button(
+                content,
+                "Filtres",
+                20,
+                false,
+                R.drawable.symbol_filters,
+                () -> show(Screen.FILTERS)),
+            "filters");
         int count = 0;
         for (GameDefinition entry : games) {
           if (matchesFilters(entry)) {
             count++;
             LinearLayout card = card(content, Color.WHITE);
-            button(
-                card,
-                entry.title,
-                26,
-                true,
-                gamePicture(entry),
-                () -> {
-                  game = entry;
-                  round = null;
-                  matchingRound = null;
-                  show(Screen.INSTRUCTIONS);
-                });
+            readAloudSteps.control(
+                button(
+                    card,
+                    entry.title,
+                    26,
+                    true,
+                    gamePicture(entry),
+                    () -> {
+                      game = entry;
+                      round = null;
+                      matchingRound = null;
+                      show(Screen.INSTRUCTIONS);
+                    }),
+                gameClip(entry, "title"));
             body(card, entry.year);
             body(card, entry.objective);
             body(card, entry.classificationLabel);
@@ -413,14 +433,16 @@ public final class MainActivity extends Activity {
           }
         }
         if (count == 0) {
-          body(content, "Aucun jeu pour ce choix.");
-          button(
-              content,
-              "Effacer les filtres",
-              20,
-              false,
-              R.drawable.symbol_clear_filters,
-              this::clearFilters);
+          readAloudSteps.instruction(body(content, "Aucun jeu pour ce choix."), "no-games");
+          readAloudSteps.control(
+              button(
+                  content,
+                  "Effacer les filtres",
+                  20,
+                  false,
+                  R.drawable.symbol_clear_filters,
+                  this::clearFilters),
+              "clear-filters");
         }
         break;
       case FILTERS:
@@ -428,14 +450,20 @@ public final class MainActivity extends Activity {
       case FILTER_SUBJECT:
       case FILTER_TOPIC:
         renderFilters(content);
+        // Outside the play loop: these screens get their 🔊 with #71.
+        readAloudSteps.clear();
         break;
       case INSTRUCTIONS:
         Panes instructions = panes(content, 3, 2);
-        heading(instructions.start, game.title, 38);
+        readAloudSteps.instruction(
+            heading(instructions.start, game.title, 38), gameClip(game, "title"));
         LinearLayout example = card(instructions.start, paleGreen);
-        body(example, game.instructions);
+        readAloudSteps.instruction(
+            body(example, game.instructions), gameClip(game, "instructions"));
         heading(example, game.workedExample, 28);
-        button(instructions.end, "Jouer", 26, true, R.drawable.symbol_play, this::startRound);
+        readAloudSteps.control(
+            button(instructions.end, "Jouer", 26, true, R.drawable.symbol_play, this::startRound),
+            "play");
         catalogueButton(instructions.end);
         break;
       case ROUND:
@@ -447,12 +475,16 @@ public final class MainActivity extends Activity {
         break;
       case COMPLETE:
         Panes complete = panes(content, 3, 2);
-        heading(complete.start, "Partie terminée\u202F!", 42);
+        readAloudSteps.instruction(
+            heading(complete.start, "Partie terminée\u202F!", 42), "game-over");
         body(complete.start, game.completionMessage);
-        button(complete.end, "Rejouer", 26, true, R.drawable.symbol_replay, this::startRound);
+        readAloudSteps.control(
+            button(complete.end, "Rejouer", 26, true, R.drawable.symbol_replay, this::startRound),
+            "replay");
         catalogueButton(complete.end);
         break;
     }
+    addListenButton();
   }
 
   private void changeChild() {
@@ -467,12 +499,13 @@ public final class MainActivity extends Activity {
    * A smaller control at the end of the chooser, set apart from the name buttons so a child does
    * not open it by mistake.
    */
-  private void parentsButton(LinearLayout content) {
+  private Button parentsButton(LinearLayout content) {
     Button parents = makeButton("Espace parents", 18, false, () -> parentCheck(this::openParents));
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
     params.topMargin = dp(56);
     params.gravity = Gravity.END;
     content.addView(parents, params);
+    return parents;
   }
 
   private void openParents() {
@@ -883,16 +916,18 @@ public final class MainActivity extends Activity {
     renderFeedback(answers, round.feedbackMessage(), announceFeedback);
     if (round.isAnswered()) {
       boolean last = round.isLastQuestion();
-      button(
-          answers,
-          last ? "Terminer" : "Suivant",
-          26,
-          true,
-          last ? R.drawable.symbol_finish : R.drawable.symbol_next,
-          () -> {
-            if (round.advanceToNextQuestion()) show(Screen.ROUND);
-            else finishRound();
-          });
+      readAloudSteps.control(
+          button(
+              answers,
+              last ? "Terminer" : "Suivant",
+              26,
+              true,
+              last ? R.drawable.symbol_finish : R.drawable.symbol_next,
+              () -> {
+                if (round.advanceToNextQuestion()) show(Screen.ROUND);
+                else finishRound();
+              }),
+          last ? "finish" : "next");
     }
     catalogueButton(task);
   }
@@ -913,6 +948,8 @@ public final class MainActivity extends Activity {
       heading(status, game.title, 34);
       progress = body(status, "");
       selection = body(status, "");
+      // Read when it shows « Touche un mot à gauche. »; a chosen word has no clip.
+      readAloudSteps.instruction(selection, "pick-left-word");
 
       LinearLayout board = new LinearLayout(MainActivity.this);
       board.setOrientation(LinearLayout.HORIZONTAL);
@@ -941,6 +978,7 @@ public final class MainActivity extends Activity {
               makeButton("Terminer", 26, true, MainActivity.this::finishRound),
               R.drawable.symbol_finish);
       add(status, finish, 12);
+      readAloudSteps.control(finish, "finish");
       catalogueButton(status);
       refresh();
     }
@@ -1078,6 +1116,7 @@ public final class MainActivity extends Activity {
   private void catalogueButton(LinearLayout content) {
     Button back = makeButton("Retour au catalogue", 20, false, () -> show(Screen.CATALOGUE));
     add(content, withSymbol(back, R.drawable.symbol_back), 40);
+    readAloudSteps.control(back, "back-to-catalogue");
   }
 
   /**
@@ -1149,8 +1188,99 @@ public final class MainActivity extends Activity {
     super.onPause();
   }
 
+  /**
+   * Any tap except on 🔊 stops the read-aloud. 🔊 itself restarts it. Checked before the tap
+   * reaches a control, so a control's action never overlaps the audio.
+   */
+  @Override
+  public boolean dispatchTouchEvent(MotionEvent event) {
+    if (event.getActionMasked() == MotionEvent.ACTION_DOWN && !touches(listen, event)) {
+      readAloud.stop();
+    }
+    return super.dispatchTouchEvent(event);
+  }
+
+  private static boolean touches(View view, MotionEvent event) {
+    Rect bounds = new Rect();
+    return view != null
+        && view.getGlobalVisibleRect(bounds)
+        && bounds.contains(Math.round(event.getRawX()), Math.round(event.getRawY()));
+  }
+
+  /** The ring over the step being read: thicker than the focus ring and in another colour. */
+  private Drawable readAloudRing() {
+    GradientDrawable ring = new GradientDrawable();
+    ring.setColor(Color.TRANSPARENT);
+    ring.setCornerRadius(dp(18));
+    ring.setStroke(dp(6), getColor(R.color.star_ink));
+    return ring;
+  }
+
+  /**
+   * Scrolls the page so the view is clear of the system bars. The page's padding keeps content out
+   * from under the bars, but {@link View#requestRectangleOnScreen} counts that padding as on
+   * screen.
+   */
+  private void reveal(View view) {
+    Rect bounds = new Rect();
+    view.getDrawingRect(bounds);
+    scroll.offsetDescendantRectToMyCoords(view, bounds);
+    int top = scroll.getScrollY() + scroll.getPaddingTop();
+    int bottom = scroll.getScrollY() + scroll.getHeight() - scroll.getPaddingBottom();
+    if (bounds.bottom > bottom) scroll.smoothScrollBy(0, bounds.bottom - bottom + dp(12));
+    else if (bounds.top < top) scroll.smoothScrollBy(0, bounds.top - top - dp(12));
+  }
+
+  /**
+   * The mark over plain text being read: a light highlighter tint the words stay readable under,
+   * and a solid underline in the ring's colour so the mark stands out from the page.
+   */
+  private Drawable readAloudBand() {
+    GradientDrawable tint = new GradientDrawable();
+    tint.setColor(getColor(R.color.read_aloud_band));
+    tint.setCornerRadius(dp(8));
+    GradientDrawable underline = new GradientDrawable();
+    underline.setColor(getColor(R.color.star_ink));
+    underline.setCornerRadius(dp(2));
+    LayerDrawable band = new LayerDrawable(new Drawable[] {tint, underline});
+    band.setLayerGravity(1, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL);
+    band.setLayerHeight(1, dp(4));
+    return band;
+  }
+
+  /** A game's own clip key, such as {@code game-compter-les-etoiles-title}. */
+  private static String gameClip(GameDefinition entry, String part) {
+    return "game-" + entry.id + "-" + part;
+  }
+
+  /**
+   * One 🔊 per screen, at the top beside the app's name, away from the answers and the main
+   * actions. Shown only if at least one of the screen's texts has an approved clip.
+   */
+  private void addListenButton() {
+    listen = null;
+    if (!readAloudSteps.playable(readAloud)) return;
+    LinearLayout content = (LinearLayout) identity.getParent();
+    int index = content.indexOfChild(identity);
+    content.removeView(identity);
+    LinearLayout row = new LinearLayout(this);
+    row.setOrientation(LinearLayout.HORIZONTAL);
+    row.setGravity(Gravity.CENTER_VERTICAL);
+    row.addView(identity, new LinearLayout.LayoutParams(0, -2, 1));
+    listen =
+        withSymbol(
+            makeButton("Écouter", 20, false, () -> readAloudSteps.play(readAloud)),
+            R.drawable.symbol_listen);
+    row.addView(listen, new LinearLayout.LayoutParams(-2, -2));
+    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+    params.topMargin = dp(4);
+    content.addView(row, index, params);
+  }
+
   private LinearLayout page(Width allowed) {
     readAloud.stop();
+    readAloudSteps.clear();
+    listen = null;
     scroll = new ScrollView(this);
     scroll.setBackgroundColor(paper);
     scroll.setFillViewport(true);
@@ -1180,7 +1310,7 @@ public final class MainActivity extends Activity {
     landscape.setScaleType(ImageView.ScaleType.FIT_CENTER);
     landscape.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     content.addView(landscape, new LinearLayout.LayoutParams(-1, dp(56)));
-    TextView identity = text(getString(R.string.app_name), 20, primary);
+    identity = text(getString(R.string.app_name), 20, primary);
     identity.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
     add(content, identity, 4);
     if (BuildConfig.PREVIEW) {
@@ -1200,13 +1330,14 @@ public final class MainActivity extends Activity {
     return card;
   }
 
-  private void heading(LinearLayout parent, String label, int size) {
+  private TextView heading(LinearLayout parent, String label, int size) {
     TextView heading = text(label, size, ink);
     heading.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
     if (Build.VERSION.SDK_INT >= 28) {
       heading.setAccessibilityHeading(true);
     }
     add(parent, heading, 6);
+    return heading;
   }
 
   private TextView body(LinearLayout parent, String label) {
@@ -1223,13 +1354,18 @@ public final class MainActivity extends Activity {
     return view;
   }
 
-  private void button(LinearLayout parent, String label, int size, boolean main, Runnable action) {
-    add(parent, makeButton(label, size, main, action), 12);
+  private Button button(
+      LinearLayout parent, String label, int size, boolean main, Runnable action) {
+    Button button = makeButton(label, size, main, action);
+    add(parent, button, 12);
+    return button;
   }
 
-  private void button(
+  private Button button(
       LinearLayout parent, String label, int size, boolean main, int symbol, Runnable action) {
-    add(parent, withSymbol(makeButton(label, size, main, action), symbol), 12);
+    Button button = withSymbol(makeButton(label, size, main, action), symbol);
+    add(parent, button, 12);
+    return button;
   }
 
   /**

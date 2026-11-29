@@ -352,6 +352,10 @@ class ReleaseCatalogueTest(unittest.TestCase):
                 # AGP packages the AndroidX startup profile in every release APK.
                 archive.writestr("assets/dexopt/baseline.prof", b"")
                 archive.writestr("assets/dexopt/baseline.profm", b"")
+                # The build stages the approved read-aloud clips into every release APK.
+                audio = REPO / "app/src/main/assets/audio"
+                for clip in audio.iterdir():
+                    archive.writestr(f"assets/audio/{clip.name}", clip.read_bytes())
             checked = subprocess.run(
                 [
                     sys.executable,

@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from smoke_test import (
     ART_PROFILE_ASSETS,
+    READ_ALOUD_ASSETS,
     adb,
     airplane_mode_is_on,
     choose_filter,
@@ -117,7 +118,8 @@ def play_p3_worksheet() -> None:
     touch("Les mots de même sens")
     touch("Jouer")
     touch("content")
-    source_x = int(see("content").attrib["bounds"].split(",", 1)[0][1:])
+    # A chosen word shows « ● » before it as well as its colour.
+    source_x = int(see("● content").attrib["bounds"].split(",", 1)[0][1:])
     answer_x = int(see("heureux").attrib["bounds"].split(",", 1)[0][1:])
     if source_x >= answer_x:
         raise AssertionError("The source words must be in the physical left column")
@@ -134,7 +136,7 @@ def play_p3_worksheet() -> None:
         adb("shell", "wm", "user-rotation", "lock", "1")
         see(hint, rotation=1)
         see("Paires associées\u00a0: 1 sur 3")
-        if see("commencer").get("selected") != "true":
+        if see("● commencer").get("selected") != "true":
             raise AssertionError("Recreating the matching round must restore the selected tile")
         see("Mot choisi\u00a0: commencer")
     finally:
@@ -159,6 +161,7 @@ def verify_release_isolation(apk: str) -> None:
             catalogue,
             *(f"assets/games/{game}" for game in bundled_games),
             *ART_PROFILE_ASSETS,
+            *READ_ALOUD_ASSETS,
         }
         actual_assets = {entry for entry in entries if entry.startswith("assets/")}
         if actual_assets != expected_assets or {P1_FIXTURE.name, P3_FIXTURE.name}.intersection(

@@ -13,27 +13,32 @@ import java.util.List;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** Plays approved read-aloud clips in order. Call on the activity's main thread. */
+/**
+ * Plays a screen's approved read-aloud clips in order through one {@link MediaPlayer} at a time,
+ * and says which step is playing so the screen can mark it. Call on the activity's main thread.
+ */
 final class ReadAloudPlayer {
   private static final String TAG = "ReadAloud";
 
   record Clip(String key, String text) {}
 
-  interface AudioFiles {
-    AssetFileDescriptor open(String path) throws IOException;
+  /** Told which step of the sequence is playing, so the screen can mark its view. */
+  interface Listener {
+    /** The clip at this index of the sequence passed to {@link #play} has started. */
+    void naming(int step);
+
+    /** Playback ended, was stopped or was replaced. Called once per {@link #play}. */
+    void stopped();
   }
 
-  private final AudioFiles files;
+  private final AssetManager assets;
   private final JSONObject clips;
   private MediaPlayer playing;
+  private Listener listener;
 
   ReadAloudPlayer(AssetManager assets) {
-    this(assets::openFd, loadClips(assets));
-  }
-
-  ReadAloudPlayer(AudioFiles files, JSONObject clips) {
-    this.files = files;
-    this.clips = clips;
+    this.assets = assets;
+    this.clips = loadClips(assets);
   }
 
   private static JSONObject loadClips(AssetManager assets) {
@@ -45,27 +50,42 @@ final class ReadAloudPlayer {
     }
   }
 
-  /** A screen can show its read-aloud control only if the whole sequence is available. */
-  boolean canPlay(List<Clip> sequence) {
-    if (sequence.isEmpty()) return false;
-    for (Clip clip : sequence) {
-      JSONObject entry = clips.optJSONObject(clip.key());
-      if (entry == null || !clip.text().equals(entry.optString("text", null))) return false;
-      try (AssetFileDescriptor audio = files.open(path(clip))) {
-        if (audio.getLength() == 0) return false;
-      } catch (IOException error) {
-        return false;
-      }
+  /** A clip plays only if it was approved for exactly this text and its audio is bundled. */
+  private boolean available(Clip clip) {
+    JSONObject entry = clips.optJSONObject(clip.key());
+    if (entry == null || !clip.text().equals(entry.optString("text", null))) return false;
+    try (AssetFileDescriptor audio = assets.openFd(path(clip))) {
+      return audio.getLength() > 0;
+    } catch (IOException error) {
+      return false;
     }
-    return true;
   }
 
-  /** Replaces any current sequence. Nothing plays if a key or its exact text is unavailable. */
-  void play(List<Clip> sequence) {
-    stop();
-    if (canPlay(sequence)) {
-      playNext(new ArrayList<>(sequence).iterator());
+  /**
+   * A screen shows its 🔊 if at least one of its steps has an approved clip. The play loop's own
+   * texts are all listed under {@code required} in the manifest, so the build fails if one is
+   * missing; a skipped step can only be a game's text that has no clip yet.
+   */
+  boolean canPlay(List<Clip> sequence) {
+    for (Clip clip : sequence) {
+      if (available(clip)) return true;
     }
+    return false;
+  }
+
+  /**
+   * Replaces any current playback with this sequence, skipping steps without an approved clip. The
+   * listener hears the index of each step in {@code sequence} as it starts.
+   */
+  void play(List<Clip> sequence, Listener listener) {
+    stop();
+    List<Integer> steps = new ArrayList<>();
+    for (int i = 0; i < sequence.size(); i++) {
+      if (available(sequence.get(i))) steps.add(i);
+    }
+    if (steps.isEmpty()) return;
+    this.listener = listener;
+    playNext(sequence, steps.iterator());
   }
 
   void stop() {
@@ -74,14 +94,25 @@ final class ReadAloudPlayer {
       playing = null;
       previous.release();
     }
+    Listener previous = listener;
+    listener = null;
+    if (previous != null) previous.stopped();
   }
 
-  private void playNext(Iterator<Clip> remaining) {
-    if (!remaining.hasNext()) return;
-    Clip clip = remaining.next();
+  private void playNext(List<Clip> sequence, Iterator<Integer> steps) {
+    if (!steps.hasNext()) {
+      stop();
+      return;
+    }
+    int step = steps.next();
+    Clip clip = sequence.get(step);
+    if (playing != null) playing.release();
     MediaPlayer player = new MediaPlayer();
     playing = player;
-    try (AssetFileDescriptor audio = files.open(path(clip))) {
+    // The installed-app test reads this line to check the order of the steps.
+    Log.i(TAG, "Naming " + clip.key());
+    listener.naming(step);
+    try (AssetFileDescriptor audio = assets.openFd(path(clip))) {
       player.setAudioAttributes(
           new AudioAttributes.Builder()
               .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -93,23 +124,21 @@ final class ReadAloudPlayer {
             if (ready == playing) ready.start();
           });
       player.setOnCompletionListener(
-          finished -> {
-            if (finished != playing) return;
-            stop();
-            playNext(remaining);
+          done -> {
+            if (done == playing) playNext(sequence, steps);
           });
       player.setOnErrorListener(
           (failed, what, extra) -> {
             if (failed == playing) {
               Log.w(TAG, "Could not play " + clip.key() + " (" + what + ", " + extra + ")");
-              stop();
+              playNext(sequence, steps);
             }
             return true;
           });
       player.prepareAsync();
     } catch (IOException | IllegalArgumentException | IllegalStateException error) {
       Log.w(TAG, "Could not open " + clip.key(), error);
-      stop();
+      playNext(sequence, steps);
     }
   }
 

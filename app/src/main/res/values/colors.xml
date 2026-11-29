@@ -11,4 +11,6 @@
     <color name="star_ink">#744000</color>
     <!-- Card edges: at least 4:1 against the page, white and the pale card colours. -->
     <color name="control_edge">#66708A</color>
+    <!-- Read-aloud tint over plain text: 30% amber, so the tinted words keep 5.5:1 on every surface. -->
+    <color name="read_aloud_band">#4DFFC83D</color>
 </resources>

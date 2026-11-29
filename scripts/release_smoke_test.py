@@ -11,6 +11,7 @@ from release import encoded, read_json, unique_fields
 from smoke_test import (
     ART_PROFILE_ASSETS,
     PACKAGE,
+    READ_ALOUD_ASSETS,
     adb,
     airplane_mode_is_on,
     choose_filter,
@@ -51,6 +52,7 @@ def verify_catalogue(apk: Path) -> None:
                 catalogue,
                 *(f"assets/games/{entry}" for entry in approved),
                 *ART_PROFILE_ASSETS,
+                *READ_ALOUD_ASSETS,
             ]
         )
         if assets != expected_assets:

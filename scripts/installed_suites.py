@@ -13,6 +13,7 @@ import time
 from collections.abc import Callable
 from pathlib import Path
 
+import read_aloud_suite
 import review_regression
 import smoke_test
 from smoke_test import PACKAGE, adb, stop_app
@@ -33,6 +34,7 @@ def main() -> int:
     suites: list[tuple[str, Callable[[], int | None]]] = [
         ("review regressions", review_regression.main),
         ("starter smoke test", lambda: smoke_test.run(args.reports)),
+        ("read-aloud", read_aloud_suite.main),
     ]
     random.Random(args.seed).shuffle(suites)
     print(f"Installed-app suite order for seed {args.seed}: {[name for name, _ in suites]}")
