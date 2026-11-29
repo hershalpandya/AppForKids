@@ -10,7 +10,7 @@ Layout changes are checked first on the computer, by JVM screenshot tests, and o
 
 - The app builds its screens in Java inside `MainActivity`, not in XML layouts. Robolectric launches that activity and the tests reach each state through the same taps and typed text a parent or child would use: the parent check, adding a profile, filters, a round, the results. Paparazzi renders isolated views or layouts, so it would need the screens split out of the activity first.
 - It works with what the project already has: AGP 9.5.3, compileSdk and targetSdk 35, minSdk 23, Java 17. No SDK or toolchain bump was needed.
-- It runs on a plain CI runner with no emulator. The whole suite takes about 40 seconds on the maintainer's Mac once Gradle and the SDK 35 jar are cached.
+- It runs on a plain CI runner with no emulator. The whole suite takes about 40 seconds on the maintainer's Mac once Gradle and the SDK 35 jar are cached. The CI job took 1 min 40 s on `ubuntu-24.04` (1 min 21 s of Gradle, including the jar download), where each emulator job takes about 18 minutes. Goldens recorded on macOS matched the Linux renders exactly.
 
 ## What the tests cover
 
