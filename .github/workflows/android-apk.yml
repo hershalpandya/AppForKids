@@ -50,7 +50,7 @@ jobs:
           version: "0.12.17"
           require-checksums: true
           enable-cache: false
-      - name: Install the locked Python 3.10 and quality tools
+      - name: Install the locked Python 3.14 and quality tools
         run: uv sync --locked
       - name: Lint, format, type-check and test Python
         run: |

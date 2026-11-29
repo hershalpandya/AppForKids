@@ -18,7 +18,7 @@ Research for Android Gradle plugin 9.5.3, Gradle 9.9.2, JaCoCo 0.8.16 and Java 1
 
 ## Applied in this repository
 
-- CI and the pre-commit hook run Ruff and strict mypy for the Python scripts and tests, with Python 3.10 as the minimum supported interpreter. Dynamic JSON values are validated at the release-tool boundary.
+- CI and the pre-commit hook run Ruff and strict mypy for the Python scripts and tests, with Python 3.10 as the minimum supported interpreter (the ruff and mypy targets) and Python 3.14 as the interpreter they run on (`.python-version`). Dynamic JSON values are validated at the release-tool boundary.
 - The production Python release tool has a 70% line-coverage threshold. Its CLI tests run in two reproducible shuffled orders, and coverage follows subprocesses. Test-driver scripts are not included in that production denominator. [Coverage.py subprocess measurement](https://coverage.readthedocs.io/en/latest/subprocess.html) · [Coverage thresholds](https://coverage.readthedocs.io/en/latest/commands/cmd_reporting.html)
 - Java source formatting uses pinned [Google Java Format 1.28.0](https://github.com/google/google-java-format/tree/v1.28.0), with a verified release-asset checksum. Android lint checks debug and release, treats new warnings as errors, and tracks existing findings in `app/lint-baseline.xml`; version-update notices remain informational.
 - Coverage and shuffled-order tests use real code and installed-app interactions; do not add mocks or fakes.
