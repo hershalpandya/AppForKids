@@ -90,6 +90,51 @@ public final class WorksheetPresentationTest {
     assertEquals("game-compter-les-etoiles-worked-example", both.workedExamplePresentation.clip());
   }
 
+  @Test
+  public void shuffledGamesKeepTheirPlayOrderWhenResumed() throws Exception {
+    JSONObject draft =
+        starter("compter-les-etoiles", "mathematics", "counting")
+            .put("vocabularyVersion", 3)
+            .put("questionOrder", "shuffled");
+    GameDefinition game = load(draft);
+    assertTrue(game.shuffled);
+
+    GameRound.shuffler = new java.util.Random(3);
+    GameRound round = new GameRound(game);
+    for (int i = 0; i < 20 && round.order().equals(java.util.List.of(0, 1, 2)); i++) {
+      round = new GameRound(game);
+    }
+    java.util.List<Integer> order = round.order();
+    assertEquals(java.util.Set.of(0, 1, 2), new java.util.HashSet<>(order));
+    assertFalse("rounds change the order", order.equals(java.util.List.of(0, 1, 2)));
+    assertEquals(game.questions.get(order.get(0)), round.question());
+
+    ExerciseProgress saved =
+        ExerciseProgress.questions(
+            game.revision, 0, GameRound.Feedback.NONE, java.util.List.of(0, 0, 0), order);
+    GameRound resumed = GameRound.restore(game, ExerciseProgress.fromJson(saved.toJson()));
+    assertEquals(order, resumed.order());
+    assertEquals(round.question(), resumed.question());
+
+    GameDefinition fixed = load(starter("compter-les-etoiles", "mathematics", "counting"));
+    assertEquals(java.util.List.of(0, 1, 2), new GameRound(fixed).order());
+  }
+
+  @Test
+  public void questionPictureShowsWithItsDescription() throws Exception {
+    JSONObject draft =
+        starter("compter-les-etoiles", "mathematics", "counting").put("vocabularyVersion", 3);
+    draft
+        .getJSONArray("questions")
+        .getJSONObject(0)
+        .put(
+            "picture",
+            new JSONObject().put("art", "planets/mars").put("description", "Une planète rouge"));
+    GameDefinition game = load(draft);
+    assertEquals("art/planets/mars.webp", game.questions.get(0).picture.path());
+    assertTrue(preview(draft, AppScreens.P1_GAME).hasDescription("Une planète rouge"));
+  }
+
   private static GameDefinition load(JSONObject draft) throws Exception {
     return GameDefinition.load(
         new ByteArrayInputStream(draft.toString().getBytes(StandardCharsets.UTF_8)),

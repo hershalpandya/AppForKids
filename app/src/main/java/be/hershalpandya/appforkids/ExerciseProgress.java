@@ -17,6 +17,9 @@ final class ExerciseProgress {
   final int selectedPair;
   final String matchingFeedback;
 
+  /** The question play order; empty means the game's own order. */
+  final List<Integer> order;
+
   private ExerciseProgress(
       int revision,
       GameDefinition.Type type,
@@ -25,7 +28,8 @@ final class ExerciseProgress {
       List<Integer> attempts,
       List<Integer> matchedPairs,
       int selectedPair,
-      String matchingFeedback) {
+      String matchingFeedback,
+      List<Integer> order) {
     this.revision = revision;
     this.type = type;
     this.questionIndex = questionIndex;
@@ -34,10 +38,20 @@ final class ExerciseProgress {
     this.matchedPairs = List.copyOf(matchedPairs);
     this.selectedPair = selectedPair;
     this.matchingFeedback = matchingFeedback;
+    this.order = List.copyOf(order);
   }
 
   static ExerciseProgress questions(
       int revision, int questionIndex, GameRound.Feedback feedback, List<Integer> attempts) {
+    return questions(revision, questionIndex, feedback, attempts, List.of());
+  }
+
+  static ExerciseProgress questions(
+      int revision,
+      int questionIndex,
+      GameRound.Feedback feedback,
+      List<Integer> attempts,
+      List<Integer> order) {
     return new ExerciseProgress(
         revision,
         GameDefinition.Type.TAP_TO_CHOOSE,
@@ -46,7 +60,8 @@ final class ExerciseProgress {
         attempts,
         List.of(),
         MatchingRound.NO_SELECTION,
-        null);
+        null,
+        order);
   }
 
   static ExerciseProgress matching(
@@ -59,7 +74,8 @@ final class ExerciseProgress {
         attempts,
         matched,
         selected,
-        feedback);
+        feedback,
+        List.of());
   }
 
   JSONObject toJson() throws JSONException {
@@ -72,6 +88,7 @@ final class ExerciseProgress {
     value.put("matchedPairs", array(matchedPairs));
     value.put("selectedPair", selectedPair);
     if (matchingFeedback != null) value.put("matchingFeedback", matchingFeedback);
+    if (!order.isEmpty()) value.put("order", array(order));
     return value;
   }
 
@@ -85,6 +102,13 @@ final class ExerciseProgress {
     int selected = value.getInt("selectedPair");
     String matchingFeedback =
         value.has("matchingFeedback") ? value.getString("matchingFeedback") : null;
+    List<Integer> order = value.has("order") ? readArray(value.getJSONArray("order")) : List.of();
+    if (!order.isEmpty()
+        && (type != GameDefinition.Type.TAP_TO_CHOOSE
+            || order.size() != attempts.size()
+            || !isPermutation(order))) {
+      throw new JSONException("Invalid question order");
+    }
     if (revision < 1 || attempts.isEmpty()) throw new JSONException("Invalid exercise progress");
     for (int count : attempts) {
       if (count < 0) throw new JSONException("Invalid exercise progress");
@@ -114,7 +138,24 @@ final class ExerciseProgress {
       }
     }
     return new ExerciseProgress(
-        revision, type, questionIndex, feedback, attempts, matched, selected, matchingFeedback);
+        revision,
+        type,
+        questionIndex,
+        feedback,
+        attempts,
+        matched,
+        selected,
+        matchingFeedback,
+        order);
+  }
+
+  private static boolean isPermutation(List<Integer> order) {
+    boolean[] seen = new boolean[order.size()];
+    for (int index : order) {
+      if (index < 0 || index >= seen.length || seen[index]) return false;
+      seen[index] = true;
+    }
+    return true;
   }
 
   private static JSONArray array(List<Integer> values) {

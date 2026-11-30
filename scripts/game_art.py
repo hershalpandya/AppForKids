@@ -43,7 +43,14 @@ def set_rpm(rpm: float) -> None:
 
 
 BACKDROP_SIZE = (2000, 1200)
-SPRITE_SIZES = {"mascot": 640, "mascot-cheer": 640, "star": 256, "card": 560}
+SPRITE_SIZES = {
+    "mascot": 640,
+    "mascot-cheer": 640,
+    "star": 256,
+    "card": 560,
+    "planet": 640,
+    "diagram": 1600,
+}
 
 ON_WHITE = (
     " Full figure, centred, with generous margin, on a plain solid pure white background."
@@ -65,6 +72,45 @@ CARD = (
     " fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender."
     " Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks,"
     " no text, no letters, no numerals, no motion lines."
+)
+
+# Solar-system pictures keep each body's real colours, so the games' facts hold (#96).
+PLANET = (
+    "A picture for a children's science game: {picture}. Soft 3D pâte à modeler illustration,"
+    " handmade matte modelling clay with softly rounded forms and a few subtle fingerprints,"
+    " gentle studio light. Keep the body's true colours so a six-year-old recognises it."
+    " Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines."
+)
+PLANET_PICTURES = {
+    "soleil": "the Sun, a big glowing yellow-orange ball of clay with a few soft flame bumps",
+    "mercure": "the planet Mercury, a small grey ball of clay covered with little round craters",
+    "venus": "the planet Venus, a pale creamy yellow ball of clay wrapped in thick swirling clouds",
+    "terre": (
+        "the planet Earth, a ball of clay with blue oceans, green and brown continents and a"
+        " few white clouds"
+    ),
+    "mars": "the planet Mars, a rusty red ball of clay with a few small craters",
+    "jupiter": (
+        "the planet Jupiter, a big ball of clay with cream, orange and brown stripes and one"
+        " oval red spot"
+    ),
+    "saturne": (
+        "the planet Saturn, a pale golden ball of clay with large flat rings around it, seen"
+        " slightly from above, the whole ring visible and floating, nothing under it"
+    ),
+    "uranus": (
+        "the planet Uranus, a smooth pale blue-green ball of clay with soft faint bands, no rings"
+    ),
+    "neptune": "the planet Neptune, a deep blue ball of clay with a few white streaks",
+}
+SOLAR_SYSTEM = (
+    "the solar system in a row from left to right: on the far left a big glowing yellow Sun,"
+    " then exactly eight planets in this order, each clearly separated: tiny grey Mercury with"
+    " craters, small pale yellow cloudy Venus, small blue and green Earth with white clouds,"
+    " small red Mars, then the largest planet Jupiter with orange and cream stripes and a red"
+    " spot, then golden Saturn with large flat rings, then medium blue-green Uranus tipped on"
+    " its side with thin vertical rings, then medium deep blue Neptune last. Jupiter is the"
+    " biggest planet; Mercury is the smallest. Landscape 16:9"
 )
 
 LOOKS: dict[str, dict[str, str]] = {
@@ -97,6 +143,14 @@ GAME_CARD_PICTURES = {
     "les-fractions-autour-de-moi": (
         "a sandwich cut in half, a pizza cut into equal slices and an orange split into segments,"
         " on a small picnic cloth"
+    ),
+    "les-planetes": "a smiling clay rocket flying past a blue and green Earth and a red Mars",
+    "les-syllabes-des-planetes": (
+        "a ringed golden clay planet beside three rounded clay building blocks in a row,"
+        " floating, with no table or ground under them"
+    ),
+    "qui-suis-je-dans-le-systeme-solaire": (
+        "a child's clay magnifying glass held in front of a red planet and a ringed planet"
     ),
     "les-mots-de-meme-sens": (
         "two friendly round clay speech bubbles of the same shape, one mint and one peach,"
@@ -265,6 +319,18 @@ def card(game: str, picture: str, review: Path, key: str) -> None:
     save_for_review(review, f"games/{game}.webp", image, prompt)
 
 
+def generate_planets(review: Path, key: str, names: list[str]) -> None:
+    """Draw the Sun, the eight planets and the solar system, in series."""
+    for name in names:
+        if name == "systeme-solaire":
+            prompt = PLANET.format(picture=SOLAR_SYSTEM) + ON_WHITE
+            image = sprite(draw(prompt, key, "16:9"), SPRITE_SIZES["diagram"])
+        else:
+            prompt = PLANET.format(picture=PLANET_PICTURES[name]) + ON_WHITE
+            image = sprite(draw(prompt, key, "1:1"), SPRITE_SIZES["planet"])
+        save_for_review(review, f"planets/{name}.webp", image, prompt)
+
+
 def generate_cards(review: Path, key: str) -> None:
     """Draw all shared game cards in series, preserving the per-request Gemini delay."""
     for game, picture in GAME_CARD_PICTURES.items():
@@ -337,6 +403,12 @@ def main() -> int:
     all_cards = commands.add_parser("cards", help="draw every shared game-card picture for review")
     all_cards.add_argument("--out", type=Path, required=True)
     all_cards.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
+    planets = commands.add_parser("planets", help="draw the solar-system pictures for review")
+    planets.add_argument(
+        "--only", action="append", choices=[*PLANET_PICTURES, "systeme-solaire"], default=None
+    )
+    planets.add_argument("--out", type=Path, required=True)
+    planets.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
     approving = commands.add_parser("approve", help="bundle reviewed pictures in the APK")
     approving.add_argument("review", type=Path)
     approving.add_argument("paths", nargs="*", help="only these, such as games/mon-jeu.webp")
@@ -349,6 +421,9 @@ def main() -> int:
             generate(arguments.look, arguments.asset or list(ASSETS), arguments.out, api_key())
         elif arguments.command == "card":
             card(arguments.game, arguments.picture, arguments.out, api_key())
+        elif arguments.command == "planets":
+            names = arguments.only or [*PLANET_PICTURES, "systeme-solaire"]
+            generate_planets(arguments.out, api_key(), names)
         elif arguments.command == "cards":
             generate_cards(arguments.out, api_key())
         elif arguments.command == "approve":

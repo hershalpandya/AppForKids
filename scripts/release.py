@@ -21,7 +21,9 @@ STARTER_APPROVALS = REPO / "app/starter-approvals.json"
 VOCABULARY_DIGESTS = {
     1: "c4e6e36b10b81ae08d309ef1383aed936f243cbc28a461a484225d275d741e4d",
     2: "a1af09ae933e33b3eeb2e6ae2a2132f0cecb0b0d3c46f57d7cc949da6b0cbbca",
+    3: "358437882dc125b790d54a2402f479f3ba75895c36e211da19408a4e0f214fed",
 }
+ART_MANIFEST = REPO / "app/src/main/assets/art/manifest.json"
 GAME_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SELECTOR = re.compile(rf"({GAME_ID})@([1-9][0-9]*)")
 PACKAGE = "be.hershalpandya.appforkids"
@@ -100,7 +102,7 @@ def verified_vocabulary(version: int) -> Path:
 def classification_labels(game: dict[str, Any], source: object) -> str:
     version = 1 if game["schemaVersion"] == 1 else game.get("vocabularyVersion")
     if type(version) is not int or version not in VOCABULARY_DIGESTS:
-        raise ReleaseError(f"{source}: unsupported vocabularyVersion; expected 1 or 2")
+        raise ReleaseError(f"{source}: unsupported vocabularyVersion; expected 1, 2 or 3")
     vocabulary = read_json(verified_vocabulary(version))
     if game["schemaVersion"] == 1:
         classification = vocabulary["legacy"].get(f"{game['id']}@{game['revision']}", [])
@@ -139,7 +141,8 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
     fields(
         game,
         text_fields | classification_fields | {"schemaVersion", "id", "revision", "year", "type"},
-        {"completionMessage", "questions", "pairs"} | ({"presentation"} if version == 2 else set()),
+        {"completionMessage", "questions", "pairs"}
+        | ({"presentation", "picture", "questionOrder"} if version == 2 else set()),
         source,
         unsupported_hint=visual_hint,
     )
@@ -171,7 +174,17 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
         nonempty(game[key], f"{source}: {key}")
     game_id = game["id"] if version == 2 else None
     if "presentation" in game:
-        validate_presentation(game["presentation"], {"completionMessage"}, game["id"], source)
+        validate_presentation(
+            game["presentation"], {"completionMessage", "workedExample"}, game["id"], source
+        )
+    if "picture" in game:
+        validate_picture(game["picture"], f"{source}.picture")
+    if "questionOrder" in game and (
+        game["type"] != "tap-to-choose" or game["questionOrder"] not in ("fixed", "shuffled")
+    ):
+        raise ReleaseError(
+            f"{source}.questionOrder: expected fixed or shuffled, for tap-to-choose only"
+        )
     validate_content(game[required], source, game_id)
     return cast(dict[str, Any], game)
 
@@ -208,7 +221,7 @@ def validate_questions(questions: Any, source: object, game_id: str | None) -> N
         fields(
             question,
             question_fields,
-            {"presentation", "cakeDiagrams"} if game_id is not None else set(),
+            {"presentation", "cakeDiagrams", "picture"} if game_id is not None else set(),
             location,
             unsupported_hint="use visualRows for text or symbols",
         )
@@ -217,6 +230,8 @@ def validate_questions(questions: Any, source: object, game_id: str | None) -> N
         text_array(question["visualRows"], f"{location}.visualRows", 0)
         if "cakeDiagrams" in question:
             validate_cake_diagrams(question["cakeDiagrams"], f"{location}.cakeDiagrams")
+        if "picture" in question:
+            validate_picture(question["picture"], f"{location}.picture")
         text_array(question["choices"], f"{location}.choices", 2)
         choice_keys = {
             unicodedata.normalize("NFC", choice.strip()) for choice in question["choices"]
@@ -242,6 +257,17 @@ def validate_answer_positions(questions: list[Any], source: object) -> None:
         raise ReleaseError(
             f"{source}: every answer is choice {positions.pop() + 1}; vary where the answer sits"
         )
+
+
+def validate_picture(picture: Any, location: str) -> None:
+    """A picture names approved clay art bundled in the APK, with words for TalkBack."""
+    fields(picture, {"art", "description"}, set(), location)
+    art = picture["art"]
+    if not isinstance(art, str) or not re.fullmatch(rf"{GAME_ID}/{GAME_ID}", art):
+        raise ReleaseError(f"{location}.art: expected folder/name, such as planets/mars")
+    if f"{art}.webp" not in read_json(ART_MANIFEST):
+        raise ReleaseError(f"{location}.art: {art}.webp is not an approved picture")
+    nonempty(picture["description"], f"{location}.description")
 
 
 def validate_cake_diagrams(diagrams: Any, location: str) -> None:

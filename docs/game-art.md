@@ -45,6 +45,13 @@ This copies the pictures and records their exact prompts, model and SHA-256 in
 `assets/art/manifest.json`. To redraw a shared picture, run `game_art.py look argile --asset <name>`;
 the approved output still uses the single `argile` directory for every look.
 
+## Solar-system pictures
+
+`game_art.py planets --out "$review"` draws the Sun, the eight planets and a solar-system diagram
+into `planets/`. Unlike the pastel cards, they keep each body's true colours, because the games ask
+children to recognise Mars by its red and Neptune by its deep blue. Uranus is drawn without rings so
+it cannot be mistaken for Saturn. The diagram shows the order from the Sun and the relative sizes.
+
 ## Checks
 
 `scripts/game_art.py check` runs in every Android build. It fails if a bundled picture is missing
