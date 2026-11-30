@@ -355,7 +355,9 @@ def generate(texts: dict[str, str], output: Path, model: str = DEFAULT_MODEL) ->
     print(json.dumps(review, ensure_ascii=False, indent=2))
 
 
-TRANSCRIBE_MODEL = "gemini-3.5-flash"
+TRANSCRIBE_MODEL = "gemini-3.6-flash"
+# gemini-3.6-flash allows 500–700 requests a minute, so transcription skips the TTS pacing.
+TRANSCRIBE_INTERVAL_SECONDS = 0.2
 TRANSCRIBE_PROMPT = (
     "Transcris mot pour mot ce que dit la voix, en français. Écris les nombres en chiffres."
     " Réponds seulement avec la transcription. Si tu entends du bruit, de la musique ou une voix"
@@ -401,7 +403,7 @@ def transcribe(review: Path) -> list[str]:
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
         for attempt in range(RETRIES):
-            pace_request()
+            time.sleep(TRANSCRIBE_INTERVAL_SECONDS)
             try:
                 with urlopen(request, timeout=120) as response:
                     result = json.load(response)

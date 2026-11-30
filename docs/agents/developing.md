@@ -50,9 +50,11 @@ Put each decision only the family can make as a numbered question in the issue: 
 Gemini's limits here are requests per minute and per day, never tokens per minute. Make fewer
 calls, each carrying a bigger task.
 
-- Throttle every Gemini model, Flash TTS and Flash-Lite TTS included, to 5–6 requests per minute:
-  one request every 10–13 seconds, retries counted. `read_aloud.py` and `game_art.py` already
-  wait 13 seconds; a script or `curl` you write yourself must pace the same way.
+- Throttle the TTS and image models (Flash TTS, Flash-Lite TTS, Flash Image) to 5–6 requests per
+  minute: one request every 10–13 seconds, retries counted. `read_aloud.py` and `game_art.py`
+  already wait 13 seconds; a script or `curl` you write yourself must pace the same way.
+- `gemini-3.6-flash` allows 500–700 requests per minute. Use it for text and audio
+  understanding, such as `read_aloud.py transcribe`, which needs no TTS pacing.
 - Batch: put many texts in one TTS call, several clips in one transcription call, several
   questions in one review prompt. Split a failed batch in halves rather than falling back to one
   call per item: that fallback multiplied the calls on 30 November 2026 and used up Flash-Lite
