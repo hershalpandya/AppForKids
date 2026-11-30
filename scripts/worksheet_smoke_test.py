@@ -160,6 +160,7 @@ def verify_release_isolation(apk: str) -> None:
         expected_assets = {
             "assets/classification-v1.json",
             "assets/classification-v2.json",
+            "assets/classification-v3.json",
             catalogue,
             *(f"assets/games/{game}" for game in bundled_games),
             *ART_PROFILE_ASSETS,

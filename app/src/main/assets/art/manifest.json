@@ -44,9 +44,74 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "7011aa984959b06b881fdc94dc385e065a940ae9ae7278438ad5051202e24f4a"
   },
+  "games/les-planetes.webp": {
+    "prompt": "A picture for a children's learning game card: a smiling clay rocket flying past a blue and green Earth and a red Mars. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "1b1044538ee636ce8c3751a1b64c60bd15a6b93304c4b7a868a050b353e19987"
+  },
+  "games/les-syllabes-des-planetes.webp": {
+    "prompt": "A picture for a children's learning game card: a ringed golden clay planet beside three rounded clay building blocks in a row, floating, with no table or ground under them. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "4c345e5b2958f5bfef91c07da72a15f0924f24c4ba4c58dc75ed3094e3dc3cd0"
+  },
   "games/partager-et-comparer-les-parts.webp": {
     "prompt": "A picture for a children's learning game card: two happy children sharing chocolate broken into equal clay squares. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
     "sha256": "c8f2ef0a9a2f6e9ac172a104abe7ea39f571060555106fb36e7d4cead7ff584c"
+  },
+  "games/qui-suis-je-dans-le-systeme-solaire.webp": {
+    "prompt": "A picture for a children's learning game card: a child's clay magnifying glass held in front of a red planet and a ringed planet. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "e85fbacea1fa4ffb88888100c681c0b7f0f5b5b2e7ae33f9b7b06ec425f1e21f"
+  },
+  "planets/jupiter.webp": {
+    "prompt": "A picture for a children's science game: the planet Jupiter, a big ball of clay with cream, orange and brown stripes and one oval red spot. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "1316790aa5c44d228156fa06878015c3d1ffd92817e272cd7e540571e5b24be1"
+  },
+  "planets/mars.webp": {
+    "prompt": "A picture for a children's science game: the planet Mars, a rusty red ball of clay with a few small craters. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "1c8623ceb776dfa94ea9f1747f970bb3a02e6623d939e2b74115444f6f4904b0"
+  },
+  "planets/mercure.webp": {
+    "prompt": "A picture for a children's science game: the planet Mercury, a small grey ball of clay covered with little round craters. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "46a5575bd8218e5959841d4b0c1de5a2d356788634d4e3133792294fb1345d1d"
+  },
+  "planets/neptune.webp": {
+    "prompt": "A picture for a children's science game: the planet Neptune, a deep blue ball of clay with a few white streaks. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "840fa5372a4171340e723f74deab9814ddbc956e3b4300bb684c71673b6c48ca"
+  },
+  "planets/saturne.webp": {
+    "prompt": "A picture for a children's science game: the planet Saturn, a pale golden ball of clay with large flat rings around it, seen slightly from above, the whole ring visible and floating, nothing under it. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "0efcd20ef5aaa52562b530650157611236e21e0f00f090526a3cb3e05d211e2e"
+  },
+  "planets/soleil.webp": {
+    "prompt": "A picture for a children's science game: the Sun, a big glowing yellow-orange ball of clay with a few soft flame bumps. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "999cd466cade0707940fa249168e7cd88eabdad7cb107b1e508a6f82175dfb89"
+  },
+  "planets/systeme-solaire.webp": {
+    "prompt": "A picture for a children's science game: the solar system in a row from left to right: on the far left a big glowing yellow Sun, then exactly eight planets in this order, each clearly separated: tiny grey Mercury with craters, small pale yellow cloudy Venus, small blue and green Earth with white clouds, small red Mars, then the largest planet Jupiter with orange and cream stripes and a red spot, then golden Saturn with large flat rings, then medium blue-green Uranus tipped on its side with thin vertical rings, then medium deep blue Neptune last. Jupiter is the biggest planet; Mercury is the smallest. Landscape 16:9. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "ca169de5dbe01b92136e4c3cf89fa56a1fdc0af2082fb9e16a32475d226c60b1"
+  },
+  "planets/terre.webp": {
+    "prompt": "A picture for a children's science game: the planet Earth, a ball of clay with blue oceans, green and brown continents and a few white clouds. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "ed72aa8210fbf63e9809dd1adb7e96bc8d59e0099fbba04b93c56ff226739015"
+  },
+  "planets/uranus.webp": {
+    "prompt": "A picture for a children's science game: the planet Uranus, a smooth pale blue-green ball of clay with soft faint bands, no rings. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "8f43a7195e51f92a5ae6572157f08ff9c39db087c2f67b09d70f8bedc496bc12"
+  },
+  "planets/venus.webp": {
+    "prompt": "A picture for a children's science game: the planet Venus, a pale creamy yellow ball of clay wrapped in thick swirling clouds. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "b57b0fb65f01dc3011952f4ccae70396699708efe55bdc889d12f1cd6bb1e53f"
   }
 }

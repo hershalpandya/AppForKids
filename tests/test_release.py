@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from collections.abc import Mapping
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -128,6 +129,37 @@ class ReleaseTest(unittest.TestCase):
         result = self.approve()
         self.assertNotEqual(0, result.returncode)
         self.assertIn("every answer is choice 1", result.stderr)
+
+    def test_pictures_and_shuffled_order_need_approved_art(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=3,
+            classification=[{"subject": "science", "topics": ["solar-system"]}],
+            questionOrder="shuffled",
+            picture={"art": "planets/systeme-solaire", "description": "Le système solaire"},
+        )
+        question = self.game["questions"][0]
+        question["picture"] = {"art": "planets/mars", "description": "Une planète rouge"}
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+        for change, message in (
+            ({"questionOrder": "random"}, "questionOrder"),
+            ({"picture": {"art": "planets/pluton", "description": "Pluton"}}, "not an approved"),
+            ({"picture": {"art": "mars", "description": "Mars"}}, "picture.art"),
+        ):
+            with self.subTest(change=change):
+                self.game["revision"] += 1
+                result = self.approve_with(change)
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn(message, result.stderr)
+
+    def approve_with(self, change: Mapping[str, object]) -> subprocess.CompletedProcess[str]:
+        original = {key: self.game.get(key) for key in change}
+        self.game.update(change)
+        try:
+            return self.approve()
+        finally:
+            self.game.update(original)
 
     def test_cake_diagrams_validate_equal_part_counts_and_selection(self) -> None:
         self.game.update(

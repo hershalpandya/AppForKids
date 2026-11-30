@@ -2,6 +2,7 @@ package be.hershalpandya.appforkids;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 final class GameRound {
   enum Feedback {
@@ -10,20 +11,46 @@ final class GameRound {
     CORRECT
   }
 
+  /** Shuffles a game's questions when it asks for it; tests replace it for a fixed order. */
+  static Random shuffler = new Random();
+
   private final GameDefinition game;
   private int questionIndex;
   private Feedback feedback;
   private final int[] attempts;
 
+  /** Which of the game's questions comes at each step of this round. */
+  private final int[] order;
+
   GameRound(GameDefinition game) {
-    this(game, 0, Feedback.NONE, new int[game.questions.size()]);
+    this(game, 0, Feedback.NONE, new int[game.questions.size()], newOrder(game));
   }
 
-  private GameRound(GameDefinition game, int questionIndex, Feedback feedback, int[] attempts) {
+  private GameRound(
+      GameDefinition game, int questionIndex, Feedback feedback, int[] attempts, int[] order) {
     this.game = game;
     this.questionIndex = questionIndex;
     this.feedback = feedback;
     this.attempts = attempts;
+    this.order = order;
+  }
+
+  private static int[] newOrder(GameDefinition game) {
+    int[] order = identity(game.questions.size());
+    if (!game.shuffled) return order;
+    for (int i = order.length - 1; i > 0; i--) {
+      int j = shuffler.nextInt(i + 1);
+      int swap = order[i];
+      order[i] = order[j];
+      order[j] = swap;
+    }
+    return order;
+  }
+
+  private static int[] identity(int size) {
+    int[] order = new int[size];
+    for (int i = 0; i < size; i++) order[i] = i;
+    return order;
   }
 
   static GameRound restore(GameDefinition game, ExerciseProgress progress) {
@@ -41,11 +68,29 @@ final class GameRound {
     Feedback feedback = progress.questionFeedback;
     if ((feedback == Feedback.NONE && attempts[progress.questionIndex] != 0)
         || (feedback != Feedback.NONE && attempts[progress.questionIndex] == 0)) return null;
-    return new GameRound(game, progress.questionIndex, feedback, attempts);
+    int[] order = identity(attempts.length);
+    if (!progress.order.isEmpty()) {
+      if (progress.order.size() != attempts.length) return null;
+      boolean[] seen = new boolean[attempts.length];
+      for (int i = 0; i < order.length; i++) {
+        int index = progress.order.get(i);
+        if (index < 0 || index >= order.length || seen[index]) return null;
+        seen[index] = true;
+        order[i] = index;
+      }
+    }
+    return new GameRound(game, progress.questionIndex, feedback, attempts, order);
   }
 
   GameDefinition.Question question() {
-    return game.questions.get(questionIndex);
+    return game.questions.get(order[questionIndex]);
+  }
+
+  /** The play order, saved so a resumed round asks the same questions in the same order. */
+  List<Integer> order() {
+    List<Integer> values = new ArrayList<>();
+    for (int index : order) values.add(index);
+    return values;
   }
 
   int questionIndex() {

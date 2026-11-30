@@ -25,6 +25,10 @@ When Android recreates the activity, a matching round for the same game revision
 
 Keep source scans and review references in private authoring files. The portable definition contains game content and uses text, symbols or built-in diagrams for visual cues.
 
+Schema 2 tap-to-choose games may set `questionOrder` to `shuffled` to ask the questions in a new random order each round; the default is `fixed`. The order is saved with the child's progress, so a resumed round asks the same questions in the same order ([#96](https://github.com/hershalpandya/AppForKids/issues/96)). Shuffle only games whose questions stand alone, not a progression from easy to hard.
+
+A schema 2 game may have a `picture` for its instructions screen, and a tap-to-choose question may have one above its choices. A picture is `{"art": "folder/name", "description": "…"}`. `art` names approved clay art bundled at `assets/art/<folder>/<name>.webp` (see [game art](game-art.md)), and `description` is what TalkBack reads, so it must not name the answer. Release validation rejects art that is not in the approved art manifest.
+
 Schema 2 tap-to-choose questions may include `cakeDiagrams` with one to three diagrams. Each diagram has a `shape` of `round` or `square`, a `parts` count of 2, 4 or 8, a `highlighted` count from 0 to `parts`, and a French `description` for accessibility. The renderer draws equal-area parts. Keep `visualRows` as an empty array when the diagram is the only visual.
 
 ## Add a different interaction

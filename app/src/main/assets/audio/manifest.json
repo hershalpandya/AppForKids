@@ -59,7 +59,13 @@
     "who-plays": "Qui va jouer ?",
     "year": "Année",
     "year-p1": "P1",
-    "year-p3": "P3"
+    "year-p3": "P3",
+    "subject-science": "Éveil scientifique",
+    "filter-subject-science": "Matière : Éveil scientifique",
+    "topic-science-solar-system": "Le système solaire",
+    "filter-topic-science-solar-system": "Sujet : Le système solaire",
+    "topic-french-syllables": "Syllabes",
+    "filter-topic-french-syllables": "Sujet : Syllabes"
   },
   "clips": {
     "add-child": {
@@ -8133,6 +8139,2283 @@
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-11-30",
         "sha256": "1abaa3becc411d1873b6d6014df6d9ab16ed6b3e4a021a5b65ef0118f4ef056e"
+      }
+    },
+    "game-les-planetes-title": {
+      "text": "Les planètes",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les planètes",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "f19d0826b60057571de51755b969ab5adc637f7941a972dab47d592d749511e9"
+      }
+    },
+    "game-les-planetes-instructions": {
+      "text": "Regarde l’image. Touche le bon nom.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde l’image. Touche le bon nom.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "9989e6da2f7bd63fec7f85d0eb4a79113168bc9307a89e911cebec2536373687"
+      }
+    },
+    "game-les-planetes-worked-example": {
+      "text": "Exemple : la planète rouge, c’est Mars.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Exemple : la planète rouge, c’est Mars.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "39106fabb3f119a85bb36b902d8270ef36b3f42eb16d0685719baa84cecd4fa2"
+      }
+    },
+    "game-les-planetes-completion": {
+      "text": "Bravo, tu as reconnu le Soleil et les huit planètes !",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo, tu as reconnu le Soleil et les huit planètes !",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "62f85244287921e8e179a2fc1a5d977f81f679b91c04e0771e9ad293b22c9ae1"
+      }
+    },
+    "game-les-planetes-prompt-1": {
+      "text": "Comment s’appelle cette étoile ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Comment s’appelle cette étoile ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "167cb80240729c48dde2074b0bd656f3f6e6242e37947d6adaa0a060a885e581"
+      }
+    },
+    "game-les-planetes-correct-1": {
+      "text": "Oui, tu as reconnu le Soleil. Il brille et il chauffe !",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as reconnu le Soleil. Il brille et il chauffe !",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "a8e958e7d4ea3c302f5dd095f7c5952fb64cabfcf5c38b7abf373f2c73de8ee1"
+      }
+    },
+    "game-les-planetes-retry-1": {
+      "text": "Regarde : cette étoile est jaune et brille fort. Qui nous chauffe ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde : cette étoile est jaune et brille fort. Qui nous chauffe ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "fa48098d00ca77d8e9522728897e4db08358f57b8b70b062268f39e89f42b216"
+      }
+    },
+    "game-les-planetes-name-soleil": {
+      "text": "Le Soleil",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le Soleil",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "875a23f4c2504f4ee2b1a3ddd0f61211f2e077ac297e37f35e7a397c3e7734a8"
+      }
+    },
+    "game-les-planetes-name-terre": {
+      "text": "La Terre",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "La Terre",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "c601af2bc604bbc04b5ba63d6a88b133eeaed93e65e40569da64d5f1cb8787d9"
+      }
+    },
+    "game-les-planetes-name-jupiter": {
+      "text": "Jupiter",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Jupiter",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "39e918924085ad66d5b26315bdbd75db28f8b211a6477be9a0fc21016c56e26a"
+      }
+    },
+    "game-les-planetes-prompt-2": {
+      "text": "Comment s’appelle cette planète ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Comment s’appelle cette planète ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "74958a8ce4c12cc4f79a15e0cab63054f2a6e7541c81c9ea94ee6817c05ce87f"
+      }
+    },
+    "game-les-planetes-correct-2": {
+      "text": "Oui, tu as reconnu Mercure, la plus petite planète.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as reconnu Mercure, la plus petite planète.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "0f16d28f671d40e5b05f503bc6b2a083765a096aa2abae815562190d2d20e51c"
+      }
+    },
+    "game-les-planetes-retry-2": {
+      "text": "Regarde sa taille et sa couleur grise. Compare avec les autres noms.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde sa taille et sa couleur grise. Compare avec les autres noms.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "476b52c9abe9bc5535a70c24f31965fdb12302ea4c56a4d8443b2da2ae719ff7"
+      }
+    },
+    "game-les-planetes-name-mars": {
+      "text": "Mars",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Mars",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "42895b2be4f8e55b3741b4a98b3349ef27e927a152c8fd46505b2ecdd8e81623"
+      }
+    },
+    "game-les-planetes-name-neptune": {
+      "text": "Neptune",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Neptune",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "d735d1fda7d9624ca38fd4a5e71a42b02d0f627ef6c1293bf8e74e76bd862171"
+      }
+    },
+    "game-les-planetes-name-mercure": {
+      "text": "Mercure",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Mercure",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "36dadf3fe226d434449e433c6e034a27fe0d35cbc515f82680a8031b8427b8f0"
+      }
+    },
+    "game-les-planetes-correct-3": {
+      "text": "Oui, tu as reconnu Vénus, cachée sous ses nuages.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as reconnu Vénus, cachée sous ses nuages.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "999cfe6e02388916c8f4f93fcc3563d563a6ab2eb9dea7cf1fef5a7ed9915ca3"
+      }
+    },
+    "game-les-planetes-retry-3": {
+      "text": "Regarde ses épais nuages jaune pâle.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde ses épais nuages jaune pâle.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "d88378c8c405588bedfc7c3bcbf1568c451b806529a44c9579e493ae6e6ed49a"
+      }
+    },
+    "game-les-planetes-name-venus": {
+      "text": "Vénus",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Vénus",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "20308e1516686ec097e25dd0f619dac290e8a298f9f11a7fedb9d0bcbfbf10b2"
+      }
+    },
+    "game-les-planetes-name-uranus": {
+      "text": "Uranus",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Uranus",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "284fe529a619955e733f5c8136e9ea21c7d58924a8a483c4bbdcc2fed393d48d"
+      }
+    },
+    "game-les-planetes-correct-4": {
+      "text": "Oui, tu as reconnu la Terre, la planète où tu vis.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as reconnu la Terre, la planète où tu vis.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "8045974053f460ba04f3233045b597e8e469b86591ea857dfaff228caf4c9f5c"
+      }
+    },
+    "game-les-planetes-retry-4": {
+      "text": "Regarde le bleu des mers et le vert des forêts. Où vis-tu ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde le bleu des mers et le vert des forêts. Où vis-tu ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "de91f2df64e5c11e259b4c7bc3d3ccdb77cda532c3b816a24ffd4af24ea780d8"
+      }
+    },
+    "game-les-planetes-correct-5": {
+      "text": "Oui, tu as reconnu Mars, la planète rouge.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as reconnu Mars, la planète rouge.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "ab86e18a9a999ceda551d2610ab1f07b0438942f86708a0971fc5c23be5fb758"
+      }
+    },
+    "game-les-planetes-retry-5": {
+      "text": "Regarde bien sa couleur. Quelle planète est rouge ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde bien sa couleur. Quelle planète est rouge ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "d1ef64548899574b2ea5c682334ee8e82957b58df59d634dc5f7197d733d2c27"
+      }
+    },
+    "game-les-planetes-correct-6": {
+      "text": "Oui, tu as reconnu Jupiter, la plus grosse planète.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as reconnu Jupiter, la plus grosse planète.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "d0abaff4251582befb29c6c1a36074f7e448dc5f270656b6d165394124ac0c06"
+      }
+    },
+    "game-les-planetes-retry-6": {
+      "text": "Regarde ses bandes et sa tache rouge.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde ses bandes et sa tache rouge.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "a0a9c870dcf8ad9aaa11042c541abb434a802523de37e8bbc4be0d72b788d5e1"
+      }
+    },
+    "game-les-planetes-name-saturne": {
+      "text": "Saturne",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Saturne",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "586da4668588094c43c9fe8eecb0306e2ab0f3bfa594da322cd6cd987e899a48"
+      }
+    },
+    "game-les-planetes-correct-7": {
+      "text": "Oui, tu as reconnu Saturne, avec ses grands anneaux.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as reconnu Saturne, avec ses grands anneaux.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "f6d6d619f89543705522113caf2d2fa224e07cc406722882aa8fc535f8a46d31"
+      }
+    },
+    "game-les-planetes-retry-7": {
+      "text": "Regarde autour de la planète : ses anneaux sont grands et faciles à voir.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde autour de la planète : ses anneaux sont grands et faciles à voir.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "4916eca0eea9cc0776dfc915ef8442d5dec3195b22e27a3ffac6e82094ef0e20"
+      }
+    },
+    "game-les-planetes-correct-8": {
+      "text": "Oui, tu as reconnu Uranus, couchée sur le côté.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as reconnu Uranus, couchée sur le côté.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "04a52156a13816e4ca1539d2bf60f18084ea7cb9e4f3d8a061d6708d46b45c8c"
+      }
+    },
+    "game-les-planetes-retry-8": {
+      "text": "Regarde sa couleur bleu-vert pâle.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde sa couleur bleu-vert pâle.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "a1e3f13a29f933122c22091e5aadc695675b43f2857d307b91027d485dd12017"
+      }
+    },
+    "game-les-planetes-correct-9": {
+      "text": "Oui, tu as reconnu Neptune, la planète bleu foncé.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as reconnu Neptune, la planète bleu foncé.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "301536d6cfe48df4348a4e385ec71d996f064390429d1922b380eff24ca8b303"
+      }
+    },
+    "game-les-planetes-retry-9": {
+      "text": "Regarde sa couleur bleu foncé.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde sa couleur bleu foncé.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "0e7cc9729ff0225af4a0e8198e9cc911f42392bbc703433defb7c33a798ecc72"
+      }
+    },
+    "game-les-syllabes-des-planetes-title": {
+      "text": "Les syllabes des planètes",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les syllabes des planètes",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "23713503732705848dd1464776cb73ea512f2bb59b57122bfab2d5b4b971b16d"
+      }
+    },
+    "game-les-syllabes-des-planetes-instructions": {
+      "text": "Regarde l’image. Lis les syllabes et touche la bonne réponse.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde l’image. Lis les syllabes et touche la bonne réponse.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "5c25c832cbf067123f609b73523cafea82eb221b3a123a89877f25569a340c93"
+      }
+    },
+    "game-les-syllabes-des-planetes-worked-example": {
+      "text": "Exemple : Lu-ne commence par Lu.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Exemple : Lu-ne commence par Lu.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "6deb3470fb4824fa99ea8fe6cedf3ed3b68873026e8e8a210f66abc49f804b1d"
+      }
+    },
+    "game-les-syllabes-des-planetes-completion": {
+      "text": "Bravo, tu as lu les syllabes de tous les noms !",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo, tu as lu les syllabes de tous les noms !",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "ff40edceab3dc0837cc511c0d33189fb2cece9c8f445b6dfd4bac9d60fd70448"
+      }
+    },
+    "game-les-syllabes-des-planetes-prompt-1": {
+      "text": "Son nom commence par quelle syllabe ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Son nom commence par quelle syllabe ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "a7a71529425555cef3dba601eae9c57e1fc75f653e2be7f6b9536d0736be37ce"
+      }
+    },
+    "game-les-syllabes-des-planetes-retry-1": {
+      "text": "Dis le nom de notre planète en tapant chaque syllabe avec ton doigt. Laquelle est au début ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dis le nom de notre planète en tapant chaque syllabe avec ton doigt. Laquelle est au début ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "f18ee185b3513c0cffba35ef3850a2cd048979ec166881db98e640d863492858"
+      }
+    },
+    "game-les-syllabes-des-planetes-prompt-2": {
+      "text": "Lis les syllabes. Quel est son nom ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis les syllabes. Quel est son nom ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "e036188cd3e8684fb5945cb93e462e7bb4787cff6826af447fb3f22f97a1bf5c"
+      }
+    },
+    "game-les-syllabes-des-planetes-correct-2": {
+      "text": "Oui, tu as lu Ju-pi-ter, la plus grosse planète.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as lu Ju-pi-ter, la plus grosse planète.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "93b4936393769fd2b71e369213f1ad997ae5c5794f26496faee8827edcd07a4e"
+      }
+    },
+    "game-les-syllabes-des-planetes-retry-2": {
+      "text": "Lis chaque syllabe avec ton doigt. Cherche le nom de la planète à bandes.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis chaque syllabe avec ton doigt. Cherche le nom de la planète à bandes.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "1da894f40734e74c0eba2b627b2cc404f1305315f13b8b97b5cee2598d96c11b"
+      }
+    },
+    "game-les-syllabes-des-planetes-correct-3": {
+      "text": "Oui, tu as lu Sa : Sa-tur-ne commence par Sa.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as lu Sa : Sa-tur-ne commence par Sa.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "09eee526f578131c3e7be6a1d94984325504230e76f9853217850f5534167bc7"
+      }
+    },
+    "game-les-syllabes-des-planetes-retry-3": {
+      "text": "Dis le nom de la planète aux grands anneaux en tapant chaque syllabe avec ton doigt. Laquelle est au début ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dis le nom de la planète aux grands anneaux en tapant chaque syllabe avec ton doigt. Laquelle est au début ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "c68f7d12d00a4106e2cc689991ca10cca409a8e1708541ad4efb8962a0fdcaea"
+      }
+    },
+    "game-les-syllabes-des-planetes-correct-4": {
+      "text": "Oui, tu as lu Mer-cu-re, la plus petite planète.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as lu Mer-cu-re, la plus petite planète.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "f5d30e2ff4ad61692cc6fe2d0c1c7a0932397a4a151da87f30e891b7c40a9c83"
+      }
+    },
+    "game-les-syllabes-des-planetes-retry-4": {
+      "text": "Lis chaque syllabe avec ton doigt. Cherche le nom de la petite planète grise.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis chaque syllabe avec ton doigt. Cherche le nom de la petite planète grise.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "b081f79876671dce7f8ec1efee93a360ff04b9fef70c45e2ac2b6730f059426a"
+      }
+    },
+    "game-les-syllabes-des-planetes-correct-5": {
+      "text": "Oui, tu as lu So : So-leil commence par So.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as lu So : So-leil commence par So.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "70236876ebc06d61f05a9620a5b95caa7d9c3bd5e7877055e335875b5eda75d5"
+      }
+    },
+    "game-les-syllabes-des-planetes-retry-5": {
+      "text": "Dis le nom de l’étoile qui brille en tapant chaque syllabe avec ton doigt. Laquelle est au début ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dis le nom de l’étoile qui brille en tapant chaque syllabe avec ton doigt. Laquelle est au début ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "af83a6d2ba47e0c05df8fbcd2bf0a5146e4355632d4fcb024a68ea79ffad97d3"
+      }
+    },
+    "game-les-syllabes-des-planetes-correct-6": {
+      "text": "Oui, tu as lu Nep-tu-ne, la planète bleu foncé.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as lu Nep-tu-ne, la planète bleu foncé.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "49c33952b1a94b723c4b8213f2035e736ac28094a56659527e65bcf31152f8fb"
+      }
+    },
+    "game-les-syllabes-des-planetes-retry-6": {
+      "text": "Lis chaque syllabe avec ton doigt. Cherche le nom de la planète bleu foncé.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis chaque syllabe avec ton doigt. Cherche le nom de la planète bleu foncé.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "4d97315fe4e0c715298a3a553290a843bd7c0e661f17ed4ef2b987e1846b2685"
+      }
+    },
+    "game-les-syllabes-des-planetes-correct-7": {
+      "text": "Oui, tu as lu Vé : Vé-nus commence par Vé.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as lu Vé : Vé-nus commence par Vé.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "1d63466d48a822ecd611eb1698983c74780ac1616cb7f49bee3eb0430cc93000"
+      }
+    },
+    "game-les-syllabes-des-planetes-retry-7": {
+      "text": "Dis le nom de la planète sous les nuages en tapant chaque syllabe avec ton doigt. Laquelle est au début ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dis le nom de la planète sous les nuages en tapant chaque syllabe avec ton doigt. Laquelle est au début ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "423e3fc91bac202d65fa01873e926a0c5be881f243785a41aa07e6ce4d389a53"
+      }
+    },
+    "game-les-syllabes-des-planetes-correct-8": {
+      "text": "Oui, tu as lu U-ra-nus, la planète couchée.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as lu U-ra-nus, la planète couchée.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "b2e412a39d67f674e8038a49b2d0c4dcca91ec7e8e31388e95d19d827f3abf77"
+      }
+    },
+    "game-les-syllabes-des-planetes-retry-8": {
+      "text": "Lis chaque syllabe avec ton doigt. Cherche le nom de la planète couchée sur le côté.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis chaque syllabe avec ton doigt. Cherche le nom de la planète couchée sur le côté.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "3ae362934d9311e7d7abd377415c2fc85449576ec919e8f111b4f4d53b4741a2"
+      }
+    },
+    "game-les-syllabes-des-planetes-correct-9": {
+      "text": "Oui, tu as lu Mars : ce nom n’a qu’une syllabe !",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as lu Mars : ce nom n’a qu’une syllabe !",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "8bc5126feea660b6e1a907da0292454f4dcc2f24da57550371c8f85347dfdf4d"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-worked-example": {
+      "text": "Exemple : je tourne autour de la Terre. Je suis la Lune.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Exemple : je tourne autour de la Terre. Je suis la Lune.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "fb24999391ea71e27142e6adbfc33c7dc8f95bf4b7f12d6d0a1efd088ae8c32e"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-completion": {
+      "text": "Bravo, tu as trouvé toutes les réponses aux devinettes !",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo, tu as trouvé toutes les réponses aux devinettes !",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "a3a8dc27cf580d04339201d033531fc1788203b04ee38bd70f64655d4e242581"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-prompt-1": {
+      "text": "Je suis une étoile. Je chauffe et je donne de la lumière. Qui suis-je ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Je suis une étoile. Je chauffe et je donne de la lumière. Qui suis-je ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "77e20dddb723e7dcc40d2e32bc74f902ec342d1e149f87c9d4f2fb5b0a433a6d"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-correct-1": {
+      "text": "Oui, tu as trouvé le Soleil. C’est une étoile.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as trouvé le Soleil. C’est une étoile.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "a5317fe931a5ae3c0cc94ddaa293b7e34f49febd393902377c859dcad0f7492c"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-retry-1": {
+      "text": "Cherche au début de l’image : qui brille et chauffe ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Cherche au début de l’image : qui brille et chauffe ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "7c477fd6d50802b36ad2061d5bfc11065e7f21e801ba42e233b69c62adaff8e2"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-name-soleil": {
+      "text": "Le Soleil",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le Soleil",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "ab3359009db3ac1aeb3dd9899e0bb559b0a01bc9f1ed7343b6af73f35337cea1"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-name-terre": {
+      "text": "La Terre",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "La Terre",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "929d419e7bf7afc4fbb856698ef185b63869441b400e4ee7da72f6c4e5a28ffc"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-name-mars": {
+      "text": "Mars",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Mars",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "68c6a8d1d1987e61f7442095a26cd097996ab1749d74db45c54a47c1dcf1a6e5"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-prompt-2": {
+      "text": "Je suis la planète où tu vis. J’ai des mers et des êtres vivants. Qui suis-je ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Je suis la planète où tu vis. J’ai des mers et des êtres vivants. Qui suis-je ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "9fb122f4d9d65854bf6abea69e5dd24de78523ea2125ec2bbd6c42cc0f9373b9"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-correct-2": {
+      "text": "Oui, tu as trouvé la Terre, avec ses mers et la vie.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as trouvé la Terre, avec ses mers et la vie.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "b4614b23ea7361ea56eac5b4eddd70df98d11dd646b64c265b99f23c124c9aaf"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-retry-2": {
+      "text": "Cherche la planète bleue et verte : c’est ta maison.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Cherche la planète bleue et verte : c’est ta maison.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "f091167da4a0ee6b6c30c0fc64106a7ebf7f1cb3db1cb9fd241ba88c51c03927"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-name-venus": {
+      "text": "Vénus",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Vénus",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "e4f9f7b8ff7d9698027ee70d59eabe7c220fd224b1e03396a2786a06999620ec"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-prompt-3": {
+      "text": "Je suis la planète rouge. Qui suis-je ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Je suis la planète rouge. Qui suis-je ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "2f5b95bfff0f741afcf92aa53bc65adf402830395a060114b7b7b73700e50ca8"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-correct-3": {
+      "text": "Oui, tu as trouvé Mars, la planète rouge.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as trouvé Mars, la planète rouge.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "f97585c4588023c488826c5136b04d31a06525447ff2f08dcc7710c3e0192982"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-retry-3": {
+      "text": "Cherche la couleur rouge sur l’image.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Cherche la couleur rouge sur l’image.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "b24c8a00ac124115bec4ea39e50378ef392cebb67ad6e3aeefceab3119f12740"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-name-mercure": {
+      "text": "Mercure",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Mercure",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "0194185d89e767250f69227b663a213e3c7f1332f9afff1770d64d0383f70f37"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter": {
+      "text": "Jupiter",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Jupiter",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "901c9c84b7106aafdfe79e98cf76c239f443da0c017446692b277ffe6a21558b"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-prompt-4": {
+      "text": "Je suis la plus grosse planète. Qui suis-je ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Je suis la plus grosse planète. Qui suis-je ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "f70db4a9a043e9cbe8ea9ce743ee664a002cb93015258f14d96b742a17831757"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-correct-4": {
+      "text": "Oui, tu as trouvé Jupiter, la plus grosse planète.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as trouvé Jupiter, la plus grosse planète.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "18813c7a4bee05d22a1769df6a697eb785adddacbf09275805c537f5c7e86ea6"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-retry-4": {
+      "text": "Compare la taille des planètes sur l’image.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Compare la taille des planètes sur l’image.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "e7d15d4d08346e85a7177bcf5ed26f51a9234264bb1d312ec1c614e8d936695c"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-prompt-5": {
+      "text": "J’ai de grands anneaux, faciles à voir. Qui suis-je ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "J’ai de grands anneaux, faciles à voir. Qui suis-je ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "4dd9cb5a9dd0f4ca136a996e0e1b1646580c26bda49d3f71e569d36e9de9dc2e"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-correct-5": {
+      "text": "Oui, tu as trouvé Saturne et ses grands anneaux.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as trouvé Saturne et ses grands anneaux.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "981d6f28838b06782c400630d1bfbde96c2941ce6d274382e9c8c7bdf4ef7bac"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-retry-5": {
+      "text": "Cherche la planète avec de grands anneaux faciles à voir.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Cherche la planète avec de grands anneaux faciles à voir.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "2a5b65be6d049da4d61022e9d69318a0dfd06ec45c0315684e12e150a6ba2e8f"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-name-neptune": {
+      "text": "Neptune",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Neptune",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "e718ddc70cbb9b5217580663dd4b5fe1713c0c9f9a5dc5f4a3b36546739cb1dc"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-name-saturne": {
+      "text": "Saturne",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Saturne",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "ffe1f8b8cd497d43fd8f23f225d07e0f1dc6dc6bbfdea1db68c4e97f4cad1c09"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-prompt-6": {
+      "text": "Je suis la plus petite planète et la plus proche du Soleil. Qui suis-je ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Je suis la plus petite planète et la plus proche du Soleil. Qui suis-je ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "dcbc7d487e9feb470b614054f18dae777f66f5bb7db2ff0d845b6200dc40df36"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-correct-6": {
+      "text": "Oui, tu as trouvé Mercure, tout près du Soleil.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as trouvé Mercure, tout près du Soleil.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "ed59c890a5cf6e319905cbcf49facb306413bb588b5892c19f045909cefaae30"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-retry-6": {
+      "text": "Cherche la planète juste à côté du Soleil.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Cherche la planète juste à côté du Soleil.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "a6988416622ff6f0d3278f27205013e748285c35db7336b36ac429dc5924e30d"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-prompt-7": {
+      "text": "Sous mes nuages, je suis la planète la plus chaude. Qui suis-je ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sous mes nuages, je suis la planète la plus chaude. Qui suis-je ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "78826fc5f34af10d13a4dc2de01e586e515b085f22555ab8f3d5f78b513e9f69"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-correct-7": {
+      "text": "Oui, tu as trouvé Vénus : son air épais garde la chaleur.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as trouvé Vénus : son air épais garde la chaleur.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "bb32678b445e5dd223ce955cdce00a2c711b2b85f577b1621b51eeea1301eece"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-retry-7": {
+      "text": "Cherche la planète cachée sous des nuages épais, près du Soleil.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Cherche la planète cachée sous des nuages épais, près du Soleil.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "9fe0585782da7ff015fe1e4b1600340784353773a1ea66bdd5343f7009769d9b"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-name-uranus": {
+      "text": "Uranus",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Uranus",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "99aad6fed67d315ec40c1a1df2e80f85b833ff3d382fd658b94e0a709c95bb79"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-prompt-8": {
+      "text": "Je suis une planète bleu-vert. Je tourne couchée sur le côté. Qui suis-je ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Je suis une planète bleu-vert. Je tourne couchée sur le côté. Qui suis-je ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "7cedebb6131324884ab95013cc81ac3e012076eefbe2ea9fc4ab6160648ad6d1"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-correct-8": {
+      "text": "Oui, tu as trouvé Uranus, couchée sur le côté.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as trouvé Uranus, couchée sur le côté.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "b4b19b724e551762b310aca41a54921596b0b4326b5a9f35878b0243569751e4"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-retry-8": {
+      "text": "Cherche une planète bleu-vert, toute couchée sur le côté.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Cherche une planète bleu-vert, toute couchée sur le côté.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "781a69b5763b1999169cddb91bd905b85c43edd4514095a055c03f39a773bf48"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-prompt-9": {
+      "text": "Je suis la dernière planète, la plus éloignée du Soleil. Qui suis-je ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Je suis la dernière planète, la plus éloignée du Soleil. Qui suis-je ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "20b09f428693c77d4bb2375bc7dc3e5f75afc5f1c08fea41e5d671c1438ee995"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-correct-9": {
+      "text": "Oui, tu as trouvé Neptune, la plus éloignée du Soleil.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as trouvé Neptune, la plus éloignée du Soleil.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "3de1780cd2f6ebe4b680fbe5f3aa5d39cd015fbb5605f3ed1e25895e00d4c6d1"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-retry-9": {
+      "text": "Pars du Soleil et va jusqu’au bout de l’image.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pars du Soleil et va jusqu’au bout de l’image.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "93d56012773377ff0afb065c5dfb01f8d31cb9f0e4ed8447ea6dafc93f241175"
+      }
+    },
+    "subject-science": {
+      "text": "Éveil scientifique",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Éveil scientifique",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "785c5c70575db7a886b00405f7e82079b547a62c5036d475a43c20d00c34a111"
+      }
+    },
+    "filter-subject-science": {
+      "text": "Matière : Éveil scientifique",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Matière : Éveil scientifique",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "f56f86701750fb38efcf80b4b465208773e48eb7c696fd70d565990e1328728e"
+      }
+    },
+    "topic-science-solar-system": {
+      "text": "Le système solaire",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le système solaire",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "574f309e42b106a34421989f339e961d3023c583c6f7423981d278fd21e31f72"
+      }
+    },
+    "filter-topic-science-solar-system": {
+      "text": "Sujet : Le système solaire",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sujet : Le système solaire",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "51a2f2e1a075250b0d8346539cee5601c4b0eb50c17a4a2ed28a9d8ef7b69173"
+      }
+    },
+    "topic-french-syllables": {
+      "text": "Syllabes",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Syllabes",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "507184ecf6e2abcb1a1ae3350b6410789d0342b4a2e5605020f566342ce3f354"
+      }
+    },
+    "filter-topic-french-syllables": {
+      "text": "Sujet : Syllabes",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sujet : Syllabes",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "f5bc48d07a2428605a5c7c18ba164f621b573ac4f3314e97ae8a4fe3eefdcf7b"
       }
     }
   }

@@ -36,6 +36,34 @@ final class GameDefinition {
   final String completionMessage;
   final GamePresentation completionPresentation;
   final List<Question> questions;
+
+  /** Whether each new round asks the questions in a random order. */
+  final boolean shuffled;
+
+  /** A picture for the instructions screen, such as the solar system, or null. */
+  final GamePicture picture;
+
+  /** An approved clay picture from {@code assets/art} with the words TalkBack reads for it. */
+  record GamePicture(String art, String description) {
+    String path() {
+      return "art/" + art + ".webp";
+    }
+
+    static GamePicture load(JSONObject owner, boolean schema2) throws JSONException {
+      if (!owner.has("picture")) return null;
+      if (!schema2) throw new JSONException("Pictures require schemaVersion 2");
+      JSONObject entry = owner.getJSONObject("picture");
+      String art = entry.getString("art");
+      String description = entry.getString("description");
+      if (entry.length() != 2
+          || !art.matches("[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*")
+          || description.trim().isEmpty()) {
+        throw new JSONException("Invalid picture " + art);
+      }
+      return new GamePicture(art, description);
+    }
+  }
+
   final List<Pair> pairs;
 
   static List<GameDefinition> loadCatalogue(AssetManager assets) throws IOException, JSONException {
@@ -72,6 +100,15 @@ final class GameDefinition {
     objective = data.getString("objective");
     instructions = data.getString("instructions");
     workedExample = data.getString("workedExample");
+    picture = GamePicture.load(data, schemaVersion == 2);
+    String order = data.optString("questionOrder", "fixed");
+    if (!order.equals("fixed") && !order.equals("shuffled")) {
+      throw new JSONException("Unsupported questionOrder for " + id);
+    }
+    if (order.equals("shuffled") && schemaVersion != 2) {
+      throw new JSONException("questionOrder requires schemaVersion 2");
+    }
+    shuffled = order.equals("shuffled");
     switch (data.getString("type")) {
       case "tap-to-choose":
         type = Type.TAP_TO_CHOOSE;
@@ -157,6 +194,7 @@ final class GameDefinition {
     final String prompt;
     final List<String> visualRows;
     final List<CakeDiagram> cakeDiagrams;
+    final GamePicture picture;
     final List<String> choices;
     final String answer;
     final String correctFeedback;
@@ -167,6 +205,7 @@ final class GameDefinition {
       prompt = data.getString("prompt");
       visualRows = strings(data.getJSONArray("visualRows"));
       cakeDiagrams = CakeDiagram.load(data, presentationId != null);
+      picture = GamePicture.load(data, presentationId != null);
       choices = strings(data.getJSONArray("choices"));
       answer = data.getString("answer");
       correctFeedback = data.getString("correctFeedback");
@@ -204,7 +243,9 @@ final class GameDefinition {
       throws IOException, JSONException {
     JSONObject data = readJson(input);
     Object version = data.getInt("schemaVersion") == 2 ? data.get("vocabularyVersion") : 1;
-    if (!Integer.valueOf(1).equals(version) && !Integer.valueOf(2).equals(version)) {
+    if (!Integer.valueOf(1).equals(version)
+        && !Integer.valueOf(2).equals(version)
+        && !Integer.valueOf(3).equals(version)) {
       throw new JSONException("Unsupported vocabularyVersion");
     }
     try (InputStream vocabulary = assets.open("classification-v" + version + ".json")) {

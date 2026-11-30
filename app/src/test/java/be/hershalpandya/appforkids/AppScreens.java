@@ -146,6 +146,18 @@ final class AppScreens {
         != null;
   }
 
+  /** Whether a shown view, such as a picture, has this TalkBack description. */
+  boolean hasDescription(String description) {
+    idle();
+    return find(
+            activity.getWindow().getDecorView(),
+            view ->
+                view.isShown()
+                    && view.getContentDescription() != null
+                    && description.equals(view.getContentDescription().toString()))
+        != null;
+  }
+
   List<String> visibleTexts() {
     idle();
     List<String> labels = new ArrayList<>();

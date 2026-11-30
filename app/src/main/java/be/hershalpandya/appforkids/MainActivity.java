@@ -148,6 +148,22 @@ public final class MainActivity extends Activity {
     render();
   }
 
+  /** An approved clay picture, centred and whole; nothing if the APK lacks it. */
+  private void picture(LinearLayout parent, GameDefinition.GamePicture picture, int heightDp) {
+    android.graphics.Bitmap bitmap = pictures.get(picture.path());
+    if (bitmap == null) return;
+    ImageView view = new ImageView(this);
+    view.setImageBitmap(bitmap);
+    view.setScaleType(ImageView.ScaleType.FIT_CENTER);
+    view.setContentDescription(picture.description());
+    parent.addView(
+        view, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(heightDp)));
+  }
+
+  private static List<Integer> orderOrNone(ArrayList<Integer> order) {
+    return order == null ? List.of() : order;
+  }
+
   private Map<String, Integer> currentRevisions() {
     Map<String, Integer> revisions = new HashMap<>();
     for (GameDefinition entry : games) revisions.put(entry.id, entry.revision);
@@ -230,7 +246,11 @@ public final class MainActivity extends Activity {
           GameRound.restore(
               game,
               ExerciseProgress.questions(
-                  game.revision, question, GameRound.Feedback.valueOf(feedback), attempts));
+                  game.revision,
+                  question,
+                  GameRound.Feedback.valueOf(feedback),
+                  attempts,
+                  orderOrNone(state.getIntegerArrayList("order"))));
       if (round == null) screen = Screen.INSTRUCTIONS;
     }
   }
@@ -253,6 +273,7 @@ public final class MainActivity extends Activity {
       state.putInt("question", round.questionIndex());
       state.putString("feedback", round.feedback().name());
       state.putIntegerArrayList("attempts", new ArrayList<>(round.attemptCounts()));
+      state.putIntegerArrayList("order", new ArrayList<>(round.order()));
     }
     if (matchingRound != null) {
       state.putIntegerArrayList("matches", matchingRound.matchedPairs());
@@ -537,6 +558,7 @@ public final class MainActivity extends Activity {
         if (game.workedExamplePresentation.clip() == null) {
           speakers.add(workedExample, gameClip(game, "worked-example"));
         }
+        if (game.picture != null) picture(example, game.picture, 220);
         mascot(instructions.start, false, 150);
         speakers.add(
             button(instructions.end, "Jouer", 26, true, R.drawable.symbol_play, this::startRound),
@@ -895,7 +917,11 @@ public final class MainActivity extends Activity {
                 matchingRound.selected(),
                 matchingRound.feedbackMessage())
             : ExerciseProgress.questions(
-                game.revision, round.questionIndex(), round.feedback(), round.attemptCounts());
+                game.revision,
+                round.questionIndex(),
+                round.feedback(),
+                round.attemptCounts(),
+                round.order());
     if (!localData.saveProgress(selectedChild, game.id, saved)) {
       new AlertDialog.Builder(this)
           .setMessage("Impossible d’enregistrer la progression.")
@@ -1148,6 +1174,10 @@ public final class MainActivity extends Activity {
     present(heading(task, question.prompt, 34), question.presentation("prompt"));
     LinearLayout visual = card(task, c.task());
     for (String row : question.visualRows) visual.addView(countingRow(row));
+    if (question.picture != null) {
+      boolean largeText = getResources().getConfiguration().fontScale >= 1.3f;
+      picture(visual, question.picture, largeText ? 170 : 230);
+    }
     if (!question.cakeDiagrams.isEmpty()) {
       LinearLayout cakes = new LinearLayout(this);
       cakes.setGravity(Gravity.CENTER);
@@ -1167,7 +1197,10 @@ public final class MainActivity extends Activity {
       boolean stacked = false;
       for (int i = 0; i < question.choices.size(); i++) {
         GamePresentation presentation = question.choicePresentation(i);
-        if (presentation.symbol() != 0 || hasApprovedClip(presentation, question.choices.get(i))) {
+        // Words longer than a short number would break mid-word in a row of three (#96).
+        if (question.choices.get(i).length() > 4
+            || presentation.symbol() != 0
+            || hasApprovedClip(presentation, question.choices.get(i))) {
           stacked = true;
           break;
         }
