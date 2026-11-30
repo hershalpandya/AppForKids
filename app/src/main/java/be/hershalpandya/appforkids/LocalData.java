@@ -14,6 +14,7 @@ import org.json.JSONObject;
 final class LocalData {
   private static final String PROFILES = "children";
   private static final String RESULTS = "results";
+  private static final String PROGRESS = "progress";
   private static final String AUTOMATIC_AUDIO = "automaticAudio";
   private static final String LOOK = "look";
   private final SharedPreferences preferences;
@@ -49,13 +50,31 @@ final class LocalData {
     UNREADABLE
   }
 
+  static final class Result {
+    final int revision, count, score, maximum;
+    final boolean scored;
+
+    Result(int revision, int count, int score, int maximum, boolean scored) {
+      this.revision = revision;
+      this.count = count;
+      this.score = score;
+      this.maximum = maximum;
+      this.scored = scored;
+    }
+  }
+
   static final class Recovery {
     final boolean unreadable;
+    final boolean progressUnreadable;
     private final JSONObject results;
+    private final JSONObject progress;
 
-    Recovery(boolean unreadable, JSONObject results) {
+    Recovery(
+        boolean unreadable, boolean progressUnreadable, JSONObject results, JSONObject progress) {
       this.unreadable = unreadable;
+      this.progressUnreadable = progressUnreadable;
       this.results = results;
+      this.progress = progress;
     }
   }
 
@@ -77,7 +96,7 @@ final class LocalData {
   }
 
   void setLook(Look look) {
-    preferences.edit().putString(LOOK, look.folder).apply();
+    preferences.edit().putString(LOOK, look.id).apply();
   }
 
   List<Child> children() {
@@ -121,25 +140,27 @@ final class LocalData {
     for (Child child : children) if (sameName(child.name, value)) return AddResult.DUPLICATE;
     List<Child> updated = new ArrayList<>(children);
     updated.add(new Child(UUID.randomUUID().toString(), value));
-    return saveChildren(updated, null) ? AddResult.ADDED : AddResult.FAILED;
+    return saveChildren(updated, null, null) ? AddResult.ADDED : AddResult.FAILED;
   }
 
   boolean eraseDamagedProfiles() {
-    if (!saveChildren(new ArrayList<>(), new JSONObject())) return false;
+    if (!saveChildren(new ArrayList<>(), new JSONObject(), new JSONObject())) return false;
     profilesDamaged = false;
     return true;
   }
 
   DeleteResult deleteChild(Child child) {
     JSONObject results = readResults();
-    if (results == null) return DeleteResult.UNREADABLE;
+    JSONObject progress = readProgress();
+    if (results == null || progress == null) return DeleteResult.UNREADABLE;
     List<Child> updated = new ArrayList<>(children);
     updated.remove(child);
     results.remove(child.id);
-    return saveChildren(updated, results) ? DeleteResult.DELETED : DeleteResult.FAILED;
+    progress.remove(child.id);
+    return saveChildren(updated, results, progress) ? DeleteResult.DELETED : DeleteResult.FAILED;
   }
 
-  private boolean saveChildren(List<Child> updated, JSONObject results) {
+  private boolean saveChildren(List<Child> updated, JSONObject results, JSONObject progress) {
     JSONArray list = new JSONArray();
     try {
       for (Child child : updated) {
@@ -153,6 +174,7 @@ final class LocalData {
     }
     SharedPreferences.Editor editor = preferences.edit().putString(PROFILES, list.toString());
     if (results != null) editor.putString(RESULTS, results.toString());
+    if (progress != null) editor.putString(PROGRESS, progress.toString());
     if (!editor.commit()) return false;
     children.clear();
     children.addAll(updated);
@@ -162,7 +184,12 @@ final class LocalData {
   private static boolean validGameResult(JSONObject result) {
     if (result == null) return false;
     try {
-      return result.getInt("revision") >= 1 && result.getInt("count") >= 1;
+      int revision = result.getInt("revision"), count = result.getInt("count");
+      boolean hasScore = result.has("score"), hasMaximum = result.has("maximum");
+      if (hasScore != hasMaximum) return false;
+      if (!hasScore) return revision >= 1 && count >= 1;
+      int score = result.getInt("score"), maximum = result.getInt("maximum");
+      return revision >= 1 && count >= 1 && maximum >= 2 && score >= 0 && score <= maximum;
     } catch (JSONException error) {
       return false;
     }
@@ -185,13 +212,77 @@ final class LocalData {
     }
   }
 
+  private JSONObject readProgress() {
+    try {
+      JSONObject progress = new JSONObject(preferences.getString(PROGRESS, "{}"));
+      java.util.Iterator<String> ids = progress.keys();
+      while (ids.hasNext()) {
+        JSONObject games = progress.optJSONObject(ids.next());
+        if (games == null) return null;
+        java.util.Iterator<String> gameIds = games.keys();
+        while (gameIds.hasNext()) {
+          JSONObject item = games.optJSONObject(gameIds.next());
+          if (item == null) return null;
+          ExerciseProgress.fromJson(item);
+        }
+      }
+      return progress;
+    } catch (JSONException | ClassCastException | IllegalArgumentException error) {
+      return null;
+    }
+  }
+
+  boolean progressReadable() {
+    return readProgress() != null;
+  }
+
+  ExerciseProgress progress(Child child, String gameId) {
+    JSONObject all = readProgress();
+    if (all == null) return null;
+    JSONObject games = all.optJSONObject(child.id);
+    JSONObject value = games == null ? null : games.optJSONObject(gameId);
+    if (value == null) return null;
+    try {
+      return ExerciseProgress.fromJson(value);
+    } catch (JSONException | IllegalArgumentException error) {
+      return null;
+    }
+  }
+
+  boolean saveProgress(Child child, String gameId, ExerciseProgress value) {
+    JSONObject progress = readProgress();
+    if (progress == null) return false;
+    try {
+      JSONObject games = progress.optJSONObject(child.id);
+      if (games == null) {
+        games = new JSONObject();
+        progress.put(child.id, games);
+      }
+      games.put(gameId, value.toJson());
+      return preferences.edit().putString(PROGRESS, progress.toString()).commit();
+    } catch (JSONException error) {
+      return false;
+    }
+  }
+
+  private boolean clearProgress(JSONObject progress, Child child, String gameId) {
+    JSONObject games = progress.optJSONObject(child.id);
+    if (games != null) {
+      games.remove(gameId);
+      if (games.length() == 0) progress.remove(child.id);
+    }
+    return true;
+  }
+
   boolean resultsReadable() {
     return readResults() != null;
   }
 
   Recovery prepareRecovery() {
     JSONObject recovered = new JSONObject();
+    JSONObject recoveredProgress = new JSONObject();
     boolean unreadable = false;
+    boolean progressUnreadable = false;
     try {
       JSONObject stored = new JSONObject(preferences.getString(RESULTS, "{}"));
       java.util.Iterator<String> ids = stored.keys();
@@ -212,15 +303,44 @@ final class LocalData {
       unreadable = true;
       recovered = new JSONObject();
     }
-    return new Recovery(unreadable, recovered);
+    try {
+      JSONObject stored = new JSONObject(preferences.getString(PROGRESS, "{}"));
+      java.util.Iterator<String> ids = stored.keys();
+      while (ids.hasNext()) {
+        String id = ids.next();
+        JSONObject games = stored.optJSONObject(id);
+        if (games == null) {
+          progressUnreadable = true;
+          continue;
+        }
+        JSONObject validGames = new JSONObject();
+        java.util.Iterator<String> gameIds = games.keys();
+        while (gameIds.hasNext()) {
+          String gameId = gameIds.next();
+          JSONObject item = games.optJSONObject(gameId);
+          try {
+            if (item == null) throw new JSONException("Invalid game progress");
+            ExerciseProgress.fromJson(item);
+            validGames.put(gameId, item);
+          } catch (JSONException | IllegalArgumentException error) {
+            progressUnreadable = true;
+          }
+        }
+        if (validGames.length() > 0) recoveredProgress.put(id, validGames);
+      }
+    } catch (JSONException | ClassCastException error) {
+      progressUnreadable = true;
+      recoveredProgress = new JSONObject();
+    }
+    return new Recovery(unreadable, progressUnreadable, recovered, recoveredProgress);
   }
 
   boolean recoverResults(Recovery recovery) {
-    return saveResults(recovery.results);
-  }
-
-  private boolean saveResults(JSONObject results) {
-    return preferences.edit().putString(RESULTS, results.toString()).commit();
+    return preferences
+        .edit()
+        .putString(RESULTS, recovery.results.toString())
+        .putString(PROGRESS, recovery.progress.toString())
+        .commit();
   }
 
   ResultStatus resultStatus(Child child, String gameId, int revision) {
@@ -232,9 +352,24 @@ final class LocalData {
     return result.optInt("revision") == revision ? ResultStatus.CURRENT : ResultStatus.PREVIOUS;
   }
 
-  boolean finishRound(Child child, String gameId, int revision, int count) {
+  Result result(Child child, String gameId, int revision) {
     JSONObject results = readResults();
-    if (results == null) return false;
+    if (results == null) return null;
+    JSONObject games = results.optJSONObject(child.id);
+    JSONObject value = games == null ? null : games.optJSONObject(gameId);
+    if (value == null || value.optInt("revision") != revision) return null;
+    return new Result(
+        value.optInt("revision"),
+        value.optInt("count"),
+        value.optInt("score"),
+        value.optInt("maximum"),
+        value.has("score") && value.has("maximum"));
+  }
+
+  boolean finishRound(Child child, String gameId, int revision, int count, int score, int maximum) {
+    JSONObject results = readResults();
+    JSONObject progress = readProgress();
+    if (results == null || progress == null) return false;
     try {
       JSONObject games = results.optJSONObject(child.id);
       if (games == null) {
@@ -242,13 +377,25 @@ final class LocalData {
         results.put(child.id, games);
       }
       JSONObject old = games.optJSONObject(gameId);
-      if (old == null || old.getInt("revision") != revision || count > old.getInt("count")) {
+      boolean replace =
+          old == null
+              || old.getInt("revision") != revision
+              || !old.has("score")
+              || score > old.getInt("score");
+      if (replace) {
         JSONObject result = new JSONObject();
         result.put("revision", revision);
         result.put("count", count);
+        result.put("score", score);
+        result.put("maximum", maximum);
         games.put(gameId, result);
       }
-      return saveResults(results);
+      clearProgress(progress, child, gameId);
+      return preferences
+          .edit()
+          .putString(RESULTS, results.toString())
+          .putString(PROGRESS, progress.toString())
+          .commit();
     } catch (JSONException error) {
       return false;
     }
@@ -256,8 +403,14 @@ final class LocalData {
 
   boolean resetResults(Child child) {
     JSONObject results = readResults();
-    if (results == null) return false;
+    JSONObject progress = readProgress();
+    if (results == null || progress == null) return false;
     results.remove(child.id);
-    return saveResults(results);
+    progress.remove(child.id);
+    return preferences
+        .edit()
+        .putString(RESULTS, results.toString())
+        .putString(PROGRESS, progress.toString())
+        .commit();
   }
 }

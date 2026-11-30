@@ -3,12 +3,14 @@ package be.hershalpandya.appforkids;
 import static be.hershalpandya.appforkids.AppScreens.P1_GAME;
 import static be.hershalpandya.appforkids.AppScreens.P3_GAME;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 
@@ -60,13 +62,29 @@ public final class ReadAloudSpeakersTest {
     app.addChild("Zoe").tap("Zoe").tap(P1_GAME);
     assertEquals(
         List.of(
-            P1_GAME, "Compte les étoiles. Touche le bon nombre.", "Jouer", "Retour au catalogue"),
+            P1_GAME,
+            "Compte les étoiles. Touche le bon nombre.",
+            "Exemple : ★ ★ ★ = 3",
+            "Jouer",
+            "Retour au catalogue"),
         app.speakers());
-    app.speakerBeside("Jouer").tap("Jouer");
+    app.speakerBeside("Exemple : ★ ★ ★ = 3").speakerBeside("Jouer").tap("Jouer");
     assertEquals(List.of("Retour au catalogue"), app.speakers());
     app.tap("4");
     // The way out is in the left pane on the tablet, the answers in the right one.
     assertEquals(List.of("Retour au catalogue", "Suivant"), app.speakers());
+  }
+
+  @Test
+  public void atelierFractionWorkedExampleHasApprovedAudio() {
+    ReadAloudPlayer player = new ReadAloudPlayer(RuntimeEnvironment.getApplication().getAssets());
+    assertTrue(
+        player.canPlay(
+            List.of(
+                new ReadAloudPlayer.Clip(
+                    "game-l-atelier-des-fractions-worked-example",
+                    "Une pomme est coupée en 4 parts égales. Les 4 quarts (4/4) refont la pomme"
+                        + " entière."))));
   }
 
   @Test

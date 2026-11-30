@@ -19,94 +19,34 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "0c197da885b501ea28480c59e40ab829f215330b8c3263af4699caa8a64074ea"
   },
-  "bonbon/backdrop.webp": {
-    "prompt": "Bright cheerful flat vector illustration for a children's app, clean bold shapes, soft gradients, thick rounded forms, saturated candy colours: sky blue, orange, sunny yellow, grass green, purple. A bright blue sky fading to pale blue, a few fluffy white clouds, a soft rainbow arc in the top right corner, rolling green hills with tiny flowers along the bottom. Landscape 16:9. Keep the large central area and the upper middle calm and nearly empty: decoration only along the bottom edge and in the corners. No characters, no text, no letters.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "d8b639f8d60735ba8c4e54f1a835a84e3df0120315070a3fce5c61498f3ad036"
-  },
-  "bonbon/mascot-cheer.webp": {
-    "prompt": "Bright cheerful flat vector illustration for a children's app, clean bold shapes, soft gradients, thick rounded forms, saturated candy colours: sky blue, orange, sunny yellow, grass green, purple. Pip, a cute round blue bird with a pale blue belly, big friendly eyes, a small orange beak, orange feet and a little orange head tuft, cheering with both arms up, delighted. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "5a16ec28f1506d6f05c5390e41812d267c292866ab7d7c58657a0eb5fc088418"
-  },
-  "bonbon/mascot.webp": {
-    "prompt": "Bright cheerful flat vector illustration for a children's app, clean bold shapes, soft gradients, thick rounded forms, saturated candy colours: sky blue, orange, sunny yellow, grass green, purple. Pip, a cute round blue bird with a pale blue belly, big friendly eyes, a small orange beak, orange feet and a little orange head tuft, standing, calm and happy. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "289f4e9a2f543fd4f77fc2b35398d97555533430bb097040f8c84f707d7a19e0"
-  },
-  "bonbon/star.webp": {
-    "prompt": "Bright cheerful flat vector illustration for a children's app, clean bold shapes, soft gradients, thick rounded forms, saturated candy colours: sky blue, orange, sunny yellow, grass green, purple. A single five-pointed star, a simple countable object for a counting game, golden yellow with a darker golden outline and one small highlight, no face, no sparkles. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "2bbc82a3a4f59d1d5d6d3bbeea1a19fea0df8b40becc3342b22b8e3982a0a597"
-  },
-  "cosmos/backdrop.webp": {
-    "prompt": "Cute cartoon outer-space illustration for kids, flat vector with soft glows, deep indigo and violet, glowing yellow, pink and teal accents. A deep indigo night sky with a soft violet nebula, many small twinkling stars, a pink ringed planet in the top right corner and a teal planet peeking from the bottom left. Landscape 16:9. Keep the large central area and the upper middle calm and nearly empty: decoration only along the bottom edge and in the corners. No characters, no text, no letters.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "45cb3c0b0be536b1707990134c1fea1f459bc03c0d5db43f3e60fe230f745c37"
-  },
-  "cosmos/mascot-cheer.webp": {
-    "prompt": "Cute cartoon character illustration for kids, flat vector with soft shading and a gentle glow, bright lime green, yellow and pink accents. Isolated, no scenery, no stars or planets around it. Zibou, a cute friendly green alien with one big round eye, a rounded body, short arms and a little antenna topped with a yellow star, cheering with both arms up, delighted. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "6abf575945cea08aa05e94d5355f3fb49cef6d33972b01593ffb39cf039f3136"
-  },
-  "cosmos/mascot.webp": {
-    "prompt": "Cute cartoon character illustration for kids, flat vector with soft shading and a gentle glow, bright lime green, yellow and pink accents. Isolated, no scenery, no stars or planets around it. Zibou, a cute friendly green alien with one big round eye, a rounded body, short arms and a little antenna topped with a yellow star, standing, calm and happy. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "bfb4b0b6d1ac7db2e4b5ad0c364e8edc43a6ab457171364300b68742ae7e9593"
-  },
-  "cosmos/star.webp": {
-    "prompt": "Cute cartoon character illustration for kids, flat vector with soft shading and a gentle glow, bright lime green, yellow and pink accents. Isolated, no scenery, no stars or planets around it. A single five-pointed star, a simple countable object for a counting game, bright sunny lemon-gold yellow (not brown, not orange) with a slightly darker golden outline and one small white highlight, no face, no sparkles, nothing around it. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "1c6fe3a811f20853dd46988fe21b72655bdd5f1a42fd749b85ebb0ada0d5755c"
-  },
   "games/compter-les-etoiles.webp": {
-    "prompt": "A picture for a children's learning game card: three smiling golden stars of different sizes in a happy row, ready to be counted. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "prompt": "A picture for a children's learning game card: three friendly golden clay stars in a row, ready to be counted. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
-    "sha256": "ecca521d8c425c0019bcb6f81600d0b0b57457ff1ac272cb8a95d53ec46a3e2b"
+    "sha256": "5f98143e4b2d4fba88f51ce7ab2f4718698049de3251883226151d7ed58d2303"
   },
   "games/ecrire-et-decouper-les-fractions.webp": {
-    "prompt": "A picture for a children's learning game card: a pair of child-safe scissors cutting a square sheet of paper into equal pieces along dotted lines. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "prompt": "A picture for a children's learning game card: child-safe scissors beside a square clay-coloured paper sheet divided into equal pieces. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
-    "sha256": "e586e8bb841f32340a3349d39d76ecc9a2d09b98ca8cbc1bd723d85d4e4abbb3"
+    "sha256": "21657ebd06c0f03966c6a79da50d5921ec40b46761a9c7d571c7d115495a8986"
   },
   "games/l-atelier-des-fractions.webp": {
-    "prompt": "A picture for a children's learning game card: a round birthday cake cut into eight equal slices, with a few slices of pink frosting and a small knife beside it. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "prompt": "A picture for a children's learning game card: a whole clay apple beside four equal apple quarters arranged to show the whole. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
-    "sha256": "d264c9f7911545b255fd328f09bd373cef495577a52cd0e9051efb6317d16c02"
+    "sha256": "83be62a8e2a584b753ca89923a92f92a7960169f770303d989b6ab33647db263"
   },
   "games/les-fractions-autour-de-moi.webp": {
-    "prompt": "A picture for a children's learning game card: a half-eaten sandwich, a pizza cut into slices and an orange split into segments on a picnic blanket. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "prompt": "A picture for a children's learning game card: an orange divided into equal segments beside one segment, on a small picnic cloth. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
-    "sha256": "09ab83e110dc1fdedabc2e85a0555a7292cc4703fa716cac129ecf3b92be2742"
+    "sha256": "532cc540a9cc1e6471fc9b47108920687183347c5a43436b922d848444d5b00c"
   },
   "games/les-mots-de-meme-sens.webp": {
-    "prompt": "A picture for a children's learning game card: two friendly round speech bubbles, one blue and one green, high-fiving like twins, with a small red heart between them. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "prompt": "A picture for a children's learning game card: two friendly clay speech bubbles of the same shape, one mint and one peach. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
-    "sha256": "fffce11a5fd484fa891a3b7f9af1fbb610a2725ab72470b38bb524833659b729"
+    "sha256": "5253f4c34bc641be3fc8293f67b365ddf987f312c6cde223cb83bee9475a48fb"
   },
   "games/partager-et-comparer-les-parts.webp": {
-    "prompt": "A picture for a children's learning game card: two happy children sharing a chocolate bar broken into equal squares. Bold, friendly, simple flat vector illustration with thick rounded shapes, bright saturated colours and a thick dark outline around every shape, no motion lines, no text, no letters, no numbers. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "prompt": "A picture for a children's learning game card: two happy children sharing chocolate broken into equal clay squares. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
-    "sha256": "6beb92b1ca0723877f24cee17d175d41654211276bc3533eed702d2a5ef665ba"
-  },
-  "papier/backdrop.webp": {
-    "prompt": "Children's picture-book cut-paper collage illustration, layered paper with visible paper grain, small offset shadows between layers, warm palette: cream, red-orange, mustard yellow, forest green, teal. Warm cream paper background, torn-paper hills in greens and teal along the bottom, a collage paper sun in the top right corner, a few paper leaves in the corners. Landscape 16:9. Keep the large central area and the upper middle calm and nearly empty: decoration only along the bottom edge and in the corners. No characters, no text, no letters.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "a30678926f65cbba1409309d1aab934da2ca3ba04929ed188fe454f96a3ce11a"
-  },
-  "papier/mascot-cheer.webp": {
-    "prompt": "Children's picture-book cut-paper collage illustration, layered paper with visible paper grain, small offset shadows between layers, warm palette: cream, red-orange, mustard yellow, forest green, teal. a cute little fox made of cut paper, orange with a white muzzle and chest, cheering with both arms up, delighted. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "0618f4c014c4ba0753d77547f4f334315c6e4afb1f3c4eb6a0b073bb0065a3fe"
-  },
-  "papier/mascot.webp": {
-    "prompt": "Children's picture-book cut-paper collage illustration, layered paper with visible paper grain, small offset shadows between layers, warm palette: cream, red-orange, mustard yellow, forest green, teal. a cute little fox made of cut paper, orange with a white muzzle and chest, standing, calm and happy. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "443514b0bbe7f67fb73e4fef9d34f49989cf6db5edf56f6a4420ccfc0ba2a8de"
-  },
-  "papier/star.webp": {
-    "prompt": "Children's picture-book cut-paper collage illustration, layered paper with visible paper grain, small offset shadows between layers, warm palette: cream, red-orange, mustard yellow, forest green, teal. A single five-pointed star, a simple countable object for a counting game, bright sunny lemon-gold yellow (not brown, not orange) with a slightly darker golden outline and one small white highlight, no face, no sparkles, nothing around it. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
-    "model": "gemini-3.1-flash-image",
-    "sha256": "bc1063a1ddde170972bde622d1366832a2d9801067c17331b2d006d99d03fc2a"
+    "sha256": "c8f2ef0a9a2f6e9ac172a104abe7ea39f571060555106fb36e7d4cead7ff584c"
   }
 }

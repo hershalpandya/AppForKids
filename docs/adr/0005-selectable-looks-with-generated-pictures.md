@@ -9,6 +9,9 @@ colourful look, with pictures drawn by Gemini, offered as several themes to choo
 look changes: game rules, scoring, French text and the [design rules](../proposed-visual-direction.md#design-rules)
 stay.
 
+The per-look picture variation recorded here is superseded by [ADR 0006](0006-shared-clay-art.md).
+The four colour palettes and button shapes remain selectable.
+
 We give the app four looks the parent switches in « Espace parents ». Each is a set of colours in
 `Look.java`, a chunky "press-down" button shape, and four pictures: a backdrop, a guide in two
 moods and a counting star. Every game also gets one card picture. The pictures are drawn with

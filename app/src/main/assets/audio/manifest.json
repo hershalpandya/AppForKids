@@ -660,6 +660,29 @@
         "sha256": "f4d4fa71aa2f4dd5d88b7570d1b9fb4e5f6cf13b1d46fb6ad0c72bb7e4afd62e"
       }
     },
+    "game-compter-les-etoiles-worked-example": {
+      "text": "Exemple : ★ ★ ★ = 3",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Exemple : ★ ★ ★ = 3",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "dca92c6eda9e61a399aca8441de7af513db836bc68a90e9f2abbe1711ddaaca7"
+      }
+    },
     "game-done": {
       "text": "★ Jeu terminé",
       "settings": {
@@ -2132,6 +2155,29 @@
         "sha256": "8d37233f75bcac2b3e5d0a604324f2db27017a3a3bcedc9b497c6d51b76e6981"
       }
     },
+    "game-ecrire-et-decouper-les-fractions-worked-example": {
+      "text": "Dans 3/8, le 8 dit en combien de parts égales on coupe. Le 3 dit combien de parts on prend.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dans 3/8, le 8 dit en combien de parts égales on coupe. Le 3 dit combien de parts on prend.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "da55e7ea9f113b1faef8daa80930e4b4e53c7d617ec83a47feaad2ca9189f0ee"
+      }
+    },
     "game-l-atelier-des-fractions-completion": {
       "text": "Bravo, tu as trouvé des fractions égales et reformé l’unité.",
       "settings": {
@@ -3581,6 +3627,29 @@
         "sha256": "9e36f64350936c87fad5ba3ee4b4ca9bfb39c7c6e2d8fc1cdc2f0c5b38f350d2"
       }
     },
+    "game-l-atelier-des-fractions-worked-example": {
+      "text": "Une pomme est coupée en 4 parts égales. Les 4 quarts (4/4) refont la pomme entière.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Une pomme est coupée en 4 parts égales. Les 4 quarts (4/4) refont la pomme entière.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "07e67f6c04edd895512bd8552a6ce836fd1ec208d2b8163510fba38fb20cf42d"
+      }
+    },
     "game-les-fractions-autour-de-moi-completion": {
       "text": "Bravo, tu as reconnu des fractions dans des dessins et des situations.",
       "settings": {
@@ -4961,6 +5030,29 @@
         "sha256": "fcdb91d47818e68087360cd7a7b71d3a50f362f99502adcd14e7ee1319076426"
       }
     },
+    "game-les-fractions-autour-de-moi-worked-example": {
+      "text": "Une orange a 8 quartiers égaux. Tu en manges 1. Tu as mangé un huitième (1/8).",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Une orange a 8 quartiers égaux. Tu en manges 1. Tu as mangé un huitième (1/8).",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "afeacec77452ef59077f58b2ff28f7f4c8eeb9ed3aefe0f91efa2f9218e75c73"
+      }
+    },
     "game-les-mots-de-meme-sens-instructions": {
       "text": "Touche un mot à gauche, puis le mot de même sens à droite. Ces mots sont des synonymes.",
       "settings": {
@@ -5074,6 +5166,29 @@
         "by": "Hershal Pandya",
         "date": "2026-11-29",
         "sha256": "14494583fb08d0384e7bea729937b52f47357b98eea1f127ee4111e61c3de1f0"
+      }
+    },
+    "game-les-mots-de-meme-sens-worked-example": {
+      "text": "Exemple : vite ↔ rapidement",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Exemple : vite ↔ rapidement",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "b5f601bca8bbb8bb377438aa1c8295bec4f3df25ce1126b447db56cf8ba3f62b"
       }
     },
     "game-over": {
@@ -6546,6 +6661,29 @@
         "by": "Codex (review delegated by the parent)",
         "date": "2026-11-29",
         "sha256": "2630d0bc04bf55c74561920796eac18642542fb55df19207bc6f43f31169c5a7"
+      }
+    },
+    "game-partager-et-comparer-les-parts-worked-example": {
+      "text": "Une tarte coupée en 8 donne des parts plus petites qu’une tarte coupée en 4.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Une tarte coupée en 8 donne des parts plus petites qu’une tarte coupée en 4.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex (review delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "dc0d3cc0913fada6005a4ec9387f9364974920e89e4756eb979e005fcce4183c"
       }
     },
     "game-previous-done": {

@@ -36,10 +36,10 @@ def expect_silence() -> None:
         raise AssertionError(f"Unexpected clips: {named()}")
 
 
-def add_child() -> None:
+def add_child(name: str = CHILD) -> None:
     tap("Ajouter un enfant")
     pass_parent_check()
-    enter_text(CHILD)
+    enter_text(name)
     tap("Ajouter")
 
 
@@ -101,12 +101,15 @@ def set_automatic_audio(enabled: bool) -> None:
 def parent_switch() -> None:
     restart_app()
     set_automatic_audio(False)
+    add_child("Noah")
     restart_app()
-    tap(CHILD)
+    tap("Noah")
+    clear_log()
+    tap_speaker(COUNTING)
+    expect_clip("game-compter-les-etoiles-title")
     clear_log()
     tap(COUNTING)
     expect_silence()
-    # With automatic audio off, the 🔊 beside a text still reads it (#75).
     tap_speaker(COUNTING)
     expect_clip("game-compter-les-etoiles-title")
     tap("Jouer")
@@ -119,7 +122,8 @@ def parent_switch() -> None:
 
     restart_app()
     set_automatic_audio(True)
-    tap(CHILD)
+    add_child("Lina")
+    tap("Lina")
     clear_log()
     tap(COUNTING)
     expect_clip(COUNTING_INSTRUCTIONS)

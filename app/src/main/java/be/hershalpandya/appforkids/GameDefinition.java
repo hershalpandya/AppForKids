@@ -32,6 +32,7 @@ final class GameDefinition {
   final String objective;
   final String instructions;
   final String workedExample;
+  final GamePresentation workedExamplePresentation;
   final String completionMessage;
   final GamePresentation completionPresentation;
   final List<Question> questions;
@@ -60,6 +61,9 @@ final class GameDefinition {
         GamePresentation.forRole(
             GamePresentation.load(data, presentationId, List.of("completionMessage")),
             "completionMessage");
+    workedExamplePresentation =
+        GamePresentation.forRole(
+            GamePresentation.load(data, presentationId, List.of("workedExample")), "workedExample");
     List<Classification> resolved = new ArrayList<>();
     classificationLabel = classification(data, vocabulary, schemaVersion, id, revision, resolved);
     classifications = Collections.unmodifiableList(resolved);

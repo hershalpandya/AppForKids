@@ -50,8 +50,9 @@ button with an approved clip has its own small 🔊 just after it on the same ro
 ([#75](https://github.com/hershalpandya/AppForKids/issues/75)). It replaced the single « Écouter »
 per screen from [#70](https://github.com/hershalpandya/AppForKids/issues/70), after the P1 child
 couldn't tell which button was being read. Tapping a 🔊 reads only its own text. The 🔊 sits outside
-the button, 16 dp away, and is 64 dp square like the buttons, so tapping it never presses the
-button. Its accessible name is « Écouter : » followed by what it reads, such as « Écouter : Jouer ».
+the button, 8 dp away, and has a 48 dp touch target. Its icon uses the look's muted edge colour
+without a raised circle, so it stays easy to find among many labels without dominating the page.
+Its accessible name is « Écouter : » followed by what it reads, such as « Écouter : Jouer ».
 
 While a clip plays, a ring is drawn around its button, or plain text gets a light highlighter tint
 and an underline. Only one clip plays at a time: any tap, on another 🔊 or anywhere else, stops it,
@@ -59,8 +60,9 @@ and so do leaving the screen and turning the tablet. Tapping the same 🔊 again
 Apart from the automatic instructions and feedback below, nothing plays by itself.
 
 Every bundled app text in the table below is listed under `required` in the manifest, so the build
-fails if one has no approved clip. A game's own text without a clip, such as a new worksheet's
-title, gets no 🔊. So does a text whose words change away from its clip, such as the P3 board's
+fails if one has no approved clip. Worked examples use `game-<id>-worked-example` and get a 🔊 when
+that exact clip is approved. A game's own text without a clip, such as a new worksheet's title, gets
+no 🔊. So does a text whose words change away from its clip, such as the P3 board's
 « Touche un mot à gauche. » once a word is chosen.
 
 Child names stay on the device. A worksheet can opt in to symbols and approved clips for its game
@@ -73,12 +75,13 @@ text through the [worksheet presentation fields](#worksheet-presentation).
 | Filters        | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`         |
 | Filter choices | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters` |
 | Game card      | `game-done`, `game-previous-done` or `results-unreadable`, after the title                                                                         |
-| Instructions   | the game's title and instructions, `play`, `back-to-catalogue`                                                                                     |
+| Instructions   | the game's title, instructions and worked example, `play`, `back-to-catalogue`                                                                     |
 | Round (P1)     | `next` or `finish` once answered, `back-to-catalogue`                                                                                              |
 | Round (P3)     | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                  |
 | End of game    | `game-over`, `replay`, `back-to-catalogue`                                                                                                         |
 
-A game's own clips are keyed `game-<id>-title` and `game-<id>-instructions`.
+A game's own clips are keyed `game-<id>-title`, `game-<id>-instructions` and
+`game-<id>-worked-example`.
 
 A filter value is keyed by its lowercase ID (`p1`, `mathematics`). A topic uses its subject and
 ID (`mathematics-counting`). A new filter value gets a 🔊 once its clip is recorded and approved.
@@ -106,7 +109,7 @@ and accessible. Existing definitions work without these fields.
 
 | Where       | Roles                                                                                         |
 | ----------- | --------------------------------------------------------------------------------------------- |
-| Game        | `completionMessage`                                                                           |
+| Game        | `workedExample`, `completionMessage`                                                          |
 | P1 question | `prompt`, `choice-1`, `choice-2`, and so on in JSON order, `correctFeedback`, `retryFeedback` |
 | P3 pair     | `left`, `right`, `correctFeedback`, `retryFeedback`                                           |
 

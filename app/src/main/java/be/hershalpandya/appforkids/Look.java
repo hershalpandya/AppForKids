@@ -1,10 +1,11 @@
 package be.hershalpandya.appforkids;
 
 /**
- * One of the app's looks: its colours, corner shape and the folder of its pictures in {@code
- * assets/art}. Every look keeps the design rules ({@code docs/proposed-visual-direction.md}): text
- * at 4.5:1 or more, large button text and control edges at 3:1 or more, checked by {@code
- * LookTest}. The pictures are drawn with {@code scripts/game_art.py}.
+ * One of the app's looks: its colours and corner shape. All looks share the Pâte à modeler pictures
+ * in {@code assets/art/argile}. Every look keeps the design rules ({@code
+ * docs/proposed-visual-direction.md}): text at 4.5:1 or more, large button text and control edges
+ * at 3:1 or more, checked by {@code LookTest}. The pictures are drawn with {@code
+ * scripts/game_art.py}.
  */
 enum Look {
   BONBON(
@@ -119,8 +120,8 @@ enum Look {
   /** Its name in the parents' area. */
   final String label;
 
-  /** Its folder in {@code assets/art}. */
-  final String folder;
+  /** Stable key saved in local preferences. */
+  final String id;
 
   final Palette colors;
 
@@ -130,9 +131,9 @@ enum Look {
   /** How far a button stands up from the page, in dp: the darker edge under its face. */
   final int depth;
 
-  Look(String label, String folder, Palette colors, int radius, int depth) {
+  Look(String label, String id, Palette colors, int radius, int depth) {
     this.label = label;
-    this.folder = folder;
+    this.id = id;
     this.colors = colors;
     this.radius = radius;
     this.depth = depth;
@@ -141,21 +142,21 @@ enum Look {
   /** The look saved under {@code id}, or the default for an unknown or missing one. */
   static Look named(String id) {
     for (Look look : values()) {
-      if (look.folder.equals(id)) return look;
+      if (look.id.equals(id)) return look;
     }
     return DEFAULT;
   }
 
   String backdrop() {
-    return "art/" + folder + "/backdrop.webp";
+    return "art/argile/backdrop.webp";
   }
 
   String mascot(boolean cheering) {
-    return "art/" + folder + (cheering ? "/mascot-cheer.webp" : "/mascot.webp");
+    return "art/argile" + (cheering ? "/mascot-cheer.webp" : "/mascot.webp");
   }
 
   String star() {
-    return "art/" + folder + "/star.webp";
+    return "art/argile/star.webp";
   }
 
   /** A game's card picture, shared by every look. */
