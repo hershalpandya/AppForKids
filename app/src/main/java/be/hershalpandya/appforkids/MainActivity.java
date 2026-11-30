@@ -778,17 +778,39 @@ public final class MainActivity extends Activity {
     else if (status == LocalData.ResultStatus.CURRENT) {
       speakers.add(body(card, "★ Jeu terminé"), "game-done");
       LocalData.Result result = localData.result(selectedChild, entry.id, entry.revision);
-      // Scores have no recorded clip yet (#92), so they sit apart from the read line.
       if (result != null && result.scored)
-        body(card, "Meilleur score : " + result.score + "/" + result.maximum);
+        speakers.addSequence(
+            body(card, "Meilleur score : " + result.score + "/" + result.maximum),
+            outOf("best-score", result.score, result.maximum));
     } else if (status == LocalData.ResultStatus.PREVIOUS)
       speakers.add(body(card, "★ Ancienne version terminée"), "game-previous-done");
 
     ExerciseProgress saved = localData.progress(selectedChild, entry.id);
     if (saved != null && saved.revision == entry.revision) {
       String summary = progressLabel(entry, saved);
-      if (summary != null) body(card, summary);
+      int[] answered = answeredOutOf(entry, saved);
+      // Only the count is read aloud: points are hard to follow at six (#92).
+      if (summary != null)
+        speakers.addSequence(body(card, summary), outOf("in-progress", answered[0], answered[1]));
     }
+  }
+
+  /** « <label> · <part> · sur · <whole> », from the approved number clips. */
+  private List<ReadAloudPlayer.Clip> outOf(String label, int part, int whole) {
+    return List.of(
+        readAloud.approved(label),
+        readAloud.approved("number-" + part),
+        readAloud.approved("out-of"),
+        readAloud.approved("number-" + whole));
+  }
+
+  private static int[] answeredOutOf(GameDefinition entry, ExerciseProgress saved) {
+    if (entry.type == GameDefinition.Type.MATCHING) {
+      MatchingRound restored = MatchingRound.restore(entry.pairs, saved);
+      return new int[] {restored == null ? 0 : restored.matchedCount(), entry.pairs.size()};
+    }
+    GameRound restored = GameRound.restore(entry, saved);
+    return new int[] {restored == null ? 0 : restored.answeredCount(), entry.questions.size()};
   }
 
   private String progressLabel(GameDefinition entry, ExerciseProgress saved) {
