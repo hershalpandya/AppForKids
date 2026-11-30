@@ -90,7 +90,8 @@ def complete_starter_game() -> None:
         tap(answer)
         tap("Terminer" if answer == "8" else "Suivant")
     tap("Retour au catalogue")
-    visible("★ Terminé · Meilleur score\u00a0: 6/6")
+    visible("★ Jeu terminé")
+    visible("Meilleur score\u00a0: 6/6")
 
 
 def verify_installed_update(apk: Path) -> None:
@@ -128,7 +129,8 @@ def verify_installed_update(apk: Path) -> None:
     tap("8")
     tap("Terminer")
     tap("Retour au catalogue")
-    visible("★ Terminé · Meilleur score\u00a0: 6/6", absent=("★ Ancienne version terminée",))
+    visible("★ Jeu terminé", absent=("★ Ancienne version terminée",))
+    visible("Meilleur score\u00a0: 6/6")
 
     tap("Les jetons à réunir")
     tap("Jouer")

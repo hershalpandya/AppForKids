@@ -115,6 +115,18 @@ public final class ExerciseScoreTest {
   }
 
   @Test
+  public void completedCardKeepsItsSpeakerAndShowsTheScoreApart() {
+    AppScreens app = new AppScreens(Device.TABLET_100);
+    app.launch().addChild("Zoe").tap("Zoe").tap(AppScreens.P3_GAME).tap("Jouer");
+    for (String word : new String[] {"content", "heureux", "commencer", "débuter", "joli", "beau"})
+      app.tap(word);
+    app.tap("Terminer").tap("Retour au catalogue");
+
+    app.speakerBeside("★ Jeu terminé");
+    assertTrue(app.visibleTexts().toString(), app.hasText("Meilleur score\u00A0: 6/6"));
+  }
+
+  @Test
   public void matchingFeedbackAndAttemptCountResumeAfterRestart() {
     AppScreens app = new AppScreens(Device.TABLET_100);
     app.launch()
