@@ -47,7 +47,7 @@ the approved output still uses the single `argile` directory for every look.
 
 ## Solar-system pictures
 
-`game_art.py planets --out "$review"` draws the Sun, the eight planets and a solar-system diagram
+`game_art.py planets --rpm "$rpm" --out "$review"` draws the Sun, the eight planets and a solar-system diagram
 into `planets/`. Unlike the pastel cards, they keep each body's true colours, because the games ask
 children to recognise Mars by its red and Neptune by its deep blue. Uranus is drawn without rings so
 it cannot be mistaken for Saturn. The diagram shows the order from the Sun and the relative sizes.
