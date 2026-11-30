@@ -24,15 +24,20 @@ final class ReadAloudSpeakers {
     Clip get();
   }
 
+  /** Clips read one after another for one text, such as « Meilleur score · 5 · sur · 6 ». */
+  interface CurrentClips {
+    List<Clip> get();
+  }
+
   private final class Spoken implements ReadAloudPlayer.Listener {
     final TextView view;
-    final CurrentClip currentClip;
+    final CurrentClips currentClips;
     final Placement placement;
     View speaker;
 
-    Spoken(TextView view, CurrentClip currentClip, Placement placement) {
+    Spoken(TextView view, CurrentClips currentClips, Placement placement) {
       this.view = view;
-      this.currentClip = currentClip;
+      this.currentClips = currentClips;
       this.placement = placement;
     }
 
@@ -77,7 +82,25 @@ final class ReadAloudSpeakers {
   }
 
   void add(TextView view, CurrentClip currentClip, Placement placement) {
-    spoken.add(new Spoken(view, currentClip, placement));
+    spoken.add(
+        new Spoken(
+            view,
+            () -> {
+              Clip clip = currentClip.get();
+              return clip == null ? null : List.of(clip);
+            },
+            placement));
+  }
+
+  /** Reads {@code view} as {@code clips} in turn; the 🔊 shows only if every clip is approved. */
+  void addSequence(TextView view, List<Clip> clips) {
+    spoken.add(new Spoken(view, () -> clips, placement));
+  }
+
+  private boolean canPlayAll(List<Clip> clips) {
+    if (clips == null || clips.isEmpty()) return false;
+    for (Clip clip : clips) if (!player.canPlay(List.of(clip))) return false;
+    return true;
   }
 
   /** For a new screen. */
@@ -92,25 +115,25 @@ final class ReadAloudSpeakers {
    */
   void refresh() {
     for (Spoken text : spoken) {
-      Clip clip = text.currentClip.get();
-      boolean playable =
-          text.view.getVisibility() == View.VISIBLE
-              && clip != null
-              && player.canPlay(List.of(clip));
+      List<Clip> clips = text.currentClips.get();
+      boolean playable = text.view.getVisibility() == View.VISIBLE && canPlayAll(clips);
       if (text.speaker == null && playable) {
         text.speaker =
             text.placement.place(
                 text.view,
                 () -> {
-                  Clip current = text.currentClip.get();
-                  if (current != null) player.play(List.of(current), text);
+                  List<Clip> current = text.currentClips.get();
+                  if (current != null) player.play(current, text);
                 });
       }
       if (text.speaker == null) continue;
       View row = (View) text.speaker.getParent();
       row.setVisibility(text.view.getVisibility());
       text.speaker.setVisibility(playable ? View.VISIBLE : View.GONE);
-      if (playable) text.speaker.setContentDescription("Écouter\u00A0: " + clip.text());
+      if (playable) {
+        String name = clips.size() == 1 ? clips.get(0).text() : text.view.getText().toString();
+        text.speaker.setContentDescription("Écouter\u00A0: " + name);
+      }
     }
   }
 

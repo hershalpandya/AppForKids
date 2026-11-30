@@ -51,6 +51,12 @@ final class ReadAloudPlayer {
   }
 
   /** A clip plays only if it was approved for exactly this text and its audio is bundled. */
+  /** The clip for {@code key} with its approved words, for readings built from parts. */
+  Clip approved(String key) {
+    JSONObject entry = clips.optJSONObject(key);
+    return new Clip(key, entry == null ? "" : entry.optString("text", ""));
+  }
+
   private boolean available(Clip clip) {
     JSONObject entry = clips.optJSONObject(clip.key());
     if (entry == null || !clip.text().equals(entry.optString("text", null))) return false;

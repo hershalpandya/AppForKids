@@ -19,7 +19,9 @@ public final class ExerciseScoreTest {
   public void parentSeesThePartialScoreEarnedOnTheSecondTry() {
     AppScreens app = new AppScreens(Device.TABLET_100);
     app.launch().addChild("Zoe").tap("Zoe").tap(P1_GAME).tap("Jouer");
-    app.tap("3").tap("4").tap("Retour au catalogue").tap("Changer d’enfant");
+    app.tap("3").tap("4").tap("Retour au catalogue");
+    app.speakerBeside("En cours\u00A0: 1/6 · 1/3 éléments");
+    app.tap("Changer d’enfant");
     app.tap("Espace parents").passParentCheck();
 
     assertTrue(
@@ -122,8 +124,7 @@ public final class ExerciseScoreTest {
       app.tap(word);
     app.tap("Terminer").tap("Retour au catalogue");
 
-    app.speakerBeside("★ Jeu terminé");
-    assertTrue(app.visibleTexts().toString(), app.hasText("Meilleur score\u00A0: 6/6"));
+    app.speakerBeside("★ Jeu terminé").speakerBeside("Meilleur score\u00A0: 6/6");
   }
 
   @Test

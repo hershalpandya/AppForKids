@@ -74,11 +74,17 @@ text through the [worksheet presentation fields](#worksheet-presentation).
 | Catalogue      | `games`, `no-games` (empty filter), `change-child`, `filters`, each game's title, `clear-filters`                                                  |
 | Filters        | `filters`, `filter-year-<value>`, `filter-subject-<value>`, `filter-topic-<value>` (`all` when none), `clear-filters`, `back-to-catalogue`         |
 | Filter choices | `year`, `subject` or `topic`; `all-years`, `all-subjects` or `all-topics`; `year-<value>`, `subject-<value>` or `topic-<value>`; `back-to-filters` |
-| Game card      | `game-done`, `game-previous-done` or `results-unreadable`, after the title                                                                         |
+| Game card      | `game-done`, `game-previous-done` or `results-unreadable`, after the title; `best-score` and `in-progress` lines, read in parts (below)            |
 | Instructions   | the game's title, instructions and worked example, `play`, `back-to-catalogue`                                                                     |
 | Round (P1)     | `next` or `finish` once answered, `back-to-catalogue`                                                                                              |
 | Round (P3)     | `pick-left-word` while no word is chosen, `finish` when done, `back-to-catalogue`                                                                  |
 | End of game    | `game-over`, `replay`, `back-to-catalogue`                                                                                                         |
+
+A score line is read in parts: « Meilleur score » or « En cours », the number, « sur », then the
+total, from `best-score`, `in-progress`, `number-0` to `number-40` and `out-of`. « En cours » reads
+only the answered count, never the points, at the parent's request (#92). A line whose numbers have
+no clip gets no 🔊. The number clips were checked by Gemini transcript rather than by ear, at the
+parent's request; `number-1` uses Flash TTS because Flash-Lite garbles a lone « un ».
 
 A game's own clips are keyed `game-<id>-title`, `game-<id>-instructions` and
 `game-<id>-worked-example`.
