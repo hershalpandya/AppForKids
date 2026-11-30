@@ -232,6 +232,16 @@ def validate_questions(questions: Any, source: object, game_id: str | None) -> N
             validate_presentation(
                 question["presentation"], {"prompt"} | FEEDBACK_ROLES | choices, game_id, location
             )
+    validate_answer_positions(questions, source)
+
+
+def validate_answer_positions(questions: list[Any], source: object) -> None:
+    """A child learns to tap a fixed spot, so the answer must move between questions."""
+    positions = {question["choices"].index(question["answer"]) for question in questions}
+    if len(questions) >= 3 and len(positions) == 1:
+        raise ReleaseError(
+            f"{source}: every answer is choice {positions.pop() + 1}; vary where the answer sits"
+        )
 
 
 def validate_cake_diagrams(diagrams: Any, location: str) -> None:

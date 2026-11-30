@@ -350,7 +350,77 @@ def generate(texts: dict[str, str], output: Path, model: str = DEFAULT_MODEL) ->
             "settings": settings,
             "sha256": audio_digest(mp3, path),
         }
+    # Kept beside the clips: stdout alone is easy to lose, and `transcribe` reads it.
+    (output / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(review, ensure_ascii=False, indent=2))
+
+
+TRANSCRIBE_MODEL = "gemini-3.5-flash"
+TRANSCRIBE_PROMPT = (
+    "Transcris mot pour mot ce que dit la voix, en français. Écris les nombres en chiffres."
+    " Réponds seulement avec la transcription. Si tu entends du bruit, de la musique ou une voix"
+    " coupée, ajoute à la fin [PROBLÈME: …]."
+)
+
+
+def comparable(text: str) -> str:
+    """Lowercase words only, so « Sur » and « sur. » compare equal."""
+    return " ".join(re.findall(r"[\w]+", text.lower()))
+
+
+def transcribe(review: Path) -> list[str]:
+    """Transcribe each reviewed clip with Gemini and return the keys whose words differ.
+
+    A transcript is a check for the parent who delegated listening, not a substitute for their
+    ear when they review: read every flagged clip's transcript and regenerate the bad ones.
+    """
+    expected = read_json(review / "review.json")
+    key = api_key()
+    heard: dict[str, str] = {}
+    flagged = []
+    for clip_key, entry in expected.items():
+        audio = (review / f"{clip_key}.mp3").read_bytes()
+        body = {
+            "contents": [
+                {
+                    "parts": [
+                        {
+                            "inline_data": {
+                                "mime_type": "audio/mpeg",
+                                "data": base64.b64encode(audio).decode(),
+                            }
+                        },
+                        {"text": TRANSCRIBE_PROMPT},
+                    ]
+                }
+            ]
+        }
+        request = Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{TRANSCRIBE_MODEL}:generateContent",
+            data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json", "x-goog-api-key": key},
+        )
+        for attempt in range(RETRIES):
+            pace_request()
+            try:
+                with urlopen(request, timeout=120) as response:
+                    result = json.load(response)
+                break
+            except HTTPError as error:
+                if error.code not in (429, 500, 503) or attempt == RETRIES - 1:
+                    raise ReleaseError(
+                        f"{clip_key}: transcription failed ({error.code})"
+                    ) from error
+                time.sleep(retry_delay(error))
+        parts = result["candidates"][0]["content"]["parts"]
+        heard[clip_key] = "".join(part.get("text", "") for part in parts).strip()
+        same = comparable(heard[clip_key]) == comparable(entry["text"])
+        if not same or "PROBLÈME" in heard[clip_key]:
+            flagged.append(clip_key)
+        mark = "  " if same else "≠ "
+        print(f"{mark}{clip_key}: {entry['text']!r} → {heard[clip_key]!r}", flush=True)
+    (review / "transcripts.json").write_text(json.dumps(heard, ensure_ascii=False, indent=2) + "\n")
+    return flagged
 
 
 def main() -> int:
@@ -364,10 +434,19 @@ def main() -> int:
     generation.add_argument("texts", type=Path, help='JSON file: {"<key>": "<text>"}')
     generation.add_argument("output", type=Path, help="new folder outside the app's assets")
     generation.add_argument("--model", choices=(DEFAULT_MODEL, FLASH_MODEL), default=DEFAULT_MODEL)
+    transcription = commands.add_parser(
+        "transcribe", help="transcribe a review folder's clips and flag the ones that differ"
+    )
+    transcription.add_argument("review", type=Path, help="a folder written by generate")
     args = parser.parse_args()
     try:
         if args.command == "check":
             check(args.audio_dir)
+        elif args.command == "transcribe":
+            flagged = transcribe(args.review)
+            if flagged:
+                print(f"Regenerate or review: {', '.join(flagged)}", file=sys.stderr)
+                return 1
         else:
             texts = read_json(args.texts)
             if not isinstance(texts, dict) or not all(
