@@ -127,7 +127,7 @@ def verify_installed_update(apk: Path) -> None:
     tap("8")
     tap("Terminer")
     tap("Retour au catalogue")
-    visible("★ Jeu terminé", absent=("★ Ancienne version terminée",))
+    visible("★ Terminé · Meilleur score\u00a0: 6/6", absent=("★ Ancienne version terminée",))
 
     tap("Les jetons à réunir")
     tap("Jouer")
