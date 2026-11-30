@@ -139,6 +139,11 @@ class RequestPacingTest(unittest.TestCase):
             read_aloud.pace_request()
         sleep.assert_called_once_with(8)
 
+    def test_a_wait_of_hours_stops_instead_of_sleeping(self) -> None:
+        with patch("read_aloud.time.sleep") as sleep, self.assertRaises(ReleaseError):
+            read_aloud.wait_to_retry(57_000)
+        sleep.assert_not_called()
+
     def test_rate_must_be_positive(self) -> None:
         with self.assertRaises(ReleaseError):
             read_aloud.set_rpm(0)

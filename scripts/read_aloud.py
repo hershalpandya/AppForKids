@@ -157,6 +157,20 @@ def pace_request() -> None:
     next_request_start = time.monotonic() + request_interval_seconds
 
 
+# A longer wait is a spent daily limit: stop rather than sleep until the reset.
+MAX_RETRY_WAIT_SECONDS = 600
+
+
+def wait_to_retry(delay: float) -> None:
+    if delay > MAX_RETRY_WAIT_SECONDS:
+        raise ReleaseError(
+            f"Gemini asks for a {delay / 3600:.1f} h wait: the daily request limit is spent."
+            " Resume after the reset or use another model (see the gemini-calls skill)."
+        )
+    print(f"Gemini rate limit: waiting {delay:.0f} seconds", file=sys.stderr, flush=True)
+    time.sleep(delay)
+
+
 def retry_delay(error: HTTPError) -> float:
     delay = 65.0
     retry_after = error.headers.get("Retry-After", "")
@@ -213,10 +227,7 @@ def synthesize(text: str, key: str, model: str = DEFAULT_MODEL) -> bytes:
                     raise
                 with error:
                     delay = retry_delay(error)
-                print(
-                    f"Gemini rate limit: waiting {delay:.0f} seconds", file=sys.stderr, flush=True
-                )
-                time.sleep(delay)
+                wait_to_retry(delay)
         audio = next(
             part["data"]
             for step in result["steps"]
@@ -421,7 +432,7 @@ def transcribe(review: Path, model: str = TRANSCRIBE_MODEL) -> list[str]:
                     raise ReleaseError(
                         f"{clip_key}: transcription failed ({error.code})"
                     ) from error
-                time.sleep(retry_delay(error))
+                wait_to_retry(retry_delay(error))
         parts = result["candidates"][0]["content"]["parts"]
         heard[clip_key] = "".join(part.get("text", "") for part in parts).strip()
         same = comparable(heard[clip_key]) == comparable(entry["text"])

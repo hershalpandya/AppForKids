@@ -142,7 +142,7 @@ def api_key() -> str:
 
 
 def pace_request() -> None:
-    """Keep image generation below five requests a minute, including after a slow response."""
+    """Keep image generation at the --rpm pace, including after a slow response."""
     global next_request_start
     delay = next_request_start - time.monotonic()
     if delay > 0:

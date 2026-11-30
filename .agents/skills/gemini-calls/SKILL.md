@@ -7,10 +7,13 @@ Gemini's limits here are requests per minute and per day, set per project, never
 
 ## 1. Find the model's limits
 
-No API publishes a project's limits (checked 30 November 2026). The family's project is on the paid Tier 1.
+No API lists a project's limits (checked 30 November 2026). The family's project is on the paid Tier 1.
 
-1. Open <https://aistudio.google.com/rate-limit> in the built-in browser, where the parent may already be signed in, and read the model's requests per minute (RPM) and per day (RPD). If the page asks for a sign-in, ask the parent to sign in there, or to read you the two numbers.
-2. A 429 names the exhausted quota in its error details. A wait of hours means the daily quota is spent.
+1. Open <https://aistudio.google.com/rate-limit> in the built-in browser and read the model's requests per minute (RPM) and per day (RPD). If the page asks for a sign-in, ask the parent to sign in there, or to read you the two numbers.
+2. A 429's message states the limit it hit, such as « limit: 100 requests per day on Tier 1 … retry in 15h57m ». Read the message before retrying: a wait of hours is the daily limit, spent until the reset.
+3. Probe with the script's own endpoint. `read_aloud.py` calls `v1beta/interactions`, whose quota differs from `generateContent`'s, so a probe on another endpoint proves nothing.
+
+Known on 30 November 2026: Flash TTS and Flash-Lite TTS allow 100 requests per day each on Tier 1. A day's speech is therefore a few hundred texts at most, and only when batched.
 
 The step is done when you have the RPM and RPD of every model the job will call, and where each number came from.
 
@@ -27,9 +30,9 @@ Before a run of more than about a hundred calls, tell the parent the model and t
 ## 3. Pace and batch
 
 - Pass `--rpm` at 60% of the model's RPM, rounded down: a limit of 10 runs at 6. A script or `curl` of your own paces the same way, retries counted.
-- Keep the day's calls well under the RPD: count them before the run.
+- Keep the day's calls well under the RPD: count them before the run, fallback calls and retries included. A batch that falls back to one call per text can spend a whole day's TTS requests.
 - Batch: many texts in one TTS call, several clips in one transcription prompt, several questions in one review. Split a failed batch in halves rather than one call per item. A pause inside a text, such as after « Exemple : », can shift a TTS batch's cuts, so generate those texts alone.
-- On a 429 asking for a wait of hours, stop the job and switch model or resume the next day.
+- On a 429 asking for a wait of hours, stop the job. Switch to another model with requests left, or resume after the reset; never sleep through the wait.
 
 ## 4. Record
 
