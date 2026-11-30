@@ -1,17 +1,25 @@
 ---
 name: worksheet-to-game
-description: Turn worksheet images, a scanned PDF, or a transcription into a playable AppForKids P1 or P3 draft. Use for a new worksheet game or a parent's correction to an existing draft.
+description: Turn worksheet images, a scanned PDF, a transcription or a researched topic into a playable AppForKids P1 or P3 draft. Use for a new worksheet game, a game with no worksheet, or a parent's correction to an existing draft.
 ---
 
 ## Read the source
 
 For a new draft, take the worksheet batch, intended year, learning goal and teaching constraints. Read each supplied JPG, PNG or PDF page with the available image or document tools. If a page is unreadable, ask for a page-labelled transcription, including the relevant diagram. Use the parent's prompt to select exercises. Record page and item references, what each item says or shows, and conflicts or missing information. Set uncertain exercises aside and use the readable ones. Ask specific questions for decisions that need the parent.
 
+With no worksheet, research the topic instead: dispatch a subagent on a cheaper model to find year-level French teaching sources (FWB references, CP fiches, ESA, NASA, CNES pages) and report each fact with its URL. Mark every claim it could not source, and settle it before it reaches a question. Record the sources in the source review.
+
 ## Create or revise the draft
 
 Read the [visual source](../../../docs/proposed-visual-direction.md) and [classification contract](../../../docs/classification-contract.md). Choose the year and every applicable reviewed subject and topic; surface uncertain or missing vocabulary to the parent instead of guessing. Author new classified drafts with schema 2 and show the resolved labels to the parent. Use the [P1 tap-to-choose format](../../../docs/p1-worksheet-preview.md) when the pupil picks one answer and the [P3 matching workflow](../../../docs/p3-worksheet-preview.md) when the pupil pairs items. Check the level and terminology against the worksheet and the appropriate Fédération Wallonie-Bruxelles reference. Keep the game JSON, source review and answer key in the parent's private folder outside the checkout. Use a temporary private folder if the parent has provided attachments without an output path. Keep only game content in the JSON. Write every success feedback, retry hint and completion message to the [feedback wording rules](../../../docs/feedback-wording.md). Write an answer key for that exact revision with the displayed prompts and choices or matchable tiles, each solution, success feedback and retry hint.
 
+Vary where the answer sits among the choices; release validation refuses a game whose answer is always the same choice. Set `questionOrder: "shuffled"` when each question stands alone. For pictures, draw approved clay art with `scripts/game_art.py` and use a `picture` whose description never names the answer ([game mechanics](../../../docs/game-mechanics.md)).
+
 For a correction, reopen the existing draft and source review. Apply the parent's correction under the same game ID with an increased revision. Keep the previous files and update the source review and answer key to match the revised game.
+
+## Review the draft
+
+Dispatch one reviewer per lens the content needs, in parallel, on a cheaper model: subject accuracy with sources (science, mathematics), and phonetics and reading pedagogy when the game teaches syllables or sounds. Give each the draft paths and ask for numbered findings marked must-fix, optional or uncertain. The language lens is `french-language-review`, below. The step is done when every must-fix is applied, each optional one is applied or declined in the source review, and the uncertain ones are listed for the parent.
 
 Before every preview, for a new draft and after each correction, call the Skill tool with `french-language-review` on that revision. The step is done when its language review section is in both the source review and the answer key and `scripts/check_french_typography.py` exits 0 on the draft.
 
@@ -27,4 +35,4 @@ Select an Android emulator using `adb devices` and `ANDROID_SERIAL` when needed.
 
 Inspect **Petits Pas · Aperçu** for **Aperçu du brouillon** and resolve any **Impossible d’ouvrir le brouillon.** error. In the all-games catalogue, check the draft’s year and resolved labels, exercise applicable year, subject and topic filters, clear filters and check no-match recovery. A same-ID draft replaces the bundled game and uses its own classification. Open the draft by title and play it against the answer key, including wrong answers, retry hints, correct feedback, completion, replay and return. Check legibility, countable objects, tile states and touch targets against the visual source. Relaunch the preview with `--look papier`, `--look cosmos` and `--look argile` (the default is `bonbon`) and check the card picture, the counting stars and the feedback cards in each look. For a correction, navigate to each changed part and verify the revised content is visible, even when the title is the same. Reopen the verified draft at its instructions screen before reporting it ready.
 
-Give the parent the source review, answer key, preview title and any question still awaiting clarification. Point to the language review and list each finding marked **uncertain, for the parent**. If the emulator or tooling blocks the preview, keep the draft and answer key available and report the specific blocker. The parent reviews the private draft, labels and answer key before approving the exact revision; follow the [parent handoff](../../../docs/parent-handoff.md#validate-and-approve-the-exact-revision) for a separate approval and release.
+Give the parent the source review, answer key, preview title and any question still awaiting clarification. Point to the language review and list each finding marked **uncertain, for the parent**. With no emulator on this Mac, check the draft on the family tablet instead: approve it, add it to the coverage selection and install the `coverage` build as [developing](../../../docs/agents/developing.md#agent-gotchas) describes. If tooling blocks both, keep the draft and answer key available and report the specific blocker. The parent reviews the private draft, labels and answer key before approving the exact revision; follow the [parent handoff](../../../docs/parent-handoff.md#validate-and-approve-the-exact-revision) for a separate approval and release.

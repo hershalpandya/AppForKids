@@ -28,7 +28,13 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
    uv run --with lameenc python scripts/read_aloud.py generate texts.json "$TMPDIR/review"
    ```
 
-2. Have the parent listen to the entire file and confirm the text, pronunciation and absence of
+2. Run `uv run python scripts/read_aloud.py transcribe "$TMPDIR/review"`. It transcribes each
+   clip with Gemini, marks the ones whose words differ from the text with `≠` and exits 1 if any
+   do. Regenerate those, alone or with `--model gemini-3.8-flash-tts`: Flash-Lite garbles a lone
+   short word such as « un », and the transcript catches it. When the parent has delegated
+   listening (30 November 2026), a clean transcript is the approval: put
+   `Claude (transcript check delegated by the parent)` in `by`.
+   Otherwise have the parent listen to the entire file and confirm the text, pronunciation and absence of
    noise or music. Put the approved bytes in `app/src/main/assets/audio/<key>.mp3` and add the
    entry under `clips` in `app/src/main/assets/audio/manifest.json`. Use a lowercase,
    hyphen-separated key. Set the entry's `text` and `settings` from the tool's output, and add

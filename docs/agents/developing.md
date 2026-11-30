@@ -32,6 +32,19 @@ Gotchas the README and config don't state. For toolchain versions, quality gates
 
 Put each decision only the family can make as a numbered question in the issue: options, a recommendation, and the default if nobody replies. Everything an agent can run, including tablet checks, it runs itself. Then label the issue `ready-for-human` if a blocking question remains, or `ready-for-agent`.
 
+## Agent gotchas
+
+- `$TMPDIR` differs inside and outside the Claude Code sandbox. Write anything a later command
+  needs, such as a review folder, under the session's scratchpad or the private folder instead.
+- To test with the family's approved games, build the `coverage` APK with
+  `-PappforkidsReleaseSelection="$HOME/AppForKids-private/coverage-selection.json"`. Add each newly
+  approved `id@revision` to that file. Without it the build has only the two starters.
+- Signing a family APK needs the key password, which only the parent types. Write the
+  `build_signed` call from the [parent handoff](../parent-handoff.md#build-the-family-apk) into a
+  script and start it with the Terminal panel's `run_in_terminal`; the parent types the password
+  there. The key's password is in Keychain Access under **AppForKids family APK signing**. Keep
+  each signed APK in `~/AppForKids-private/apks/` and use the installed one as `--previous-apk`.
+
 ## The family tablet
 
 The family's Samsung Galaxy Tab A7 (SM-T500, Android 12, landscape 2000×1200 at 240 dpi) is attached by USB with USB debugging on.

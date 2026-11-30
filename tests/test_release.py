@@ -119,6 +119,16 @@ class ReleaseTest(unittest.TestCase):
         receipt = self.store / f"{self.game['id']}@{self.game['revision']}.json"
         self.assertEqual(self.game, json.loads(receipt.read_text())["game"])
 
+    def test_answers_in_the_same_place_every_time_are_refused(self) -> None:
+        question = self.game["questions"][0]
+        self.game["questions"] = [
+            {**question, "choices": [answer, "x", "y"], "answer": answer}
+            for answer in ("1", "2", "3")
+        ]
+        result = self.approve()
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("every answer is choice 1", result.stderr)
+
     def test_cake_diagrams_validate_equal_part_counts_and_selection(self) -> None:
         self.game.update(
             schemaVersion=2,
