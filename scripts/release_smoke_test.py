@@ -90,7 +90,7 @@ def complete_starter_game() -> None:
         tap(answer)
         tap("Terminer" if answer == "8" else "Suivant")
     tap("Retour au catalogue")
-    visible("★ Jeu terminé")
+    visible("★ Terminé · Meilleur score\u00a0: 6/6")
 
 
 def verify_installed_update(apk: Path) -> None:
