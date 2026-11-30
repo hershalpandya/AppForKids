@@ -1,8 +1,10 @@
 package be.hershalpandya.appforkids;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -68,6 +70,30 @@ public final class WorksheetPresentationTest {
     app.checkLayout("matching tile with a symbol and speaker");
     app.tap(AppScreens.P3_GAME).tap("heureux");
     assertTrue(app.speakers().contains(AppScreens.P3_GAME));
+  }
+
+  @Test
+  public void loadsCompletionAudioWithOrWithoutWorkedExampleAudio() throws Exception {
+    String id = "compter-les-etoiles";
+    JSONObject draft = starter(id, "mathematics", "counting");
+    JSONObject presentation = new JSONObject().put("completionMessage", clip(id, "completion"));
+    draft.put("presentation", presentation);
+
+    GameDefinition completionOnly = load(draft);
+    assertEquals(
+        "game-compter-les-etoiles-completion", completionOnly.completionPresentation.clip());
+    assertEquals(GamePresentation.NONE, completionOnly.workedExamplePresentation);
+
+    presentation.put("workedExample", clip(id, "worked-example"));
+    GameDefinition both = load(draft);
+    assertEquals("game-compter-les-etoiles-completion", both.completionPresentation.clip());
+    assertEquals("game-compter-les-etoiles-worked-example", both.workedExamplePresentation.clip());
+  }
+
+  private static GameDefinition load(JSONObject draft) throws Exception {
+    return GameDefinition.load(
+        new ByteArrayInputStream(draft.toString().getBytes(StandardCharsets.UTF_8)),
+        RuntimeEnvironment.getApplication().getAssets());
   }
 
   private static JSONObject starter(String id, String subject, String topic) throws Exception {
