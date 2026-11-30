@@ -1197,7 +1197,10 @@ public final class MainActivity extends Activity {
       boolean stacked = false;
       for (int i = 0; i < question.choices.size(); i++) {
         GamePresentation presentation = question.choicePresentation(i);
-        if (presentation.symbol() != 0 || hasApprovedClip(presentation, question.choices.get(i))) {
+        // Words longer than a short number would break mid-word in a row of three (#96).
+        if (question.choices.get(i).length() > 4
+            || presentation.symbol() != 0
+            || hasApprovedClip(presentation, question.choices.get(i))) {
           stacked = true;
           break;
         }
