@@ -39,6 +39,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -125,6 +126,7 @@ public final class MainActivity extends Activity {
     loadWorksheetPreview();
     if (!BuildConfig.PREVIEW) {
       localData.loadChildren();
+      localData.dropStaleProgress(currentRevisions());
       screen = Screen.CHOOSER;
     }
     if (savedState != null) {
@@ -144,6 +146,12 @@ public final class MainActivity extends Activity {
       }
     }
     render();
+  }
+
+  private Map<String, Integer> currentRevisions() {
+    Map<String, Integer> revisions = new HashMap<>();
+    for (GameDefinition entry : games) revisions.put(entry.id, entry.revision);
+    return revisions;
   }
 
   @Override
@@ -212,10 +220,11 @@ public final class MainActivity extends Activity {
         return;
       }
       String feedback = state.getString("feedback", GameRound.Feedback.NONE.name());
+      // Every build that scores first tries saves the attempts; without them, start over.
       ArrayList<Integer> attempts = state.getIntegerArrayList("attempts");
       if (attempts == null) {
-        attempts = new ArrayList<>();
-        for (int i = 0; i < game.questions.size(); i++) attempts.add(0);
+        screen = Screen.INSTRUCTIONS;
+        return;
       }
       round =
           GameRound.restore(
@@ -767,12 +776,11 @@ public final class MainActivity extends Activity {
       speakers.add(
           body(card, "Impossible de lire les résultats enregistrés."), "results-unreadable");
     else if (status == LocalData.ResultStatus.CURRENT) {
+      speakers.add(body(card, "★ Jeu terminé"), "game-done");
       LocalData.Result result = localData.result(selectedChild, entry.id, entry.revision);
-      String label =
-          result != null && result.scored
-              ? "★ Terminé · Meilleur score : " + result.score + "/" + result.maximum
-              : "★ Jeu terminé";
-      speakers.add(body(card, label), "game-done");
+      // Scores have no recorded clip yet (#92), so they sit apart from the read line.
+      if (result != null && result.scored)
+        body(card, "Meilleur score : " + result.score + "/" + result.maximum);
     } else if (status == LocalData.ResultStatus.PREVIOUS)
       speakers.add(body(card, "★ Ancienne version terminée"), "game-previous-done");
 

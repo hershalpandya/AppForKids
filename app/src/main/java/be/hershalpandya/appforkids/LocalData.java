@@ -151,8 +151,8 @@ final class LocalData {
 
   DeleteResult deleteChild(Child child) {
     JSONObject results = readResults();
-    JSONObject progress = readProgress();
-    if (results == null || progress == null) return DeleteResult.UNREADABLE;
+    JSONObject progress = storedProgress();
+    if (results == null) return DeleteResult.UNREADABLE;
     List<Child> updated = new ArrayList<>(children);
     updated.remove(child);
     results.remove(child.id);
@@ -212,34 +212,68 @@ final class LocalData {
     }
   }
 
-  private JSONObject readProgress() {
+  /** Saved places are a convenience: an unreadable entry is skipped, never a reason to block. */
+  private record ProgressScan(JSONObject readable, boolean damaged) {}
+
+  private ProgressScan scanProgress() {
+    JSONObject stored;
     try {
-      JSONObject progress = new JSONObject(preferences.getString(PROGRESS, "{}"));
-      java.util.Iterator<String> ids = progress.keys();
-      while (ids.hasNext()) {
-        JSONObject games = progress.optJSONObject(ids.next());
-        if (games == null) return null;
-        java.util.Iterator<String> gameIds = games.keys();
-        while (gameIds.hasNext()) {
-          JSONObject item = games.optJSONObject(gameIds.next());
-          if (item == null) return null;
+      stored = new JSONObject(preferences.getString(PROGRESS, "{}"));
+    } catch (JSONException | ClassCastException error) {
+      return new ProgressScan(new JSONObject(), true);
+    }
+    JSONObject readable = new JSONObject();
+    boolean damaged = false;
+    for (java.util.Iterator<String> ids = stored.keys(); ids.hasNext(); ) {
+      String id = ids.next();
+      JSONObject games = stored.optJSONObject(id);
+      if (games == null) {
+        damaged = true;
+        continue;
+      }
+      JSONObject validGames = new JSONObject();
+      for (java.util.Iterator<String> gameIds = games.keys(); gameIds.hasNext(); ) {
+        String gameId = gameIds.next();
+        JSONObject item = games.optJSONObject(gameId);
+        try {
+          if (item == null) throw new JSONException("Invalid game progress");
           ExerciseProgress.fromJson(item);
+          validGames.put(gameId, item);
+        } catch (JSONException | IllegalArgumentException error) {
+          damaged = true;
         }
       }
-      return progress;
-    } catch (JSONException | ClassCastException | IllegalArgumentException error) {
-      return null;
+      try {
+        if (validGames.length() > 0) readable.put(id, validGames);
+      } catch (JSONException error) {
+        damaged = true;
+      }
+    }
+    return new ProgressScan(readable, damaged);
+  }
+
+  private JSONObject readProgress() {
+    return scanProgress().readable();
+  }
+
+  /**
+   * The stored places as they are, for writing. Unreadable entries stay until the parent repairs
+   * them, so only the repair loses data. A store that is not JSON at all has nothing to keep.
+   */
+  private JSONObject storedProgress() {
+    try {
+      return new JSONObject(preferences.getString(PROGRESS, "{}"));
+    } catch (JSONException | ClassCastException error) {
+      return new JSONObject();
     }
   }
 
   boolean progressReadable() {
-    return readProgress() != null;
+    return !scanProgress().damaged();
   }
 
   ExerciseProgress progress(Child child, String gameId) {
-    JSONObject all = readProgress();
-    if (all == null) return null;
-    JSONObject games = all.optJSONObject(child.id);
+    JSONObject games = readProgress().optJSONObject(child.id);
     JSONObject value = games == null ? null : games.optJSONObject(gameId);
     if (value == null) return null;
     try {
@@ -250,8 +284,7 @@ final class LocalData {
   }
 
   boolean saveProgress(Child child, String gameId, ExerciseProgress value) {
-    JSONObject progress = readProgress();
-    if (progress == null) return false;
+    JSONObject progress = storedProgress();
     try {
       JSONObject games = progress.optJSONObject(child.id);
       if (games == null) {
@@ -265,13 +298,38 @@ final class LocalData {
     }
   }
 
-  private boolean clearProgress(JSONObject progress, Child child, String gameId) {
-    JSONObject games = progress.optJSONObject(child.id);
+  private static void clearProgress(JSONObject progress, String childId, String gameId) {
+    JSONObject games = progress.optJSONObject(childId);
     if (games != null) {
       games.remove(gameId);
-      if (games.length() == 0) progress.remove(child.id);
+      if (games.length() == 0) progress.remove(childId);
     }
-    return true;
+  }
+
+  /**
+   * Forgets saved places that can no longer resume: a game no longer in the catalogue, or an older
+   * revision. Results are kept, since the catalogue still shows « ★ Ancienne version terminée ».
+   */
+  void dropStaleProgress(java.util.Map<String, Integer> currentRevisions) {
+    JSONObject readable = readProgress();
+    JSONObject progress = storedProgress();
+    boolean changed = false;
+    List<String> childIds = new ArrayList<>();
+    for (java.util.Iterator<String> ids = readable.keys(); ids.hasNext(); )
+      childIds.add(ids.next());
+    for (String childId : childIds) {
+      JSONObject games = readable.optJSONObject(childId);
+      List<String> gameIds = new ArrayList<>();
+      for (java.util.Iterator<String> ids = games.keys(); ids.hasNext(); ) gameIds.add(ids.next());
+      for (String gameId : gameIds) {
+        Integer revision = currentRevisions.get(gameId);
+        if (revision == null || games.optJSONObject(gameId).optInt("revision") != revision) {
+          clearProgress(progress, childId, gameId);
+          changed = true;
+        }
+      }
+    }
+    if (changed) preferences.edit().putString(PROGRESS, progress.toString()).apply();
   }
 
   boolean resultsReadable() {
@@ -280,9 +338,7 @@ final class LocalData {
 
   Recovery prepareRecovery() {
     JSONObject recovered = new JSONObject();
-    JSONObject recoveredProgress = new JSONObject();
     boolean unreadable = false;
-    boolean progressUnreadable = false;
     try {
       JSONObject stored = new JSONObject(preferences.getString(RESULTS, "{}"));
       java.util.Iterator<String> ids = stored.keys();
@@ -303,36 +359,8 @@ final class LocalData {
       unreadable = true;
       recovered = new JSONObject();
     }
-    try {
-      JSONObject stored = new JSONObject(preferences.getString(PROGRESS, "{}"));
-      java.util.Iterator<String> ids = stored.keys();
-      while (ids.hasNext()) {
-        String id = ids.next();
-        JSONObject games = stored.optJSONObject(id);
-        if (games == null) {
-          progressUnreadable = true;
-          continue;
-        }
-        JSONObject validGames = new JSONObject();
-        java.util.Iterator<String> gameIds = games.keys();
-        while (gameIds.hasNext()) {
-          String gameId = gameIds.next();
-          JSONObject item = games.optJSONObject(gameId);
-          try {
-            if (item == null) throw new JSONException("Invalid game progress");
-            ExerciseProgress.fromJson(item);
-            validGames.put(gameId, item);
-          } catch (JSONException | IllegalArgumentException error) {
-            progressUnreadable = true;
-          }
-        }
-        if (validGames.length() > 0) recoveredProgress.put(id, validGames);
-      }
-    } catch (JSONException | ClassCastException error) {
-      progressUnreadable = true;
-      recoveredProgress = new JSONObject();
-    }
-    return new Recovery(unreadable, progressUnreadable, recovered, recoveredProgress);
+    ProgressScan progress = scanProgress();
+    return new Recovery(unreadable, progress.damaged(), recovered, progress.readable());
   }
 
   boolean recoverResults(Recovery recovery) {
@@ -368,8 +396,8 @@ final class LocalData {
 
   boolean finishRound(Child child, String gameId, int revision, int count, int score, int maximum) {
     JSONObject results = readResults();
-    JSONObject progress = readProgress();
-    if (results == null || progress == null) return false;
+    JSONObject progress = storedProgress();
+    if (results == null) return false;
     try {
       JSONObject games = results.optJSONObject(child.id);
       if (games == null) {
@@ -390,7 +418,7 @@ final class LocalData {
         result.put("maximum", maximum);
         games.put(gameId, result);
       }
-      clearProgress(progress, child, gameId);
+      clearProgress(progress, child.id, gameId);
       return preferences
           .edit()
           .putString(RESULTS, results.toString())
@@ -403,8 +431,8 @@ final class LocalData {
 
   boolean resetResults(Child child) {
     JSONObject results = readResults();
-    JSONObject progress = readProgress();
-    if (results == null || progress == null) return false;
+    JSONObject progress = storedProgress();
+    if (results == null) return false;
     results.remove(child.id);
     progress.remove(child.id);
     return preferences
