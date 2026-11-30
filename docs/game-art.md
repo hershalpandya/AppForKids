@@ -26,12 +26,11 @@ picture shows its subject's symbol until its picture is approved.
 
 ## Draw and approve pictures
 
-Draw all game cards in a single sequential run. The script waits at least 13 seconds between Gemini
-requests, including retries, to stay below five requests per minute:
+Draw all game cards in a single sequential run, paced by the `--rpm` the `gemini-calls` skill sets:
 
 ```sh
 export GEMINI_KEYCHAIN_ITEM="MemeTheSheep Gemini API"
-uv run --locked scripts/game_art.py cards --out "$review"
+uv run --locked scripts/game_art.py cards --rpm "$rpm" --out "$review"
 ```
 
 The review folder stays outside the checkout. Open each WebP and check that it reads clearly at the

@@ -45,8 +45,18 @@ SILENCE = 400  # 16-bit amplitude below which a sample counts as silent
 MIN_GAP_SECONDS = 0.35
 EDGE_SECONDS = 0.15
 RETRIES = 5
-REQUEST_INTERVAL_SECONDS = 13
+# Seconds between requests, set from --rpm. The agent finds the model's limit first: see the
+# gemini-calls skill.
+request_interval_seconds = 0.0
 next_request_start = 0.0
+
+
+def set_rpm(rpm: float) -> None:
+    """Pace requests at rpm a minute, retries counted."""
+    global request_interval_seconds
+    if rpm <= 0:
+        raise ReleaseError("--rpm must be a positive number of requests per minute")
+    request_interval_seconds = 60 / rpm
 
 
 def audio_digest(audio: bytes, location: Path) -> str:
@@ -144,7 +154,21 @@ def pace_request() -> None:
     delay = next_request_start - time.monotonic()
     if delay > 0:
         time.sleep(delay)
-    next_request_start = time.monotonic() + REQUEST_INTERVAL_SECONDS
+    next_request_start = time.monotonic() + request_interval_seconds
+
+
+# A longer wait is a spent daily limit: stop rather than sleep until the reset.
+MAX_RETRY_WAIT_SECONDS = 600
+
+
+def wait_to_retry(delay: float) -> None:
+    if delay > MAX_RETRY_WAIT_SECONDS:
+        raise ReleaseError(
+            f"Gemini asks for a {delay / 3600:.1f} h wait: the daily request limit is spent."
+            " Resume after the reset or use another model (see the gemini-calls skill)."
+        )
+    print(f"Gemini rate limit: waiting {delay:.0f} seconds", file=sys.stderr, flush=True)
+    time.sleep(delay)
 
 
 def retry_delay(error: HTTPError) -> float:
@@ -203,10 +227,7 @@ def synthesize(text: str, key: str, model: str = DEFAULT_MODEL) -> bytes:
                     raise
                 with error:
                     delay = retry_delay(error)
-                print(
-                    f"Gemini rate limit: waiting {delay:.0f} seconds", file=sys.stderr, flush=True
-                )
-                time.sleep(delay)
+                wait_to_retry(delay)
         audio = next(
             part["data"]
             for step in result["steps"]
@@ -355,7 +376,7 @@ def generate(texts: dict[str, str], output: Path, model: str = DEFAULT_MODEL) ->
     print(json.dumps(review, ensure_ascii=False, indent=2))
 
 
-TRANSCRIBE_MODEL = "gemini-3.5-flash"
+TRANSCRIBE_MODEL = "gemini-3.6-flash"
 TRANSCRIBE_PROMPT = (
     "Transcris mot pour mot ce que dit la voix, en français. Écris les nombres en chiffres."
     " Réponds seulement avec la transcription. Si tu entends du bruit, de la musique ou une voix"
@@ -368,7 +389,7 @@ def comparable(text: str) -> str:
     return " ".join(re.findall(r"[\w]+", text.lower()))
 
 
-def transcribe(review: Path) -> list[str]:
+def transcribe(review: Path, model: str = TRANSCRIBE_MODEL) -> list[str]:
     """Transcribe each reviewed clip with Gemini and return the keys whose words differ.
 
     A transcript is a check for the parent who delegated listening, not a substitute for their
@@ -396,7 +417,7 @@ def transcribe(review: Path) -> list[str]:
             ]
         }
         request = Request(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{TRANSCRIBE_MODEL}:generateContent",
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             data=json.dumps(body).encode(),
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
@@ -411,7 +432,7 @@ def transcribe(review: Path) -> list[str]:
                     raise ReleaseError(
                         f"{clip_key}: transcription failed ({error.code})"
                     ) from error
-                time.sleep(retry_delay(error))
+                wait_to_retry(retry_delay(error))
         parts = result["candidates"][0]["content"]["parts"]
         heard[clip_key] = "".join(part.get("text", "") for part in parts).strip()
         same = comparable(heard[clip_key]) == comparable(entry["text"])
@@ -421,6 +442,9 @@ def transcribe(review: Path) -> list[str]:
         print(f"{mark}{clip_key}: {entry['text']!r} → {heard[clip_key]!r}", flush=True)
     (review / "transcripts.json").write_text(json.dumps(heard, ensure_ascii=False, indent=2) + "\n")
     return flagged
+
+
+RPM_HELP = "requests per minute: 60%% of the model's limit, as the gemini-calls skill finds it"
 
 
 def main() -> int:
@@ -434,16 +458,20 @@ def main() -> int:
     generation.add_argument("texts", type=Path, help='JSON file: {"<key>": "<text>"}')
     generation.add_argument("output", type=Path, help="new folder outside the app's assets")
     generation.add_argument("--model", choices=(DEFAULT_MODEL, FLASH_MODEL), default=DEFAULT_MODEL)
+    generation.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
     transcription = commands.add_parser(
         "transcribe", help="transcribe a review folder's clips and flag the ones that differ"
     )
     transcription.add_argument("review", type=Path, help="a folder written by generate")
+    transcription.add_argument("--model", default=TRANSCRIBE_MODEL, help="a Gemini audio model")
+    transcription.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
     args = parser.parse_args()
     try:
         if args.command == "check":
             check(args.audio_dir)
         elif args.command == "transcribe":
-            flagged = transcribe(args.review)
+            set_rpm(args.rpm)
+            flagged = transcribe(args.review, args.model)
             if flagged:
                 print(f"Regenerate or review: {', '.join(flagged)}", file=sys.stderr)
                 return 1
@@ -453,6 +481,7 @@ def main() -> int:
                 isinstance(text, str) for text in texts.values()
             ):
                 raise ReleaseError(f"{args.texts}: expected an object of clip key to text")
+            set_rpm(args.rpm)
             generate(texts, args.output, args.model)
     except (OSError, ReleaseError) as error:
         print(error, file=sys.stderr)

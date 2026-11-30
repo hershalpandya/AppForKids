@@ -115,7 +115,7 @@ class ReadAloudApprovalTest(unittest.TestCase):
         texts = self.audio / "texts.json"
         texts.write_text(json.dumps({"welcome": self.text}), encoding="utf-8")
         result = subprocess.run(
-            [sys.executable, COMMAND, "generate", texts, read_aloud.AUDIO / "review"],
+            [sys.executable, COMMAND, "generate", "--rpm", "6", texts, read_aloud.AUDIO / "review"],
             capture_output=True,
             text=True,
         )
@@ -128,7 +128,8 @@ class RequestPacingTest(unittest.TestCase):
     def test_script_parses_with_android_build_python(self) -> None:
         ast.parse(COMMAND.read_text(), filename=str(COMMAND), feature_version=(3, 13))
 
-    def test_spaces_consecutive_requests_by_thirteen_seconds(self) -> None:
+    def test_spaces_requests_by_the_given_rate(self) -> None:
+        read_aloud.set_rpm(6)
         with (
             patch.object(read_aloud, "next_request_start", 0),
             patch("read_aloud.time.monotonic", side_effect=[30, 30, 32, 43]),
@@ -136,7 +137,16 @@ class RequestPacingTest(unittest.TestCase):
         ):
             read_aloud.pace_request()
             read_aloud.pace_request()
-        sleep.assert_called_once_with(11)
+        sleep.assert_called_once_with(8)
+
+    def test_a_wait_of_hours_stops_instead_of_sleeping(self) -> None:
+        with patch("read_aloud.time.sleep") as sleep, self.assertRaises(ReleaseError):
+            read_aloud.wait_to_retry(57_000)
+        sleep.assert_not_called()
+
+    def test_rate_must_be_positive(self) -> None:
+        with self.assertRaises(ReleaseError):
+            read_aloud.set_rpm(0)
 
     def test_honors_longer_server_retry_delay(self) -> None:
         headers = Message()
