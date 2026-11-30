@@ -79,13 +79,16 @@ GAME_CARD_PICTURES = {
         "child-safe scissors beside a square clay-coloured paper sheet divided into equal pieces"
     ),
     "l-atelier-des-fractions": (
-        "a whole clay apple beside four equal apple quarters arranged to show the whole"
+        "a round clay birthday cake cut into eight equal slices with pink frosting, and a small"
+        " rounded cake knife beside it"
     ),
     "les-fractions-autour-de-moi": (
-        "an orange divided into equal segments beside one segment, on a small picnic cloth"
+        "a sandwich cut in half, a pizza cut into equal slices and an orange split into segments,"
+        " on a small picnic cloth"
     ),
     "les-mots-de-meme-sens": (
-        "two friendly clay speech bubbles of the same shape, one mint and one peach"
+        "two friendly round clay speech bubbles of the same shape, one mint and one peach,"
+        " high-fiving like twins, with a small coral heart between them"
     ),
     "partager-et-comparer-les-parts": (
         "two happy children sharing chocolate broken into equal clay squares"
