@@ -57,13 +57,10 @@ final class GameDefinition {
       throw new JSONException("Unsupported definition for " + id);
     }
     String presentationId = schemaVersion == 2 ? id : null;
-    completionPresentation =
-        GamePresentation.forRole(
-            GamePresentation.load(data, presentationId, List.of("completionMessage")),
-            "completionMessage");
-    workedExamplePresentation =
-        GamePresentation.forRole(
-            GamePresentation.load(data, presentationId, List.of("workedExample")), "workedExample");
+    Map<String, GamePresentation> gamePresentation =
+        GamePresentation.load(data, presentationId, List.of("completionMessage", "workedExample"));
+    completionPresentation = GamePresentation.forRole(gamePresentation, "completionMessage");
+    workedExamplePresentation = GamePresentation.forRole(gamePresentation, "workedExample");
     List<Classification> resolved = new ArrayList<>();
     classificationLabel = classification(data, vocabulary, schemaVersion, id, revision, resolved);
     classifications = Collections.unmodifiableList(resolved);
