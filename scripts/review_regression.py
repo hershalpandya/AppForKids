@@ -99,7 +99,9 @@ def main() -> None:
     tap("Alice")
     tap("Réparer les données endommagées")
     parent()
-    visible("Les données illisibles seront perdues. Les données lisibles seront conservées.")
+    visible(
+        "Les données endommagées seront réparées. Les résultats et progressions lisibles seront conservés."
+    )
     tap("Annuler")
     visible("Réparer les données endommagées")
     tap("Réparer les données endommagées")
