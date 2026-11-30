@@ -28,8 +28,20 @@ ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:gene
 # The macOS Keychain item holding the API key; the key itself never enters the repo.
 KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")
 RETRIES = 5
-REQUEST_INTERVAL_SECONDS = 13
+# Seconds between requests, set from --rpm. The agent finds the model's limit first: see the
+# gemini-calls skill.
+request_interval_seconds = 0.0
 next_request_start = 0.0
+
+
+def set_rpm(rpm: float) -> None:
+    """Pace requests at rpm a minute, retries counted."""
+    global request_interval_seconds
+    if rpm <= 0:
+        raise ArtError("--rpm must be a positive number of requests per minute")
+    request_interval_seconds = 60 / rpm
+
+
 BACKDROP_SIZE = (2000, 1200)
 SPRITE_SIZES = {"mascot": 640, "mascot-cheer": 640, "star": 256, "card": 560}
 
@@ -135,7 +147,7 @@ def pace_request() -> None:
     delay = next_request_start - time.monotonic()
     if delay > 0:
         time.sleep(delay)
-    next_request_start = time.monotonic() + REQUEST_INTERVAL_SECONDS
+    next_request_start = time.monotonic() + request_interval_seconds
 
 
 def draw(prompt: str, key: str, aspect: str) -> bytes:
@@ -306,6 +318,9 @@ def check() -> None:
     print(f"{len(manifest)} approved pictures match the manifest")
 
 
+RPM_HELP = "requests per minute: 60%% of the model's limit, as the gemini-calls skill finds it"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -313,17 +328,22 @@ def main() -> int:
     looks.add_argument("look", choices=sorted(LOOKS))
     looks.add_argument("--asset", action="append", choices=ASSETS)
     looks.add_argument("--out", type=Path, required=True)
+    looks.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
     cards = commands.add_parser("card", help="draw a game's card picture for review")
     cards.add_argument("game", help="the game ID, such as compter-les-etoiles")
     cards.add_argument("picture", help="what the sticker shows, in English")
     cards.add_argument("--out", type=Path, required=True)
+    cards.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
     all_cards = commands.add_parser("cards", help="draw every shared game-card picture for review")
     all_cards.add_argument("--out", type=Path, required=True)
+    all_cards.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
     approving = commands.add_parser("approve", help="bundle reviewed pictures in the APK")
     approving.add_argument("review", type=Path)
     approving.add_argument("paths", nargs="*", help="only these, such as games/mon-jeu.webp")
     commands.add_parser("check", help="check the bundled pictures against the manifest")
     arguments = parser.parse_args()
+    if hasattr(arguments, "rpm"):
+        set_rpm(arguments.rpm)
     try:
         if arguments.command == "look":
             generate(arguments.look, arguments.asset or list(ASSETS), arguments.out, api_key())

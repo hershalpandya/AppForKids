@@ -19,19 +19,21 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
    review folder outside the app's asset directory. The tool reads up to 600 characters of text in
    one call, with long pauses between texts, then cuts the audio at those pauses. If a cut doesn't
    match its text, it falls back to one call per text. Gemini bills by token, not by call, so
-   batching saves calls against the free tier's per-minute limit. The tool starts at most one
-   TTS request every 13 seconds, including fallback calls and retries. On a 429, it waits at least
+   batching saves calls against the per-minute limit. The tool starts requests at the `--rpm` the
+   `gemini-calls` skill sets, including fallback calls and retries. On a 429, it waits at least
    a minute and honors any longer retry delay from Gemini. It writes `<key>.mp3` (48 kbps mono, about 6 KB per second) for
    each text and prints the exact text, settings and file hash to approve.
 
    ```sh
-   uv run --with lameenc python scripts/read_aloud.py generate texts.json "$TMPDIR/review"
+   uv run --with lameenc python scripts/read_aloud.py generate --rpm "$rpm" texts.json "$review"
    ```
 
-2. Run `uv run python scripts/read_aloud.py transcribe "$TMPDIR/review"`. It transcribes each
+2. Run `uv run python scripts/read_aloud.py transcribe --rpm "$rpm" "$review"`. It transcribes each
    clip with Gemini, marks the ones whose words differ from the text with `≠` and exits 1 if any
    do. Regenerate those, alone or with `--model gemini-3.8-flash-tts`: Flash-Lite garbles a lone
-   short word such as « un », and the transcript catches it. When the parent has delegated
+   short word such as « un », and the transcript catches it. The transcript also flags words that
+   only sound alike, such as « ses » and « ces », and numbers written as digits: read each `≠`
+   before regenerating it. When the parent has delegated
    listening (30 November 2026), a clean transcript is the approval: put
    `Claude (transcript check delegated by the parent)` in `by`.
    Otherwise have the parent listen to the entire file and confirm the text, pronunciation and absence of
