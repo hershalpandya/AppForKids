@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draw the app's pictures with Gemini for review, approve them into the APK, or check them.
 
-Each look has a backdrop, a guide character in two moods and a counting star. Each game can have a
-card picture. The app never calls Gemini: it shows the approved WebP files bundled in the APK.
+Every look shares one Pâte à modeler backdrop, guide character and counting star. Game cards use the
+same clay style. The app never calls Gemini: it shows the approved WebP files bundled in the APK.
 """
 
 import argparse
@@ -28,6 +28,8 @@ ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:gene
 # The macOS Keychain item holding the API key; the key itself never enters the repo.
 KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")
 RETRIES = 5
+REQUEST_INTERVAL_SECONDS = 13
+next_request_start = 0.0
 BACKDROP_SIZE = (2000, 1200)
 SPRITE_SIZES = {"mascot": 640, "mascot-cheer": 640, "star": 256, "card": 560}
 
@@ -46,64 +48,19 @@ STAR = (
     " small white highlight, no face, no sparkles, nothing around it."
 )
 CARD = (
-    "A picture for a children's learning game card: {picture}. Bold, friendly, simple flat"
-    " vector illustration with thick rounded shapes, bright saturated colours and a thick dark"
-    " outline around every shape, no motion lines, no text, no letters, no numbers."
+    "A picture for a children's learning game card: {picture}. Soft 3D pâte à modeler"
+    " illustration, handmade matte modelling clay with softly rounded forms and only a few subtle"
+    " fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender."
+    " Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks,"
+    " no text, no letters, no numerals, no motion lines."
 )
 
 LOOKS: dict[str, dict[str, str]] = {
-    "bonbon": {
-        "style": (
-            "Bright cheerful flat vector illustration for a children's app, clean bold shapes,"
-            " soft gradients, thick rounded forms, saturated candy colours: sky blue, orange,"
-            " sunny yellow, grass green, purple."
-        ),
-        "mascot": (
-            "Pip, a cute round blue bird with a pale blue belly, big friendly eyes, a small"
-            " orange beak, orange feet and a little orange head tuft"
-        ),
-        "backdrop": (
-            "A bright blue sky fading to pale blue, a few fluffy white clouds, a soft rainbow"
-            " arc in the top right corner, rolling green hills with tiny flowers along the bottom."
-        ),
-    },
-    "papier": {
-        "style": (
-            "Children's picture-book cut-paper collage illustration, layered paper with visible"
-            " paper grain, small offset shadows between layers, warm palette: cream, red-orange,"
-            " mustard yellow, forest green, teal."
-        ),
-        "mascot": "a cute little fox made of cut paper, orange with a white muzzle and chest",
-        "backdrop": (
-            "Warm cream paper background, torn-paper hills in greens and teal along the bottom,"
-            " a collage paper sun in the top right corner, a few paper leaves in the corners."
-        ),
-    },
-    "cosmos": {
-        "style": (
-            "Cute cartoon outer-space illustration for kids, flat vector with soft glows, deep"
-            " indigo and violet, glowing yellow, pink and teal accents."
-        ),
-        # Characters and objects stand alone, without the night sky behind them.
-        "sprite_style": (
-            "Cute cartoon character illustration for kids, flat vector with soft shading and a"
-            " gentle glow, bright lime green, yellow and pink accents. Isolated, no scenery,"
-            " no stars or planets around it."
-        ),
-        "mascot": (
-            "Zibou, a cute friendly green alien with one big round eye, a rounded body, short arms"
-            " and a little antenna topped with a yellow star"
-        ),
-        "backdrop": (
-            "A deep indigo night sky with a soft violet nebula, many small twinkling stars, a pink"
-            " ringed planet in the top right corner and a teal planet peeking from the bottom left."
-        ),
-    },
     "argile": {
         "style": (
-            "Soft 3D claymation plasticine render, matte modelling clay with fingerprints barely"
-            " visible, soft studio lighting, plump rounded shapes, pastel peach, mint, butter"
-            " yellow and lavender."
+            "Soft 3D pâte à modeler illustration, matte modelling clay, softly rounded shapes,"
+            " subtle fingerprints, gentle studio lighting, pastel peach, mint, butter yellow and"
+            " lavender."
         ),
         "mascot": (
             "a cute snail made of modelling clay, a coral pink spiral shell and a mint green body,"
@@ -116,6 +73,24 @@ LOOKS: dict[str, dict[str, str]] = {
     },
 }
 ASSETS = ("backdrop", "mascot", "mascot-cheer", "star")
+GAME_CARD_PICTURES = {
+    "compter-les-etoiles": "three friendly golden clay stars in a row, ready to be counted",
+    "ecrire-et-decouper-les-fractions": (
+        "child-safe scissors beside a square clay-coloured paper sheet divided into equal pieces"
+    ),
+    "l-atelier-des-fractions": (
+        "a whole clay apple beside four equal apple quarters arranged to show the whole"
+    ),
+    "les-fractions-autour-de-moi": (
+        "an orange divided into equal segments beside one segment, on a small picnic cloth"
+    ),
+    "les-mots-de-meme-sens": (
+        "two friendly clay speech bubbles of the same shape, one mint and one peach"
+    ),
+    "partager-et-comparer-les-parts": (
+        "two happy children sharing chocolate broken into equal clay squares"
+    ),
+}
 
 
 class ArtError(Exception):
@@ -151,6 +126,15 @@ def api_key() -> str:
     return found.stdout.strip()
 
 
+def pace_request() -> None:
+    """Keep image generation below five requests a minute, including after a slow response."""
+    global next_request_start
+    delay = next_request_start - time.monotonic()
+    if delay > 0:
+        time.sleep(delay)
+    next_request_start = time.monotonic() + REQUEST_INTERVAL_SECONDS
+
+
 def draw(prompt: str, key: str, aspect: str) -> bytes:
     """Return Gemini's image for the prompt."""
     body = {
@@ -166,6 +150,7 @@ def draw(prompt: str, key: str, aspect: str) -> bytes:
         headers={"Content-Type": "application/json", "x-goog-api-key": key},
     )
     for attempt in range(RETRIES):
+        pace_request()
         try:
             with urlopen(request, timeout=300) as response:
                 result: dict[str, Any] = json.load(response)
@@ -256,13 +241,19 @@ def generate(look: str, assets: list[str], review: Path, key: str) -> None:
             picture = backdrop(draw(prompt, key, "16:9"))
         else:
             picture = sprite(draw(prompt, key, "1:1"), SPRITE_SIZES[asset])
-        save_for_review(review, f"{look}/{asset}.webp", picture, prompt)
+        save_for_review(review, f"argile/{asset}.webp", picture, prompt)
 
 
 def card(game: str, picture: str, review: Path, key: str) -> None:
     prompt = CARD.format(picture=picture) + ON_WHITE
     image = sprite(draw(prompt, key, "1:1"), SPRITE_SIZES["card"])
     save_for_review(review, f"games/{game}.webp", image, prompt)
+
+
+def generate_cards(review: Path, key: str) -> None:
+    """Draw all shared game cards in series, preserving the per-request Gemini delay."""
+    for game, picture in GAME_CARD_PICTURES.items():
+        card(game, picture, review, key)
 
 
 def digest(path: Path) -> str:
@@ -304,12 +295,9 @@ def check() -> None:
         for path in sorted(set(manifest) & bundled)
         if digest(ART / path) != manifest[path]["sha256"]
     ]
-    for look in LOOKS:
-        problems += [
-            f"Missing: {look}/{asset}.webp"
-            for asset in ASSETS
-            if f"{look}/{asset}.webp" not in bundled
-        ]
+    problems += [
+        f"Missing: argile/{asset}.webp" for asset in ASSETS if f"argile/{asset}.webp" not in bundled
+    ]
     if problems:
         raise ArtError("\n".join(problems))
     print(f"{len(manifest)} approved pictures match the manifest")
@@ -326,6 +314,8 @@ def main() -> int:
     cards.add_argument("game", help="the game ID, such as compter-les-etoiles")
     cards.add_argument("picture", help="what the sticker shows, in English")
     cards.add_argument("--out", type=Path, required=True)
+    all_cards = commands.add_parser("cards", help="draw every shared game-card picture for review")
+    all_cards.add_argument("--out", type=Path, required=True)
     approving = commands.add_parser("approve", help="bundle reviewed pictures in the APK")
     approving.add_argument("review", type=Path)
     approving.add_argument("paths", nargs="*", help="only these, such as games/mon-jeu.webp")
@@ -336,6 +326,8 @@ def main() -> int:
             generate(arguments.look, arguments.asset or list(ASSETS), arguments.out, api_key())
         elif arguments.command == "card":
             card(arguments.game, arguments.picture, arguments.out, api_key())
+        elif arguments.command == "cards":
+            generate_cards(arguments.out, api_key())
         elif arguments.command == "approve":
             approve(arguments.review, arguments.paths)
         else:

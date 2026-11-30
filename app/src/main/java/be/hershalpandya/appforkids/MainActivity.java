@@ -199,6 +199,7 @@ public final class MainActivity extends Activity {
           MatchingRound.restore(
               game.pairs,
               state.getIntegerArrayList("matches"),
+              state.getIntegerArrayList("attempts"),
               state.getInt("selectedPair", MatchingRound.NO_SELECTION),
               state.getString("matchingFeedback"));
       if (matchingRound == null || (screen == Screen.COMPLETE && !matchingRound.isComplete())) {
@@ -211,7 +212,17 @@ public final class MainActivity extends Activity {
         return;
       }
       String feedback = state.getString("feedback", GameRound.Feedback.NONE.name());
-      round = new GameRound(game, question, GameRound.Feedback.valueOf(feedback));
+      ArrayList<Integer> attempts = state.getIntegerArrayList("attempts");
+      if (attempts == null) {
+        attempts = new ArrayList<>();
+        for (int i = 0; i < game.questions.size(); i++) attempts.add(0);
+      }
+      round =
+          GameRound.restore(
+              game,
+              ExerciseProgress.questions(
+                  game.revision, question, GameRound.Feedback.valueOf(feedback), attempts));
+      if (round == null) screen = Screen.INSTRUCTIONS;
     }
   }
 
@@ -232,9 +243,11 @@ public final class MainActivity extends Activity {
     if (round != null) {
       state.putInt("question", round.questionIndex());
       state.putString("feedback", round.feedback().name());
+      state.putIntegerArrayList("attempts", new ArrayList<>(round.attemptCounts()));
     }
     if (matchingRound != null) {
       state.putIntegerArrayList("matches", matchingRound.matchedPairs());
+      state.putIntegerArrayList("attempts", matchingRound.attemptCounts());
       state.putInt("selectedPair", matchingRound.selected());
       state.putString("matchingFeedback", matchingRound.feedbackMessage());
     }
@@ -378,7 +391,8 @@ public final class MainActivity extends Activity {
                           new AlertDialog.Builder(this)
                               .setTitle("Effacer tous les profils\u202F?")
                               .setMessage(
-                                  "Tous les profils et leur progression locale seront perdus.")
+                                  "Tous les profils, résultats et progressions locales seront"
+                                      + " perdus.")
                               .setNegativeButton("Annuler", null)
                               .setPositiveButton(
                                   "Effacer",
@@ -388,7 +402,7 @@ public final class MainActivity extends Activity {
                               .show()));
           break;
         }
-        if (!localData.resultsReadable()) recoveryButton(content);
+        if (!localData.resultsReadable() || !localData.progressReadable()) recoveryButton(content);
         if (localData.children().isEmpty())
           speakers.add(
               body(content, "Demande à un parent d’ajouter un enfant."), "ask-parent-to-add-child");
@@ -442,10 +456,11 @@ public final class MainActivity extends Activity {
         for (LocalData.Child child : localData.children()) {
           LinearLayout card = card(content, c.surface());
           heading(card, child.name, 28);
+          addProgressSummary(card, child);
           button(card, "Supprimer " + child.name, 20, false, () -> confirmDeletion(child));
           button(
               card,
-              "Réinitialiser les résultats " + of(child.name),
+              "Réinitialiser les résultats et la progression " + of(child.name),
               20,
               false,
               () -> confirmReset(child));
@@ -458,7 +473,8 @@ public final class MainActivity extends Activity {
       case CATALOGUE:
         speakers.add(heading(content, "Les jeux", 38), "games");
         if (selectedChild != null) {
-          if (!localData.resultsReadable()) recoveryButton(content);
+          if (!localData.resultsReadable() || !localData.progressReadable())
+            recoveryButton(content);
         }
         speakers.add(
             button(
@@ -476,17 +492,7 @@ public final class MainActivity extends Activity {
             GameCard card = gameCard(content, entry);
             speakers.add(
                 button(
-                    card.top(),
-                    entry.title,
-                    26,
-                    true,
-                    gamePicture(entry),
-                    () -> {
-                      game = entry;
-                      round = null;
-                      matchingRound = null;
-                      show(Screen.INSTRUCTIONS);
-                    }),
+                    card.top(), entry.title, 26, true, gamePicture(entry), () -> openGame(entry)),
                 gameClip(entry, "title"));
             tags(card.details(), entry);
             body(card.details(), entry.objective);
@@ -517,7 +523,11 @@ public final class MainActivity extends Activity {
         speakers.add(heading(instructions.start, game.title, 38), gameClip(game, "title"));
         LinearLayout example = card(instructions.start, c.task());
         speakers.add(body(example, game.instructions), gameClip(game, "instructions"));
-        heading(example, game.workedExample, 28);
+        TextView workedExample = heading(example, game.workedExample, 28);
+        present(workedExample, game.workedExamplePresentation);
+        if (game.workedExamplePresentation.clip() == null) {
+          speakers.add(workedExample, gameClip(game, "worked-example"));
+        }
         mascot(instructions.start, false, 150);
         speakers.add(
             button(instructions.end, "Jouer", 26, true, R.drawable.symbol_play, this::startRound),
@@ -689,8 +699,8 @@ public final class MainActivity extends Activity {
     new AlertDialog.Builder(this)
         .setTitle("Supprimer " + child.name + "\u202F?")
         .setMessage(
-            "Son profil et sa progression locale seront supprimés de cet appareil. Les autres"
-                + " enfants et les jeux restent disponibles.")
+            "Son profil, ses résultats et sa progression locale seront supprimés de cet appareil."
+                + " Les autres enfants et les jeux restent disponibles.")
         .setNegativeButton("Annuler", null)
         .setPositiveButton(
             "Supprimer",
@@ -698,7 +708,7 @@ public final class MainActivity extends Activity {
               LocalData.DeleteResult result = localData.deleteChild(child);
               if (result == LocalData.DeleteResult.UNREADABLE) {
                 new AlertDialog.Builder(this)
-                    .setMessage("Impossible de lire les résultats. Réessaie.")
+                    .setMessage("Impossible de lire les résultats ou la progression. Réessaie.")
                     .setPositiveButton("OK", null)
                     .show();
                 return;
@@ -718,7 +728,7 @@ public final class MainActivity extends Activity {
   private void recoveryButton(LinearLayout content) {
     button(
         content,
-        "Réparer les résultats endommagés",
+        "Réparer les données endommagées",
         20,
         false,
         () -> parentCheck(this::confirmResultsRecovery));
@@ -727,12 +737,12 @@ public final class MainActivity extends Activity {
   private void confirmResultsRecovery() {
     LocalData.Recovery recovery = localData.prepareRecovery();
     String message =
-        recovery.unreadable
-            ? "Tous les résultats enregistrés seront perdus."
-            : "Les résultats endommagés seront perdus. Les résultats lisibles seront conservés, y"
-                + " compris ceux du même enfant.";
+        recovery.unreadable || recovery.progressUnreadable
+            ? "Les données illisibles seront perdues. Les données lisibles seront conservées."
+            : "Les données endommagées seront réparées. Les résultats et progressions lisibles"
+                + " seront conservés.";
     new AlertDialog.Builder(this)
-        .setTitle("Réparer les résultats\u202F?")
+        .setTitle("Réparer les données\u202F?")
         .setMessage(message)
         .setNegativeButton("Annuler", null)
         .setPositiveButton(
@@ -756,10 +766,112 @@ public final class MainActivity extends Activity {
     if (status == LocalData.ResultStatus.UNREADABLE)
       speakers.add(
           body(card, "Impossible de lire les résultats enregistrés."), "results-unreadable");
-    else if (status == LocalData.ResultStatus.CURRENT)
-      speakers.add(body(card, "★ Jeu terminé"), "game-done");
-    else if (status == LocalData.ResultStatus.PREVIOUS)
+    else if (status == LocalData.ResultStatus.CURRENT) {
+      LocalData.Result result = localData.result(selectedChild, entry.id, entry.revision);
+      String label =
+          result != null && result.scored
+              ? "★ Terminé · Meilleur score : " + result.score + "/" + result.maximum
+              : "★ Jeu terminé";
+      speakers.add(body(card, label), "game-done");
+    } else if (status == LocalData.ResultStatus.PREVIOUS)
       speakers.add(body(card, "★ Ancienne version terminée"), "game-previous-done");
+
+    ExerciseProgress saved = localData.progress(selectedChild, entry.id);
+    if (saved != null && saved.revision == entry.revision) {
+      String summary = progressLabel(entry, saved);
+      if (summary != null) body(card, summary);
+    }
+  }
+
+  private String progressLabel(GameDefinition entry, ExerciseProgress saved) {
+    if (entry.type == GameDefinition.Type.MATCHING) {
+      MatchingRound restored = MatchingRound.restore(entry.pairs, saved);
+      if (restored == null) return null;
+      return "En cours : "
+          + restored.score()
+          + "/"
+          + (entry.pairs.size() * 2)
+          + " · "
+          + restored.matchedCount()
+          + "/"
+          + entry.pairs.size()
+          + " éléments";
+    }
+    GameRound restored = GameRound.restore(entry, saved);
+    if (restored == null) return null;
+    return "En cours : "
+        + restored.score()
+        + "/"
+        + (entry.questions.size() * 2)
+        + " · "
+        + restored.answeredCount()
+        + "/"
+        + entry.questions.size()
+        + " éléments";
+  }
+
+  private void addProgressSummary(LinearLayout card, LocalData.Child child) {
+    List<String> summaries = new ArrayList<>();
+    for (GameDefinition entry : games) {
+      LocalData.Result result = localData.result(child, entry.id, entry.revision);
+      if (result != null && result.scored) {
+        summaries.add(entry.title + " — Meilleur score : " + result.score + "/" + result.maximum);
+      } else if (result != null) {
+        summaries.add(entry.title + " — Partie terminée, score non enregistré.");
+      }
+      ExerciseProgress saved = localData.progress(child, entry.id);
+      if (saved != null && saved.revision == entry.revision) {
+        String partial = progressLabel(entry, saved);
+        if (partial != null) summaries.add(entry.title + " — " + partial);
+      }
+    }
+    if (summaries.isEmpty()) {
+      body(card, "Aucune partie commencée.");
+    } else {
+      heading(card, "Résultats et progression", 22);
+      for (String summary : summaries) body(card, summary);
+    }
+  }
+
+  private void openGame(GameDefinition entry) {
+    game = entry;
+    round = null;
+    matchingRound = null;
+    if (selectedChild != null) {
+      ExerciseProgress saved = localData.progress(selectedChild, game.id);
+      if (saved != null && saved.revision == game.revision) {
+        if (game.type == GameDefinition.Type.MATCHING) {
+          matchingRound = MatchingRound.restore(game.pairs, saved);
+        } else {
+          round = GameRound.restore(game, saved);
+        }
+        if (round != null || matchingRound != null) {
+          show(Screen.ROUND);
+          return;
+        }
+      }
+    }
+    show(Screen.INSTRUCTIONS);
+  }
+
+  private void saveProgress() {
+    if (selectedChild == null) return;
+    ExerciseProgress saved =
+        game.type == GameDefinition.Type.MATCHING
+            ? ExerciseProgress.matching(
+                game.revision,
+                matchingRound.matchedPairs(),
+                matchingRound.attemptCounts(),
+                matchingRound.selected(),
+                matchingRound.feedbackMessage())
+            : ExerciseProgress.questions(
+                game.revision, round.questionIndex(), round.feedback(), round.attemptCounts());
+    if (!localData.saveProgress(selectedChild, game.id, saved)) {
+      new AlertDialog.Builder(this)
+          .setMessage("Impossible d’enregistrer la progression.")
+          .setPositiveButton("OK", null)
+          .show();
+    }
   }
 
   private void finishRound() {
@@ -768,10 +880,9 @@ public final class MainActivity extends Activity {
       return;
     }
     int count =
-        game.type == GameDefinition.Type.MATCHING
-            ? matchingRound.matchedCount()
-            : round.questionCount();
-    if (localData.finishRound(selectedChild, game.id, game.revision, count)) {
+        game.type == GameDefinition.Type.MATCHING ? game.pairs.size() : round.questionCount();
+    int score = game.type == GameDefinition.Type.MATCHING ? matchingRound.score() : round.score();
+    if (localData.finishRound(selectedChild, game.id, game.revision, count, score, count * 2)) {
       show(Screen.COMPLETE);
       return;
     }
@@ -785,10 +896,10 @@ public final class MainActivity extends Activity {
 
   private void confirmReset(LocalData.Child child) {
     new AlertDialog.Builder(this)
-        .setTitle("Réinitialiser les résultats " + of(child.name) + "\u202F?")
+        .setTitle("Réinitialiser les résultats et la progression " + of(child.name) + "\u202F?")
         .setMessage(
-            "Tous ses résultats enregistrés seront effacés. Les autres enfants et les jeux restent"
-                + " disponibles.")
+            "Tous ses résultats et ses progressions en cours seront effacés. Les autres enfants et"
+                + " les jeux restent disponibles.")
         .setNegativeButton("Annuler", null)
         .setPositiveButton(
             "Réinitialiser",
@@ -990,6 +1101,7 @@ public final class MainActivity extends Activity {
     } else {
       round = new GameRound(game);
     }
+    saveProgress();
     show(Screen.ROUND);
   }
 
@@ -1041,6 +1153,7 @@ public final class MainActivity extends Activity {
                 false,
                 () -> {
                   round.answer(choice);
+                  saveProgress();
                   render(true);
                   readAnswer(
                       round.isAnswered(),
@@ -1075,8 +1188,10 @@ public final class MainActivity extends Activity {
               true,
               last ? R.drawable.symbol_finish : R.drawable.symbol_next,
               () -> {
-                if (round.advanceToNextQuestion()) show(Screen.ROUND);
-                else finishRound();
+                if (round.advanceToNextQuestion()) {
+                  saveProgress();
+                  show(Screen.ROUND);
+                } else finishRound();
               }),
           last ? "finish" : "next");
     }
@@ -1183,6 +1298,7 @@ public final class MainActivity extends Activity {
 
     private void select(int index) {
       matchingRound.select(index);
+      saveProgress();
       refresh();
       selection.announceForAccessibility(selection.getText());
     }
@@ -1191,6 +1307,7 @@ public final class MainActivity extends Activity {
       boolean hadKeyboardFocus = rightTiles[index].hasFocus();
       int selected = matchingRound.selected();
       if (!matchingRound.match(index)) return;
+      saveProgress();
       boolean correct = matchingRound.isMatched(index);
       lastMatchCorrect = correct;
       refresh();
@@ -1478,15 +1595,14 @@ public final class MainActivity extends Activity {
     }
     ImageButton speaker = new ImageButton(this);
     speaker.setImageResource(R.drawable.symbol_listen);
+    speaker.setImageTintList(ColorStateList.valueOf(c.edge()));
     speaker.setScaleType(ImageView.ScaleType.FIT_CENTER);
-    speaker.setBackground(
-        new RippleDrawable(
-            ColorStateList.valueOf(0x33000000), raised(c.surface(), c.edge(), 32, 4, 2), null));
-    speaker.setPadding(dp(10), dp(8), dp(10), dp(12));
+    speaker.setBackground(new RippleDrawable(ColorStateList.valueOf(0x22000000), null, null));
+    speaker.setPadding(dp(10), dp(10), dp(10), dp(10));
     speaker.setOnClickListener(view -> play.run());
-    LinearLayout.LayoutParams speakerParams = new LinearLayout.LayoutParams(dp(64), dp(64));
-    if (stack) speakerParams.topMargin = dp(8);
-    else speakerParams.setMarginStart(dp(16));
+    LinearLayout.LayoutParams speakerParams = new LinearLayout.LayoutParams(dp(48), dp(48));
+    if (stack) speakerParams.topMargin = dp(4);
+    else speakerParams.setMarginStart(dp(8));
     row.addView(speaker, speakerParams);
     LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(params);
     if (!fullWidth) rowParams.width = LinearLayout.LayoutParams.WRAP_CONTENT;

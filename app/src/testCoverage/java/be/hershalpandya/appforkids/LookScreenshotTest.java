@@ -52,7 +52,7 @@ public final class LookScreenshotTest {
 
   @Test
   public void catalogue() {
-    app.fullyVisible(P1_GAME).capture("look-" + look.folder + "-catalogue");
+    app.fullyVisible(P1_GAME).capture("look-" + look.id + "-catalogue");
   }
 
   @Test
@@ -61,7 +61,7 @@ public final class LookScreenshotTest {
         .tap("Jouer")
         .tap("4")
         .onFirstScreen("Suivant")
-        .capture("look-" + look.folder + "-p1-right-answer");
+        .capture("look-" + look.id + "-p1-right-answer");
   }
 
   @Test
@@ -71,7 +71,7 @@ public final class LookScreenshotTest {
         .tap("content")
         .tap("heureux")
         .tap("joli")
-        .capture("look-" + look.folder + "-p3-board");
+        .capture("look-" + look.id + "-p3-board");
   }
 
   @Test
@@ -85,6 +85,6 @@ public final class LookScreenshotTest {
         .tap("8")
         .tap("Terminer")
         .onFirstScreen("Rejouer")
-        .capture("look-" + look.folder + "-complete");
+        .capture("look-" + look.id + "-complete");
   }
 }

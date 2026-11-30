@@ -66,6 +66,17 @@ final class AppScreens {
     return this;
   }
 
+  /**
+   * Closes and recreates the activity without carrying activity state, retaining app preferences.
+   */
+  AppScreens relaunch() {
+    activity.finish();
+    idle();
+    activity = Robolectric.buildActivity(MainActivity.class).setup().get();
+    idle();
+    return this;
+  }
+
   /** Taps the on-screen control whose label is exactly {@code label}. */
   AppScreens tap(String label) {
     return tapWhere(label, text -> text.equals(label));
@@ -126,6 +137,31 @@ final class AppScreens {
     return labels;
   }
 
+  boolean hasText(String label) {
+    idle();
+    return find(
+            activity.getWindow().getDecorView(),
+            view ->
+                view instanceof TextView && label.equals(((TextView) view).getText().toString()))
+        != null;
+  }
+
+  List<String> visibleTexts() {
+    idle();
+    List<String> labels = new ArrayList<>();
+    collectTexts(activity.getWindow().getDecorView(), labels);
+    return labels;
+  }
+
+  private static void collectTexts(View view, List<String> labels) {
+    if (!view.isShown()) return;
+    if (view instanceof TextView) labels.add(((TextView) view).getText().toString());
+    if (view instanceof ViewGroup) {
+      ViewGroup group = (ViewGroup) view;
+      for (int i = 0; i < group.getChildCount(); i++) collectTexts(group.getChildAt(i), labels);
+    }
+  }
+
   private static void collect(View view, List<String> labels) {
     if (!view.isShown()) return;
     CharSequence name = view.getContentDescription();
@@ -139,7 +175,7 @@ final class AppScreens {
   }
 
   /**
-   * Fails unless the 🔊 for {@code label} is at least 64 dp square, on the same row as the text or
+   * Fails unless the 🔊 for {@code label} is at least 48 dp square, on the same row as the text or
    * control it reads, after it and clear of it.
    */
   AppScreens speakerBeside(String label) {
