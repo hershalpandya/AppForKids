@@ -45,6 +45,21 @@ Put each decision only the family can make as a numbered question in the issue: 
   there. The key's password is in Keychain Access under **AppForKids family APK signing**. Keep
   each signed APK in `~/AppForKids-private/apks/` and use the installed one as `--previous-apk`.
 
+## Gemini calls
+
+Gemini's limits here are requests per minute and per day, never tokens per minute. Make fewer
+calls, each carrying a bigger task.
+
+- Throttle every Gemini model, Flash TTS and Flash-Lite TTS included, to 5–6 requests per minute:
+  one request every 10–13 seconds, retries counted. `read_aloud.py` and `game_art.py` already
+  wait 13 seconds; a script or `curl` you write yourself must pace the same way.
+- Batch: put many texts in one TTS call, several clips in one transcription call, several
+  questions in one review prompt. Split a failed batch in halves rather than falling back to one
+  call per item: that fallback multiplied the calls on 30 November 2026 and used up Flash-Lite
+  TTS's daily quota.
+- When a 429 asks for a wait of hours, the daily quota is spent. Stop the job and switch models
+  (`--model gemini-3.8-flash-tts`) or resume the next day, rather than sleeping through it.
+
 ## The family tablet
 
 The family's Samsung Galaxy Tab A7 (SM-T500, Android 12, landscape 2000×1200 at 240 dpi) is attached by USB with USB debugging on.

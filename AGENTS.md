@@ -12,7 +12,7 @@ Read [triage labels](docs/agents/triage-labels.md) when assigning or interpretin
 
 ### Developing
 
-Read [developing](docs/agents/developing.md) before branching, committing, opening a PR, or testing on the family tablet.
+Read [developing](docs/agents/developing.md) before branching, committing, opening a PR, testing on the family tablet, or calling Gemini.
 
 ### Domain docs
 
