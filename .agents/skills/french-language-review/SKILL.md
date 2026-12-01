@@ -64,7 +64,7 @@ For synonyms, plurals, homophones, genders and similar exercises:
 - **Matching:** the pairing is one-to-one: test every left tile against every right tile, and confirm that no other pairing is also defensible (a second sense of a word, a near-synonym).
 - The context sentence in prompts and hints selects the intended sense. A distractor that is also defensible and cannot be replaced without changing the exercise is **uncertain, for the parent**.
 - A retry hint's cue (an ending, a letter) points only to the answer: check it against every distractor.
-- Conjugation: a time word does not rule out the présent (_Demain, je vois…_ is correct). See [conjugation games](../../../docs/conjugation-games.md#lessons-learnt).
+- Conjugation items: apply the [conjugation lessons](../../../docs/conjugation-games.md#lessons-learnt).
 - The answer key's solution for each item matches the JSON `answer` or pair.
 
 ## 4. Fix or flag

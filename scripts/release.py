@@ -103,7 +103,8 @@ def verified_vocabulary(version: int) -> Path:
 def classification_labels(game: dict[str, Any], source: object) -> str:
     version = 1 if game["schemaVersion"] == 1 else game.get("vocabularyVersion")
     if type(version) is not int or version not in VOCABULARY_DIGESTS:
-        raise ReleaseError(f"{source}: unsupported vocabularyVersion; expected 1, 2, 3 or 4")
+        known = ", ".join(str(number) for number in sorted(VOCABULARY_DIGESTS))
+        raise ReleaseError(f"{source}: unsupported vocabularyVersion; expected one of {known}")
     vocabulary = read_json(verified_vocabulary(version))
     if game["schemaVersion"] == 1:
         classification = vocabulary["legacy"].get(f"{game['id']}@{game['revision']}", [])

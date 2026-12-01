@@ -130,6 +130,19 @@ class ReleaseTest(unittest.TestCase):
         self.assertNotEqual(0, result.returncode)
         self.assertIn("every answer is choice 1", result.stderr)
 
+    def test_conjugation_topic_is_in_vocabulary_v4(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=4,
+            classification=[{"subject": "french", "topics": ["conjugation"]}],
+        )
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+        self.game["vocabularyVersion"] = 5
+        refused = self.approve()
+        self.assertNotEqual(0, refused.returncode)
+        self.assertIn("expected one of 1, 2, 3, 4", refused.stderr)
+
     def test_pictures_and_shuffled_order_need_approved_art(self) -> None:
         self.game.update(
             schemaVersion=2,
