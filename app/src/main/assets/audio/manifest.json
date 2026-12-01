@@ -10417,6 +10417,98 @@
         "date": "2026-11-30",
         "sha256": "f5bc48d07a2428605a5c7c18ba164f621b573ac4f3314e97ae8a4fe3eefdcf7b"
       }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-title": {
+      "text": "Qui suis-je dans le système solaire ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Qui suis-je dans le système solaire ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "0e346ed05ed95c7e4503877453a419ea62232d9c8633970ab9e2e20d3c9151b9"
+      }
+    },
+    "game-qui-suis-je-dans-le-systeme-solaire-instructions": {
+      "text": "Écoute la devinette. Regarde le système solaire. Touche le bon nom.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Écoute la devinette. Regarde le système solaire. Touche le bon nom.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "80d93f27156ca88293deda2364c32bbbcac3d1b6494c859bb5111fe226e59793"
+      }
+    },
+    "game-les-syllabes-des-planetes-retry-9": {
+      "text": "Dis le nom de la planète rouge en tapant chaque syllabe avec ton doigt. Laquelle est au début ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dis le nom de la planète rouge en tapant chaque syllabe avec ton doigt. Laquelle est au début ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-11-30",
+        "sha256": "b5430677b2b2049d3695abdcb70413c06c5c8e111db077766ff5b2c680c8571f"
+      }
+    },
+    "game-les-syllabes-des-planetes-correct-1": {
+      "text": "Oui, tu as lu Ter : Ter-re commence par Ter.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui, tu as lu Ter : Ter-re commence par Ter.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-01",
+        "sha256": "1f8cbf1d69bf42535bd334284e647542475b760c32d20813570675b152e03061"
+      }
     }
   }
 }
