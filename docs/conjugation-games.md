@@ -45,8 +45,8 @@ Each part mixes several verbs, and each verb comes back in another kind of quest
 
 - **A time word alone does not exclude the présent.** _Demain, je vois mes grands-parents_ and _Demain, tu peux jouer_ are correct French. With _demain_, use distractors in the right tense but the wrong person. To force the présent, use _en ce moment_. _Aujourd'hui_ also fits the futur and the passé composé.
 - **A hint's cue must not fit a distractor.** « Avec tu, le verbe finit par un s » also points to _faites_, and « n'oublie pas le s » also points to _pourrons_. Name the full ending (-as, -ons, -ont) or point to a model form (« pense à je fais »).
-- **Some wrong choices are still grammatical.** _J'ai voulu un arc-en-ciel_ is a correct sentence. Naming the verb above the sentence (« Verbe : voir ») makes the participle question unambiguous. Prefer a distractor that cannot make a sentence.
-- **« Quelle phrase est bien écrite ? » shows misspellings.** It is a classic exercise, but the child reads _Je veut_. Keep such items few, and ask the parent.
+- **Some wrong choices are still grammatical.** _J'ai voulu un arc-en-ciel_ is a correct sentence. Naming the verb above the sentence (« Verbe : voir ») makes the participle question unambiguous. Prefer a distractor that cannot make a sentence. The family kept « voulu » in the first games on 1 December 2026.
+- **« Quelle phrase est bien écrite ? » shows misspellings.** It is a classic exercise, but the child reads _Je veut_. Keep such items few. The family kept three in the first games on 1 December 2026.
 - **Every question needs a line above its choices.** A tap-to-choose question with an empty `visualRows` shows an empty box on screen. Put the verb there (« Verbe : vouloir »).
 - **Spoken choices are often homophones.** _verra / verras / verrai_ and _a voulu / as voulu_ sound the same, so choices stay text-only. Read-aloud can cover instructions, prompts and feedback.
 - **Layout.** Six matching pairs fit the tablet board without scrolling. Full-sentence choices (« Je voulons du pain. ») fit on one line.
