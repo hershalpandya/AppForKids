@@ -18,4 +18,6 @@ A parent reviewing a game or the maintainer may approve a new French subject or 
 
 `app/src/main/assets/classification-v3.json` adds « Éveil scientifique » (`science`) with « Le système solaire » (`solar-system`), and « Syllabes » (`syllables`) under « Français », for the P1 solar-system games ([#96](https://github.com/hershalpandya/AppForKids/issues/96)). « Éveil scientifique » follows the Fédération Wallonie-Bruxelles name for the subject. The parent delegated this approval to the agent on 30 November 2026.
 
+`app/src/main/assets/classification-v4.json` adds « Conjugaison » (`conjugation`) under « Français », for the P3 conjugation game drafted from the family's conjugation tables. The Fédération Wallonie-Bruxelles référentiel lists conjugation for P3 (present, futur simple, futur proche, passé composé). The parent approved the topic name on 1 December 2026.
+
 Run `python3 scripts/release.py validate path/to/draft.json` before preview. It reports the resolved labels or « À classer » and identifies malformed metadata. Review the labels with the game in the preview before approving the exact revision. Existing schema 1 drafts continue to work; author new classified drafts using schema 2. The release packages the shared vocabulary with selected games for offline use.

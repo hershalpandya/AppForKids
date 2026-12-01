@@ -22,6 +22,7 @@ VOCABULARY_DIGESTS = {
     1: "c4e6e36b10b81ae08d309ef1383aed936f243cbc28a461a484225d275d741e4d",
     2: "a1af09ae933e33b3eeb2e6ae2a2132f0cecb0b0d3c46f57d7cc949da6b0cbbca",
     3: "358437882dc125b790d54a2402f479f3ba75895c36e211da19408a4e0f214fed",
+    4: "e9e43d13bf39e183e638876fd90564352621ea76b822551bb76d138fbbc854ee",
 }
 ART_MANIFEST = REPO / "app/src/main/assets/art/manifest.json"
 GAME_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -102,7 +103,7 @@ def verified_vocabulary(version: int) -> Path:
 def classification_labels(game: dict[str, Any], source: object) -> str:
     version = 1 if game["schemaVersion"] == 1 else game.get("vocabularyVersion")
     if type(version) is not int or version not in VOCABULARY_DIGESTS:
-        raise ReleaseError(f"{source}: unsupported vocabularyVersion; expected 1, 2 or 3")
+        raise ReleaseError(f"{source}: unsupported vocabularyVersion; expected 1, 2, 3 or 4")
     vocabulary = read_json(verified_vocabulary(version))
     if game["schemaVersion"] == 1:
         classification = vocabulary["legacy"].get(f"{game['id']}@{game['revision']}", [])
