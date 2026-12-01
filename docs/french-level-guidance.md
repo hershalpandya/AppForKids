@@ -79,7 +79,8 @@ référentiel nor the French programmes I read state an entry age (not found in 
   orally [[REF]](#sources) (p. 54, 64). France CP: être and avoir in the present [[C2]](#sources).
 - FWB P3: present, futur simple, futur proche, passé composé. No participle agreement yet [[REF]](#sources)
   (p. 71). France CE1: present, imparfait, futur, then passé composé of être, avoir and 1st-group verbs. CE2
-  adds faire, aller, dire, venir, pouvoir, voir, vouloir, prendre [[C2]](#sources).
+  adds faire, aller, dire, venir, pouvoir, voir, vouloir, prendre [[C2]](#sources). For P3 conjugation games, see
+  [conjugation games](conjugation-games.md).
 - FWB P4: adds imparfait, conditionnel présent and impératif présent [[REF]](#sources) (p. 90).
   France CM1: present, imparfait, futur, passé composé (1st/2nd groups + 8 irregular verbs) [[C3]](#sources).
 - FWB P5: "l'indicatif à tous les temps simples", including the passé simple, plus the general rules for
