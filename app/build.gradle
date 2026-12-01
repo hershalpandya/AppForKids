@@ -1,3 +1,19 @@
+// Dependabot security alerts: the Android and Roborazzi Gradle plugins pull in
+// older transitive libraries. Constrain them to patched releases.
+buildscript {
+    dependencies {
+        constraints {
+            classpath('com.google.guava:guava:33.7.2-jre') { because 'Dependabot alert 60' }
+            classpath('org.apache.commons:commons-lang3:3.18.0') { because 'Dependabot alert 58' }
+            classpath('org.apache.httpcomponents:httpclient:4.5.14') { because 'Dependabot alert 57' }
+            classpath('org.bouncycastle:bcprov-jdk18on:1.85') { because 'Dependabot alerts 50 and 51' }
+            classpath('org.bouncycastle:bcpkix-jdk18on:1.85') { because 'Dependabot alert 19' }
+            classpath('org.bitbucket.b_c:jose4j:0.9.6') { because 'Dependabot alert 16' }
+            classpath('org.jdom:jdom2:2.0.6.1') { because 'Dependabot alert 14' }
+        }
+    }
+}
+
 plugins {
     id 'com.android.application' version '9.5.3'
     id 'jacoco'
