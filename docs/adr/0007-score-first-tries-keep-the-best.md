@@ -16,6 +16,12 @@ The child sees « ★ Jeu terminé » and « Meilleur score : x/y » on the game
 shows « En cours : points/maximum · answered/total éléments ». Espace parents lists both for every
 child. Scores stay on the tablet with the profiles.
 
+Play time (#107) is the seconds the game spends on screen, paused when the app leaves the
+foreground or the child returns to the catalogue, and resumed from the saved place. Espace parents
+adds it to « Meilleur score » and « En cours »; the child's card does not show it. The time belongs
+to the best score: an equal score replaces the stored result only when it was faster. A result or
+saved place from before timing has no time and shows none.
+
 As [ADR 0005](0005-selectable-looks-with-generated-pictures.md) says, a look never changes how a
 game is scored.
 
