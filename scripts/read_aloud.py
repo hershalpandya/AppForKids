@@ -45,10 +45,41 @@ SILENCE = 400  # 16-bit amplitude below which a sample counts as silent
 MIN_GAP_SECONDS = 0.35
 EDGE_SECONDS = 0.15
 RETRIES = 5
-# Seconds between requests, set from --rpm. The agent finds the model's limit first: see the
-# gemini-calls skill.
+# Limits read from Google AI Studio's rate-limit page (<https://aistudio.google.com/rate-limit>)
+# on this date, for the family's paid Tier 1 project: (requests a minute, tokens a minute,
+# requests a day). Update the table and the date together when the page is read again. Past
+# LIMITS_MAX_AGE_DAYS the table is stale: the script then asks for --rpm, or a fresh reading.
+LIMITS_READ_ON = datetime.date(2026, 12, 1)
+LIMITS_MAX_AGE_DAYS = 7
+GEMINI_LIMITS = {
+    "gemini-3.8-flash": (1_000, 2_000_000, 10_000),
+    "gemini-3.8-flash-lite-tts": (10, 10_000, 100),
+    "gemini-3.8-flash-tts": (10, 10_000, 100),
+}
+# Run at this share of the per-minute limit, so retries and other callers have room. A batch of
+# clips is about 1,400 tokens, so 6 requests a minute stays under the 10,000-token TTS limit.
+PACING_SHARE = 0.6
+# Seconds between requests, set from the model's stored limit or --rpm (see the gemini-calls skill).
 request_interval_seconds = 0.0
 next_request_start = 0.0
+
+
+def default_rpm(model: str, today: datetime.date | None = None) -> int:
+    """The requests a minute to run `model` at, from the stored limits."""
+    today = today or datetime.date.today()
+    if model not in GEMINI_LIMITS:
+        raise ReleaseError(
+            f"No stored rate limit for {model}. Read its row on "
+            "https://aistudio.google.com/rate-limit and add it to GEMINI_LIMITS, or pass --rpm."
+        )
+    age = (today - LIMITS_READ_ON).days
+    if age > LIMITS_MAX_AGE_DAYS:
+        raise ReleaseError(
+            f"The stored rate limits are {age} days old (read on {LIMITS_READ_ON}). Read "
+            "https://aistudio.google.com/rate-limit again and update GEMINI_LIMITS and "
+            "LIMITS_READ_ON, or pass --rpm."
+        )
+    return max(1, int(GEMINI_LIMITS[model][0] * PACING_SHARE))
 
 
 def set_rpm(rpm: float) -> None:
@@ -376,7 +407,7 @@ def generate(texts: dict[str, str], output: Path, model: str = DEFAULT_MODEL) ->
     print(json.dumps(review, ensure_ascii=False, indent=2))
 
 
-TRANSCRIBE_MODEL = "gemini-3.6-flash"
+TRANSCRIBE_MODEL = "gemini-3.8-flash"
 TRANSCRIBE_PROMPT = (
     "Transcris mot pour mot ce que dit la voix, en français. Écris les nombres en chiffres."
     " Réponds seulement avec la transcription. Si tu entends du bruit, de la musique ou une voix"
@@ -444,7 +475,10 @@ def transcribe(review: Path, model: str = TRANSCRIBE_MODEL) -> list[str]:
     return flagged
 
 
-RPM_HELP = "requests per minute: 60%% of the model's limit, as the gemini-calls skill finds it"
+RPM_HELP = (
+    "requests per minute; default: 60%% of the stored limit for the model "
+    "(GEMINI_LIMITS, read on LIMITS_READ_ON)"
+)
 
 
 def main() -> int:
@@ -458,19 +492,19 @@ def main() -> int:
     generation.add_argument("texts", type=Path, help='JSON file: {"<key>": "<text>"}')
     generation.add_argument("output", type=Path, help="new folder outside the app's assets")
     generation.add_argument("--model", choices=(DEFAULT_MODEL, FLASH_MODEL), default=DEFAULT_MODEL)
-    generation.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
+    generation.add_argument("--rpm", type=float, help=RPM_HELP)
     transcription = commands.add_parser(
         "transcribe", help="transcribe a review folder's clips and flag the ones that differ"
     )
     transcription.add_argument("review", type=Path, help="a folder written by generate")
     transcription.add_argument("--model", default=TRANSCRIBE_MODEL, help="a Gemini audio model")
-    transcription.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
+    transcription.add_argument("--rpm", type=float, help=RPM_HELP)
     args = parser.parse_args()
     try:
         if args.command == "check":
             check(args.audio_dir)
         elif args.command == "transcribe":
-            set_rpm(args.rpm)
+            set_rpm(args.rpm if args.rpm is not None else default_rpm(args.model))
             flagged = transcribe(args.review, args.model)
             if flagged:
                 print(f"Regenerate or review: {', '.join(flagged)}", file=sys.stderr)
@@ -481,7 +515,7 @@ def main() -> int:
                 isinstance(text, str) for text in texts.values()
             ):
                 raise ReleaseError(f"{args.texts}: expected an object of clip key to text")
-            set_rpm(args.rpm)
+            set_rpm(args.rpm if args.rpm is not None else default_rpm(args.model))
             generate(texts, args.output, args.model)
     except (OSError, ReleaseError) as error:
         print(error, file=sys.stderr)

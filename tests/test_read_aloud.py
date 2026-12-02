@@ -1,6 +1,7 @@
 """Check the approval gate with files that never enter an APK."""
 
 import ast
+import datetime
 import hashlib
 import io
 import json
@@ -143,6 +144,21 @@ class RequestPacingTest(unittest.TestCase):
         with patch("read_aloud.time.sleep") as sleep, self.assertRaises(ReleaseError):
             read_aloud.wait_to_retry(57_000)
         sleep.assert_not_called()
+
+    def test_default_rate_is_60_percent_of_the_stored_limit(self) -> None:
+        today = read_aloud.LIMITS_READ_ON
+        self.assertEqual(6, read_aloud.default_rpm("gemini-3.8-flash-tts", today))
+        self.assertEqual(6, read_aloud.default_rpm("gemini-3.8-flash-lite-tts", today))
+        self.assertEqual(600, read_aloud.default_rpm("gemini-3.8-flash", today))
+
+    def test_stale_or_missing_limits_ask_for_a_fresh_reading(self) -> None:
+        week = datetime.timedelta(days=read_aloud.LIMITS_MAX_AGE_DAYS)
+        edge = read_aloud.LIMITS_READ_ON + week
+        self.assertEqual(6, read_aloud.default_rpm("gemini-3.8-flash-tts", edge))
+        with self.assertRaisesRegex(ReleaseError, "days old"):
+            read_aloud.default_rpm("gemini-3.8-flash-tts", edge + datetime.timedelta(days=1))
+        with self.assertRaisesRegex(ReleaseError, "No stored rate limit"):
+            read_aloud.default_rpm("gemini-9-unknown")
 
     def test_rate_must_be_positive(self) -> None:
         with self.assertRaises(ReleaseError):
