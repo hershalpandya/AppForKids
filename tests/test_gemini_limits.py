@@ -1,5 +1,6 @@
 """Tests for scripts/gemini_limits.py: stored limits, the daily budget and the shared pace."""
 
+import ast
 import datetime
 import json
 import sys
@@ -14,6 +15,14 @@ import gemini_limits as limits  # noqa: E402
 
 TTS = "gemini-3.8-flash-tts"
 LITE = "gemini-3.8-flash-lite-tts"
+
+
+class AndroidBuildPythonTest(unittest.TestCase):
+    def test_scripts_the_build_runs_parse_with_the_build_python(self) -> None:
+        # `ruff format` writes the Python 3.14 form `except A, B:`, which the build's python3 rejects.
+        for name in ("gemini_limits.py", "read_aloud.py", "game_art.py"):
+            path = Path(__file__).resolve().parents[1] / "scripts" / name
+            ast.parse(path.read_text(), filename=str(path), feature_version=(3, 13))
 
 
 class StoredLimitsTest(unittest.TestCase):

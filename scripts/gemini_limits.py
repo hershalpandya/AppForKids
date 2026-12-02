@@ -81,7 +81,10 @@ def _state_path(kind: str, model: str) -> Path:
 def _read_usage(model: str) -> dict[str, Any]:
     try:
         data = json.loads(_state_path("usage", model).read_text())
-    except OSError, ValueError:
+    except (
+        OSError,
+        ValueError,
+    ) as _error:  # `as` keeps the parentheses: python3 on the build is older
         return {}
     return data if isinstance(data, dict) and data.get("day") == reset_day() else {}
 
