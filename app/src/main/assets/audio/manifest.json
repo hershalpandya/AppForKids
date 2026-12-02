@@ -10766,7 +10766,7 @@
       }
     },
     "game-conjugaison-1-le-present-retry-2": {
-      "text": "Le sujet est tu. Pense à « je fais » : avec tu, la forme est la même.",
+      "text": "Le sujet est tu. Pense à la fin de « je fais » : avec tu, on garde la même fin.",
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
@@ -10775,7 +10775,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Le sujet est tu. Pense à « je fais » : avec tu, la forme est la même.",
+        "text": "Le sujet est tu. Pense à la fin de « je fais » : avec tu, on garde la même fin.",
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
@@ -10785,7 +10785,7 @@
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-02",
-        "sha256": "9c9124a0510416cc9525b997644ab278823f5319c2587818f09bd4eb2f14a9d9"
+        "sha256": "2d70ab9eb17a4455ea5729c2cfd504533fa6523164996b19844e37074d309df7"
       }
     },
     "game-conjugaison-1-le-present-prompt-3": {
@@ -10950,7 +10950,7 @@
       }
     },
     "game-conjugaison-1-le-present-correct-5": {
-      "text": "Oui ! Tu as trouvé : vous êtes, comme dans le tableau.",
+      "text": "Oui ! Tu as trouvé la bonne forme : vous êtes.",
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
@@ -10959,7 +10959,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Oui ! Tu as trouvé : vous êtes, comme dans le tableau.",
+        "text": "Oui ! Tu as trouvé la bonne forme : vous êtes.",
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
@@ -10969,11 +10969,11 @@
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-02",
-        "sha256": "4a6f705bcc6b3435fb30eff287b55284dfc1f280e90755f57555422ff66d170f"
+        "sha256": "108c65d027c5813c831d13c1c8236d55d79909745fd930bde506de25abb804f6"
       }
     },
     "game-conjugaison-1-le-present-retry-5": {
-      "text": "Récite le verbe être : nous sommes, vous …, ils sont. Quel sujet va avec êtes ?",
+      "text": "Récite le verbe être avec chaque sujet. Quel sujet va avec « êtes » ?",
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
@@ -10982,7 +10982,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Récite le verbe être : nous sommes, vous …, ils sont. Quel sujet va avec êtes ?",
+        "text": "Récite le verbe être avec chaque sujet. Quel sujet va avec « êtes » ?",
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
@@ -10992,7 +10992,7 @@
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-02",
-        "sha256": "3448866ed73ca5cb8a5afca2d8af0900eecf848202c5ab154010f0fd8a01cecc"
+        "sha256": "a1370060746fba2ac24f857079903839bb06b90e21be5d17f0857db1303a1fc2"
       }
     },
     "game-conjugaison-1-le-present-prompt-6": {
@@ -11042,18 +11042,18 @@
       }
     },
     "game-conjugaison-1-le-present-retry-6": {
-      "text": "Récite avoir : j’ai, tu …, il a. Quel sujet va avec as ?",
+      "text": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « as » ?",
       "settings": {
-        "model": "gemini-3.8-flash-lite-tts",
+        "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
         "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Récite avoir : j’ai, tu …, il a. Quel sujet va avec as ?",
+        "text": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « as » ?",
         "settings": {
-          "model": "gemini-3.8-flash-lite-tts",
+          "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
           "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
@@ -11061,11 +11061,11 @@
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-02",
-        "sha256": "2018c087798c7aecec0ceb24d17b61d8829af8d394c5cc67f703f2ec9a89e800"
+        "sha256": "541442f50f4a8d1517a039a913d4df3d18055a88f2597f1d2988afab81a40176"
       }
     },
     "game-conjugaison-1-le-present-prompt-7": {
-      "text": "Elle vient avec nous. Quel est l’infinitif du verbe ?",
+      "text": "Elle vient à la fête. Quel est l’infinitif du verbe ?",
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
@@ -11074,7 +11074,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Elle vient avec nous. Quel est l’infinitif du verbe ?",
+        "text": "Elle vient à la fête. Quel est l’infinitif du verbe ?",
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
@@ -11084,7 +11084,7 @@
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-02",
-        "sha256": "e8b33bb816965b94ec616126fdb00badec3ef4d540d41ca2b5fa7ba9a5c5a9b0"
+        "sha256": "3e4aa08c03e1dcc83eb3646c38c0f6686efed6840d6db21f723287589900631f"
       }
     },
     "game-conjugaison-1-le-present-correct-7": {
@@ -11111,7 +11111,7 @@
       }
     },
     "game-conjugaison-1-le-present-retry-7": {
-      "text": "Dis « il faut » devant le verbe : il faut … avec nous. Quel verbe va ?",
+      "text": "Dis « il faut » devant le verbe : il faut … à la fête. Quel verbe va ?",
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
@@ -11120,7 +11120,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Dis « il faut » devant le verbe : il faut … avec nous. Quel verbe va ?",
+        "text": "Dis « il faut » devant le verbe : il faut … à la fête. Quel verbe va ?",
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
@@ -11130,7 +11130,7 @@
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-02",
-        "sha256": "8804092c56827a616209b8fb97e57ce6445b966864c1f3a0dd52489a19031e6e"
+        "sha256": "e59e63f6bd83ce41a6e83abca7f22642f94467b1a9e0e833ddc5682712e8360a"
       }
     },
     "game-conjugaison-1-le-present-prompt-8": {
@@ -11203,18 +11203,18 @@
       }
     },
     "game-conjugaison-1-le-present-prompt-9": {
-      "text": "Il peut jouer. Au pluriel, que devient « peut » ?",
+      "text": "Il peut jouer. Avec ils, que devient « peut » ?",
       "settings": {
-        "model": "gemini-3.8-flash-tts",
+        "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
         "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Il peut jouer. Au pluriel, que devient « peut » ?",
+        "text": "Il peut jouer. Avec ils, que devient « peut » ?",
         "settings": {
-          "model": "gemini-3.8-flash-tts",
+          "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
           "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
@@ -11222,7 +11222,7 @@
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-02",
-        "sha256": "342a6a058682a33cdc5a5f8a8302de76105cb232168006849a5e15305ebbebe8"
+        "sha256": "6280046b767c47d4ae3b28b3f984248d9ea71824fee442214a6b506dc2eceaab"
       }
     },
     "game-conjugaison-1-le-present-correct-9": {
@@ -11272,7 +11272,7 @@
       }
     },
     "game-conjugaison-1-le-present-prompt-10": {
-      "text": "Elle est contente. Au pluriel, que devient « est » ?",
+      "text": "Elle est contente. Avec elles, que devient « est » ?",
       "settings": {
         "model": "gemini-3.8-flash-tts",
         "voice": "Kore",
@@ -11281,7 +11281,7 @@
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Elle est contente. Au pluriel, que devient « est » ?",
+        "text": "Elle est contente. Avec elles, que devient « est » ?",
         "settings": {
           "model": "gemini-3.8-flash-tts",
           "voice": "Kore",
@@ -11291,7 +11291,7 @@
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-02",
-        "sha256": "1afe527ba499003689d311d91fc3cea94a82e2d1fb77e05a1ce6fe8ee1d4f724"
+        "sha256": "7f7f715dbda66447e08668815138d6fad0067c22fae0ffdef3eee3effb5df509"
       }
     },
     "game-conjugaison-1-le-present-correct-10": {
