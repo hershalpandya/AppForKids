@@ -45,9 +45,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
+import java.util.regex.Pattern;
 import org.json.JSONException;
 
 public final class MainActivity extends Activity {
+  private static final Pattern VERB_CUE = Pattern.compile("^Verbe[ \u00A0\u202F]*:");
+
   /** The look the parent chose, and its colours ({@link Look}). */
   private Look look;
 
@@ -1172,25 +1175,7 @@ public final class MainActivity extends Activity {
         task,
         getString(R.string.question_progress, round.questionIndex() + 1, round.questionCount()));
     present(heading(task, question.prompt, 34), question.presentation("prompt"));
-    LinearLayout visual = card(task, c.task());
-    for (String row : question.visualRows) visual.addView(countingRow(row));
-    if (question.picture != null) {
-      boolean largeText = getResources().getConfiguration().fontScale >= 1.3f;
-      picture(visual, question.picture, largeText ? 170 : 230);
-    }
-    if (!question.cakeDiagrams.isEmpty()) {
-      LinearLayout cakes = new LinearLayout(this);
-      cakes.setGravity(Gravity.CENTER);
-      // Large like the counting stars; smaller with enlarged words so the answers stay beside them.
-      boolean largeText = getResources().getConfiguration().fontScale >= 1.3f;
-      int height =
-          question.cakeDiagrams.size() == 1 ? (largeText ? 170 : 230) : (largeText ? 120 : 160);
-      for (CakeDiagram cake : question.cakeDiagrams) {
-        cakes.addView(
-            new CakeDiagramView(this, cake), new LinearLayout.LayoutParams(0, dp(height), 1));
-      }
-      visual.addView(cakes);
-    }
+    renderQuestionVisuals(task, question);
 
     if (!round.isAnswered()) {
       LinearLayout choices = new LinearLayout(this);
@@ -1756,6 +1741,39 @@ public final class MainActivity extends Activity {
     return correct
         ? raised(c.goodSoft(), c.goodDepth(), look.radius + 4, 4, 3)
         : raised(Look.ATTENTION, Look.ATTENTION_EDGE, look.radius + 4, 4, 3);
+  }
+
+  private void renderQuestionVisuals(LinearLayout task, GameDefinition.Question question) {
+    LinearLayout visual = null;
+    for (String row : question.visualRows) {
+      // Text cues belong with the prompt. Consecutive rows of counting symbols share a card.
+      if (VERB_CUE.matcher(row).find()) {
+        body(task, row);
+        visual = null;
+      } else {
+        if (visual == null) visual = card(task, c.task());
+        visual.addView(countingRow(row));
+      }
+    }
+    if (question.picture == null && question.cakeDiagrams.isEmpty()) return;
+    if (visual == null) visual = card(task, c.task());
+    if (question.picture != null) {
+      boolean largeText = getResources().getConfiguration().fontScale >= 1.3f;
+      picture(visual, question.picture, largeText ? 170 : 230);
+    }
+    if (!question.cakeDiagrams.isEmpty()) {
+      LinearLayout cakes = new LinearLayout(this);
+      cakes.setGravity(Gravity.CENTER);
+      // Large like the counting stars; smaller with enlarged words so the answers stay beside them.
+      boolean largeText = getResources().getConfiguration().fontScale >= 1.3f;
+      int height =
+          question.cakeDiagrams.size() == 1 ? (largeText ? 170 : 230) : (largeText ? 120 : 160);
+      for (CakeDiagram cake : question.cakeDiagrams) {
+        cakes.addView(
+            new CakeDiagramView(this, cake), new LinearLayout.LayoutParams(0, dp(height), 1));
+      }
+      visual.addView(cakes);
+    }
   }
 
   /**
