@@ -17,6 +17,9 @@ final class ExerciseProgress {
   final int selectedPair;
   final String matchingFeedback;
 
+  /** Seconds played so far; 0 when saved by a build that did not time play. */
+  final int seconds;
+
   /** The question play order; empty means the game's own order. */
   final List<Integer> order;
 
@@ -29,7 +32,8 @@ final class ExerciseProgress {
       List<Integer> matchedPairs,
       int selectedPair,
       String matchingFeedback,
-      List<Integer> order) {
+      List<Integer> order,
+      int seconds) {
     this.revision = revision;
     this.type = type;
     this.questionIndex = questionIndex;
@@ -39,6 +43,21 @@ final class ExerciseProgress {
     this.selectedPair = selectedPair;
     this.matchingFeedback = matchingFeedback;
     this.order = List.copyOf(order);
+    this.seconds = seconds;
+  }
+
+  ExerciseProgress withSeconds(int played) {
+    return new ExerciseProgress(
+        revision,
+        type,
+        questionIndex,
+        questionFeedback,
+        attempts,
+        matchedPairs,
+        selectedPair,
+        matchingFeedback,
+        order,
+        Math.max(0, played));
   }
 
   static ExerciseProgress questions(
@@ -61,7 +80,8 @@ final class ExerciseProgress {
         List.of(),
         MatchingRound.NO_SELECTION,
         null,
-        order);
+        order,
+        0);
   }
 
   static ExerciseProgress matching(
@@ -75,7 +95,8 @@ final class ExerciseProgress {
         matched,
         selected,
         feedback,
-        List.of());
+        List.of(),
+        0);
   }
 
   JSONObject toJson() throws JSONException {
@@ -89,6 +110,7 @@ final class ExerciseProgress {
     value.put("selectedPair", selectedPair);
     if (matchingFeedback != null) value.put("matchingFeedback", matchingFeedback);
     if (!order.isEmpty()) value.put("order", array(order));
+    if (seconds > 0) value.put("seconds", seconds);
     return value;
   }
 
@@ -102,6 +124,8 @@ final class ExerciseProgress {
     int selected = value.getInt("selectedPair");
     String matchingFeedback =
         value.has("matchingFeedback") ? value.getString("matchingFeedback") : null;
+    int seconds = value.optInt("seconds", 0);
+    if (seconds < 0) throw new JSONException("Invalid play time");
     List<Integer> order = value.has("order") ? readArray(value.getJSONArray("order")) : List.of();
     if (!order.isEmpty()
         && (type != GameDefinition.Type.TAP_TO_CHOOSE
@@ -146,7 +170,8 @@ final class ExerciseProgress {
         matched,
         selected,
         matchingFeedback,
-        order);
+        order,
+        seconds);
   }
 
   private static boolean isPermutation(List<Integer> order) {

@@ -73,4 +73,53 @@ public final class LocalDataProgressTest {
     assertNull(data.progress(ZOE, "removed"));
     assertEquals(1, data.progress(ZOE, "current").revision);
   }
+
+  @Test
+  public void savedPlayTimeSurvivesAReload() {
+    assertTrue(data.saveProgress(ZOE, "game", FIRST_QUESTION.withSeconds(75)));
+    assertEquals(75, data.progress(ZOE, "game").seconds);
+    assertEquals(0, FIRST_QUESTION.seconds);
+  }
+
+  @Test
+  public void aNegativePlayTimeMakesTheEntryUnreadable() throws Exception {
+    JSONObject bad = new JSONObject(FIRST_QUESTION.toJson().toString()).put("seconds", -3);
+    preferences
+        .edit()
+        .putString("progress", new JSONObject().put("z", new JSONObject().put("g", bad)).toString())
+        .commit();
+    assertNull(data.progress(ZOE, "g"));
+  }
+
+  @Test
+  public void theBestResultKeepsTheTimeOfThatGame() {
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 4, 6, 100));
+    assertEquals(100, data.result(ZOE, "game", 1).seconds);
+
+    // Lower score: neither the score nor the time changes.
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 3, 6, 20));
+    assertEquals(4, data.result(ZOE, "game", 1).score);
+    assertEquals(100, data.result(ZOE, "game", 1).seconds);
+
+    // Same score, faster: the time improves.
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 4, 6, 60));
+    assertEquals(60, data.result(ZOE, "game", 1).seconds);
+
+    // Same score, slower: kept.
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 4, 6, 90));
+    assertEquals(60, data.result(ZOE, "game", 1).seconds);
+
+    // Higher score: replaces, even if slower.
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 6, 6, 200));
+    assertEquals(6, data.result(ZOE, "game", 1).score);
+    assertEquals(200, data.result(ZOE, "game", 1).seconds);
+  }
+
+  @Test
+  public void anUntimedResultGainsATimeFromAnEqualScore() {
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 4, 6));
+    assertEquals(0, data.result(ZOE, "game", 1).seconds);
+    assertTrue(data.finishRound(ZOE, "game", 1, 3, 4, 6, 45));
+    assertEquals(45, data.result(ZOE, "game", 1).seconds);
+  }
 }

@@ -12,6 +12,7 @@ import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.text.InputType;
 import android.util.Log;
 import android.util.TypedValue;
@@ -94,6 +95,7 @@ public final class MainActivity extends Activity {
   private GameDefinition game;
   private GameRound round;
   private MatchingRound matchingRound;
+  private final PlayTimer timer = new PlayTimer();
   private ScrollView scroll;
   private LocalData localData;
   private ReadAloudPlayer readAloud;
@@ -148,7 +150,15 @@ public final class MainActivity extends Activity {
         }
       }
     }
+    resumeTimer();
     render();
+  }
+
+  /** After a rotation the round comes back from its saved place, so the time does too. */
+  private void resumeTimer() {
+    ExerciseProgress saved =
+        selectedChild != null && game != null ? localData.progress(selectedChild, game.id) : null;
+    timer.reset(saved != null && saved.revision == game.revision ? saved.seconds : 0);
   }
 
   /** An approved clay picture, centred and whole; nothing if the APK lacks it. */
@@ -351,7 +361,16 @@ public final class MainActivity extends Activity {
   }
 
   private void show(Screen next) {
+    // Leaving a game for the catalogue keeps the seconds played since the last answer.
+    boolean leavingRound =
+        screen == Screen.ROUND
+            && next != Screen.ROUND
+            && timer.running()
+            && (round != null || matchingRound != null);
     screen = next;
+    if (next == Screen.ROUND) timer.start(SystemClock.elapsedRealtime());
+    else timer.stop(SystemClock.elapsedRealtime());
+    if (leavingRound) saveProgress();
     render();
     if (next == Screen.INSTRUCTIONS) {
       playAutomatically(gameClip(game, "instructions"), game.instructions);
@@ -820,6 +839,15 @@ public final class MainActivity extends Activity {
     }
   }
 
+  private static String timeSuffix(LocalData.Result result) {
+    return timeSuffix(result.seconds);
+  }
+
+  /** « · 2 min 05 s », or nothing for a game that was not timed. */
+  private static String timeSuffix(int seconds) {
+    return seconds > 0 ? " · " + PlayTimer.format(seconds) : "";
+  }
+
   /** « <label> · <part> · sur · <whole> », from the approved number clips. */
   private List<ReadAloudPlayer.Clip> outOf(String label, int part, int whole) {
     return List.of(
@@ -870,14 +898,22 @@ public final class MainActivity extends Activity {
     for (GameDefinition entry : games) {
       LocalData.Result result = localData.result(child, entry.id, entry.revision);
       if (result != null && result.scored) {
-        summaries.add(entry.title + " — Meilleur score : " + result.score + "/" + result.maximum);
+        summaries.add(
+            entry.title
+                + " — Meilleur score : "
+                + result.score
+                + "/"
+                + result.maximum
+                + timeSuffix(result));
       } else if (result != null) {
         summaries.add(entry.title + " — Partie terminée, score non enregistré.");
       }
       ExerciseProgress saved = localData.progress(child, entry.id);
       if (saved != null && saved.revision == entry.revision) {
         String partial = progressLabel(entry, saved);
-        if (partial != null) summaries.add(entry.title + " — " + partial);
+        if (partial != null) {
+          summaries.add(entry.title + " — " + partial + timeSuffix(saved.seconds));
+        }
       }
     }
     if (summaries.isEmpty()) {
@@ -901,6 +937,7 @@ public final class MainActivity extends Activity {
           round = GameRound.restore(game, saved);
         }
         if (round != null || matchingRound != null) {
+          timer.reset(saved.seconds);
           show(Screen.ROUND);
           return;
         }
@@ -925,6 +962,7 @@ public final class MainActivity extends Activity {
                 round.feedback(),
                 round.attemptCounts(),
                 round.order());
+    saved = saved.withSeconds(timer.seconds(SystemClock.elapsedRealtime()));
     if (!localData.saveProgress(selectedChild, game.id, saved)) {
       new AlertDialog.Builder(this)
           .setMessage("Impossible d’enregistrer la progression.")
@@ -941,7 +979,10 @@ public final class MainActivity extends Activity {
     int count =
         game.type == GameDefinition.Type.MATCHING ? game.pairs.size() : round.questionCount();
     int score = game.type == GameDefinition.Type.MATCHING ? matchingRound.score() : round.score();
-    if (localData.finishRound(selectedChild, game.id, game.revision, count, score, count * 2)) {
+    timer.stop(SystemClock.elapsedRealtime());
+    int seconds = timer.seconds(SystemClock.elapsedRealtime());
+    if (localData.finishRound(
+        selectedChild, game.id, game.revision, count, score, count * 2, seconds)) {
       show(Screen.COMPLETE);
       return;
     }
@@ -1155,6 +1196,7 @@ public final class MainActivity extends Activity {
   }
 
   private void startRound() {
+    timer.reset(0);
     if (game.type == GameDefinition.Type.MATCHING) {
       matchingRound = new MatchingRound(game.pairs);
     } else {
@@ -1570,7 +1612,17 @@ public final class MainActivity extends Activity {
   @Override
   protected void onPause() {
     readAloud.stop();
+    if (screen == Screen.ROUND && timer.running() && (round != null || matchingRound != null)) {
+      timer.stop(SystemClock.elapsedRealtime());
+      saveProgress();
+    }
     super.onPause();
+  }
+
+  @Override
+  protected void onResume() {
+    super.onResume();
+    if (screen == Screen.ROUND) timer.start(SystemClock.elapsedRealtime());
   }
 
   /**

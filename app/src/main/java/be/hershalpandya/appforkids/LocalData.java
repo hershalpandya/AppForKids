@@ -54,12 +54,16 @@ final class LocalData {
     final int revision, count, score, maximum;
     final boolean scored;
 
-    Result(int revision, int count, int score, int maximum, boolean scored) {
+    /** Seconds the best game took; 0 when it was not timed. */
+    final int seconds;
+
+    Result(int revision, int count, int score, int maximum, boolean scored, int seconds) {
       this.revision = revision;
       this.count = count;
       this.score = score;
       this.maximum = maximum;
       this.scored = scored;
+      this.seconds = seconds;
     }
   }
 
@@ -186,6 +190,7 @@ final class LocalData {
     try {
       int revision = result.getInt("revision"), count = result.getInt("count");
       boolean hasScore = result.has("score"), hasMaximum = result.has("maximum");
+      if (result.optInt("seconds", 0) < 0) return false;
       if (hasScore != hasMaximum) return false;
       if (!hasScore) return revision >= 1 && count >= 1;
       int score = result.getInt("score"), maximum = result.getInt("maximum");
@@ -391,10 +396,21 @@ final class LocalData {
         value.optInt("count"),
         value.optInt("score"),
         value.optInt("maximum"),
-        value.has("score") && value.has("maximum"));
+        value.has("score") && value.has("maximum"),
+        Math.max(0, value.optInt("seconds", 0)));
   }
 
   boolean finishRound(Child child, String gameId, int revision, int count, int score, int maximum) {
+    return finishRound(child, gameId, revision, count, score, maximum, 0);
+  }
+
+  /**
+   * Saves a finished game. A higher score replaces the best; an equal score replaces it only when
+   * this game was timed and was faster (or the best was not timed), so the time shown goes with the
+   * best score.
+   */
+  boolean finishRound(
+      Child child, String gameId, int revision, int count, int score, int maximum, int seconds) {
     JSONObject results = readResults();
     JSONObject progress = storedProgress();
     if (results == null) return false;
@@ -409,13 +425,17 @@ final class LocalData {
           old == null
               || old.getInt("revision") != revision
               || !old.has("score")
-              || score > old.getInt("score");
+              || score > old.getInt("score")
+              || (score == old.getInt("score")
+                  && seconds > 0
+                  && (old.optInt("seconds", 0) <= 0 || seconds < old.optInt("seconds", 0)));
       if (replace) {
         JSONObject result = new JSONObject();
         result.put("revision", revision);
         result.put("count", count);
         result.put("score", score);
         result.put("maximum", maximum);
+        if (seconds > 0) result.put("seconds", seconds);
         games.put(gameId, result);
       }
       clearProgress(progress, child.id, gameId);
