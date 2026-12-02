@@ -9,7 +9,7 @@ Gemini's limits here are requests per minute and per day, set per project, never
 
 No API lists a project's limits (checked 30 November 2026). The family's project is on the paid Tier 1.
 
-1. Read `GEMINI_LIMITS` and `LIMITS_READ_ON` in `scripts/read_aloud.py`. A model listed there, read within the last 7 days, needs no question: `read_aloud.py` runs at 60% of its RPM by default. Otherwise open <https://aistudio.google.com/rate-limit> in the built-in browser and read the model's requests per minute (RPM) and per day (RPD). If the page asks for a sign-in, ask the parent to sign in there, or to read you the numbers; then update the table and its date.
+1. Read `GEMINI_LIMITS` and `LIMITS_READ_ON` in `scripts/gemini_limits.py`. A model listed there, read within the last 7 days, needs no question: `read_aloud.py` and `game_art.py` run at 60% of its RPM by default and stop at 90% of its RPD, counted per model since the midnight-Pacific reset. After a run that other callers also spent from, set today's count from the dashboard with `gemini_limits.seed_usage`. Otherwise open <https://aistudio.google.com/rate-limit> in the built-in browser and read the model's requests per minute (RPM) and per day (RPD). If the page asks for a sign-in, ask the parent to sign in there, or to read you the numbers; then update the table and its date.
 2. A 429's message states the limit it hit, such as « limit: 100 requests per day on Tier 1 … retry in 15h57m ». Read the message before retrying: a wait of hours is the daily limit, spent until the reset.
 3. Probe with the script's own endpoint. `read_aloud.py` calls `v1beta/interactions`, whose quota differs from `generateContent`'s, so a probe on another endpoint proves nothing.
 
@@ -21,7 +21,7 @@ The step is done when you have the RPM and RPD of every model the job will call,
 
 Read the paid prices on <https://ai.google.dev/gemini-api/docs/pricing> for each model that can do the job. Estimate the job's cost: calls × tokens per call × price, plus audio output for TTS and per-image prices for pictures. Pick the cheapest model whose output passes the job's check, and move up a model only for the items that fail:
 
-- Speech: Flash-Lite TTS first; Flash TTS for the clips whose transcript fails, such as a lone short word.
+- Speech: Flash-Lite TTS first, then Flash TTS when its daily budget is used (`read_aloud.py generate` does this by default), or for a clip whose transcript fails, such as a lone short word. Prices on 2 December 2026: about $1.00 and $1.50 per 1,000 clips, doubling on 1 January 2027. The preview speech models (3.1 Flash TTS, 2.5 Flash and Pro TTS) are dearer or unproven for French and Kore: test one clip before using them.
 - Transcription and text checks: the cheapest Flash model that understands audio.
 - Pictures: the image model at the smallest size the screen needs.
 
@@ -30,8 +30,8 @@ Before a run of more than about a hundred calls, tell the parent the model and t
 ## 3. Pace and batch
 
 - Run at 60% of the model's RPM, rounded down: a limit of 10 runs at 6. `read_aloud.py` does this by default from its stored limits; `--rpm` overrides it. A script or `curl` of your own paces the same way, retries counted. TTS also has a 10,000-token-a-minute limit: a batch is about 1,400 tokens, so 6 requests a minute fits.
-- Keep the day's calls well under the RPD: count them before the run, fallback calls and retries included. A batch that falls back to one call per text can spend a whole day's TTS requests.
-- Batch: many texts in one TTS call, several clips in one transcription prompt, several questions in one review. Split a failed batch in halves rather than one call per item: `read_aloud.py` does, and sends a text with a « … » blank or a worked example alone, because its inner pause breaks the cut. One bad batch fell back to one call per text on 2 December 2026 and spent a day's 100 requests; estimate the calls with `read_aloud.batches()` before a run. A pause inside a text, such as after « Exemple : », can shift a TTS batch's cuts, so generate those texts alone.
+- Keep the day's calls well under the RPD: `read_aloud.py plan` counts a speech run before it starts, and the scripts refuse a run that needs more requests than the budget has left.
+- Batch: many texts in one TTS call, several clips in one transcription prompt, several questions in one review. Split a failed batch in halves rather than one call per item. `read_aloud.py` does, and sends a text with a « … » blank or a worked example alone, because its inner pause breaks the cut.
 - On a 429 asking for a wait of hours, stop the job. Switch to another model with requests left, or resume after the reset; never sleep through the wait.
 
 ## 4. Record

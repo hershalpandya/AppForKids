@@ -18,10 +18,16 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
 1. Put the clips' keys and exact texts in a JSON file, such as `{"play": "Jouer"}`, and choose a new
    review folder outside the app's asset directory. The tool reads up to 600 characters of text in
    one call, with long pauses between texts, then cuts the audio at those pauses. If a cut doesn't
-   match its text, it falls back to one call per text. Gemini bills by token, not by call, so
-   batching saves calls against the per-minute limit. The tool starts requests at 60% of the model's stored limit (`GEMINI_LIMITS` in the script, with the date it was read; `--rpm` overrides it), including fallback calls and retries. On a 429, it waits at least
-   a minute and honors any longer retry delay from Gemini. It writes `<key>.mp3` (48 kbps mono, about 6 KB per second) for
-   each text and prints the exact text, settings and file hash to approve.
+   match its text, it splits the batch in halves, and a text with a « … » blank or a worked
+   example is always sent alone. Gemini bills by token, but its daily limit counts requests, so
+   batching saves requests. Speech goes to the cheapest model with requests left today
+   (Flash-Lite TTS, then Flash TTS). The tool starts requests at 60% of the model's stored limit
+   and counts each one against 90% of its daily limit (`scripts/gemini_limits.py`, with the date
+   the limits were read; `--rpm` overrides the pace), retries included. It refuses a run that
+   needs more requests than are left today. `read_aloud.py plan texts.json` shows the count first.
+   On a 429, it waits at least a minute and honors any longer retry delay from Gemini. It writes `<key>.mp3` (48 kbps mono, about 6 KB per second) for
+   each text, and `review.json` with the exact text, settings and file hash to approve, after each
+   clip. If a run stops, run the same command on the same folder to resume it.
 
    ```sh
    uv run --with lameenc python scripts/read_aloud.py generate texts.json "$review"

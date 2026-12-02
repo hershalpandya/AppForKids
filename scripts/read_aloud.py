@@ -3,7 +3,6 @@
 
 import argparse
 import base64
-import contextlib
 import datetime
 import hashlib
 import io
@@ -20,6 +19,14 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from gemini_limits import (
+    LimitError,
+    default_rpm,
+    mark_spent,
+    record_request,
+    remaining_today,
+    wait_for_slot,
+)
 from release import ReleaseError, fields, nonempty, read_json
 
 REPO = Path(__file__).resolve().parents[1]
@@ -46,57 +53,40 @@ SILENCE = 400  # 16-bit amplitude below which a sample counts as silent
 MIN_GAP_SECONDS = 0.35
 EDGE_SECONDS = 0.15
 RETRIES = 5
-# Limits read from Google AI Studio's rate-limit page (<https://aistudio.google.com/rate-limit>)
-# on this date, for the family's paid Tier 1 project: (requests a minute, tokens a minute,
-# requests a day). Update the table and the date together when the page is read again. Past
-# LIMITS_MAX_AGE_DAYS the table is stale: the script then asks for --rpm, or a fresh reading.
-LIMITS_READ_ON = datetime.date(2026, 12, 1)
-LIMITS_MAX_AGE_DAYS = 7
-GEMINI_LIMITS = {
-    "gemini-3.8-flash": (1_000, 2_000_000, 10_000),
-    "gemini-3.8-flash-lite-tts": (10, 10_000, 100),
-    "gemini-3.8-flash-tts": (10, 10_000, 100),
-}
-# Run at this share of the per-minute limit, so retries and other callers have room. A batch of
-# clips is about 1,400 tokens, so 6 requests a minute stays under the 10,000-token TTS limit.
-PACING_SHARE = 0.6
-# Seconds between requests, set from the model's stored limit or --rpm (see the gemini-calls skill).
-request_interval_seconds = 0.0
-next_request_start = 0.0
-# One run starts the next request no sooner than the last run's slot: set per model by main().
-pace_file: Path | None = None
-
-
-def default_rpm(model: str, today: datetime.date | None = None) -> int:
-    """The requests a minute to run `model` at, from the stored limits."""
-    today = today or datetime.date.today()
-    if model not in GEMINI_LIMITS:
-        raise ReleaseError(
-            f"No stored rate limit for {model}. Read its row on "
-            "https://aistudio.google.com/rate-limit and add it to GEMINI_LIMITS, or pass --rpm."
-        )
-    age = (today - LIMITS_READ_ON).days
-    if age > LIMITS_MAX_AGE_DAYS:
-        raise ReleaseError(
-            f"The stored rate limits are {age} days old (read on {LIMITS_READ_ON}). Read "
-            "https://aistudio.google.com/rate-limit again and update GEMINI_LIMITS and "
-            "LIMITS_READ_ON, or pass --rpm."
-        )
-    return max(1, int(GEMINI_LIMITS[model][0] * PACING_SHARE))
+# The Gemini limits, the daily request budget and the shared pace live in gemini_limits.py.
+# A run paces each model at its --rpm, or at 60% of the model's stored requests a minute.
+TTS_CHAIN = (
+    DEFAULT_MODEL,
+    FLASH_MODEL,
+)  # cheapest first; the next one takes over when a budget is used
+rpm_override: float | None = None
+next_start: dict[str, float] = {}
 
 
 def set_rpm(rpm: float) -> None:
-    """Pace requests at rpm a minute, retries counted."""
-    global request_interval_seconds
+    """Pace every request at rpm a minute instead of the stored default, retries counted."""
+    global rpm_override
     if rpm <= 0:
         raise ReleaseError("--rpm must be a positive number of requests per minute")
-    request_interval_seconds = 60 / rpm
+    rpm_override = rpm
 
 
-def set_pace_file(model: str) -> None:
-    """Share the pace of `model` between runs, so many short runs cannot burst past the limit."""
-    global pace_file
-    pace_file = Path.home() / ".cache" / "appforkids" / f"gemini-pace-{model}"
+def pace_request(model: str) -> None:
+    """Wait for the model's next slot, then count the request against its daily budget."""
+    rpm = rpm_override if rpm_override is not None else default_rpm(model)
+    next_start[model] = wait_for_slot(model, 60 / rpm, next_start.get(model, 0.0))
+    record_request(model)
+
+
+def pick_model(chain: tuple[str, ...]) -> str:
+    """The first model of the chain with requests left today."""
+    for model in chain:
+        if remaining_today(model) > 0:
+            return model
+    raise LimitError(
+        "No speech request is left today on " + ", ".join(chain) + ". The daily limit resets at "
+        "midnight Pacific time (9:00 in Belgium); `read_aloud.py plan` shows the budget."
+    )
 
 
 def audio_digest(audio: bytes, location: Path) -> str:
@@ -189,27 +179,14 @@ def api_key() -> str:
     return found.stdout.strip()
 
 
-def pace_request() -> None:
-    """Wait for this model's next slot, shared with other runs through `pace_file`."""
-    global next_request_start
-    delay = next_request_start - time.monotonic()
-    if pace_file is not None and pace_file.exists():
-        with contextlib.suppress(ValueError):
-            delay = max(delay, float(pace_file.read_text()) - time.time())
-    if delay > 0:
-        time.sleep(delay)
-    next_request_start = time.monotonic() + request_interval_seconds
-    if pace_file is not None:
-        pace_file.parent.mkdir(parents=True, exist_ok=True)
-        pace_file.write_text(str(time.time() + request_interval_seconds))
-
-
 # A longer wait is a spent daily limit: stop rather than sleep until the reset.
 MAX_RETRY_WAIT_SECONDS = 600
 
 
-def wait_to_retry(delay: float) -> None:
+def wait_to_retry(delay: float, model: str | None = None) -> None:
     if delay > MAX_RETRY_WAIT_SECONDS:
+        if model:
+            mark_spent(model)
         raise ReleaseError(
             f"Gemini asks for a {delay / 3600:.1f} h wait: the daily request limit is spent."
             " Resume after the reset or use another model (see the gemini-calls skill)."
@@ -263,7 +240,7 @@ def synthesize(text: str, key: str, model: str = DEFAULT_MODEL) -> bytes:
     )
     try:
         for attempt in range(RETRIES):
-            pace_request()
+            pace_request(model)
             try:
                 with urlopen(request, timeout=300) as response:
                     result = json.load(response)
@@ -274,7 +251,7 @@ def synthesize(text: str, key: str, model: str = DEFAULT_MODEL) -> bytes:
                     raise
                 with error:
                     delay = retry_delay(error)
-                wait_to_retry(delay)
+                wait_to_retry(delay, model)
         audio = next(
             part["data"]
             for step in result["steps"]
@@ -291,11 +268,11 @@ def synthesize(text: str, key: str, model: str = DEFAULT_MODEL) -> bytes:
 
 
 def has_inner_pause(text: str) -> bool:
-    """A « … » blank or a worked example's colon makes a pause the batch cut can mistake for a gap."""
+    """A « … » blank, or a worked example (« Exemple : … »), has a pause the batch cut mistakes for a gap."""
     return "…" in text or "..." in text or text.startswith("Exemple")
 
 
-def batches(texts: list[str]) -> list[list[str]]:
+def batches(texts: list[str], characters: int = BATCH_CHARACTERS) -> list[list[str]]:
     """Group texts up to BATCH_CHARACTERS; a text with an inner pause is always alone."""
     groups: list[list[str]] = []
     for text in texts:
@@ -303,7 +280,7 @@ def batches(texts: list[str]) -> list[list[str]]:
             groups
             and not has_inner_pause(text)
             and not has_inner_pause(groups[-1][0])
-            and sum(map(len, groups[-1])) + len(text) <= BATCH_CHARACTERS
+            and sum(map(len, groups[-1])) + len(text) <= characters
         ):
             groups[-1].append(text)
         else:
@@ -311,20 +288,25 @@ def batches(texts: list[str]) -> list[list[str]]:
     return groups
 
 
-def synthesize_group(group: list[str], key: str, model: str) -> list[bytes]:
-    """One call for the group; if it can't be cut cleanly, split it in halves, never per text."""
+def synthesize_group(group: list[str], key: str, chain: tuple[str, ...]) -> list[tuple[bytes, str]]:
+    """One call for the group; if it can't be cut cleanly, split it in halves (a pair goes alone).
+
+    Returns each text's audio with the model that spoke it. Each call goes to the first model of
+    the chain with requests left, so a spent daily budget moves on instead of stopping the run.
+    """
+    model = pick_model(chain)
     if len(group) == 1:
-        return [synthesize(group[0], key, model)]
+        return [(synthesize(group[0], key, model), model)]
     heard = synthesize(PAUSE.join(group), key, model)
     try:
         pieces = split_speech(heard, group)
         print(f"One call for {len(group)} texts", file=sys.stderr, flush=True)
-        return pieces
+        return [(piece, model) for piece in pieces]
     except ReleaseError as error:
-        print(f"{error}: splitting {len(group)} texts in halves", file=sys.stderr, flush=True)
-        middle = len(group) // 2
-        return synthesize_group(group[:middle], key, model) + synthesize_group(
-            group[middle:], key, model
+        print(f"{error}: splitting {len(group)} texts", file=sys.stderr, flush=True)
+        middle = 1 if len(group) == 2 else len(group) // 2
+        return synthesize_group(group[:middle], key, chain) + synthesize_group(
+            group[middle:], key, chain
         )
 
 
@@ -406,43 +388,92 @@ def encode_mp3(encoder: Any, audio: bytes) -> bytes:
     return bytes(encoder.encode(frames) + encoder.flush())
 
 
-def generate(texts: dict[str, str], output: Path, model: str = DEFAULT_MODEL) -> None:
-    """Write <key>.mp3 for each text into a new review folder and print what to approve."""
+def save_review(path: Path, review: dict[str, Any]) -> None:
+    """Write review.json whole or not at all, so an interrupted run never leaves half a file."""
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")
+    temporary.replace(path)
+
+
+def chain_for(model: str) -> tuple[str, ...]:
+    if model == "auto":
+        return TTS_CHAIN
+    if model not in TTS_CHAIN:
+        raise ReleaseError(f"Unsupported speech model: {model}")
+    return (model,)
+
+
+def generate(
+    texts: dict[str, str],
+    output: Path,
+    model: str = "auto",
+    characters: int = BATCH_CHARACTERS,
+) -> None:
+    """Write <key>.mp3 for each text into a review folder and print what to approve.
+
+    `model` is one speech model, or "auto" for TTS_CHAIN: each request goes to the first model
+    with requests left today. A review folder from an interrupted run is resumed: clips already in
+    its review.json with the same text are kept, so no request is spent twice.
+    """
     for key, text in texts.items():
         nonempty(text, key)
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
             raise ReleaseError(f"{key!r}: invalid clip key")
     if output.resolve().is_relative_to(AUDIO):
         raise ReleaseError("Write the review clips outside the app's audio assets")
-    if output.exists():
-        raise ReleaseError(f"{output}: choose a new review folder")
-    if model not in (DEFAULT_MODEL, FLASH_MODEL):
-        raise ReleaseError(f"Unsupported speech model: {model}")
-    settings = {**SETTINGS, "model": model}
-    encoder_factory = mp3_encoder()
-    key = api_key()
-    keys = list(texts)
-    output.mkdir(parents=True)
+    chain = chain_for(model)
     review: dict[str, Any] = {}
+    review_path = output / "review.json"
+    if output.exists():
+        if not review_path.exists():
+            raise ReleaseError(f"{output}: choose a new review folder")
+        earlier = read_json(review_path)
+        review = {
+            k: v
+            for k, v in earlier.items()
+            if k in texts and v["text"] == texts[k] and (output / f"{k}.mp3").exists()
+        }
+    keys = [k for k in texts if k not in review]
+    groups = batches([texts[k] for k in keys], characters)
+    left = sum(remaining_today(m) for m in chain)
+    if len(groups) > left:
+        raise LimitError(
+            f"This run needs at least {len(groups)} requests and {left} are left today on "
+            f"{', '.join(chain)}. Run `read_aloud.py plan` for the budget, or wait for the reset."
+        )
+    encoder_factory = mp3_encoder()
+    api = api_key()
+    output.mkdir(parents=True, exist_ok=True)
     done = 0
-    try:
-        for group in batches([texts[k] for k in keys]):
-            group_keys = keys[done : done + len(group)]
-            pieces = synthesize_group(group, key, model)
-            for clip_key, piece in zip(group_keys, pieces, strict=True):
-                mp3 = encode_mp3(encoder_factory(), piece)
-                path = output / f"{clip_key}.mp3"
-                path.write_bytes(mp3)
-                review[clip_key] = {
-                    "text": texts[clip_key],
-                    "settings": settings,
-                    "sha256": audio_digest(mp3, path),
-                }
-            done += len(group)
-    finally:
-        # Kept beside the clips even when a later call fails: a spent daily limit loses no clip.
-        (output / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")
+    for group in groups:
+        group_keys = keys[done : done + len(group)]
+        for clip_key, (piece, used) in zip(
+            group_keys, synthesize_group(group, api, chain), strict=True
+        ):
+            mp3 = encode_mp3(encoder_factory(), piece)
+            path = output / f"{clip_key}.mp3"
+            path.write_bytes(mp3)
+            review[clip_key] = {
+                "text": texts[clip_key],
+                "settings": {**SETTINGS, "model": used},
+                "sha256": audio_digest(mp3, path),
+            }
+            save_review(review_path, review)  # after each clip: a spent limit loses nothing
+        done += len(group)
     print(json.dumps(review, ensure_ascii=False, indent=2))
+
+
+def plan(texts: dict[str, str], model: str, characters: int) -> None:
+    """Print how many requests a generate run needs, and what each model has left today."""
+    chain = chain_for(model)
+    groups = batches(list(texts.values()), characters)
+    singles = sum(1 for group in groups if len(group) == 1)
+    print(
+        f"{len(texts)} clips, {sum(map(len, texts.values()))} characters, batches of up to {characters}"
+    )
+    print(f"At least {len(groups)} requests ({singles} alone: blanks and worked examples)")
+    for name in chain:
+        print(f"{name}: {remaining_today(name)} requests left today")
 
 
 TRANSCRIBE_MODEL = "gemini-3.8-flash"
@@ -491,7 +522,7 @@ def transcribe(review: Path, model: str = TRANSCRIBE_MODEL) -> list[str]:
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
         for attempt in range(RETRIES):
-            pace_request()
+            pace_request(model)
             try:
                 with urlopen(request, timeout=120) as response:
                     result = json.load(response)
@@ -501,7 +532,7 @@ def transcribe(review: Path, model: str = TRANSCRIBE_MODEL) -> list[str]:
                     raise ReleaseError(
                         f"{clip_key}: transcription failed ({error.code})"
                     ) from error
-                wait_to_retry(retry_delay(error))
+                wait_to_retry(retry_delay(error), model)
         parts = result["candidates"][0]["content"]["parts"]
         heard[clip_key] = "".join(part.get("text", "") for part in parts).strip()
         same = comparable(heard[clip_key]) == comparable(entry["text"])
@@ -529,8 +560,18 @@ def main() -> int:
     )
     generation.add_argument("texts", type=Path, help='JSON file: {"<key>": "<text>"}')
     generation.add_argument("output", type=Path, help="new folder outside the app's assets")
-    generation.add_argument("--model", choices=(DEFAULT_MODEL, FLASH_MODEL), default=DEFAULT_MODEL)
+    generation.add_argument(
+        "--model",
+        choices=("auto", *TTS_CHAIN),
+        default="auto",
+        help="auto: the cheapest model with requests left today, then the next",
+    )
     generation.add_argument("--rpm", type=float, help=RPM_HELP)
+    generation.add_argument("--batch-characters", type=int, default=BATCH_CHARACTERS)
+    planning = commands.add_parser("plan", help="count the requests a generate run needs")
+    planning.add_argument("texts", type=Path)
+    planning.add_argument("--model", choices=("auto", *TTS_CHAIN), default="auto")
+    planning.add_argument("--batch-characters", type=int, default=BATCH_CHARACTERS)
     transcription = commands.add_parser(
         "transcribe", help="transcribe a review folder's clips and flag the ones that differ"
     )
@@ -542,8 +583,8 @@ def main() -> int:
         if args.command == "check":
             check(args.audio_dir)
         elif args.command == "transcribe":
-            set_rpm(args.rpm if args.rpm is not None else default_rpm(args.model))
-            set_pace_file(args.model)
+            if args.rpm is not None:
+                set_rpm(args.rpm)
             flagged = transcribe(args.review, args.model)
             if flagged:
                 print(f"Regenerate or review: {', '.join(flagged)}", file=sys.stderr)
@@ -554,10 +595,13 @@ def main() -> int:
                 isinstance(text, str) for text in texts.values()
             ):
                 raise ReleaseError(f"{args.texts}: expected an object of clip key to text")
-            set_rpm(args.rpm if args.rpm is not None else default_rpm(args.model))
-            set_pace_file(args.model)
-            generate(texts, args.output, args.model)
-    except (OSError, ReleaseError) as error:
+            if args.command == "plan":
+                plan(texts, args.model, args.batch_characters)
+            else:
+                if args.rpm is not None:
+                    set_rpm(args.rpm)
+                generate(texts, args.output, args.model, args.batch_characters)
+    except (OSError, ReleaseError, LimitError) as error:
         print(error, file=sys.stderr)
         return 1
     return 0

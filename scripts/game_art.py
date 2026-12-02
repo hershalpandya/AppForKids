@@ -20,6 +20,8 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from gemini_limits import LimitError, default_rpm, record_request, wait_for_slot
+
 REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "app/src/main/assets/art"
 MANIFEST = ART / "manifest.json"
@@ -28,18 +30,18 @@ ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:gene
 # The macOS Keychain item holding the API key; the key itself never enters the repo.
 KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")
 RETRIES = 5
-# Seconds between requests, set from --rpm. The agent finds the model's limit first: see the
-# gemini-calls skill.
-request_interval_seconds = 0.0
-next_request_start = 0.0
+# Requests run at --rpm, or at 60% of the model's stored limit (gemini_limits.py), and count
+# against its daily budget.
+rpm_override: float | None = None
+next_start = 0.0
 
 
 def set_rpm(rpm: float) -> None:
-    """Pace requests at rpm a minute, retries counted."""
-    global request_interval_seconds
+    """Pace requests at rpm a minute instead of the stored default, retries counted."""
+    global rpm_override
     if rpm <= 0:
         raise ArtError("--rpm must be a positive number of requests per minute")
-    request_interval_seconds = 60 / rpm
+    rpm_override = rpm
 
 
 BACKDROP_SIZE = (2000, 1200)
@@ -196,12 +198,11 @@ def api_key() -> str:
 
 
 def pace_request() -> None:
-    """Keep image generation at the --rpm pace, including after a slow response."""
-    global next_request_start
-    delay = next_request_start - time.monotonic()
-    if delay > 0:
-        time.sleep(delay)
-    next_request_start = time.monotonic() + request_interval_seconds
+    """Keep image generation at its pace and daily budget, including after a slow response."""
+    global next_start
+    rpm = rpm_override if rpm_override is not None else default_rpm(MODEL)
+    next_start = wait_for_slot(MODEL, 60 / rpm, next_start)
+    record_request(MODEL)
 
 
 def draw(prompt: str, key: str, aspect: str) -> bytes:
@@ -384,7 +385,7 @@ def check() -> None:
     print(f"{len(manifest)} approved pictures match the manifest")
 
 
-RPM_HELP = "requests per minute: 60%% of the model's limit, as the gemini-calls skill finds it"
+RPM_HELP = "requests per minute; default: 60%% of the model's stored limit (gemini_limits.py)"
 
 
 def main() -> int:
@@ -394,27 +395,27 @@ def main() -> int:
     looks.add_argument("look", choices=sorted(LOOKS))
     looks.add_argument("--asset", action="append", choices=ASSETS)
     looks.add_argument("--out", type=Path, required=True)
-    looks.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
+    looks.add_argument("--rpm", type=float, help=RPM_HELP)
     cards = commands.add_parser("card", help="draw a game's card picture for review")
     cards.add_argument("game", help="the game ID, such as compter-les-etoiles")
     cards.add_argument("picture", help="what the sticker shows, in English")
     cards.add_argument("--out", type=Path, required=True)
-    cards.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
+    cards.add_argument("--rpm", type=float, help=RPM_HELP)
     all_cards = commands.add_parser("cards", help="draw every shared game-card picture for review")
     all_cards.add_argument("--out", type=Path, required=True)
-    all_cards.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
+    all_cards.add_argument("--rpm", type=float, help=RPM_HELP)
     planets = commands.add_parser("planets", help="draw the solar-system pictures for review")
     planets.add_argument(
         "--only", action="append", choices=[*PLANET_PICTURES, "systeme-solaire"], default=None
     )
     planets.add_argument("--out", type=Path, required=True)
-    planets.add_argument("--rpm", type=float, required=True, help=RPM_HELP)
+    planets.add_argument("--rpm", type=float, help=RPM_HELP)
     approving = commands.add_parser("approve", help="bundle reviewed pictures in the APK")
     approving.add_argument("review", type=Path)
     approving.add_argument("paths", nargs="*", help="only these, such as games/mon-jeu.webp")
     commands.add_parser("check", help="check the bundled pictures against the manifest")
     arguments = parser.parse_args()
-    if hasattr(arguments, "rpm"):
+    if getattr(arguments, "rpm", None) is not None:
         set_rpm(arguments.rpm)
     try:
         if arguments.command == "look":
@@ -430,7 +431,7 @@ def main() -> int:
             approve(arguments.review, arguments.paths)
         else:
             check()
-    except (ArtError, OSError, json.JSONDecodeError) as error:
+    except (ArtError, LimitError, OSError, json.JSONDecodeError) as error:
         print(error, file=sys.stderr)
         return 1
     return 0

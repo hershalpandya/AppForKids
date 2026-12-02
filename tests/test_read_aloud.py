@@ -1,7 +1,6 @@
 """Check the approval gate with files that never enter an APK."""
 
 import ast
-import datetime
 import hashlib
 import io
 import json
@@ -19,6 +18,7 @@ from urllib.error import HTTPError
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import read_aloud  # noqa: E402
+from gemini_limits import LimitError  # noqa: E402
 from release import ReleaseError  # noqa: E402
 
 COMMAND = Path(__file__).resolve().parents[1] / "scripts/read_aloud.py"
@@ -129,52 +129,10 @@ class RequestPacingTest(unittest.TestCase):
     def test_script_parses_with_android_build_python(self) -> None:
         ast.parse(COMMAND.read_text(), filename=str(COMMAND), feature_version=(3, 13))
 
-    def test_spaces_requests_by_the_given_rate(self) -> None:
-        read_aloud.set_rpm(6)
-        with (
-            patch.object(read_aloud, "next_request_start", 0),
-            patch("read_aloud.time.monotonic", side_effect=[30, 30, 32, 43]),
-            patch("read_aloud.time.sleep") as sleep,
-        ):
-            read_aloud.pace_request()
-            read_aloud.pace_request()
-        sleep.assert_called_once_with(8)
-
-    def test_a_new_run_waits_for_the_previous_runs_slot(self) -> None:
-        read_aloud.set_rpm(6)
-        with tempfile.TemporaryDirectory() as directory:
-            slot = Path(directory) / "pace"
-            slot.write_text("1040")  # the last run's next slot, in wall-clock seconds
-            with (
-                patch.object(read_aloud, "pace_file", slot),
-                patch.object(read_aloud, "next_request_start", 0),
-                patch("read_aloud.time.monotonic", side_effect=[1000, 1000]),
-                patch("read_aloud.time.time", side_effect=[1000, 1000]),
-                patch("read_aloud.time.sleep") as sleep,
-            ):
-                read_aloud.pace_request()
-            sleep.assert_called_once_with(40)
-            self.assertEqual("1010.0", slot.read_text())
-
     def test_a_wait_of_hours_stops_instead_of_sleeping(self) -> None:
         with patch("read_aloud.time.sleep") as sleep, self.assertRaises(ReleaseError):
             read_aloud.wait_to_retry(57_000)
         sleep.assert_not_called()
-
-    def test_default_rate_is_60_percent_of_the_stored_limit(self) -> None:
-        today = read_aloud.LIMITS_READ_ON
-        self.assertEqual(6, read_aloud.default_rpm("gemini-3.8-flash-tts", today))
-        self.assertEqual(6, read_aloud.default_rpm("gemini-3.8-flash-lite-tts", today))
-        self.assertEqual(600, read_aloud.default_rpm("gemini-3.8-flash", today))
-
-    def test_stale_or_missing_limits_ask_for_a_fresh_reading(self) -> None:
-        week = datetime.timedelta(days=read_aloud.LIMITS_MAX_AGE_DAYS)
-        edge = read_aloud.LIMITS_READ_ON + week
-        self.assertEqual(6, read_aloud.default_rpm("gemini-3.8-flash-tts", edge))
-        with self.assertRaisesRegex(ReleaseError, "days old"):
-            read_aloud.default_rpm("gemini-3.8-flash-tts", edge + datetime.timedelta(days=1))
-        with self.assertRaisesRegex(ReleaseError, "No stored rate limit"):
-            read_aloud.default_rpm("gemini-9-unknown")
 
     def test_rate_must_be_positive(self) -> None:
         with self.assertRaises(ReleaseError):
@@ -285,26 +243,91 @@ class SplitSpeechTest(unittest.TestCase):
             read_aloud.batches(texts),
         )
 
-    def test_a_batch_that_cannot_be_cut_is_split_in_halves_not_per_text(self) -> None:
-        group = ["a", "b", "c", "d"]
+    def test_a_batch_that_cannot_be_cut_is_split_and_every_text_keeps_its_audio(self) -> None:
+        group = ["a", "b", "c", "d", "e"]
         calls = []
 
         def split(audio: bytes, texts: list[str]) -> list[bytes]:
             if len(texts) > 2:
                 raise ReleaseError("A cut piece does not match the length of its text")
-            return [audio] * len(texts)
+            return [f"{text}!".encode() for text in texts]
 
         def synthesize(text: str, key: str, model: str) -> bytes:
             calls.append(text)
-            return b"x"
+            return text.encode()
 
+        chain = ("gemini-3.8-flash-lite-tts",)
         with (
             patch.object(read_aloud, "synthesize", synthesize),
             patch.object(read_aloud, "split_speech", split),
+            patch.object(read_aloud, "remaining_today", return_value=50),
         ):
-            pieces = read_aloud.synthesize_group(group, "key", "model")
-        self.assertEqual(4, len(pieces))
-        self.assertEqual(3, len(calls))  # the whole batch, then two halves; not four single calls
+            pieces = read_aloud.synthesize_group(group, "key", chain)
+        # The whole batch, then 2 + 3 texts; the 3 split again: 1 alone, then a pair.
+        self.assertEqual([b"a!", b"b!", b"c", b"d!", b"e!"], [piece for piece, _model in pieces])
+        self.assertIn("long pause", calls[0])
+        self.assertEqual({"gemini-3.8-flash-lite-tts"}, {model for _piece, model in pieces})
+
+    def test_a_run_stopped_by_a_spent_limit_keeps_its_clips_and_resumes(self) -> None:
+        texts = {"one": "Un … deux.", "two": "Deux … trois.", "three": "Trois … quatre."}
+        calls: list[list[str]] = []
+        resumed = False
+
+        def group_audio(
+            group: list[str], key: str, chain: tuple[str, ...]
+        ) -> list[tuple[bytes, str]]:
+            calls.append(group)
+            if len(calls) == 2 and not resumed:
+                raise LimitError("spent")
+            return [(b"wav", "gemini-3.8-flash-tts") for _ in group]
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "review"
+            with (
+                patch.object(read_aloud, "synthesize_group", group_audio),
+                patch.object(read_aloud, "mp3_encoder", return_value=lambda: None),
+                patch.object(read_aloud, "encode_mp3", return_value=b"mp3"),
+                patch.object(read_aloud, "audio_digest", return_value="hash"),
+                patch.object(read_aloud, "api_key", return_value="key"),
+                patch.object(read_aloud, "remaining_today", return_value=10),
+                patch("sys.stdout", new_callable=io.StringIO),
+            ):
+                with self.assertRaises(LimitError):
+                    read_aloud.generate(texts, output)
+                saved = json.loads((output / "review.json").read_text())
+                self.assertEqual(["one"], list(saved))
+                self.assertEqual("gemini-3.8-flash-tts", saved["one"]["settings"]["model"])
+                calls.clear()
+                resumed = True
+                read_aloud.generate(texts, output)  # resumes in the same folder
+            self.assertEqual([["Deux … trois."], ["Trois … quatre."]], calls)
+            self.assertEqual(
+                {"one", "two", "three"}, set(json.loads((output / "review.json").read_text()))
+            )
+
+    def test_a_run_that_needs_more_requests_than_are_left_does_not_start(self) -> None:
+        texts = {"a": "Un … deux.", "b": "Deux … trois."}
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.object(read_aloud, "remaining_today", return_value=1),
+            patch.object(read_aloud, "mp3_encoder"),
+            patch.object(read_aloud, "synthesize_group") as synthesize_group,
+            self.assertRaisesRegex(LimitError, "needs at least 2 requests"),
+        ):
+            read_aloud.generate(texts, Path(directory) / "review", "gemini-3.8-flash-tts")
+        synthesize_group.assert_not_called()
+
+    def test_a_request_goes_to_the_first_model_with_requests_left(self) -> None:
+        chain = ("first", "second")
+        with patch.object(
+            read_aloud, "remaining_today", side_effect=lambda m: 0 if m == "first" else 5
+        ):
+            self.assertEqual("second", read_aloud.pick_model(chain))
+        with (
+            patch.object(read_aloud, "remaining_today", return_value=0),
+            self.assertRaisesRegex(LimitError, "No speech request is left"),
+        ):
+            read_aloud.pick_model(chain)
 
     def test_short_texts_share_one_call(self) -> None:
         self.assertEqual([["Jouer", "Rejouer"]], read_aloud.batches(["Jouer", "Rejouer"]))
