@@ -274,14 +274,42 @@ def synthesize(text: str, key: str, model: str = DEFAULT_MODEL) -> bytes:
         raise ReleaseError("Gemini did not return audio; try again later") from error
 
 
+def has_inner_pause(text: str) -> bool:
+    """A « … » blank or a worked example's colon makes a pause the batch cut can mistake for a gap."""
+    return "…" in text or "..." in text or text.startswith("Exemple")
+
+
 def batches(texts: list[str]) -> list[list[str]]:
+    """Group texts up to BATCH_CHARACTERS; a text with an inner pause is always alone."""
     groups: list[list[str]] = []
     for text in texts:
-        if groups and sum(map(len, groups[-1])) + len(text) <= BATCH_CHARACTERS:
+        if (
+            groups
+            and not has_inner_pause(text)
+            and not has_inner_pause(groups[-1][0])
+            and sum(map(len, groups[-1])) + len(text) <= BATCH_CHARACTERS
+        ):
             groups[-1].append(text)
         else:
             groups.append([text])
     return groups
+
+
+def synthesize_group(group: list[str], key: str, model: str) -> list[bytes]:
+    """One call for the group; if it can't be cut cleanly, split it in halves, never per text."""
+    if len(group) == 1:
+        return [synthesize(group[0], key, model)]
+    heard = synthesize(PAUSE.join(group), key, model)
+    try:
+        pieces = split_speech(heard, group)
+        print(f"One call for {len(group)} texts", file=sys.stderr, flush=True)
+        return pieces
+    except ReleaseError as error:
+        print(f"{error}: splitting {len(group)} texts in halves", file=sys.stderr, flush=True)
+        middle = len(group) // 2
+        return synthesize_group(group[:middle], key, model) + synthesize_group(
+            group[middle:], key, model
+        )
 
 
 def split_speech(audio: bytes, texts: list[str]) -> list[bytes]:
@@ -378,32 +406,26 @@ def generate(texts: dict[str, str], output: Path, model: str = DEFAULT_MODEL) ->
     encoder_factory = mp3_encoder()
     key = api_key()
     keys = list(texts)
-    audio: dict[str, bytes] = {}
-    for group in batches([texts[k] for k in keys]):
-        group_keys = keys[len(audio) : len(audio) + len(group)]
-        try:
-            pieces = split_speech(synthesize(PAUSE.join(group), key, model), group)
-            print(f"One call for {len(group)} texts", file=sys.stderr, flush=True)
-        except ReleaseError as error:
-            if len(group) == 1:
-                raise
-            print(f"{error}: one call per text instead", file=sys.stderr, flush=True)
-            # One call per text when the batch can't be cut cleanly.
-            pieces = [synthesize(text, key, model) for text in group]
-        for clip_key, piece in zip(group_keys, pieces, strict=True):
-            audio[clip_key] = encode_mp3(encoder_factory(), piece)
     output.mkdir(parents=True)
-    review = {}
-    for clip_key, mp3 in audio.items():
-        path = output / f"{clip_key}.mp3"
-        path.write_bytes(mp3)
-        review[clip_key] = {
-            "text": texts[clip_key],
-            "settings": settings,
-            "sha256": audio_digest(mp3, path),
-        }
-    # Kept beside the clips: stdout alone is easy to lose, and `transcribe` reads it.
-    (output / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")
+    review: dict[str, Any] = {}
+    done = 0
+    try:
+        for group in batches([texts[k] for k in keys]):
+            group_keys = keys[done : done + len(group)]
+            pieces = synthesize_group(group, key, model)
+            for clip_key, piece in zip(group_keys, pieces, strict=True):
+                mp3 = encode_mp3(encoder_factory(), piece)
+                path = output / f"{clip_key}.mp3"
+                path.write_bytes(mp3)
+                review[clip_key] = {
+                    "text": texts[clip_key],
+                    "settings": settings,
+                    "sha256": audio_digest(mp3, path),
+                }
+            done += len(group)
+    finally:
+        # Kept beside the clips even when a later call fails: a spent daily limit loses no clip.
+        (output / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(review, ensure_ascii=False, indent=2))
 
 

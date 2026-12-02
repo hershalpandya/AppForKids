@@ -262,6 +262,34 @@ class SplitSpeechTest(unittest.TestCase):
         with self.assertRaisesRegex(ReleaseError, "length of its text"):
             read_aloud.split_speech(audio, ["Une phrase bien plus longue que l'autre.", "Oui"])
 
+    def test_a_blank_or_worked_example_is_never_batched(self) -> None:
+        texts = ["Un", "Nous … à la mer.", "Deux", "Exemple : a", "Trois", "Quatre"]
+        self.assertEqual(
+            [["Un"], ["Nous … à la mer."], ["Deux"], ["Exemple : a"], ["Trois", "Quatre"]],
+            read_aloud.batches(texts),
+        )
+
+    def test_a_batch_that_cannot_be_cut_is_split_in_halves_not_per_text(self) -> None:
+        group = ["a", "b", "c", "d"]
+        calls = []
+
+        def split(audio: bytes, texts: list[str]) -> list[bytes]:
+            if len(texts) > 2:
+                raise ReleaseError("A cut piece does not match the length of its text")
+            return [audio] * len(texts)
+
+        def synthesize(text: str, key: str, model: str) -> bytes:
+            calls.append(text)
+            return b"x"
+
+        with (
+            patch.object(read_aloud, "synthesize", synthesize),
+            patch.object(read_aloud, "split_speech", split),
+        ):
+            pieces = read_aloud.synthesize_group(group, "key", "model")
+        self.assertEqual(4, len(pieces))
+        self.assertEqual(3, len(calls))  # the whole batch, then two halves; not four single calls
+
     def test_short_texts_share_one_call(self) -> None:
         self.assertEqual([["Jouer", "Rejouer"]], read_aloud.batches(["Jouer", "Rejouer"]))
         long = "x" * read_aloud.BATCH_CHARACTERS
