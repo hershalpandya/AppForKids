@@ -358,9 +358,16 @@ public final class MainActivity extends Activity {
   }
 
   private void show(Screen next) {
+    // Leaving a game for the catalogue keeps the seconds played since the last answer.
+    boolean leavingRound =
+        screen == Screen.ROUND
+            && next != Screen.ROUND
+            && timer.running()
+            && (round != null || matchingRound != null);
     screen = next;
     if (next == Screen.ROUND) timer.start(SystemClock.elapsedRealtime());
     else timer.stop(SystemClock.elapsedRealtime());
+    if (leavingRound) saveProgress();
     render();
     if (next == Screen.INSTRUCTIONS) {
       playAutomatically(gameClip(game, "instructions"), game.instructions);
@@ -814,9 +821,7 @@ public final class MainActivity extends Activity {
       LocalData.Result result = localData.result(selectedChild, entry.id, entry.revision);
       if (result != null && result.scored)
         speakers.addSequence(
-            body(
-                card,
-                "Meilleur score : " + result.score + "/" + result.maximum + timeSuffix(result)),
+            body(card, "Meilleur score : " + result.score + "/" + result.maximum),
             outOf("best-score", result.score, result.maximum));
     } else if (status == LocalData.ResultStatus.PREVIOUS)
       speakers.add(body(card, "★ Ancienne version terminée"), "game-previous-done");
