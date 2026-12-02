@@ -3,6 +3,7 @@
 
 import argparse
 import base64
+import contextlib
 import datetime
 import hashlib
 import io
@@ -62,6 +63,8 @@ PACING_SHARE = 0.6
 # Seconds between requests, set from the model's stored limit or --rpm (see the gemini-calls skill).
 request_interval_seconds = 0.0
 next_request_start = 0.0
+# One run starts the next request no sooner than the last run's slot: set per model by main().
+pace_file: Path | None = None
 
 
 def default_rpm(model: str, today: datetime.date | None = None) -> int:
@@ -88,6 +91,12 @@ def set_rpm(rpm: float) -> None:
     if rpm <= 0:
         raise ReleaseError("--rpm must be a positive number of requests per minute")
     request_interval_seconds = 60 / rpm
+
+
+def set_pace_file(model: str) -> None:
+    """Share the pace of `model` between runs, so many short runs cannot burst past the limit."""
+    global pace_file
+    pace_file = Path.home() / ".cache" / "appforkids" / f"gemini-pace-{model}"
 
 
 def audio_digest(audio: bytes, location: Path) -> str:
@@ -181,11 +190,18 @@ def api_key() -> str:
 
 
 def pace_request() -> None:
+    """Wait for this model's next slot, shared with other runs through `pace_file`."""
     global next_request_start
     delay = next_request_start - time.monotonic()
+    if pace_file is not None and pace_file.exists():
+        with contextlib.suppress(ValueError):
+            delay = max(delay, float(pace_file.read_text()) - time.time())
     if delay > 0:
         time.sleep(delay)
     next_request_start = time.monotonic() + request_interval_seconds
+    if pace_file is not None:
+        pace_file.parent.mkdir(parents=True, exist_ok=True)
+        pace_file.write_text(str(time.time() + request_interval_seconds))
 
 
 # A longer wait is a spent daily limit: stop rather than sleep until the reset.
@@ -527,6 +543,7 @@ def main() -> int:
             check(args.audio_dir)
         elif args.command == "transcribe":
             set_rpm(args.rpm if args.rpm is not None else default_rpm(args.model))
+            set_pace_file(args.model)
             flagged = transcribe(args.review, args.model)
             if flagged:
                 print(f"Regenerate or review: {', '.join(flagged)}", file=sys.stderr)
@@ -538,6 +555,7 @@ def main() -> int:
             ):
                 raise ReleaseError(f"{args.texts}: expected an object of clip key to text")
             set_rpm(args.rpm if args.rpm is not None else default_rpm(args.model))
+            set_pace_file(args.model)
             generate(texts, args.output, args.model)
     except (OSError, ReleaseError) as error:
         print(error, file=sys.stderr)

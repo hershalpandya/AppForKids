@@ -140,6 +140,22 @@ class RequestPacingTest(unittest.TestCase):
             read_aloud.pace_request()
         sleep.assert_called_once_with(8)
 
+    def test_a_new_run_waits_for_the_previous_runs_slot(self) -> None:
+        read_aloud.set_rpm(6)
+        with tempfile.TemporaryDirectory() as directory:
+            slot = Path(directory) / "pace"
+            slot.write_text("1040")  # the last run's next slot, in wall-clock seconds
+            with (
+                patch.object(read_aloud, "pace_file", slot),
+                patch.object(read_aloud, "next_request_start", 0),
+                patch("read_aloud.time.monotonic", side_effect=[1000, 1000]),
+                patch("read_aloud.time.time", side_effect=[1000, 1000]),
+                patch("read_aloud.time.sleep") as sleep,
+            ):
+                read_aloud.pace_request()
+            sleep.assert_called_once_with(40)
+            self.assertEqual("1010.0", slot.read_text())
+
     def test_a_wait_of_hours_stops_instead_of_sleeping(self) -> None:
         with patch("read_aloud.time.sleep") as sleep, self.assertRaises(ReleaseError):
             read_aloud.wait_to_retry(57_000)
