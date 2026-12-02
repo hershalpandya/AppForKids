@@ -15,6 +15,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
@@ -133,6 +134,17 @@ public final class WorksheetPresentationTest {
     GameDefinition game = load(draft);
     assertEquals("art/planets/mars.webp", game.questions.get(0).picture.path());
     assertTrue(preview(draft, AppScreens.P1_GAME).hasDescription("Une planète rouge"));
+  }
+
+  @Test
+  @GraphicsMode(GraphicsMode.Mode.NATIVE)
+  public void questionCueAndEmptyVisualAreaOnAPhone() throws Exception {
+    Path fixture = Path.of("..", "tests", "fixtures", "le-verbe-aller.json");
+    JSONObject draft =
+        new JSONObject(new String(Files.readAllBytes(fixture), StandardCharsets.UTF_8));
+    AppScreens app = preview(draft, draft.getString("title"), Device.PHONE_100);
+    app.capture("question-text-cue");
+    app.tap("allons").tap("Suivant").capture("question-no-visual");
   }
 
   private static GameDefinition load(JSONObject draft) throws Exception {

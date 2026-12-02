@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "test-verbe-aller",
+  "revision": 1,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Le verbe aller",
+  "objective": "Choisis la forme du verbe qui complète chaque phrase.",
+  "instructions": "Lis la phrase, puis touche le mot qui manque.",
+  "workedExample": "Elles … au parc. Elles vont au parc.",
+  "questions": [
+    {
+      "prompt": "Nous … à l’école.",
+      "visualRows": ["Verbe\u00a0: aller"],
+      "choices": ["allons", "allez", "vont"],
+      "answer": "allons",
+      "correctFeedback": "Nous allons à l’école.",
+      "retryFeedback": "Relis le début de la phrase. La forme doit aller avec «\u00a0nous\u00a0»."
+    },
+    {
+      "prompt": "Nous allons au parc. Vous … aussi.",
+      "visualRows": [],
+      "choices": ["allons", "allez", "vont"],
+      "answer": "allez",
+      "correctFeedback": "Vous allez aussi au parc.",
+      "retryFeedback": "La forme doit aller avec «\u00a0vous\u00a0»."
+    }
+  ]
+}
