@@ -10557,6 +10557,926 @@
         "date": "2026-12-01",
         "sha256": "19798c404501e9b05871f177ffd443150300d50cc7c308ae0792868f14480970"
       }
+    },
+    "game-conjugaison-1-le-present-title": {
+      "text": "Conjugaison 1 : le présent",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Conjugaison 1 : le présent",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "7b7820ece8d82eb61cd3af53dde55f8851fc3c8da59bed6cc0f3fe465d820d5a"
+      }
+    },
+    "game-conjugaison-1-le-present-instructions": {
+      "text": "Lis bien chaque question. Touche la bonne réponse.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis bien chaque question. Touche la bonne réponse.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "150f517f6f75905c18644731cca09dc034052f801991d5f41fc67a5cb175fcb8"
+      }
+    },
+    "game-conjugaison-1-le-present-worked-example": {
+      "text": "Exemple : nous (aller) → nous allons.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Exemple : nous (aller) → nous allons.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "208839cc348ea555cd90c95e527d43cecd01bc2a3c35b67d5f5e5e1b4ddcc41e"
+      }
+    },
+    "game-conjugaison-1-le-present-completion": {
+      "text": "Bravo, tu as conjugué des verbes au présent !",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo, tu as conjugué des verbes au présent !",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "e4dd921703c4fd4388cdd9bdbf1b4d9882e13c73a5e0b2e7f4ffdb20db84486a"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-1": {
+      "text": "Aujourd’hui, nous … à la piscine. Quelle forme complète la phrase ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Aujourd’hui, nous … à la piscine. Quelle forme complète la phrase ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "de2a4ad9b186b155a367b2077d3ee91c5a0731cf5ae08372b9c31c075fb49d84"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-1": {
+      "text": "Oui ! Avec nous, tu as choisi la fin en « ons » : nous allons.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Avec nous, tu as choisi la fin en « ons » : nous allons.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "670ad08007c6fdd50be74ea180c542c4de20348a0463ef09afe15c48ed285780"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-1": {
+      "text": "Le sujet est nous. Pense à « nous chantons » : quelle forme finit de la même façon ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le sujet est nous. Pense à « nous chantons » : quelle forme finit de la même façon ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "bc51439cf6268d2da5fc7b6eae1fac3b0cefd783e620de3bdbf4b4c694727826"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-2": {
+      "text": "Tu … un puzzle. Quelle forme complète la phrase ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu … un puzzle. Quelle forme complète la phrase ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "32ea23e7c5006672ea33e65709ef98b110eeded2025c800107822d0402fc5634"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-2": {
+      "text": "Oui ! Tu as pensé au s : tu fais.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as pensé au s : tu fais.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "01e26ed0bdd7b9fd7544ee322bc0419d8f14cb11009453b6ba721b5c9e1c72d2"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-2": {
+      "text": "Le sujet est tu. Pense à « je fais » : avec tu, la forme est la même.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le sujet est tu. Pense à « je fais » : avec tu, la forme est la même.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "9c9124a0510416cc9525b997644ab278823f5319c2587818f09bd4eb2f14a9d9"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-3": {
+      "text": "Les enfants … une chanson. Quelle forme complète la phrase ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les enfants … une chanson. Quelle forme complète la phrase ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "aad351f976992a2cbd3c746e5d73e4151f03c2162a01b052de87dd0314f95e0a"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-3": {
+      "text": "Oui ! À la place de les enfants, on peut dire ils : ils chantent.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! À la place de les enfants, on peut dire ils : ils chantent.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "6e0d5cdb053c8adb5b5e95ba8f8728d1fae5de750f2d749e74d26cdfc9180ef5"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-3": {
+      "text": "Les enfants : on peut dire ils. Avec ils, le verbe finit par « ent ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les enfants : on peut dire ils. Avec ils, le verbe finit par « ent ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "7a5dc048d2916e362f39568fc54c0ea710ce4bc09e5ab682fe02dcbddb8f0de9"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-4": {
+      "text": "Quel sujet va avec « prennent le bus » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quel sujet va avec « prennent le bus » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "504715efde84513a30fd196362017c3dfa4df081a2640debee17f148177fa677"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-4": {
+      "text": "Oui ! La fin « ent » va avec ils : ils prennent le bus.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! La fin « ent » va avec ils : ils prennent le bus.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "1a293ead75f164c573b17c10aea4848bc6f7688120ec59b37e54030fb660a649"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-4": {
+      "text": "Regarde la fin du verbe : « ent ». Quel sujet va avec « ent » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde la fin du verbe : « ent ». Quel sujet va avec « ent » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "52d5476309b0f64a7f28efd32f9199fe19dd31e9b28b75bc296c91e73c25c1d1"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-5": {
+      "text": "Quel sujet va avec « êtes mes amis » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quel sujet va avec « êtes mes amis » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "f75c6a482d99cd06bcd3a1b3eb9735442d4bd28bc0b1bbd83aa5602ca30aedff"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-5": {
+      "text": "Oui ! Tu as trouvé : vous êtes, comme dans le tableau.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé : vous êtes, comme dans le tableau.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "4a6f705bcc6b3435fb30eff287b55284dfc1f280e90755f57555422ff66d170f"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-5": {
+      "text": "Récite le verbe être : nous sommes, vous …, ils sont. Quel sujet va avec êtes ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Récite le verbe être : nous sommes, vous …, ils sont. Quel sujet va avec êtes ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "3448866ed73ca5cb8a5afca2d8af0900eecf848202c5ab154010f0fd8a01cecc"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-6": {
+      "text": "Quel sujet va avec « as un chat » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quel sujet va avec « as un chat » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "3fc4c48a80c7edc54557906ebbabbe0bf70fc697aa0eb93c70ba6c583ebfbdbf"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-6": {
+      "text": "Oui ! Avec tu, on dit tu as : tu as un chat.",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Avec tu, on dit tu as : tu as un chat.",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "c2d1b5537bde2c2a948dbe0d9e9ad82ceba7d9eb86ea6efd15feb9d70eccf234"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-6": {
+      "text": "Récite avoir : j’ai, tu …, il a. Quel sujet va avec as ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Récite avoir : j’ai, tu …, il a. Quel sujet va avec as ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "2018c087798c7aecec0ceb24d17b61d8829af8d394c5cc67f703f2ec9a89e800"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-7": {
+      "text": "Elle vient avec nous. Quel est l’infinitif du verbe ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Elle vient avec nous. Quel est l’infinitif du verbe ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "e8b33bb816965b94ec616126fdb00badec3ef4d540d41ca2b5fa7ba9a5c5a9b0"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-7": {
+      "text": "Oui ! Elle vient : il faut venir.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Elle vient : il faut venir.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "caa02059506f176c4447660f85ceb773172e516144f9164d027541dae65817f0"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-7": {
+      "text": "Dis « il faut » devant le verbe : il faut … avec nous. Quel verbe va ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dis « il faut » devant le verbe : il faut … avec nous. Quel verbe va ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "8804092c56827a616209b8fb97e57ce6445b966864c1f3a0dd52489a19031e6e"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-8": {
+      "text": "Ils font un gâteau. Quel est l’infinitif du verbe ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ils font un gâteau. Quel est l’infinitif du verbe ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "5bc57cef5d46957c65e45611544a21f600952588b6b39aed354fdc823ee800aa"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-8": {
+      "text": "Oui ! Ils font : il faut faire un gâteau.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Ils font : il faut faire un gâteau.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "c4131aab522e0c037e37c45239cbaf60364257e6ae468fcf1b6c2f6da84cbd39"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-8": {
+      "text": "Dis « il faut » devant le verbe : il faut … un gâteau. Quel verbe va ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dis « il faut » devant le verbe : il faut … un gâteau. Quel verbe va ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "c9e140255f6f56b1c156369c9c72f84d38b747e7cbc8d657656a2cdf1267fa2d"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-9": {
+      "text": "Il peut jouer. Au pluriel, que devient « peut » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Il peut jouer. Au pluriel, que devient « peut » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "342a6a058682a33cdc5a5f8a8302de76105cb232168006849a5e15305ebbebe8"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-9": {
+      "text": "Oui ! Il peut, ils peuvent : tu as changé la fin.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Il peut, ils peuvent : tu as changé la fin.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "0ff55899afa7b67bec5061657c6dd874d64da995a9cf665c4fa7a6c2098d5629"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-9": {
+      "text": "Ils sont plusieurs : cherche la forme qui finit par « ent ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ils sont plusieurs : cherche la forme qui finit par « ent ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "41450a0fb81b453c95c4b825864addce0f002c860c16d6c56994b322ef3c7455"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-10": {
+      "text": "Elle est contente. Au pluriel, que devient « est » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Elle est contente. Au pluriel, que devient « est » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "1afe527ba499003689d311d91fc3cea94a82e2d1fb77e05a1ce6fe8ee1d4f724"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-10": {
+      "text": "Oui ! Elle est, elles sont : tu as changé la forme.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Elle est, elles sont : tu as changé la forme.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "928d9c8c16a96a21f52b5e88f95809752f8b752247a72ac674a11d594fa75a72"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-10": {
+      "text": "Récite être : il est, nous sommes, vous êtes, elles …",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Récite être : il est, nous sommes, vous êtes, elles …",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "ff490024453ca2d49c90ad5ddac2020239f9878da379a275d48f92368d400547"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-11": {
+      "text": "Quelle phrase est bien écrite ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle phrase est bien écrite ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "8b8f168d4a0f3178fe00d23bc8959f73ffe4eabbb767b443c70a3937f27e8385"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-11": {
+      "text": "Oui ! Je veux : avec je, vouloir prend un x.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Je veux : avec je, vouloir prend un x.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "1b592a9aff35c04d14d28729b3d1e13ee3e7e1fc3b83b40c82e77b1a480083cc"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-11": {
+      "text": "Regarde la fin du verbe avec je. Pense à « je peux » : vouloir finit de la même façon.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Regarde la fin du verbe avec je. Pense à « je peux » : vouloir finit de la même façon.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "4fb9e6bd2312bb41dccf360b515084248456a8577788cc208e0ac3a7b0fc8b50"
+      }
+    },
+    "game-conjugaison-1-le-present-prompt-12": {
+      "text": "Quelle phrase est bien écrite ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle phrase est bien écrite ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "4e71754a345f6c3359ca4080f08fc7e55b73b6bdff3fa36740dd11959bb63f41"
+      }
+    },
+    "game-conjugaison-1-le-present-correct-12": {
+      "text": "Oui ! Tu as trouvé la forme spéciale : vous dites.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé la forme spéciale : vous dites.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "d6a7fe001dea08a3e761eb7cb45da0b2cc31c93729c6cc832b9200ccc72d4168"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-12": {
+      "text": "Dire est spécial avec vous, comme faire : vous faites. Cherche la même fin.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dire est spécial avec vous, comme faire : vous faites. Cherche la même fin.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-02",
+        "sha256": "29000aa16a4df9357a66fb63e4c43b3cf263d1d50113de6019f7134260772a1f"
+      }
     }
   }
 }
