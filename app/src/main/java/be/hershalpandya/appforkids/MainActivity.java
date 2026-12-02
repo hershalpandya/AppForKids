@@ -49,7 +49,7 @@ import java.util.regex.Pattern;
 import org.json.JSONException;
 
 public final class MainActivity extends Activity {
-  private static final Pattern LETTER = Pattern.compile("\\p{L}");
+  private static final Pattern VERB_CUE = Pattern.compile("^Verbe[ \u00A0\u202F]*:");
 
   /** The look the parent chose, and its colours ({@link Look}). */
   private Look look;
@@ -1747,7 +1747,7 @@ public final class MainActivity extends Activity {
     LinearLayout visual = null;
     for (String row : question.visualRows) {
       // Text cues belong with the prompt. Consecutive rows of counting symbols share a card.
-      if (LETTER.matcher(row).find()) {
+      if (VERB_CUE.matcher(row).find()) {
         body(task, row);
         visual = null;
       } else {

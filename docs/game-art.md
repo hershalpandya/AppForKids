@@ -20,9 +20,10 @@ only a short English description of each picture, never names, worksheets or pro
 | `argile/star.webp`         | In place of each `★` in a counting row            | Simple, no face; the row keeps its accessible name   |
 | `games/<game id>.webp`     | On the game's card, on its subject's colour       | Shows the activity, never an answer                  |
 
-A `visualRows` entry made only of `★` and spaces shows the shared clay stars. Other rows keep their
-characters as large text, so a draft can count other objects without new art. A game without a card
-picture shows its subject's symbol until its picture is approved.
+A `visualRows` entry that starts with `Verbe :` appears as plain text below the prompt.
+A row made only of `★` and spaces shows the shared clay stars. Other rows show their characters
+as large text for counting objects. A question with no rows, pictures or diagrams has no visual card.
+A game without a card picture shows its subject's symbol until its picture is approved.
 
 ## Draw and approve pictures
 
