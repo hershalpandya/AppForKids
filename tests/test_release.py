@@ -211,6 +211,64 @@ class ReleaseTest(unittest.TestCase):
         accepted = self.approve()
         self.assertEqual(0, accepted.returncode, accepted.stderr)
 
+    def test_variations_compare_the_visible_task_before_grading(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["counting"]}],
+        )
+        base = self.game["questions"][0]
+        base.update(prompt="Combien de café ?", visualRows=["★ ★"], choices=["1", "2"], answer="2")
+        cake = {"shape": "round", "parts": 4, "highlighted": 2, "description": "Deux parts"}
+        base.update(picture={"art": "planets/mars", "description": "Mars"}, cakeDiagrams=[cake])
+        form = dict(base)
+        cases: list[dict[str, object]] = [
+            {"answer": "1"},
+            {"choices": ["2", "1"]},
+            {"prompt": "  Combien de cafe\u0301 ?  "},
+            {"visualRows": ["★★"]},
+            {"picture": {"art": "planets/mars", "description": "Planète rouge"}},
+            {"cakeDiagrams": [{**cake, "description": "La moitié"}]},
+            {"choices": [" 1 ", "2"]},
+        ]
+        for change in cases:
+            with self.subTest(change=change):
+                candidate = {**form, **change}
+                base["variations"] = [candidate]
+                result = self.approve()
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("something different", result.stderr)
+        distinct_cases: tuple[dict[str, object], ...] = (
+            {"visualRows": ["★★★"]},
+            {"picture": {"art": "planets/systeme-solaire", "description": "Système solaire"}},
+            {"cakeDiagrams": [{**cake, "highlighted": 1}]},
+            {"choices": ["2", "3"]},
+        )
+        for change in distinct_cases:
+            with self.subTest(change=change):
+                base["variations"] = [{**form, **change}]
+                self.game["revision"] += 1
+                result = self.approve()
+                self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_matching_variation_identity_normalizes_labels_and_order(self) -> None:
+        pairs = [
+            {"left": left, "right": right, "correctFeedback": "Oui.", "retryFeedback": "Réessaie."}
+            for left, right in (("café", "chaud"), ("petit", "minuscule"))
+        ]
+        self.game.pop("questions")
+        self.game.update(
+            type="matching",
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "french", "topics": ["synonyms"]}],
+            pairs=pairs,
+            pairVariations=[[pairs[1], {**pairs[0], "left": " cafe\u0301 ", "right": " chaud "}]],
+        )
+        result = self.approve()
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("different pairs", result.stderr)
+
     def test_no_answer_position_may_be_available_in_every_question(self) -> None:
         self.game.update(
             schemaVersion=2,

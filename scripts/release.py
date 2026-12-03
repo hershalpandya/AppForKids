@@ -242,16 +242,33 @@ def validate_questions(questions: Any, source: object, game_id: str | None) -> N
             if len(shown) != len(forms):
                 raise ReleaseError(
                     f"{location}.variations: each form must show something different"
-                    " (prompt, picture, choices or answer)"
+                    " (prompt, visuals or choices)"
                 )
     validate_answer_positions(questions, source)
     validate_form_positions(questions, source)
 
 
+def normalized_text(value: str) -> str:
+    return unicodedata.normalize("NFC", value.strip())
+
+
 def question_content(form: dict[str, Any]) -> dict[str, Any]:
-    """What a child sees and must answer; feedback and clips do not make a form new."""
-    keys = ("prompt", "visualRows", "cakeDiagrams", "picture", "choices", "answer")
-    return {key: form.get(key) for key in keys}
+    """The visible task before answering, independent of grading and choice order."""
+    rows = []
+    for row in form["visualRows"]:
+        row = normalized_text(row)
+        stars = row.replace(" ", "")
+        rows.append(stars if stars and set(stars) == {"★"} else row)
+    return {
+        "prompt": normalized_text(form["prompt"]),
+        "visualRows": rows,
+        "cakeDiagrams": [
+            (cake["shape"], cake["parts"], cake["highlighted"])
+            for cake in form.get("cakeDiagrams", [])
+        ],
+        "picture": form.get("picture", {}).get("art"),
+        "choices": sorted(normalized_text(choice) for choice in form["choices"]),
+    }
 
 
 def validate_form_positions(questions: list[Any], source: object) -> None:
@@ -356,7 +373,10 @@ def validate_pair_variations(game: dict[str, Any]) -> None:
         validate_pairs(pairs, location, game["id"])
         if len(pairs) != len(game["pairs"]):
             raise ReleaseError(f"{location}: provide as many pairs as the game's pairs")
-    boards = [{(pair["left"], pair["right"]) for pair in pairs} for pairs in boards_of(game)]
+    boards = [
+        {(normalized_text(pair["left"]), normalized_text(pair["right"])) for pair in pairs}
+        for pairs in boards_of(game)
+    ]
     if any(boards[i] == boards[j] for i in range(len(boards)) for j in range(i)):
         raise ReleaseError(f"{source}.pairVariations: each set needs different pairs")
 
@@ -376,7 +396,7 @@ def validate_pairs(pairs: Any, source: object, game_id: str | None) -> None:
         for key in pair_fields:
             nonempty(pair[key], f"{location}.{key}")
         for side, labels in columns.items():
-            label = unicodedata.normalize("NFC", pair[side].strip())
+            label = normalized_text(pair[side])
             if label in labels:
                 raise ReleaseError(
                     f"{location}.{side}: use distinct labels in each matching column"
