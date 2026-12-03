@@ -234,14 +234,7 @@ public final class MainActivity extends Activity {
     if (game.type == GameDefinition.Type.MATCHING) {
       matchingRound =
           MatchingRound.restore(
-              game.pairsFor(
-                  ExerciseProgress.matching(
-                      game.revision,
-                      List.of(),
-                      List.of(),
-                      MatchingRound.NO_SELECTION,
-                      null,
-                      state.getInt("variant", 0))),
+              game.pairsFor(state.getInt("variant", 0)),
               state.getIntegerArrayList("matches"),
               state.getIntegerArrayList("attempts"),
               state.getInt("selectedPair", MatchingRound.NO_SELECTION),

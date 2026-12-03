@@ -169,7 +169,11 @@ final class GameDefinition {
 
   /** The pairs for a saved form; empty when the saved form does not exist. */
   List<Pair> pairsFor(ExerciseProgress saved) {
-    int variant = saved == null || saved.variants.isEmpty() ? 0 : saved.variants.get(0);
+    return pairsFor(saved == null || saved.variants.isEmpty() ? 0 : saved.variants.get(0));
+  }
+
+  /** The pairs of one form; empty when that form does not exist. */
+  List<Pair> pairsFor(int variant) {
     return variant >= 0 && variant < pairForms.size() ? pairForms.get(variant) : List.of();
   }
 

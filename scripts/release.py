@@ -238,9 +238,36 @@ def validate_questions(questions: Any, source: object, game_id: str | None) -> N
                     variation, f"{location}.variations[{number}]", game_id, question_fields, False
                 )
             forms = [question, *variations]
-            if len({form["prompt"] for form in forms}) != len(forms):
-                raise ReleaseError(f"{location}.variations: each form needs its own prompt")
+            shown = {json.dumps(question_content(form), sort_keys=True) for form in forms}
+            if len(shown) != len(forms):
+                raise ReleaseError(
+                    f"{location}.variations: each form must show something different"
+                    " (prompt, picture, choices or answer)"
+                )
     validate_answer_positions(questions, source)
+    validate_form_positions(questions, source)
+
+
+def question_content(form: dict[str, Any]) -> dict[str, Any]:
+    """What a child sees and must answer; feedback and clips do not make a form new."""
+    keys = ("prompt", "visualRows", "cakeDiagrams", "picture", "choices", "answer")
+    return {key: form.get(key) for key in keys}
+
+
+def validate_form_positions(questions: list[Any], source: object) -> None:
+    """A round asks one form per question, so no position may be right in every question."""
+    if len(questions) < 3 or not any("variations" in question for question in questions):
+        return
+    common: set[int] | None = None
+    for question in questions:
+        forms = [question, *question.get("variations", [])]
+        positions = {form["choices"].index(form["answer"]) for form in forms}
+        common = positions if common is None else common & positions
+    if common:
+        raise ReleaseError(
+            f"{source}: choice {min(common) + 1} can be the answer of every question in a round;"
+            " move the answer in some forms so no position is available in every question"
+        )
 
 
 def validate_question(
@@ -329,6 +356,13 @@ def validate_pair_variations(game: dict[str, Any]) -> None:
         validate_pairs(pairs, location, game["id"])
         if len(pairs) != len(game["pairs"]):
             raise ReleaseError(f"{location}: provide as many pairs as the game's pairs")
+    boards = [{(pair["left"], pair["right"]) for pair in pairs} for pairs in boards_of(game)]
+    if any(boards[i] == boards[j] for i in range(len(boards)) for j in range(i)):
+        raise ReleaseError(f"{source}.pairVariations: each set needs different pairs")
+
+
+def boards_of(game: dict[str, Any]) -> list[list[dict[str, Any]]]:
+    return [game["pairs"], *game["pairVariations"]]
 
 
 def validate_pairs(pairs: Any, source: object, game_id: str | None) -> None:

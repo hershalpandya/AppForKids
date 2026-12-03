@@ -185,7 +185,10 @@ class ReleaseTest(unittest.TestCase):
         for change, message in (
             ([], "one or two"),
             ([form, form, form], "one or two"),
-            ([{**form, "prompt": question["prompt"]}], "own prompt"),
+            (
+                [{key: value for key, value in question.items() if key != "variations"}],
+                "something different",
+            ),
             ([{**form, "variations": [form]}], "variations"),
             ([{**form, "answer": "absent"}], "answer"),
         ):
@@ -195,6 +198,46 @@ class ReleaseTest(unittest.TestCase):
                 result = self.approve()
                 self.assertNotEqual(0, result.returncode)
                 self.assertIn(message, result.stderr)
+
+    def test_variations_may_repeat_a_prompt_when_the_task_changes(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["counting"]}],
+        )
+        question = self.game["questions"][0]
+        question["variations"] = [{**question, "visualRows": ["★ ★"], "answer": "2"}]
+        question["variations"][0]["choices"] = ["2", "3"]
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+
+    def test_no_answer_position_may_be_available_in_every_question(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["counting"]}],
+        )
+        base = self.game["questions"][0]
+
+        def form(prompt: str, position: int) -> dict[str, object]:
+            choices = ["x", "y"]
+            choices.insert(position, "right")
+            return {**base, "prompt": prompt, "choices": choices, "answer": "right"}
+
+        def questions(alternates: tuple[int, int, int]) -> list[dict[str, object]]:
+            return [
+                {**form(f"Q{n}", n - 1), "variations": [form(f"Q{n} bis", alternates[n - 1])]}
+                for n in (1, 2, 3)
+            ]
+
+        self.game["questions"] = questions((2, 2, 2))
+        refused = self.approve()
+        self.assertNotEqual(0, refused.returncode)
+        self.assertIn("every question in a round", refused.stderr)
+        self.game["questions"] = questions((1, 2, 0))
+        self.game["revision"] += 1
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
 
     def test_matching_games_take_pair_variations_of_the_same_size(self) -> None:
         matching = {
@@ -218,6 +261,7 @@ class ReleaseTest(unittest.TestCase):
             ([], "one or two"),
             ([[*other, {**pairs[0], "left": "x", "right": "y"}]], "as many pairs"),
             ([[other[0], {**other[1], "left": other[0]["left"]}]], "distinct labels"),
+            ([list(reversed(pairs))], "different pairs"),
         ):
             with self.subTest(change=change):
                 self.game["revision"] += 1
