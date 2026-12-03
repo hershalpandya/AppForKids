@@ -12,8 +12,30 @@ final class MatchingRound {
   private int selected;
   private String feedback;
 
+  /** Which set of pairs this round plays: 0 is the game's pairs, then its pair variations. */
+  private final int variant;
+
   MatchingRound(List<GameDefinition.Pair> pairs) {
-    this(pairs, new ArrayList<>(), new int[pairs.size()], NO_SELECTION, null);
+    this(pairs, 0);
+  }
+
+  MatchingRound(List<GameDefinition.Pair> pairs, int variant) {
+    this(pairs, new ArrayList<>(), new int[pairs.size()], NO_SELECTION, null, variant);
+  }
+
+  /** Starts a round on one set of the game's pairs, chosen at random. */
+  static MatchingRound start(GameDefinition game) {
+    int forms = game.pairForms.size();
+    int variant = forms == 1 ? 0 : GameRound.shuffler.nextInt(forms);
+    return new MatchingRound(game.pairForms.get(variant), variant);
+  }
+
+  List<GameDefinition.Pair> pairs() {
+    return pairs;
+  }
+
+  int variant() {
+    return variant;
   }
 
   private MatchingRound(
@@ -21,7 +43,9 @@ final class MatchingRound {
       ArrayList<Integer> matched,
       int[] attempts,
       int selected,
-      String feedback) {
+      String feedback,
+      int variant) {
+    this.variant = variant;
     this.pairs = pairs;
     this.matched = matched;
     this.attempts = attempts;
@@ -34,7 +58,8 @@ final class MatchingRound {
       ArrayList<Integer> matched,
       ArrayList<Integer> savedAttempts,
       int selected,
-      String feedback) {
+      String feedback,
+      int variant) {
     if (matched == null
         || savedAttempts == null
         || savedAttempts.size() != pairs.size()
@@ -72,7 +97,7 @@ final class MatchingRound {
       if (!feedback.equals(expected)) return null;
       if (selected != NO_SELECTION && attempts[selected] == 0) return null;
     }
-    return new MatchingRound(pairs, restored, attempts, selected, feedback);
+    return new MatchingRound(pairs, restored, attempts, selected, feedback, variant);
   }
 
   static MatchingRound restore(List<GameDefinition.Pair> pairs, ExerciseProgress progress) {
@@ -84,7 +109,8 @@ final class MatchingRound {
         new ArrayList<>(progress.matchedPairs),
         new ArrayList<>(progress.attempts),
         progress.selectedPair,
-        progress.matchingFeedback);
+        progress.matchingFeedback,
+        progress.variants.isEmpty() ? 0 : progress.variants.get(0));
   }
 
   ArrayList<Integer> attemptCounts() {

@@ -196,6 +196,36 @@ class ReleaseTest(unittest.TestCase):
                 self.assertNotEqual(0, result.returncode)
                 self.assertIn(message, result.stderr)
 
+    def test_matching_games_take_pair_variations_of_the_same_size(self) -> None:
+        matching = {
+            **self.game,
+            "type": "matching",
+            "schemaVersion": 2,
+            "vocabularyVersion": 1,
+            "classification": [{"subject": "french", "topics": ["synonyms"]}],
+        }
+        matching.pop("questions")
+        pairs = [
+            {"left": a, "right": b, "correctFeedback": "Oui.", "retryFeedback": "Réessaie."}
+            for a, b in (("grand", "immense"), ("petit", "minuscule"))
+        ]
+        other = [{**p, "left": p["left"] + "e", "right": p["right"] + "s"} for p in pairs]
+        self.game.clear()
+        self.game.update(matching, pairs=pairs, pairVariations=[other])
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+        for change, message in (
+            ([], "one or two"),
+            ([[*other, {**pairs[0], "left": "x", "right": "y"}]], "as many pairs"),
+            ([[other[0], {**other[1], "left": other[0]["left"]}]], "distinct labels"),
+        ):
+            with self.subTest(change=change):
+                self.game["revision"] += 1
+                self.game["pairVariations"] = change
+                result = self.approve()
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn(message, result.stderr)
+
     def approve_with(self, change: Mapping[str, object]) -> subprocess.CompletedProcess[str]:
         original = {key: self.game.get(key) for key in change}
         self.game.update(change)

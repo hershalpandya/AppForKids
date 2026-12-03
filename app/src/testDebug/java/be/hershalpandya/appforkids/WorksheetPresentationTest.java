@@ -178,6 +178,54 @@ public final class WorksheetPresentationTest {
   }
 
   @Test
+  public void matchingRoundsPlayOneSetOfPairsAndKeepItWhenResumed() throws Exception {
+    JSONObject draft = starter("les-mots-de-meme-sens", "french", "synonyms");
+    JSONArray base = draft.getJSONArray("pairs");
+    JSONArray other = new JSONArray();
+    for (int i = 0; i < base.length(); i++) {
+      other.put(
+          new JSONObject(base.getJSONObject(i).toString())
+              .put("left", "gauche" + i)
+              .put("right", "droite" + i));
+    }
+    GameDefinition game = load(draft.put("pairVariations", new JSONArray().put(other)));
+    assertEquals(2, game.pairForms.size());
+
+    java.util.Set<String> firsts = new java.util.HashSet<>();
+    MatchingRound round = null;
+    GameRound.shuffler = new java.util.Random(7);
+    for (int i = 0; i < 30; i++) {
+      round = MatchingRound.start(game);
+      firsts.add(round.pairs().get(0).left);
+    }
+    assertEquals(2, firsts.size());
+
+    GameRound.shuffler = new java.util.Random(1);
+    round = MatchingRound.start(game);
+    ExerciseProgress saved =
+        ExerciseProgress.matching(
+            game.revision,
+            java.util.List.of(),
+            round.attemptCounts(),
+            MatchingRound.NO_SELECTION,
+            null,
+            round.variant());
+    saved = ExerciseProgress.fromJson(saved.toJson());
+    MatchingRound resumed = MatchingRound.restore(game.pairsFor(saved), saved);
+    assertEquals(round.pairs().get(0).left, resumed.pairs().get(0).left);
+
+    ExerciseProgress outOfRange =
+        ExerciseProgress.matching(
+            game.revision,
+            java.util.List.of(),
+            round.attemptCounts(),
+            MatchingRound.NO_SELECTION,
+            null,
+            2);
+    assertNull(MatchingRound.restore(game.pairsFor(outOfRange), outOfRange));
+  }
+
+  @Test
   public void questionPictureShowsWithItsDescription() throws Exception {
     JSONObject draft =
         starter("compter-les-etoiles", "mathematics", "counting").put("vocabularyVersion", 3);

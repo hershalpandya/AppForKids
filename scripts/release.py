@@ -144,7 +144,11 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
         game,
         text_fields | classification_fields | {"schemaVersion", "id", "revision", "year", "type"},
         {"completionMessage", "questions", "pairs"}
-        | ({"presentation", "picture", "questionOrder"} if version == 2 else set()),
+        | (
+            {"presentation", "picture", "questionOrder", "pairVariations"}
+            if version == 2
+            else set()
+        ),
         source,
         unsupported_hint=visual_hint,
     )
@@ -188,6 +192,10 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
             f"{source}.questionOrder: expected fixed or shuffled, for tap-to-choose only"
         )
     validate_content(game[required], source, game_id)
+    if "pairVariations" in game:
+        if game["type"] != "matching":
+            raise ReleaseError(f"{source}.pairVariations: for matching games only")
+        validate_pair_variations(game)
     return cast(dict[str, Any], game)
 
 
@@ -309,6 +317,18 @@ def validate_cake_diagrams(diagrams: Any, location: str) -> None:
         if type(highlighted) is not int or not 0 <= highlighted <= parts:
             raise ReleaseError(f"{item}.highlighted: expected a count from 0 to {parts}")
         nonempty(diagram["description"], f"{item}.description")
+
+
+def validate_pair_variations(game: dict[str, Any]) -> None:
+    source = game.get("id", "game")
+    sets = game["pairVariations"]
+    if not isinstance(sets, list) or not 1 <= len(sets) <= 2:
+        raise ReleaseError(f"{source}.pairVariations: provide one or two sets of pairs")
+    for number, pairs in enumerate(sets, 1):
+        location = f"{source}.pairVariations[{number}]"
+        validate_pairs(pairs, location, game["id"])
+        if len(pairs) != len(game["pairs"]):
+            raise ReleaseError(f"{location}: provide as many pairs as the game's pairs")
 
 
 def validate_pairs(pairs: Any, source: object, game_id: str | None) -> None:

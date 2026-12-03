@@ -66,6 +66,9 @@ final class GameDefinition {
 
   final List<Pair> pairs;
 
+  /** The pairs followed by each alternative set of pairs; a round plays exactly one of them. */
+  final List<List<Pair>> pairForms;
+
   static List<GameDefinition> loadCatalogue(AssetManager assets) throws IOException, JSONException {
     JSONArray entries = readJson(assets, "catalogue.json").getJSONArray("games");
     List<GameDefinition> games = new ArrayList<>();
@@ -116,6 +119,7 @@ final class GameDefinition {
             data.optString("completionMessage", "Bravo, tu as répondu à toutes les questions.");
         questions = loadQuestions(data.getJSONArray("questions"), presentationId);
         pairs = Collections.emptyList();
+        pairForms = Collections.emptyList();
         break;
       case "matching":
         type = Type.MATCHING;
@@ -123,6 +127,7 @@ final class GameDefinition {
             data.optString("completionMessage", "Bravo, tu as associé toutes les paires\u202F!");
         questions = Collections.emptyList();
         pairs = loadPairs(data.getJSONArray("pairs"), presentationId);
+        pairForms = loadPairForms(data, pairs, presentationId);
         break;
       default:
         throw new JSONException("Unsupported game type for " + id);
@@ -139,6 +144,33 @@ final class GameDefinition {
       questions.add(new Question(entries.getJSONObject(i), presentationId));
     }
     return questions;
+  }
+
+  private static List<List<Pair>> loadPairForms(
+      JSONObject data, List<Pair> base, String presentationId) throws JSONException {
+    List<List<Pair>> forms = new ArrayList<>();
+    forms.add(base);
+    if (data.has("pairVariations")) {
+      if (presentationId == null) throw new JSONException("pairVariations require schemaVersion 2");
+      JSONArray sets = data.getJSONArray("pairVariations");
+      if (sets.length() == 0 || sets.length() > 2) {
+        throw new JSONException("A matching game has one or two pair variations");
+      }
+      for (int i = 0; i < sets.length(); i++) {
+        List<Pair> form = loadPairs(sets.getJSONArray(i), presentationId);
+        if (form.size() != base.size()) {
+          throw new JSONException("Each pair variation needs as many pairs as pairs");
+        }
+        forms.add(form);
+      }
+    }
+    return Collections.unmodifiableList(forms);
+  }
+
+  /** The pairs for a saved form; empty when the saved form does not exist. */
+  List<Pair> pairsFor(ExerciseProgress saved) {
+    int variant = saved == null || saved.variants.isEmpty() ? 0 : saved.variants.get(0);
+    return variant >= 0 && variant < pairForms.size() ? pairForms.get(variant) : List.of();
   }
 
   private static List<Pair> loadPairs(JSONArray entries, String presentationId)

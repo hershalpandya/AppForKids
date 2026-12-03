@@ -103,6 +103,16 @@ final class ExerciseProgress {
 
   static ExerciseProgress matching(
       int revision, List<Integer> matched, List<Integer> attempts, int selected, String feedback) {
+    return matching(revision, matched, attempts, selected, feedback, 0);
+  }
+
+  static ExerciseProgress matching(
+      int revision,
+      List<Integer> matched,
+      List<Integer> attempts,
+      int selected,
+      String feedback,
+      int variant) {
     return new ExerciseProgress(
         revision,
         GameDefinition.Type.MATCHING,
@@ -113,7 +123,7 @@ final class ExerciseProgress {
         selected,
         feedback,
         List.of(),
-        List.of(),
+        variant == 0 ? List.of() : List.of(variant),
         0);
   }
 
@@ -155,9 +165,8 @@ final class ExerciseProgress {
     List<Integer> variants =
         value.has("variants") ? readArray(value.getJSONArray("variants")) : List.of();
     if (!variants.isEmpty()) {
-      if (type != GameDefinition.Type.TAP_TO_CHOOSE || variants.size() != attempts.size()) {
-        throw new JSONException("Invalid question variants");
-      }
+      int expected = type == GameDefinition.Type.MATCHING ? 1 : attempts.size();
+      if (variants.size() != expected) throw new JSONException("Invalid question variants");
       for (int variant : variants) {
         if (variant < 0 || variant > 2) throw new JSONException("Invalid question variants");
       }
