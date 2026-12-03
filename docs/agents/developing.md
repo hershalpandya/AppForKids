@@ -54,6 +54,7 @@ and sets `--rpm`.
 
 The family's Samsung Galaxy Tab A7 (SM-T500, Android 12, landscape 2000×1200 at 240 dpi) is attached by USB with USB debugging on.
 
+- Set the tablet's media volume to 0 and verify it before every test. If a check needs audible playback, ask the parent before turning up the volume. Restore the original volume after the session.
 - `be.hershalpandya.appforkids` on it is the family-signed release and holds the children's real profiles. Leave it exactly as it is. Test with the `coverage` build (`be.hershalpandya.appforkids.coverage`), which installs alongside it, and use synthetic names.
 - `scripts/smoke_test.py` runs on the tablet with `APPFORKIDS_PACKAGE=be.hershalpandya.appforkids.coverage` and airplane mode on (`adb shell cmd connectivity airplane-mode enable`). `review_regression.py` and `installed_suites.py` need `adb root`, so they run only on emulators and in CI.
 - The Samsung keyboard is in **floating** mode and sits over the middle of the screen. Its mode buttons are disabled in number fields; switch modes from a text field's toolbar ("Fixed keyboard" / "Floating keyboard"), and only with the user's permission.

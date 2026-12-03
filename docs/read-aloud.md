@@ -66,6 +66,9 @@ couldn't tell which button was being read. Tapping a 🔊 reads only its own tex
 the button, 8 dp away, and has a 48 dp touch target. Its icon uses the look's muted edge colour
 without a raised circle, so it stays easy to find among many labels without dominating the page.
 Its accessible name is « Écouter : » followed by what it reads, such as « Écouter : Jouer ».
+On the instructions, round and end screens of P3 and later games, each 🔊 stays dimmed
+and disabled for the first 30 seconds its text is shown. New feedback gets its own wait.
+The parent’s automatic audio setting applies separately.
 
 While a clip plays, a ring is drawn around its button, or plain text gets a light highlighter tint
 and an underline. Only one clip plays at a time: any tap, on another 🔊 or anywhere else, stops it,

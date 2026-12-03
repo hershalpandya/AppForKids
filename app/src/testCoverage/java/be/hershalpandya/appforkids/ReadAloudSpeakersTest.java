@@ -3,8 +3,12 @@ package be.hershalpandya.appforkids;
 import static be.hershalpandya.appforkids.AppScreens.P1_GAME;
 import static be.hershalpandya.appforkids.AppScreens.P3_GAME;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.robolectric.Shadows.shadowOf;
 
+import android.os.Looper;
+import java.time.Duration;
 import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
@@ -70,6 +74,7 @@ public final class ReadAloudSpeakersTest {
         app.speakers());
     app.speakerBeside("Exemple : ★ ★ ★ = 3").speakerBeside("Jouer").tap("Jouer");
     assertEquals(List.of("Retour au catalogue"), app.speakers());
+    assertTrue(app.speaker("Retour au catalogue").isEnabled());
     app.tap("4");
     // The way out is in the left pane on the tablet, the answers in the right one.
     assertEquals(List.of("Retour au catalogue", "Suivant"), app.speakers());
@@ -85,6 +90,31 @@ public final class ReadAloudSpeakersTest {
                     "game-l-atelier-des-fractions-worked-example",
                     "Une pomme est coupée en 4 parts égales. Les 4 quarts (4/4) refont la pomme"
                         + " entière."))));
+  }
+
+  @Test
+  public void p3SpeakersUnlockThirtySecondsAfterTheirTextAppears() {
+    app.addChild("Zoe").tap("Zoe");
+    assertTrue(app.speaker(P3_GAME).isEnabled());
+
+    app.tap(P3_GAME);
+    assertFalse(app.speaker("Jouer").isEnabled());
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(29_999));
+    assertFalse(app.speaker("Jouer").isEnabled());
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1));
+    assertTrue(app.speaker("Jouer").isEnabled());
+
+    app.tap("Jouer");
+    assertFalse(app.speaker("Retour au catalogue").isEnabled());
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(15));
+    app.tap("content");
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(15));
+    assertTrue(app.speaker("Retour au catalogue").isEnabled());
+
+    app.tap("heureux");
+    assertFalse(app.speaker("Touche un mot à gauche.").isEnabled());
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(30));
+    assertTrue(app.speaker("Touche un mot à gauche.").isEnabled());
   }
 
   @Test
