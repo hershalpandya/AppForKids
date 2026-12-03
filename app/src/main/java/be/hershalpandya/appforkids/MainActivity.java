@@ -151,6 +151,7 @@ public final class MainActivity extends Activity {
       }
     }
     resumeTimer();
+    startSpeakerScreen();
     render();
   }
 
@@ -360,6 +361,10 @@ public final class MainActivity extends Activity {
     bars.setAppearanceLightNavigationBars(lightBackdrop);
   }
 
+  private void startSpeakerScreen() {
+    speakers.startScreen(screen.isGame() && game.year.compareTo("P3") >= 0);
+  }
+
   private void show(Screen next) {
     // Leaving a game for the catalogue keeps the seconds played since the last answer.
     boolean leavingRound =
@@ -371,6 +376,7 @@ public final class MainActivity extends Activity {
     if (next == Screen.ROUND) timer.start(SystemClock.elapsedRealtime());
     else timer.stop(SystemClock.elapsedRealtime());
     if (leavingRound) saveProgress();
+    startSpeakerScreen();
     render();
     if (next == Screen.INSTRUCTIONS) {
       playAutomatically(gameClip(game, "instructions"), game.instructions);
@@ -1617,6 +1623,12 @@ public final class MainActivity extends Activity {
       saveProgress();
     }
     super.onPause();
+  }
+
+  @Override
+  protected void onDestroy() {
+    speakers.clear();
+    super.onDestroy();
   }
 
   @Override

@@ -239,7 +239,7 @@ final class AppScreens {
     return this;
   }
 
-  private View speaker(String label) {
+  View speaker(String label) {
     idle();
     View speaker =
         find(

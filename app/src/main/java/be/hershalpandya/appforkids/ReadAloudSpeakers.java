@@ -1,12 +1,17 @@
 package be.hershalpandya.appforkids;
 
 import android.graphics.drawable.Drawable;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import be.hershalpandya.appforkids.ReadAloudPlayer.Clip;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A 🔊 beside each text or control that has an approved clip (#75). Tapping it reads only that
@@ -15,6 +20,8 @@ import java.util.List;
  * layout nor the focus.
  */
 final class ReadAloudSpeakers {
+  private static final long READING_DELAY_MS = 30_000;
+
   /** Puts a 🔊 after a text on its row, outside it, and returns the 🔊. */
   interface Placement {
     View place(TextView text, Runnable play);
@@ -61,6 +68,10 @@ final class ReadAloudSpeakers {
   private final Drawable band;
   private final Placement placement;
   private final List<Spoken> spoken = new ArrayList<>();
+  private final Handler handler = new Handler(Looper.getMainLooper());
+  private final Runnable unlock = this::refresh;
+  private Map<List<Clip>, Long> availableAt = Map.of();
+  private boolean delaySpeakers;
   private View marked;
   private Drawable mark;
 
@@ -103,10 +114,16 @@ final class ReadAloudSpeakers {
     return true;
   }
 
-  /** For a new screen. */
+  /** Rebuilds the views while keeping the deadlines for text that is still on screen. */
   void clear() {
+    handler.removeCallbacks(unlock);
     player.stop();
     spoken.clear();
+  }
+
+  void startScreen(boolean delaySpeakers) {
+    this.delaySpeakers = delaySpeakers;
+    availableAt = Map.of();
   }
 
   /**
@@ -114,6 +131,10 @@ final class ReadAloudSpeakers {
    * A text that never has a clip keeps its own layout.
    */
   void refresh() {
+    handler.removeCallbacks(unlock);
+    long now = SystemClock.uptimeMillis();
+    long nextUnlock = Long.MAX_VALUE;
+    Map<List<Clip>, Long> visible = new HashMap<>();
     for (Spoken text : spoken) {
       List<Clip> clips = text.currentClips.get();
       boolean playable = text.view.getVisibility() == View.VISIBLE && canPlayAll(clips);
@@ -123,7 +144,7 @@ final class ReadAloudSpeakers {
                 text.view,
                 () -> {
                   List<Clip> current = text.currentClips.get();
-                  if (current != null) player.play(current, text);
+                  if (text.speaker.isEnabled() && current != null) player.play(current, text);
                 });
       }
       if (text.speaker == null) continue;
@@ -131,10 +152,22 @@ final class ReadAloudSpeakers {
       row.setVisibility(text.view.getVisibility());
       text.speaker.setVisibility(playable ? View.VISIBLE : View.GONE);
       if (playable) {
+        Long existingDeadline = availableAt.get(clips);
+        long deadline = now;
+        if (delaySpeakers) {
+          deadline = existingDeadline == null ? now + READING_DELAY_MS : existingDeadline;
+        }
+        visible.put(clips, deadline);
+        boolean enabled = deadline <= now;
+        text.speaker.setEnabled(enabled);
+        text.speaker.setAlpha(enabled ? 1f : 0.45f);
+        if (!enabled) nextUnlock = Math.min(nextUnlock, deadline);
         String name = clips.size() == 1 ? clips.get(0).text() : text.view.getText().toString();
         text.speaker.setContentDescription("Écouter\u00A0: " + name);
       }
     }
+    availableAt = visible;
+    if (nextUnlock != Long.MAX_VALUE) handler.postAtTime(unlock, nextUnlock);
   }
 
   private void unmark() {
