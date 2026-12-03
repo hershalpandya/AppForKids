@@ -146,8 +146,7 @@ public final class WorksheetPresentationTest {
       assertEquals(0, (int) round.variants().get(1));
       prompts.add(round.question().prompt);
     }
-    assertEquals(
-        java.util.Set.of(first.getString("prompt"), "Variante A", "Variante B"), prompts);
+    assertEquals(java.util.Set.of(first.getString("prompt"), "Variante A", "Variante B"), prompts);
 
     GameRound.shuffler = new java.util.Random(5);
     round = new GameRound(game);
@@ -175,8 +174,7 @@ public final class WorksheetPresentationTest {
     ExerciseProgress older =
         ExerciseProgress.questions(
             game.revision, 0, GameRound.Feedback.NONE, java.util.List.of(0, 0, 0));
-    assertEquals(
-        first.getString("prompt"), GameRound.restore(game, older).question().prompt);
+    assertEquals(first.getString("prompt"), GameRound.restore(game, older).question().prompt);
   }
 
   @Test
