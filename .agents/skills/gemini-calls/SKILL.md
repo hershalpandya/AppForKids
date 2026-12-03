@@ -31,7 +31,7 @@ Before a run of more than about a hundred calls, tell the parent the model and t
 
 - Run at 60% of the model's RPM, rounded down: a limit of 10 runs at 6. `read_aloud.py` does this by default from its stored limits; `--rpm` overrides it. A script or `curl` of your own paces the same way, retries counted. TTS also has a 10,000-token-a-minute limit: a batch is about 1,400 tokens, so 6 requests a minute fits.
 - Keep the day's calls well under the RPD: `read_aloud.py plan` counts a speech run before it starts, and the scripts refuse a run that needs more requests than the budget has left.
-- Batch: many texts in one TTS call, several clips in one transcription prompt, several questions in one review. Split a failed batch in halves rather than one call per item. `read_aloud.py` does, and sends a text with a « … » blank or a worked example alone, because its inner pause breaks the cut.
+- Batch: many texts in one TTS call, several clips in one transcription prompt, several questions in one review. Split a failed batch in halves rather than one call per item. `read_aloud.py` does, and sends a text with a « … » blank or a worked example alone, because its inner pause breaks the cut. Keep batches at 600 characters: a 30-text batch of 1,468 characters failed to cut and its halves cost about 13 requests, against 3 at 600.
 - On a 429 asking for a wait of hours, stop the job. Switch to another model with requests left, or resume after the reset; never sleep through the wait.
 
 ## 4. Record

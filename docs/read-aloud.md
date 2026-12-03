@@ -17,7 +17,7 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
 
 1. Put the clips' keys and exact texts in a JSON file, such as `{"play": "Jouer"}`, and choose a new
    review folder outside the app's asset directory. The tool reads up to 600 characters of text in
-   one call, with long pauses between texts, then cuts the audio at those pauses. If a cut doesn't
+   one call (tested on 3 December 2026: one 30-text, 1,468-character batch did not cut, and its halves cost about 13 requests against 3 at 600 characters, so do not raise the cap), with long pauses between texts, then cuts the audio at those pauses. If a cut doesn't
    match its text, it splits the batch in halves, and a text with a « … » blank or a worked
    example is always sent alone. Gemini bills by token, but its daily limit counts requests, so
    batching saves requests. Speech goes to the cheapest model with requests left today
