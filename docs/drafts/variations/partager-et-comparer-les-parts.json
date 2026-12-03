@@ -1,0 +1,1108 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": [
+        "fractions"
+      ]
+    }
+  ],
+  "completionMessage": "Bravo, tu as partagé en parts égales et comparé des parts.",
+  "id": "partager-et-comparer-les-parts",
+  "instructions": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+  "objective": "Partage en parts égales et compare des parts.",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-partager-et-comparer-les-parts-completion"
+    }
+  },
+  "questions": [
+    {
+      "answer": "1/2",
+      "cakeDiagrams": [
+        {
+          "description": "Gâteau carré coupé en 2 par une diagonale. Une part a un glaçage rose.",
+          "highlighted": 1,
+          "parts": 2,
+          "shape": "square"
+        }
+      ],
+      "choices": [
+        "1/2",
+        "1/4",
+        "2/2"
+      ],
+      "correctFeedback": "Tu as reconnu un demi du gâteau carré.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q1-retry"
+        }
+      },
+      "prompt": "Le gâteau carré est coupé par une diagonale. Quelle fraction représente la part rose ?",
+      "retryFeedback": "Vérifie que la diagonale donne deux morceaux de même taille.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Le gâteau rond est coupé en 2 parts égales. Quelle fraction représente la part rose ?",
+          "visualRows": [],
+          "choices": [
+            "2/2",
+            "1/4",
+            "1/2"
+          ],
+          "answer": "1/2",
+          "correctFeedback": "Tu as reconnu un demi du gâteau rond.",
+          "retryFeedback": "Compte les parts de même taille, puis compare avec la part rose.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 2,
+              "highlighted": 1,
+              "description": "Gâteau rond coupé en 2 parts égales. Une part a un glaçage rose."
+            }
+          ]
+        },
+        {
+          "prompt": "Le gâteau carré est coupé par ses deux diagonales. Quelle fraction représente la part rose ?",
+          "visualRows": [],
+          "choices": [
+            "1/2",
+            "1/4",
+            "1/8"
+          ],
+          "answer": "1/4",
+          "correctFeedback": "Tu as compté 4 parts égales dont une rose. C’est un quart.",
+          "retryFeedback": "Compte toutes les parts de même taille, puis regarde la part rose.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 4,
+              "highlighted": 1,
+              "description": "Gâteau carré coupé par ses 2 diagonales. Une des 4 parts a un glaçage rose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "answer": "1/2",
+      "cakeDiagrams": [
+        {
+          "description": "Premier gâteau, coupé en 2 parts égales. Une part a un glaçage rose.",
+          "highlighted": 1,
+          "parts": 2,
+          "shape": "round"
+        },
+        {
+          "description": "Deuxième gâteau, de même taille, coupé en 4 parts égales. Une part a un glaçage rose.",
+          "highlighted": 1,
+          "parts": 4,
+          "shape": "round"
+        },
+        {
+          "description": "Troisième gâteau, de même taille, coupé en 8 parts égales. Une part a un glaçage rose.",
+          "highlighted": 1,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "choices": [
+        "1/4",
+        "1/8",
+        "1/2"
+      ],
+      "correctFeedback": "Tu as trouvé le demi. Sur un même gâteau, c’est la plus grande de ces parts.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q2-retry"
+        }
+      },
+      "prompt": "Pour ces gâteaux de même taille, quelle part rose est la plus grande ?",
+      "retryFeedback": "Compare les zones au glaçage rose.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Ces gâteaux ont la même taille. Quelle part rose est la plus petite ?",
+          "visualRows": [],
+          "choices": [
+            "1/2",
+            "1/8",
+            "1/4"
+          ],
+          "answer": "1/8",
+          "correctFeedback": "Tu as trouvé le huitième. Sur un même gâteau, c’est la plus petite de ces parts.",
+          "retryFeedback": "Compare les zones au glaçage rose.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 2,
+              "highlighted": 1,
+              "description": "Premier gâteau, coupé en 2 parts égales. Une part a un glaçage rose."
+            },
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 1,
+              "description": "Deuxième gâteau, de même taille, coupé en 4 parts égales. Une part a un glaçage rose."
+            },
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 1,
+              "description": "Troisième gâteau, de même taille, coupé en 8 parts égales. Une part a un glaçage rose."
+            }
+          ]
+        },
+        {
+          "prompt": "Pour ces gâteaux carrés de même taille, quelle part rose est la plus grande ?",
+          "visualRows": [],
+          "choices": [
+            "1/8",
+            "1/4",
+            "1/2"
+          ],
+          "answer": "1/2",
+          "correctFeedback": "Tu as trouvé le demi. Sur un même gâteau carré, c’est la plus grande de ces parts.",
+          "retryFeedback": "Compare les zones au glaçage rose.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 2,
+              "highlighted": 1,
+              "description": "Premier gâteau carré, coupé en 2 parts égales par une diagonale. Une part a un glaçage rose."
+            },
+            {
+              "shape": "square",
+              "parts": 4,
+              "highlighted": 1,
+              "description": "Deuxième gâteau carré, de même taille, coupé en 4 parts égales par ses 2 diagonales. Une part a un glaçage rose."
+            },
+            {
+              "shape": "square",
+              "parts": 8,
+              "highlighted": 1,
+              "description": "Troisième gâteau carré, de même taille, coupé en 8 parts égales. Une part a un glaçage rose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "answer": "1/4",
+      "choices": [
+        "1/2",
+        "1/4",
+        "1/8"
+      ],
+      "correctFeedback": "Tu as trouvé un quart de la baguette.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q3-retry"
+        }
+      },
+      "prompt": "Tu partages une baguette en 4 morceaux de même longueur. Quelle fraction vaut un morceau ?",
+      "retryFeedback": "Pense à un seul morceau parmi tous les morceaux de la baguette.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tu coupes un ruban en 8 morceaux de même longueur. Quelle fraction vaut un morceau ?",
+          "visualRows": [],
+          "choices": [
+            "1/8",
+            "1/4",
+            "1/2"
+          ],
+          "answer": "1/8",
+          "correctFeedback": "Tu as trouvé un huitième du ruban.",
+          "retryFeedback": "Pense à un seul morceau parmi tous les morceaux du ruban."
+        },
+        {
+          "prompt": "Tu partages une pizza en 2 parts égales. Quelle fraction vaut une part ?",
+          "visualRows": [],
+          "choices": [
+            "1/4",
+            "1/8",
+            "1/2"
+          ],
+          "answer": "1/2",
+          "correctFeedback": "Tu as trouvé un demi de la pizza.",
+          "retryFeedback": "Pense à une seule part parmi toutes les parts de la pizza."
+        }
+      ]
+    },
+    {
+      "answer": "Celle en 8",
+      "choices": [
+        "Celle en 2",
+        "Celle en 8",
+        "Celle en 4"
+      ],
+      "correctFeedback": "Tu as choisi la ficelle en 8. Ses parts égales sont les plus courtes.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q4-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q4-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q4-retry"
+        }
+      },
+      "prompt": "Des ficelles identiques sont coupées en 2, en 4 et en 8. Laquelle donne les morceaux les plus courts ?",
+      "retryFeedback": "Imagine la même longueur partagée en plus de morceaux.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Des rubans identiques sont coupés en 2, en 4 et en 8. Lequel donne les morceaux les plus longs ?",
+          "visualRows": [],
+          "choices": [
+            "Celui en 8",
+            "Celui en 4",
+            "Celui en 2"
+          ],
+          "answer": "Celui en 2",
+          "correctFeedback": "Tu as choisi le ruban en 2. Ses parts égales sont les plus longues.",
+          "retryFeedback": "Imagine la même longueur partagée en moins de morceaux."
+        },
+        {
+          "prompt": "Tom coupe une corde en 4 morceaux égaux. Léa coupe la même corde en 8 morceaux égaux. Qui a les morceaux les plus courts ?",
+          "visualRows": [],
+          "choices": [
+            "Léa",
+            "Tom",
+            "Pareil"
+          ],
+          "answer": "Léa",
+          "correctFeedback": "Tu as comparé les morceaux. Avec 8 morceaux, chacun est plus court.",
+          "retryFeedback": "Imagine la même corde partagée en 4, puis en 8. Compare un seul morceau."
+        }
+      ]
+    },
+    {
+      "answer": "1/8",
+      "choices": [
+        "1/8",
+        "1/4",
+        "1/2"
+      ],
+      "correctFeedback": "Tu as donné un huitième à chaque ami.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q5-retry"
+        }
+      },
+      "prompt": "Huit amis se partagent une crêpe en parts égales. Quelle fraction reçoit chaque ami ?",
+      "retryFeedback": "Imagine une part pour chaque ami. Compte combien il en faut.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quatre amis se partagent une pizza en parts égales. Quelle fraction reçoit chaque ami ?",
+          "visualRows": [],
+          "choices": [
+            "1/8",
+            "1/2",
+            "1/4"
+          ],
+          "answer": "1/4",
+          "correctFeedback": "Tu as donné un quart à chaque ami.",
+          "retryFeedback": "Imagine une part pour chaque ami. Compte combien il en faut."
+        },
+        {
+          "prompt": "Deux amis se partagent un gâteau en parts égales. Quelle fraction reçoit chaque ami ?",
+          "visualRows": [],
+          "choices": [
+            "1/2",
+            "1/4",
+            "1/8"
+          ],
+          "answer": "1/2",
+          "correctFeedback": "Tu as donné un demi à chaque ami.",
+          "retryFeedback": "Imagine une part pour chaque ami. Compte combien il en faut."
+        }
+      ]
+    },
+    {
+      "answer": "Nour",
+      "choices": [
+        "Tom",
+        "Égalité",
+        "Nour"
+      ],
+      "correctFeedback": "Tu as comparé les quantités. Un demi-litre dépasse un quart de litre.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q6-retry"
+        }
+      },
+      "prompt": "Tom boit 1/4 de litre. Nour boit 1/2 litre. Qui boit le plus ?",
+      "retryFeedback": "Imagine deux bouteilles d’un litre. Compare la moitié et le quart.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Inès boit 1/8 de litre. Léo boit 1/4 de litre. Qui boit le plus ?",
+          "visualRows": [],
+          "choices": [
+            "Léo",
+            "Inès",
+            "Égalité"
+          ],
+          "answer": "Léo",
+          "correctFeedback": "Tu as comparé les quantités. Un quart de litre dépasse un huitième de litre.",
+          "retryFeedback": "Imagine deux bouteilles d’un litre. Compare un partage en 4 et un partage en 8."
+        },
+        {
+          "prompt": "Max mange 1/2 d’une pizza. Anna mange 1/8 de la même pizza. Qui mange le moins ?",
+          "visualRows": [],
+          "choices": [
+            "Max",
+            "Égalité",
+            "Anna"
+          ],
+          "answer": "Anna",
+          "correctFeedback": "Tu as comparé les parts de pizza. Un huitième est plus petit qu’un demi.",
+          "retryFeedback": "Imagine deux pizzas identiques. Compare la moitié et le huitième."
+        }
+      ]
+    },
+    {
+      "answer": "8",
+      "choices": [
+        "4",
+        "6",
+        "8"
+      ],
+      "correctFeedback": "Tu as compté 4 groupes de 2 parts. Cela fait 8.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q7-retry"
+        }
+      },
+      "prompt": "Lina coupe une tarte en 4 parts égales, puis recoupe chaque part en deux. Combien y a-t-il de parts ?",
+      "retryFeedback": "Compte de 2 en 2, une fois pour chaque part de départ.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Zoé coupe une pizza en 2 parts égales, puis recoupe chaque part en deux. Combien y a-t-il de parts ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "2",
+            "8"
+          ],
+          "answer": "4",
+          "correctFeedback": "Tu as compté 2 groupes de 2 parts. Cela fait 4.",
+          "retryFeedback": "Compte de 2 en 2, une fois pour chaque part de départ."
+        },
+        {
+          "prompt": "Un ruban est coupé en 4 morceaux égaux. Chaque morceau est ensuite coupé en deux. Combien y a-t-il de petits morceaux ?",
+          "visualRows": [],
+          "choices": [
+            "8",
+            "4",
+            "6"
+          ],
+          "answer": "8",
+          "correctFeedback": "Tu as compté 4 groupes de 2 morceaux. Cela fait 8.",
+          "retryFeedback": "Compte de 2 en 2, une fois pour chaque morceau de départ."
+        }
+      ]
+    },
+    {
+      "answer": "1/8",
+      "choices": [
+        "1/2",
+        "1/8",
+        "1/4"
+      ],
+      "correctFeedback": "Tu as repéré le huitième. Il faut deux huitièmes pour faire un quart.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q8-retry"
+        }
+      },
+      "prompt": "Quel morceau d’une même plaque est plus petit que 1/4 ?",
+      "retryFeedback": "Compare un morceau quand la plaque est divisée en 4, puis en 8.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel morceau d’une même plaque est plus grand que 1/4 ?",
+          "visualRows": [],
+          "choices": [
+            "1/8",
+            "1/2",
+            "1/4"
+          ],
+          "answer": "1/2",
+          "correctFeedback": "Tu as repéré le demi. Il vaut deux quarts.",
+          "retryFeedback": "Compare un morceau quand la plaque est divisée en 2, puis en 4."
+        },
+        {
+          "prompt": "Quel morceau d’une même tablette est plus petit que 1/2 ?",
+          "visualRows": [],
+          "choices": [
+            "2/2",
+            "1/2",
+            "1/4"
+          ],
+          "answer": "1/4",
+          "correctFeedback": "Tu as repéré le quart. Il faut deux quarts pour faire un demi.",
+          "retryFeedback": "Compare un morceau quand la tablette est divisée en 2, puis en 4."
+        }
+      ]
+    },
+    {
+      "answer": "2",
+      "cakeDiagrams": [
+        {
+          "description": "Gâteau carré coupé en 8 parts égales. Les diagonales plus épaisses séparent les groupes de 2 parts.",
+          "highlighted": 0,
+          "parts": 8,
+          "shape": "square"
+        }
+      ],
+      "choices": [
+        "2",
+        "4",
+        "8"
+      ],
+      "correctFeedback": "Tu as retrouvé 2 petites parts dans un quart.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q9-retry"
+        }
+      },
+      "prompt": "Voici le gâteau coupé en 8. Combien de petites parts viennent d’un quart ?",
+      "retryFeedback": "Regarde un groupe entre les deux diagonales plus épaisses. Compte ses parts.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Voici un gâteau coupé en 8 parts égales. Un demi, c’est la moitié du gâteau. Combien de petites parts forment un demi ?",
+          "visualRows": [],
+          "choices": [
+            "2",
+            "8",
+            "4"
+          ],
+          "answer": "4",
+          "correctFeedback": "Tu as retrouvé 4 petites parts dans un demi.",
+          "retryFeedback": "Un demi, c’est la moitié du gâteau. Partage les 8 parts en deux groupes égaux, puis compte un groupe.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 0,
+              "description": "Gâteau rond coupé en 8 parts égales."
+            }
+          ]
+        },
+        {
+          "prompt": "Un gâteau est coupé en 8 parts égales. Combien de petites parts forment un quart du gâteau ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "8",
+            "2"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as retrouvé 2 petites parts dans un quart.",
+          "retryFeedback": "Imagine le gâteau en 4 groupes de même taille. Compte les parts d’un groupe."
+        }
+      ]
+    },
+    {
+      "answer": "3/8",
+      "choices": [
+        "3/8",
+        "2/8",
+        "Égalité"
+      ],
+      "correctFeedback": "Tu as comparé les nombres de parts de même taille. Trois parts dépassent deux parts.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q10-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q10-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q10-retry"
+        }
+      },
+      "prompt": "Tu peins 3/8 d’une affiche le matin et 2/8 l’après-midi. Quelle fraction est la plus grande ?",
+      "retryFeedback": "Les parts ont la même taille. Compte combien il y en a dans chaque quantité.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tu peins 5/8 d’un mur le lundi et 3/8 du même mur le mardi. Quelle fraction est la plus grande ?",
+          "visualRows": [],
+          "choices": [
+            "3/8",
+            "Égalité",
+            "5/8"
+          ],
+          "answer": "5/8",
+          "correctFeedback": "Tu as comparé les nombres de parts de même taille. Cinq parts dépassent trois parts.",
+          "retryFeedback": "Les parts ont la même taille. Compte combien il y en a dans chaque quantité."
+        },
+        {
+          "prompt": "Tu remplis 3/4 d’un seau et 1/4 d’un autre seau de même taille. Quelle fraction est la plus grande ?",
+          "visualRows": [],
+          "choices": [
+            "1/4",
+            "3/4",
+            "Égalité"
+          ],
+          "answer": "3/4",
+          "correctFeedback": "Tu as comparé les nombres de parts de même taille. Trois parts dépassent une part.",
+          "retryFeedback": "Les parts ont la même taille. Compte combien il y en a dans chaque quantité."
+        }
+      ]
+    },
+    {
+      "answer": "Parts égales",
+      "choices": [
+        "Parts inégales",
+        "Pain entier",
+        "Parts égales"
+      ],
+      "correctFeedback": "Tu as choisi deux parts égales. Chacun reçoit un demi.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q11-retry"
+        }
+      },
+      "prompt": "Deux enfants se partagent un sandwich. Quel partage donne un demi à chacun ?",
+      "retryFeedback": "Les deux enfants doivent recevoir la même quantité.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Deux amis se partagent une pizza. Quel partage donne un demi à chacun ?",
+          "visualRows": [],
+          "choices": [
+            "Pizza entière",
+            "Parts égales",
+            "Parts inégales"
+          ],
+          "answer": "Parts égales",
+          "correctFeedback": "Tu as choisi deux parts égales. Chacun reçoit un demi.",
+          "retryFeedback": "Les deux amis doivent recevoir la même quantité."
+        },
+        {
+          "prompt": "Quatre enfants se partagent un gâteau. Quel partage donne un quart à chacun ?",
+          "visualRows": [],
+          "choices": [
+            "Parts égales",
+            "Gâteau entier",
+            "Parts inégales"
+          ],
+          "answer": "Parts égales",
+          "correctFeedback": "Tu as choisi quatre parts égales. Chacun reçoit un quart.",
+          "retryFeedback": "Les quatre enfants doivent recevoir la même quantité."
+        }
+      ]
+    },
+    {
+      "answer": "1/4",
+      "choices": [
+        "3/4",
+        "1/4",
+        "4/4"
+      ],
+      "correctFeedback": "Tu as repéré qu’un quart est plus petit que trois ou quatre quarts.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q12-retry"
+        }
+      },
+      "prompt": "Tu pèses 1/4, 3/4 et 4/4 d’un paquet de pâte. Quelle quantité est la plus petite ?",
+      "retryFeedback": "Les parts ont toutes la même taille. Compare les nombres avant la barre.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tu pèses 1/8, 3/8 et 5/8 d’un sac de farine. Quelle quantité est la plus petite ?",
+          "visualRows": [],
+          "choices": [
+            "5/8",
+            "3/8",
+            "1/8"
+          ],
+          "answer": "1/8",
+          "correctFeedback": "Tu as repéré qu’un huitième est plus petit que trois ou cinq huitièmes.",
+          "retryFeedback": "Les parts ont toutes la même taille. Compare les nombres avant la barre."
+        },
+        {
+          "prompt": "Tu verses 1/4, 2/4 et 3/4 d’une bouteille d’eau. Quelle quantité est la plus grande ?",
+          "visualRows": [],
+          "choices": [
+            "1/4",
+            "3/4",
+            "2/4"
+          ],
+          "answer": "3/4",
+          "correctFeedback": "Tu as repéré que trois quarts est plus grand qu’un ou deux quarts.",
+          "retryFeedback": "Les parts ont toutes la même taille. Compare les nombres avant la barre."
+        }
+      ]
+    },
+    {
+      "answer": "2",
+      "choices": [
+        "1",
+        "2",
+        "4"
+      ],
+      "correctFeedback": "Tu as partagé 8 carrés en 4 groupes de 2.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q13-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q13-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q13-retry"
+        }
+      },
+      "prompt": "Une tablette a 8 carrés égaux. Tu partages tous les carrés entre 4 enfants. Combien par enfant ?",
+      "retryFeedback": "Distribue un carré à chaque enfant, puis recommence s’il en reste.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tu partages 8 raisins entre 2 enfants. Combien par enfant ?",
+          "visualRows": [],
+          "choices": [
+            "2",
+            "4",
+            "8"
+          ],
+          "answer": "4",
+          "correctFeedback": "Tu as partagé 8 raisins en 2 groupes de 4.",
+          "retryFeedback": "Distribue un raisin à chaque enfant, puis recommence s’il en reste."
+        },
+        {
+          "prompt": "Tu partages 12 stylos entre 4 enfants. Combien par enfant ?",
+          "visualRows": [],
+          "choices": [
+            "3",
+            "4",
+            "6"
+          ],
+          "answer": "3",
+          "correctFeedback": "Tu as partagé 12 stylos en 4 groupes de 3.",
+          "retryFeedback": "Distribue un stylo à chaque enfant, puis recommence s’il en reste."
+        }
+      ]
+    },
+    {
+      "answer": "7/8",
+      "choices": [
+        "7/8",
+        "3/8",
+        "5/8"
+      ],
+      "correctFeedback": "Tu as repéré la boite avec le plus de biscuits. Elle contient 7 biscuits sur 8.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q14-retry"
+        }
+      },
+      "prompt": "Dans trois boites de 8 biscuits, il reste 5, 7 et 3 biscuits. Quelle fraction indique la boite la plus remplie ?",
+      "retryFeedback": "Les boites ont la même capacité. Compare le nombre de biscuits qui restent.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Dans trois boites de 4 chocolats, il reste 1, 3 et 2 chocolats. Quelle fraction indique la boite la plus remplie ?",
+          "visualRows": [],
+          "choices": [
+            "1/4",
+            "2/4",
+            "3/4"
+          ],
+          "answer": "3/4",
+          "correctFeedback": "Tu as repéré la boite avec le plus de chocolats. Elle contient 3 chocolats sur 4.",
+          "retryFeedback": "Les boites ont la même capacité. Compare le nombre de chocolats qui restent."
+        },
+        {
+          "prompt": "Trois bouteilles de même taille sont remplies à 2/8, 6/8 et 4/8. Quelle fraction indique la bouteille la plus remplie ?",
+          "visualRows": [],
+          "choices": [
+            "2/8",
+            "6/8",
+            "4/8"
+          ],
+          "answer": "6/8",
+          "correctFeedback": "Tu as comparé les parts remplies de même taille. Six parts sur 8 est le plus grand nombre.",
+          "retryFeedback": "Les bouteilles ont la même capacité. Compare le nombre de parts remplies."
+        }
+      ]
+    },
+    {
+      "answer": "4",
+      "choices": [
+        "2",
+        "8",
+        "4"
+      ],
+      "correctFeedback": "Tu as compté 2 morceaux dans chaque demi. Cela fait 4.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q15-retry"
+        }
+      },
+      "prompt": "Tu coupes chaque demi d’un ruban en deux. Combien de morceaux de même longueur obtiens-tu ?",
+      "retryFeedback": "Imagine 2 morceaux à gauche et 2 à droite.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tu coupes chaque quart d’un ruban en deux. Combien de morceaux de même longueur obtiens-tu ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "8",
+            "2"
+          ],
+          "answer": "8",
+          "correctFeedback": "Tu as compté 2 morceaux dans chacun des 4 quarts. Cela fait 8.",
+          "retryFeedback": "Imagine 2 morceaux dans chaque quart."
+        },
+        {
+          "prompt": "Tu coupes chaque moitié d’un gâteau en deux. Combien de parts de même taille obtiens-tu ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "2",
+            "8"
+          ],
+          "answer": "4",
+          "correctFeedback": "Tu as compté 2 parts dans chaque moitié. Cela fait 4.",
+          "retryFeedback": "Imagine 2 parts à gauche et 2 parts à droite."
+        }
+      ]
+    },
+    {
+      "answer": "Panier B",
+      "choices": [
+        "Panier A",
+        "Même place",
+        "Panier B"
+      ],
+      "correctFeedback": "Tu as comparé ce qui reste libre. Deux quarts sont libres dans B.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q16-retry"
+        }
+      },
+      "prompt": "Deux paniers ont la même taille. A est rempli à 3/4. B est rempli à 2/4. Lequel a le plus de place libre ?",
+      "retryFeedback": "Imagine les deux paniers divisés en quarts. Compare seulement les places vides.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Deux bouteilles ont la même taille. A est remplie à 1/4. B est remplie à 3/4. Laquelle a le plus de place libre ?",
+          "visualRows": [],
+          "choices": [
+            "Bouteille B",
+            "Même place",
+            "Bouteille A"
+          ],
+          "answer": "Bouteille A",
+          "correctFeedback": "Tu as comparé ce qui reste libre. Trois quarts sont libres dans A.",
+          "retryFeedback": "Imagine les deux bouteilles divisées en quarts. Compare seulement les places vides."
+        },
+        {
+          "prompt": "Deux sacs ont la même taille. Le sac X est rempli à 5/8. Le sac Y est rempli à 7/8. Lequel a le plus de place libre ?",
+          "visualRows": [],
+          "choices": [
+            "Sac X",
+            "Sac Y",
+            "Même place"
+          ],
+          "answer": "Sac X",
+          "correctFeedback": "Tu as comparé ce qui reste libre. Trois huitièmes sont libres dans X.",
+          "retryFeedback": "Imagine les deux sacs divisés en huitièmes. Compare seulement les places vides."
+        }
+      ]
+    },
+    {
+      "answer": "1/8",
+      "choices": [
+        "1/4",
+        "1/8",
+        "1/2"
+      ],
+      "correctFeedback": "Tu as trouvé un huitième de litre par gobelet.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q17-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q17-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q17-retry"
+        }
+      },
+      "prompt": "Tu verses 1 litre de jus dans 8 gobelets identiques, en parts égales. Quelle fraction du litre reçoit un gobelet ?",
+      "retryFeedback": "Compte un gobelet pour chaque part du litre.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tu verses 1 litre de lait dans 4 verres identiques, en parts égales. Quelle fraction du litre reçoit un verre ?",
+          "visualRows": [],
+          "choices": [
+            "1/2",
+            "1/8",
+            "1/4"
+          ],
+          "answer": "1/4",
+          "correctFeedback": "Tu as trouvé un quart de litre par verre.",
+          "retryFeedback": "Compte un verre pour chaque part du litre."
+        },
+        {
+          "prompt": "Tu verses 1 litre de sirop dans 2 bouteilles identiques, en parts égales. Quelle fraction du litre reçoit une bouteille ?",
+          "visualRows": [],
+          "choices": [
+            "1/2",
+            "1/4",
+            "1/8"
+          ],
+          "answer": "1/2",
+          "correctFeedback": "Tu as trouvé un demi-litre par bouteille.",
+          "retryFeedback": "Compte une bouteille pour chaque part du litre."
+        }
+      ]
+    },
+    {
+      "answer": "Bande A",
+      "choices": [
+        "Bande A",
+        "Bande B",
+        "Même taille"
+      ],
+      "correctFeedback": "Tu as comparé les cases. Diviser la bande en 4 donne des cases plus longues.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q18-retry"
+        }
+      },
+      "prompt": "La bande A a 4 cases égales. La bande B, de même longueur, en a 8. Dans quelle bande une case est-elle la plus longue ?",
+      "retryFeedback": "Imagine les deux bandes côte à côte et compare une seule case.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "La bande A a 8 cases égales. La bande B, de même longueur, en a 2. Dans quelle bande une case est-elle la plus longue ?",
+          "visualRows": [],
+          "choices": [
+            "Bande A",
+            "Même taille",
+            "Bande B"
+          ],
+          "answer": "Bande B",
+          "correctFeedback": "Tu as comparé les cases. Diviser la bande en 2 donne des cases plus longues.",
+          "retryFeedback": "Imagine les deux bandes côte à côte et compare une seule case."
+        },
+        {
+          "prompt": "La bande A a 2 cases égales. La bande B, de même longueur, en a 4. Dans quelle bande une case est-elle la plus courte ?",
+          "visualRows": [],
+          "choices": [
+            "Même taille",
+            "Bande B",
+            "Bande A"
+          ],
+          "answer": "Bande B",
+          "correctFeedback": "Tu as comparé les cases. Diviser la bande en 4 donne des cases plus courtes.",
+          "retryFeedback": "Imagine les deux bandes côte à côte et compare une seule case."
+        }
+      ]
+    },
+    {
+      "answer": "2",
+      "choices": [
+        "2",
+        "4",
+        "8"
+      ],
+      "correctFeedback": "Tu as réparti les 16 billes en 8 groupes de 2.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q19-retry"
+        }
+      },
+      "prompt": "Tu partages 16 billes en 8 petits sacs, avec autant de billes par sac. Combien mets-tu de billes dans un sac ?",
+      "retryFeedback": "Distribue une bille par sac à chaque passage.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tu partages 12 billes en 4 petits sacs, avec autant de billes par sac. Combien mets-tu de billes dans un sac ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "6",
+            "3"
+          ],
+          "answer": "3",
+          "correctFeedback": "Tu as réparti les 12 billes en 4 groupes de 3.",
+          "retryFeedback": "Distribue une bille par sac à chaque passage."
+        },
+        {
+          "prompt": "Tu partages 20 crayons en 4 plumiers, avec autant de crayons par plumier. Combien mets-tu de crayons dans un plumier ?",
+          "visualRows": [],
+          "choices": [
+            "10",
+            "5",
+            "4"
+          ],
+          "answer": "5",
+          "correctFeedback": "Tu as réparti les 20 crayons en 4 groupes de 5.",
+          "retryFeedback": "Distribue un crayon par plumier à chaque passage."
+        }
+      ]
+    },
+    {
+      "answer": "Milan",
+      "choices": [
+        "Sofia",
+        "Même durée",
+        "Milan"
+      ],
+      "correctFeedback": "Tu as comparé les durées. Un huitième d’heure dure moins qu’un quart.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q20-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q20-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q20-retry"
+        }
+      },
+      "prompt": "Sofia court pendant 1/4 d’heure. Milan court pendant 1/8 d’heure. Qui court le moins longtemps ?",
+      "retryFeedback": "L’unité est la même heure. Compare un partage en 4 et un partage en 8.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Théo marche pendant 1/2 heure. Rita marche pendant 1/4 d’heure. Qui marche le moins longtemps ?",
+          "visualRows": [],
+          "choices": [
+            "Rita",
+            "Théo",
+            "Même durée"
+          ],
+          "answer": "Rita",
+          "correctFeedback": "Tu as comparé les durées. Un quart d’heure dure moins qu’une demi-heure.",
+          "retryFeedback": "L’unité est la même heure. Compare un partage en 2 et un partage en 4."
+        },
+        {
+          "prompt": "Yanis lit pendant 1/8 d’heure. Emma lit pendant 1/2 heure. Qui lit le plus longtemps ?",
+          "visualRows": [],
+          "choices": [
+            "Yanis",
+            "Même durée",
+            "Emma"
+          ],
+          "answer": "Emma",
+          "correctFeedback": "Tu as comparé les durées. Une demi-heure dure plus qu’un huitième d’heure.",
+          "retryFeedback": "L’unité est la même heure. Compare un partage en 2 et un partage en 8."
+        }
+      ]
+    }
+  ],
+  "revision": 3,
+  "schemaVersion": 2,
+  "title": "Partager et comparer les parts",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Une tarte coupée en 8 donne des parts plus petites qu’une tarte coupée en 4.",
+  "year": "P3"
+}

@@ -1,0 +1,649 @@
+{
+  "classification": [
+    {
+      "subject": "french",
+      "topics": [
+        "conjugation"
+      ]
+    }
+  ],
+  "completionMessage": "Bravo, tu as conjugué des verbes au présent !",
+  "id": "conjugaison-1-le-present",
+  "instructions": "Lis bien chaque question. Touche la bonne réponse.",
+  "objective": "Conjugue les verbes au présent de plusieurs façons.",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-conjugaison-1-le-present-completion"
+    },
+    "workedExample": {
+      "clip": "game-conjugaison-1-le-present-worked-example"
+    }
+  },
+  "questions": [
+    {
+      "answer": "allons",
+      "choices": [
+        "allons",
+        "allez",
+        "vont"
+      ],
+      "correctFeedback": "Oui ! Avec nous, tu as choisi la fin en « ons » : nous allons.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-1"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-1"
+        }
+      },
+      "prompt": "Aujourd’hui, nous … à la piscine. Quelle forme complète la phrase ?",
+      "retryFeedback": "Le sujet est nous. Pense à « nous chantons » : quelle forme finit de la même façon ?",
+      "visualRows": [
+        "Verbe : aller"
+      ],
+      "variations": [
+        {
+          "prompt": "Ce matin, vous … à l’école. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : aller"
+          ],
+          "choices": [
+            "vont",
+            "vas",
+            "allez"
+          ],
+          "answer": "allez",
+          "correctFeedback": "Oui ! Avec vous, tu as choisi la fin en « ez » : vous allez.",
+          "retryFeedback": "Le sujet est vous. Pense à « vous chantez » : quelle forme finit de la même façon ?"
+        },
+        {
+          "prompt": "Mes parents … au marché. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : aller"
+          ],
+          "choices": [
+            "va",
+            "vont",
+            "allons"
+          ],
+          "answer": "vont",
+          "correctFeedback": "Oui ! À la place de mes parents, on peut dire ils : ils vont.",
+          "retryFeedback": "Mes parents : on peut dire ils. Récite aller : je vais, nous allons, vous allez, ils …"
+        }
+      ]
+    },
+    {
+      "answer": "fais",
+      "choices": [
+        "fait",
+        "fais",
+        "faites"
+      ],
+      "correctFeedback": "Oui ! Tu as pensé au s : tu fais.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-2"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-2"
+        }
+      },
+      "prompt": "Tu … un puzzle. Quelle forme complète la phrase ?",
+      "retryFeedback": "Le sujet est tu. Pense à la fin de « je fais » : avec tu, on garde la même fin.",
+      "visualRows": [
+        "Verbe : faire"
+      ],
+      "variations": [
+        {
+          "prompt": "Tu … une photo. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : prendre"
+          ],
+          "choices": [
+            "prends",
+            "prend",
+            "prenez"
+          ],
+          "answer": "prends",
+          "correctFeedback": "Oui ! Tu as pensé au s : tu prends.",
+          "retryFeedback": "Le sujet est tu. Pense à « tu chantes » : quelle forme finit par la même lettre ?"
+        },
+        {
+          "prompt": "Tu … un oiseau. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : voir"
+          ],
+          "choices": [
+            "voit",
+            "voyez",
+            "vois"
+          ],
+          "answer": "vois",
+          "correctFeedback": "Oui ! Tu as pensé au s : tu vois.",
+          "retryFeedback": "Le sujet est tu. Pense à « tu chantes » : quelle forme finit par la même lettre ?"
+        }
+      ]
+    },
+    {
+      "answer": "chantent",
+      "choices": [
+        "chante",
+        "chantons",
+        "chantent"
+      ],
+      "correctFeedback": "Oui ! À la place de les enfants, on peut dire ils : ils chantent.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-3"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-3"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-3"
+        }
+      },
+      "prompt": "Les enfants … une chanson. Quelle forme complète la phrase ?",
+      "retryFeedback": "Les enfants : on peut dire ils. Avec ils, le verbe finit par « ent ».",
+      "visualRows": [
+        "Verbe : chanter"
+      ],
+      "variations": [
+        {
+          "prompt": "Mes amis … dans la cour. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : jouer"
+          ],
+          "choices": [
+            "joue",
+            "jouent",
+            "jouons"
+          ],
+          "answer": "jouent",
+          "correctFeedback": "Oui ! À la place de mes amis, on peut dire ils : ils jouent.",
+          "retryFeedback": "Mes amis : on peut dire ils. Avec ils, le verbe finit par « ent »."
+        },
+        {
+          "prompt": "Les élèves … la leçon. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : écouter"
+          ],
+          "choices": [
+            "écoutent",
+            "écoutons",
+            "écoute"
+          ],
+          "answer": "écoutent",
+          "correctFeedback": "Oui ! À la place des élèves, on peut dire ils : ils écoutent.",
+          "retryFeedback": "Les élèves : on peut dire ils. Avec ils, le verbe finit par « ent »."
+        }
+      ]
+    },
+    {
+      "answer": "Ils",
+      "choices": [
+        "Je",
+        "Nous",
+        "Ils"
+      ],
+      "correctFeedback": "Oui ! La fin « ent » va avec ils : ils prennent le bus.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-4"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-4"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-4"
+        }
+      },
+      "prompt": "Quel sujet va avec « prennent le bus » ?",
+      "retryFeedback": "Regarde la fin du verbe : « ent ». Quel sujet va avec « ent » ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel sujet va avec « mangent une pomme » ?",
+          "visualRows": [],
+          "choices": [
+            "Je",
+            "Nous",
+            "Elles"
+          ],
+          "answer": "Elles",
+          "correctFeedback": "Oui ! La fin « ent » va avec elles : elles mangent une pomme.",
+          "retryFeedback": "Regarde la fin du verbe : « ent ». Quel sujet va avec « ent » ?"
+        },
+        {
+          "prompt": "Quel sujet va avec « avons faim » ?",
+          "visualRows": [],
+          "choices": [
+            "Il",
+            "Nous",
+            "Vous"
+          ],
+          "answer": "Nous",
+          "correctFeedback": "Oui ! La fin « ons » va avec nous : nous avons faim.",
+          "retryFeedback": "Regarde la fin du verbe : « ons ». Quel sujet va avec « ons » ?"
+        }
+      ]
+    },
+    {
+      "answer": "Vous",
+      "choices": [
+        "Vous",
+        "Ils",
+        "Tu"
+      ],
+      "correctFeedback": "Oui ! Tu as trouvé la bonne forme : vous êtes.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-5"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-5"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-5"
+        }
+      },
+      "prompt": "Quel sujet va avec « êtes mes amis » ?",
+      "retryFeedback": "Récite le verbe être avec chaque sujet. Quel sujet va avec « êtes » ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel sujet va avec « sommes en retard » ?",
+          "visualRows": [],
+          "choices": [
+            "Vous",
+            "Ils",
+            "Nous"
+          ],
+          "answer": "Nous",
+          "correctFeedback": "Oui ! Tu as trouvé la bonne forme : nous sommes.",
+          "retryFeedback": "Récite le verbe être avec chaque sujet. Quel sujet va avec « sommes » ?"
+        },
+        {
+          "prompt": "Quel sujet va avec « est dans le jardin » ?",
+          "visualRows": [],
+          "choices": [
+            "Elle",
+            "Vous",
+            "Ils"
+          ],
+          "answer": "Elle",
+          "correctFeedback": "Oui ! Tu as trouvé la bonne forme : elle est.",
+          "retryFeedback": "Récite le verbe être avec chaque sujet. Quel sujet va avec « est » ?"
+        }
+      ]
+    },
+    {
+      "answer": "Tu",
+      "choices": [
+        "Il",
+        "Tu",
+        "J’"
+      ],
+      "correctFeedback": "Oui ! Avec tu, on dit tu as : tu as un chat.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-6"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-6"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-6"
+        }
+      },
+      "prompt": "Quel sujet va avec « as un chat » ?",
+      "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « as » ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel sujet va avec « ai un vélo » ?",
+          "visualRows": [],
+          "choices": [
+            "Nous",
+            "Il",
+            "J’"
+          ],
+          "answer": "J’",
+          "correctFeedback": "Oui ! Avec j’, on dit j’ai : j’ai un vélo.",
+          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « ai » ?"
+        },
+        {
+          "prompt": "Quel sujet va avec « ont un chien » ?",
+          "visualRows": [],
+          "choices": [
+            "Elles",
+            "Tu",
+            "Nous"
+          ],
+          "answer": "Elles",
+          "correctFeedback": "Oui ! Avec elles, on dit elles ont : elles ont un chien.",
+          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « ont » ?"
+        }
+      ]
+    },
+    {
+      "answer": "venir",
+      "choices": [
+        "voir",
+        "venir",
+        "vouloir"
+      ],
+      "correctFeedback": "Oui ! Elle vient : il faut venir.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-7"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-7"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-7"
+        }
+      },
+      "prompt": "Elle vient à la fête. Quel est l’infinitif du verbe ?",
+      "retryFeedback": "Dis « il faut » devant le verbe : il faut … à la fête. Quel verbe va ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Nous voyons la mer. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": [
+            "venir",
+            "vouloir",
+            "voir"
+          ],
+          "answer": "voir",
+          "correctFeedback": "Oui ! Nous voyons : il faut voir la mer.",
+          "retryFeedback": "Dis « il faut » devant le verbe : il faut … la mer. Quel verbe va ?"
+        },
+        {
+          "prompt": "Il prend son sac. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": [
+            "pouvoir",
+            "prendre",
+            "partir"
+          ],
+          "answer": "prendre",
+          "correctFeedback": "Oui ! Il prend : il faut prendre son sac.",
+          "retryFeedback": "Dis « il faut » devant le verbe : il faut … son sac. Quel verbe va ?"
+        }
+      ]
+    },
+    {
+      "answer": "faire",
+      "choices": [
+        "être",
+        "dire",
+        "faire"
+      ],
+      "correctFeedback": "Oui ! Ils font : il faut faire un gâteau.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-8"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-8"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-8"
+        }
+      },
+      "prompt": "Ils font un gâteau. Quel est l’infinitif du verbe ?",
+      "retryFeedback": "Dis « il faut » devant le verbe : il faut … un gâteau. Quel verbe va ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Vous dites bonjour. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": [
+            "dire",
+            "être",
+            "faire"
+          ],
+          "answer": "dire",
+          "correctFeedback": "Oui ! Vous dites : il faut dire bonjour.",
+          "retryFeedback": "Dis « il faut » devant le verbe : il faut … bonjour. Quel verbe va ?"
+        },
+        {
+          "prompt": "Elles sont en classe. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": [
+            "aller",
+            "avoir",
+            "être"
+          ],
+          "answer": "être",
+          "correctFeedback": "Oui ! Elles sont : il faut être en classe.",
+          "retryFeedback": "Dis « il faut » devant le verbe : il faut … en classe. Quel verbe va ?"
+        }
+      ]
+    },
+    {
+      "answer": "peuvent",
+      "choices": [
+        "peut",
+        "peuvent",
+        "pouvons"
+      ],
+      "correctFeedback": "Oui ! Il peut, ils peuvent : tu as changé la fin.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-9"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-9"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-9"
+        }
+      },
+      "prompt": "Il peut jouer. Avec ils, que devient « peut » ?",
+      "retryFeedback": "Ils sont plusieurs : cherche la forme qui finit par « ent ».",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Elle veut un gâteau. Avec elles, que devient « veut » ?",
+          "visualRows": [],
+          "choices": [
+            "veut",
+            "voulons",
+            "veulent"
+          ],
+          "answer": "veulent",
+          "correctFeedback": "Oui ! Elle veut, elles veulent : tu as changé la fin.",
+          "retryFeedback": "Elles sont plusieurs : cherche la forme qui finit par « ent »."
+        },
+        {
+          "prompt": "Il a faim. Avec ils, que devient « a » ?",
+          "visualRows": [],
+          "choices": [
+            "a",
+            "ont",
+            "avons"
+          ],
+          "answer": "ont",
+          "correctFeedback": "Oui ! Il a, ils ont : tu as changé la forme.",
+          "retryFeedback": "Ils sont plusieurs. Récite avoir : il a, nous avons, vous avez, ils …"
+        }
+      ]
+    },
+    {
+      "answer": "sont",
+      "choices": [
+        "est",
+        "sommes",
+        "sont"
+      ],
+      "correctFeedback": "Oui ! Elle est, elles sont : tu as changé la forme.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-10"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-10"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-10"
+        }
+      },
+      "prompt": "Elle est contente. Avec elles, que devient « est » ?",
+      "retryFeedback": "Récite être : il est, nous sommes, vous êtes, elles …",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Il va au parc. Avec ils, que devient « va » ?",
+          "visualRows": [],
+          "choices": [
+            "va",
+            "vont",
+            "allons"
+          ],
+          "answer": "vont",
+          "correctFeedback": "Oui ! Il va, ils vont : tu as changé la forme.",
+          "retryFeedback": "Ils sont plusieurs. Récite aller : je vais, nous allons, vous allez, ils …"
+        },
+        {
+          "prompt": "Elle dit oui. Avec elles, que devient « dit » ?",
+          "visualRows": [],
+          "choices": [
+            "dit",
+            "disons",
+            "disent"
+          ],
+          "answer": "disent",
+          "correctFeedback": "Oui ! Elle dit, elles disent : tu as changé la fin.",
+          "retryFeedback": "Elles sont plusieurs : cherche la forme qui finit par « ent »."
+        }
+      ]
+    },
+    {
+      "answer": "Je veux du pain.",
+      "choices": [
+        "Je veux du pain.",
+        "Je veut du pain.",
+        "Je voulons du pain."
+      ],
+      "correctFeedback": "Oui ! Je veux : avec je, vouloir prend un x.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-11"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-11"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-11"
+        }
+      },
+      "prompt": "Quelle phrase est bien écrite ?",
+      "retryFeedback": "Regarde la fin du verbe avec je. Pense à « je peux » : vouloir finit de la même façon.",
+      "visualRows": [
+        "Verbe : vouloir"
+      ],
+      "variations": [
+        {
+          "prompt": "Quelle phrase est correcte ?",
+          "visualRows": [
+            "Verbe : pouvoir"
+          ],
+          "choices": [
+            "Tu peut jouer.",
+            "Tu pouvons jouer.",
+            "Tu peux jouer."
+          ],
+          "answer": "Tu peux jouer.",
+          "correctFeedback": "Oui ! Tu peux : avec tu, pouvoir prend un x.",
+          "retryFeedback": "Regarde la fin du verbe avec tu. Pense à « tu veux » : pouvoir finit de la même façon."
+        },
+        {
+          "prompt": "Quelle phrase est écrite sans faute ?",
+          "visualRows": [
+            "Verbe : vouloir"
+          ],
+          "choices": [
+            "Ils veulent jouer.",
+            "Ils veut jouer.",
+            "Ils voulons jouer."
+          ],
+          "answer": "Ils veulent jouer.",
+          "correctFeedback": "Oui ! Avec ils, vouloir finit par « ent » : ils veulent.",
+          "retryFeedback": "Regarde la fin du verbe avec ils. Pense à « ils chantent » : vouloir finit de la même façon."
+        }
+      ]
+    },
+    {
+      "answer": "Vous dites merci.",
+      "choices": [
+        "Vous disons merci.",
+        "Vous dites merci.",
+        "Vous dit merci."
+      ],
+      "correctFeedback": "Oui ! Tu as trouvé la forme spéciale : vous dites.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-1-le-present-correct-12"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-1-le-present-prompt-12"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-1-le-present-retry-12"
+        }
+      },
+      "prompt": "Quelle phrase est bien écrite ?",
+      "retryFeedback": "Dire est spécial avec vous, comme faire : vous faites. Cherche la même fin.",
+      "visualRows": [
+        "Verbe : dire"
+      ],
+      "variations": [
+        {
+          "prompt": "Quelle phrase est correcte ?",
+          "visualRows": [
+            "Verbe : faire"
+          ],
+          "choices": [
+            "Vous faisez un dessin.",
+            "Vous faites un dessin.",
+            "Vous fait un dessin."
+          ],
+          "answer": "Vous faites un dessin.",
+          "correctFeedback": "Oui ! Tu as trouvé la forme spéciale : vous faites.",
+          "retryFeedback": "Faire est spécial avec vous, comme dire : vous dites. Cherche la même fin."
+        },
+        {
+          "prompt": "Quelle phrase est écrite sans faute ?",
+          "visualRows": [
+            "Verbe : être"
+          ],
+          "choices": [
+            "Vous est prêts.",
+            "Vous êtes prêts.",
+            "Vous êtez prêts."
+          ],
+          "answer": "Vous êtes prêts.",
+          "correctFeedback": "Oui ! Tu as trouvé la forme spéciale : vous êtes.",
+          "retryFeedback": "Être est spécial avec vous. Récite : nous sommes, vous …"
+        }
+      ]
+    }
+  ],
+  "revision": 5,
+  "schemaVersion": 2,
+  "title": "Conjugaison 1 : le présent",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 4,
+  "workedExample": "Exemple : nous (aller) → nous allons.",
+  "year": "P3"
+}

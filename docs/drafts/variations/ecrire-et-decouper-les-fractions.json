@@ -1,0 +1,1063 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": [
+        "fractions"
+      ]
+    }
+  ],
+  "completionMessage": "Bravo, tu as lu des fractions et suivi chaque découpe.",
+  "id": "ecrire-et-decouper-les-fractions",
+  "instructions": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+  "objective": "Lis l’écriture d’une fraction et découpe l’unité en parts égales.",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-ecrire-et-decouper-les-fractions-completion"
+    }
+  },
+  "questions": [
+    {
+      "answer": "5",
+      "choices": [
+        "5",
+        "8",
+        "3"
+      ],
+      "correctFeedback": "Tu as repéré le 5. C’est le numérateur.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
+        }
+      },
+      "prompt": "Dans 5/8, quel nombre indique combien de parts on prend ?",
+      "retryFeedback": "Regarde le nombre écrit avant la barre.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Dans 3/4, quel nombre indique combien de parts on prend ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "3",
+            "1"
+          ],
+          "answer": "3",
+          "correctFeedback": "Tu as repéré le 3. C’est le numérateur.",
+          "retryFeedback": "Regarde le nombre écrit avant la barre."
+        },
+        {
+          "prompt": "Dans 2/8, quel nombre dit combien de parts sont prises ?",
+          "visualRows": [],
+          "choices": [
+            "2",
+            "8",
+            "6"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as repéré le 2. C’est le numérateur.",
+          "retryFeedback": "Regarde le nombre écrit avant la barre."
+        }
+      ]
+    },
+    {
+      "answer": "Égales",
+      "choices": [
+        "Différentes",
+        "Au hasard",
+        "Égales"
+      ],
+      "correctFeedback": "Tu as retenu l’essentiel : les parts d’une fraction sont égales.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q2-retry"
+        }
+      },
+      "prompt": "Une fraction représente des parts de l’unité. Comment sont ces parts ?",
+      "retryFeedback": "Pense au gâteau partagé entre amis. Chacun doit recevoir la même part.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Pour partager une pizza en quarts, comment doivent être les parts ?",
+          "visualRows": [],
+          "choices": [
+            "Égales",
+            "Très petites",
+            "Différentes"
+          ],
+          "answer": "Égales",
+          "correctFeedback": "Tu as retenu l’essentiel : des quarts sont des parts égales.",
+          "retryFeedback": "Pense à des amis qui se partagent une pizza. Chacun doit recevoir la même part."
+        },
+        {
+          "prompt": "Une fraction partage l’unité. Que faut-il savoir sur la taille des parts ?",
+          "visualRows": [],
+          "choices": [
+            "Elles sont de tailles différentes",
+            "Elles ont la même taille",
+            "Elles sont choisies au hasard"
+          ],
+          "answer": "Elles ont la même taille",
+          "correctFeedback": "Tu as retenu l’essentiel : les parts d’une fraction ont la même taille.",
+          "retryFeedback": "Pense à du chocolat partagé entre frères et sœurs. Chacun veut la même part."
+        }
+      ]
+    },
+    {
+      "answer": "4",
+      "choices": [
+        "3",
+        "4",
+        "8"
+      ],
+      "correctFeedback": "Tu as choisi 4. Le dénominateur compte toutes les parts égales.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q3-retry"
+        }
+      },
+      "prompt": "On coupe une ficelle en 4 parts égales et on en utilise 3. Quel dénominateur faut-il écrire ?",
+      "retryFeedback": "Cherche le nombre de parts dans la ficelle entière.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "On coupe un ruban en 8 parts égales et on en utilise 5. Quel dénominateur faut-il écrire ?",
+          "visualRows": [],
+          "choices": [
+            "8",
+            "5",
+            "3"
+          ],
+          "answer": "8",
+          "correctFeedback": "Tu as choisi 8. Le dénominateur compte toutes les parts égales.",
+          "retryFeedback": "Cherche le nombre de parts du ruban entier."
+        },
+        {
+          "prompt": "On partage un pain en 2 parts égales et on en mange 1. Quel dénominateur faut-il écrire ?",
+          "visualRows": [],
+          "choices": [
+            "1",
+            "4",
+            "2"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as choisi 2. Le dénominateur compte toutes les parts égales.",
+          "retryFeedback": "Cherche le nombre de parts du pain entier."
+        }
+      ]
+    },
+    {
+      "answer": "4 parts égales",
+      "choices": [
+        "Parts inégales",
+        "4 parts égales",
+        "2 parts égales"
+      ],
+      "correctFeedback": "Tu as choisi 4 parts égales. Chacune est un quart.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q4-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q4-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q4-retry"
+        }
+      },
+      "prompt": "Quel partage montre bien des quarts d’une tarte ?",
+      "retryFeedback": "Pour des quarts, il faut 4 parts et elles doivent avoir la même taille.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel partage montre bien des huitièmes d’une pizza ?",
+          "visualRows": [],
+          "choices": [
+            "8 parts égales",
+            "8 parts inégales",
+            "4 parts égales"
+          ],
+          "answer": "8 parts égales",
+          "correctFeedback": "Tu as choisi 8 parts égales. Chacune est un huitième.",
+          "retryFeedback": "Pour des huitièmes, il faut 8 parts et elles doivent avoir la même taille."
+        },
+        {
+          "prompt": "Quel partage montre bien des demis d’une feuille ?",
+          "visualRows": [],
+          "choices": [
+            "2 parts inégales",
+            "4 parts égales",
+            "2 parts égales"
+          ],
+          "answer": "2 parts égales",
+          "correctFeedback": "Tu as choisi 2 parts égales. Chacune est un demi.",
+          "retryFeedback": "Pour des demis, il faut 2 parts et elles doivent avoir la même taille."
+        }
+      ]
+    },
+    {
+      "answer": "8",
+      "choices": [
+        "8",
+        "7",
+        "1"
+      ],
+      "correctFeedback": "Tu as repéré le 8. Il est après la barre de fraction.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
+        }
+      },
+      "prompt": "Dans 7/8, quel nombre est le dénominateur ?",
+      "retryFeedback": "Cherche le nombre qui compte toutes les parts égales.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Dans 3/4, quel nombre est le dénominateur ?",
+          "visualRows": [],
+          "choices": [
+            "3",
+            "4",
+            "1"
+          ],
+          "answer": "4",
+          "correctFeedback": "Tu as repéré le 4. Il est après la barre de fraction.",
+          "retryFeedback": "Cherche le nombre qui compte toutes les parts égales."
+        },
+        {
+          "prompt": "Dans 1/2, quel nombre est le dénominateur ?",
+          "visualRows": [],
+          "choices": [
+            "2",
+            "1",
+            "3"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as repéré le 2. Il est après la barre de fraction.",
+          "retryFeedback": "Cherche le nombre qui compte toutes les parts égales."
+        }
+      ]
+    },
+    {
+      "answer": "4",
+      "cakeDiagrams": [
+        {
+          "description": "Gâteau rond coupé en 4 parts égales. Aucune part n’a de glaçage rose.",
+          "highlighted": 0,
+          "parts": 4,
+          "shape": "round"
+        }
+      ],
+      "choices": [
+        "2",
+        "8",
+        "4"
+      ],
+      "correctFeedback": "Tu as compté 4 parts égales. Chaque part est un quart.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q6-retry"
+        }
+      },
+      "prompt": "En combien de parts égales ce gâteau est-il coupé ?",
+      "retryFeedback": "Suis les traits de découpe et compte les parts.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Combien de parts égales vois-tu dans ce gâteau rond ?",
+          "visualRows": [],
+          "choices": [
+            "8",
+            "4",
+            "6"
+          ],
+          "answer": "8",
+          "correctFeedback": "Tu as compté 8 parts égales. Chaque part est un huitième.",
+          "retryFeedback": "Suis les traits de découpe et compte les parts.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 0,
+              "description": "Gâteau rond coupé en parts égales. Aucune part n’a de glaçage rose."
+            }
+          ]
+        },
+        {
+          "prompt": "Ce gâteau carré est partagé en combien de parts égales ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "8",
+            "2"
+          ],
+          "answer": "4",
+          "correctFeedback": "Tu as compté 4 parts égales. Chaque part est un quart.",
+          "retryFeedback": "Compte les parts une par une, en suivant les traits.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 4,
+              "highlighted": 0,
+              "description": "Gâteau carré coupé en parts égales. Aucune part n’a de glaçage rose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "answer": "/",
+      "choices": [
+        "2",
+        "4",
+        "/"
+      ],
+      "correctFeedback": "Tu as repéré la barre entre le numérateur et le dénominateur.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q7-retry"
+        }
+      },
+      "prompt": "Dans l’écriture 2/4, quel signe est la barre de fraction ?",
+      "retryFeedback": "Regarde le signe entre les deux nombres.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Dans l’écriture 3/8, quel signe est la barre de fraction ?",
+          "visualRows": [],
+          "choices": [
+            "/",
+            "3",
+            "8"
+          ],
+          "answer": "/",
+          "correctFeedback": "Tu as repéré la barre entre le numérateur et le dénominateur.",
+          "retryFeedback": "Regarde le signe entre les deux nombres."
+        },
+        {
+          "prompt": "Dans 1/2, quel signe sépare les deux nombres de la fraction ?",
+          "visualRows": [],
+          "choices": [
+            "1",
+            "/",
+            "2"
+          ],
+          "answer": "/",
+          "correctFeedback": "Tu as repéré la barre entre le numérateur et le dénominateur.",
+          "retryFeedback": "Regarde le signe qui n’est pas un nombre."
+        }
+      ]
+    },
+    {
+      "answer": "8",
+      "cakeDiagrams": [
+        {
+          "description": "Gâteau carré coupé en 8 parts égales. Aucune part n’a de glaçage rose.",
+          "highlighted": 0,
+          "parts": 8,
+          "shape": "square"
+        }
+      ],
+      "choices": [
+        "4",
+        "8",
+        "6"
+      ],
+      "correctFeedback": "Tu as compté 8 parts égales. Chaque part est un huitième.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q8-retry"
+        }
+      },
+      "prompt": "En combien de parts égales ce gâteau carré est-il coupé ?",
+      "retryFeedback": "Compte les parts une par une, en tournant autour du centre.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Combien de parts égales y a-t-il dans ce gâteau rond ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "8",
+            "2"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as compté 2 parts égales. Chaque part est un demi.",
+          "retryFeedback": "Suis les traits de découpe et compte les parts.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 2,
+              "highlighted": 0,
+              "description": "Gâteau rond coupé en parts égales. Aucune part n’a de glaçage rose."
+            }
+          ]
+        },
+        {
+          "prompt": "Quel est le nombre de parts égales de ce gâteau rond ?",
+          "visualRows": [],
+          "choices": [
+            "8",
+            "2",
+            "4"
+          ],
+          "answer": "4",
+          "correctFeedback": "Tu as compté 4 parts égales. Chaque part est un quart.",
+          "retryFeedback": "Compte les parts une par une, en tournant autour du centre.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 0,
+              "description": "Gâteau rond coupé en parts égales. Aucune part n’a de glaçage rose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "answer": "3",
+      "choices": [
+        "3",
+        "8",
+        "1"
+      ],
+      "correctFeedback": "Tu as placé 3 en premier. C’est le nombre de parts prises.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q9-retry"
+        }
+      },
+      "prompt": "Pour écrire trois huitièmes, que places-tu avant la barre ?",
+      "retryFeedback": "Lis le premier mot. Il dit combien de parts tu prends.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Pour écrire cinq huitièmes, que places-tu avant la barre ?",
+          "visualRows": [],
+          "choices": [
+            "8",
+            "5",
+            "1"
+          ],
+          "answer": "5",
+          "correctFeedback": "Tu as placé 5 en premier. C’est le nombre de parts prises.",
+          "retryFeedback": "Lis le premier mot. Il dit combien de parts tu prends."
+        },
+        {
+          "prompt": "Pour écrire deux quarts, quel nombre places-tu avant la barre ?",
+          "visualRows": [],
+          "choices": [
+            "2",
+            "4",
+            "1"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as placé 2 en premier. C’est le nombre de parts prises.",
+          "retryFeedback": "Lis le premier mot. Il dit combien de parts tu prends."
+        }
+      ]
+    },
+    {
+      "answer": "1/4",
+      "choices": [
+        "1/4",
+        "1/8",
+        "1/2"
+      ],
+      "correctFeedback": "Tu as divisé un demi par 2 : tu obtiens un quart.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q10-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q10-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q10-retry"
+        }
+      },
+      "prompt": "Tu pars de 1/2 et tu coupes chaque part en 2. Quelle fraction obtiens-tu ?",
+      "retryFeedback": "Couper en 2 double le nombre de parts du tout.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tu pars de 1/4 et tu coupes chaque part en 2. Quelle fraction obtiens-tu ?",
+          "visualRows": [],
+          "choices": [
+            "1/2",
+            "1/4",
+            "1/8"
+          ],
+          "answer": "1/8",
+          "correctFeedback": "Tu as divisé un quart par 2 : tu obtiens un huitième.",
+          "retryFeedback": "Couper en 2 double le nombre de parts du tout."
+        },
+        {
+          "prompt": "Une tarte est coupée en 2 parts égales. Tu coupes chaque part en 2. Quelle fraction de la tarte est chaque petite part ?",
+          "visualRows": [],
+          "choices": [
+            "1/8",
+            "1/2",
+            "1/4"
+          ],
+          "answer": "1/4",
+          "correctFeedback": "Tu as coupé chaque demi en 2 : tu obtiens des quarts.",
+          "retryFeedback": "Couper en 2 double le nombre de parts du tout."
+        }
+      ]
+    },
+    {
+      "answer": "huitième",
+      "choices": [
+        "quart",
+        "demi",
+        "huitième"
+      ],
+      "correctFeedback": "Tu as lu un huitième : 1 part sur 8 parts égales.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
+        }
+      },
+      "prompt": "Quel mot complète « un … » pour lire 1/8 ?",
+      "retryFeedback": "Regarde le nombre après la barre et pense au nom des parts.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel mot complète « un … » pour lire 1/4 ?",
+          "visualRows": [],
+          "choices": [
+            "huitième",
+            "quart",
+            "demi"
+          ],
+          "answer": "quart",
+          "correctFeedback": "Tu as lu un quart : 1 part sur 4 parts égales.",
+          "retryFeedback": "Regarde le nombre après la barre et pense au nom des parts."
+        },
+        {
+          "prompt": "Quel mot complète « un … » pour lire 1/2 ?",
+          "visualRows": [],
+          "choices": [
+            "quart",
+            "huitième",
+            "demi"
+          ],
+          "answer": "demi",
+          "correctFeedback": "Tu as lu un demi : 1 part sur 2 parts égales.",
+          "retryFeedback": "Regarde le nombre après la barre et pense au nom des parts."
+        }
+      ]
+    },
+    {
+      "answer": "2",
+      "choices": [
+        "4",
+        "2",
+        "8"
+      ],
+      "correctFeedback": "Tu as trouvé : un quart divisé par 2 donne un huitième.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q12-retry"
+        }
+      },
+      "prompt": "Pour passer d’un quart à un huitième, par combien divises-tu ?",
+      "retryFeedback": "Combien de huitièmes faut-il pour faire un quart ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Pour passer d’un demi à un quart, par combien divises-tu ?",
+          "visualRows": [],
+          "choices": [
+            "8",
+            "2",
+            "4"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as trouvé : un demi divisé par 2 donne un quart.",
+          "retryFeedback": "Combien de quarts faut-il pour faire un demi ?"
+        },
+        {
+          "prompt": "Combien de huitièmes faut-il pour faire un quart ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "8",
+            "2"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as trouvé : 2 huitièmes font un quart.",
+          "retryFeedback": "Dessine un quart et partage-le en huitièmes. Compte les petites parts."
+        }
+      ]
+    },
+    {
+      "answer": "2",
+      "choices": [
+        "8",
+        "2",
+        "6"
+      ],
+      "correctFeedback": "Tu as choisi le 2. Deux longueurs sont utilisées.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q13-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q13-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q13-retry"
+        }
+      },
+      "prompt": "Un ruban est partagé en 8 longueurs égales. On en utilise 2. Quel est le numérateur ?",
+      "retryFeedback": "Repère combien de longueurs sont utilisées.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Une planche est coupée en 4 morceaux égaux. On en peint 3. Quel est le numérateur ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "1",
+            "3"
+          ],
+          "answer": "3",
+          "correctFeedback": "Tu as choisi le 3. Trois morceaux sont peints.",
+          "retryFeedback": "Repère combien de morceaux sont peints."
+        },
+        {
+          "prompt": "Un chemin est partagé en 8 parties égales. On en parcourt 5. Quel est le numérateur ?",
+          "visualRows": [],
+          "choices": [
+            "5",
+            "8",
+            "3"
+          ],
+          "answer": "5",
+          "correctFeedback": "Tu as choisi le 5. Cinq parties sont parcourues.",
+          "retryFeedback": "Repère combien de parties sont parcourues."
+        }
+      ]
+    },
+    {
+      "answer": "8",
+      "choices": [
+        "8",
+        "2",
+        "4"
+      ],
+      "correctFeedback": "Tu as trouvé : 1 divisé par 8 donne un huitième.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q14-retry"
+        }
+      },
+      "prompt": "Pour couper l’unité en huitièmes d’un seul coup, par combien divises-tu ?",
+      "retryFeedback": "Trois fois « couper en 2 » donne combien de parts ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Pour couper l’unité en quarts d’un seul coup, par combien divises-tu ?",
+          "visualRows": [],
+          "choices": [
+            "2",
+            "8",
+            "4"
+          ],
+          "answer": "4",
+          "correctFeedback": "Tu as trouvé : 1 divisé par 4 donne un quart.",
+          "retryFeedback": "Combien de parts égales veux-tu obtenir dans l’unité ?"
+        },
+        {
+          "prompt": "Pour couper l’unité en demis d’un seul coup, par combien divises-tu ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "2",
+            "8"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as trouvé : 1 divisé par 2 donne un demi.",
+          "retryFeedback": "Combien de parts égales veux-tu obtenir dans l’unité ?"
+        }
+      ]
+    },
+    {
+      "answer": "2/4",
+      "choices": [
+        "4/2",
+        "2/8",
+        "2/4"
+      ],
+      "correctFeedback": "Tu as écrit 2/4. Tu prends 2 parts sur 4.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
+        }
+      },
+      "prompt": "Un partage donne deux quarts. Comment écris-tu cette fraction ?",
+      "retryFeedback": "Écris d’abord combien de parts sont prises, puis combien il y en a en tout.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Un partage donne cinq huitièmes. Comment écris-tu cette fraction ?",
+          "visualRows": [],
+          "choices": [
+            "5/8",
+            "8/5",
+            "5/4"
+          ],
+          "answer": "5/8",
+          "correctFeedback": "Tu as écrit 5/8. Tu prends 5 parts sur 8.",
+          "retryFeedback": "Écris d’abord combien de parts sont prises, puis combien il y en a en tout."
+        },
+        {
+          "prompt": "Un partage donne sept huitièmes. Comment écris-tu cette fraction ?",
+          "visualRows": [],
+          "choices": [
+            "7/4",
+            "7/8",
+            "8/7"
+          ],
+          "answer": "7/8",
+          "correctFeedback": "Tu as écrit 7/8. Tu prends 7 parts sur 8.",
+          "retryFeedback": "Écris d’abord combien de parts sont prises, puis combien il y en a en tout."
+        }
+      ]
+    },
+    {
+      "answer": "8",
+      "choices": [
+        "4",
+        "2",
+        "8"
+      ],
+      "correctFeedback": "Tu as pris les 8 huitièmes. Ils reforment l’unité.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q16-retry"
+        }
+      },
+      "prompt": "Pour reconstituer l’unité avec des huitièmes, combien en faut-il ?",
+      "retryFeedback": "Pour reformer l’unité, il faut prendre TOUS les morceaux.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Pour reconstituer un ruban entier avec des quarts, combien de quarts faut-il ?",
+          "visualRows": [],
+          "choices": [
+            "8",
+            "4",
+            "2"
+          ],
+          "answer": "4",
+          "correctFeedback": "Tu as pris les 4 quarts. Ils reforment le ruban entier.",
+          "retryFeedback": "Pour reformer le ruban, il faut prendre TOUS les morceaux."
+        },
+        {
+          "prompt": "Pour reconstituer une pizza entière avec des huitièmes, combien de parts faut-il ?",
+          "visualRows": [],
+          "choices": [
+            "2",
+            "8",
+            "4"
+          ],
+          "answer": "8",
+          "correctFeedback": "Tu as pris les 8 huitièmes. Ils reforment la pizza entière.",
+          "retryFeedback": "Pour reformer la pizza, il faut prendre TOUS les morceaux."
+        }
+      ]
+    },
+    {
+      "answer": "Numérateur",
+      "choices": [
+        "Dénominateur",
+        "Numérateur",
+        "Taille de part"
+      ],
+      "correctFeedback": "Tu as repéré le même numérateur. Les deux écritures parlent d’une seule part.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q17-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q17-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q17-retry"
+        }
+      },
+      "prompt": "Dans 1/2 et 1/4, qu’est-ce qui est pareil ?",
+      "retryFeedback": "Compare d’abord les nombres avant la barre, puis ceux après la barre.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Dans 1/8 et 1/4, qu’est-ce qui est pareil ?",
+          "visualRows": [],
+          "choices": [
+            "Numérateur",
+            "Dénominateur",
+            "Taille de part"
+          ],
+          "answer": "Numérateur",
+          "correctFeedback": "Tu as repéré le même numérateur. Les deux écritures parlent d’une seule part.",
+          "retryFeedback": "Compare d’abord les nombres avant la barre, puis ceux après la barre."
+        },
+        {
+          "prompt": "Dans 3/4 et 3/8, qu’est-ce qui est pareil ?",
+          "visualRows": [],
+          "choices": [
+            "Taille de part",
+            "Dénominateur",
+            "Numérateur"
+          ],
+          "answer": "Numérateur",
+          "correctFeedback": "Tu as repéré le même numérateur. Les deux écritures prennent 3 parts.",
+          "retryFeedback": "Compare d’abord les nombres avant la barre, puis ceux après la barre."
+        }
+      ]
+    },
+    {
+      "answer": "2",
+      "choices": [
+        "2",
+        "4",
+        "1"
+      ],
+      "correctFeedback": "Tu as pris les 2 demis. Ils reforment la tarte entière.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q18-retry"
+        }
+      },
+      "prompt": "Pour reconstituer une tarte avec des demis, combien de demis faut-il ?",
+      "retryFeedback": "Une tarte coupée en 2 : prends tous les morceaux.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Combien de demis faut-il pour refaire une pizza entière ?",
+          "visualRows": [],
+          "choices": [
+            "1",
+            "2",
+            "4"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as pris les 2 demis. Ils reforment la pizza entière.",
+          "retryFeedback": "Une pizza coupée en 2 : prends tous les morceaux."
+        },
+        {
+          "prompt": "Pour reconstituer une bande de papier avec des demis, combien en faut-il ?",
+          "visualRows": [],
+          "choices": [
+            "4",
+            "1",
+            "2"
+          ],
+          "answer": "2",
+          "correctFeedback": "Tu as pris les 2 demis. Ils reforment la bande entière.",
+          "retryFeedback": "Une bande coupée en 2 : prends tous les morceaux."
+        }
+      ]
+    },
+    {
+      "answer": "3/4",
+      "choices": [
+        "3/4",
+        "4/3",
+        "3/8"
+      ],
+      "correctFeedback": "Tu as écrit 3 parts prises parmi 4 parts égales.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
+        }
+      },
+      "prompt": "Quelle écriture se lit « trois quarts » ?",
+      "retryFeedback": "Le premier mot compte les parts prises. Le dernier donne le nombre de parts du tout.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quelle écriture se lit « cinq huitièmes » ?",
+          "visualRows": [],
+          "choices": [
+            "8/5",
+            "5/8",
+            "5/4"
+          ],
+          "answer": "5/8",
+          "correctFeedback": "Tu as écrit 5 parts prises parmi 8 parts égales.",
+          "retryFeedback": "Le premier mot compte les parts prises. Le dernier donne le nombre de parts du tout."
+        },
+        {
+          "prompt": "Quelle écriture se lit « deux huitièmes » ?",
+          "visualRows": [],
+          "choices": [
+            "8/2",
+            "2/8",
+            "2/4"
+          ],
+          "answer": "2/8",
+          "correctFeedback": "Tu as écrit 2 parts prises parmi 8 parts égales.",
+          "retryFeedback": "Le premier mot compte les parts prises. Le dernier donne le nombre de parts du tout."
+        }
+      ]
+    },
+    {
+      "answer": "2",
+      "choices": [
+        "4",
+        "8",
+        "2"
+      ],
+      "correctFeedback": "Tu as compté 2 parts égales. Chaque part est un demi.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q20-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q20-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q20-retry"
+        }
+      },
+      "prompt": "Cette tablette est coupée en combien de parts égales ?",
+      "retryFeedback": "Compte les cases de la tablette.",
+      "visualRows": [
+        "□ □"
+      ],
+      "variations": [
+        {
+          "prompt": "Cette barre est coupée en combien de parts égales ?",
+          "visualRows": [
+            "□ □ □ □"
+          ],
+          "choices": [
+            "8",
+            "4",
+            "2"
+          ],
+          "answer": "4",
+          "correctFeedback": "Tu as compté 4 parts égales. Chaque part est un quart.",
+          "retryFeedback": "Compte les cases de la barre."
+        },
+        {
+          "prompt": "Combien de parts égales vois-tu en tout dans cette plaque ?",
+          "visualRows": [
+            "□ □ □ □",
+            "□ □ □ □"
+          ],
+          "choices": [
+            "4",
+            "8",
+            "6"
+          ],
+          "answer": "8",
+          "correctFeedback": "Tu as compté 8 parts égales. Chaque part est un huitième.",
+          "retryFeedback": "Compte les cases de chaque ligne, puis ajoute."
+        }
+      ]
+    }
+  ],
+  "revision": 3,
+  "schemaVersion": 2,
+  "title": "Écrire et découper les fractions",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Dans 3/8, le 8 dit en combien de parts égales on coupe. Le 3 dit combien de parts on prend.",
+  "year": "P3"
+}

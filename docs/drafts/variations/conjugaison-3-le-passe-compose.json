@@ -1,0 +1,679 @@
+{
+  "classification": [
+    {
+      "subject": "french",
+      "topics": [
+        "conjugation"
+      ]
+    }
+  ],
+  "completionMessage": "Bravo, tu as conjugué des verbes au passé composé !",
+  "id": "conjugaison-3-le-passe-compose",
+  "instructions": "Lis bien chaque question. Touche la bonne réponse.",
+  "objective": "Conjugue les verbes au passé composé avec avoir.",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-conjugaison-3-le-passe-compose-completion"
+    },
+    "workedExample": {
+      "clip": "game-conjugaison-3-le-passe-compose-worked-example"
+    }
+  },
+  "questions": [
+    {
+      "answer": "as chanté",
+      "choices": [
+        "chantes",
+        "as chanté",
+        "a chanté"
+      ],
+      "correctFeedback": "Oui ! Avoir avec tu, puis chanté : tu as chanté.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-1"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-1"
+        }
+      },
+      "prompt": "Hier, tu … une chanson. Quelle forme complète la phrase ?",
+      "retryFeedback": "Hier, c’est le passé. Cherche avoir avec tu, puis chanté.",
+      "visualRows": [
+        "Verbe : chanter"
+      ],
+      "variations": [
+        {
+          "prompt": "Hier, nous … un gâteau. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : manger"
+          ],
+          "choices": [
+            "avez mangé",
+            "mangeons",
+            "avons mangé"
+          ],
+          "answer": "avons mangé",
+          "correctFeedback": "Oui ! Avoir avec nous, puis mangé : nous avons mangé.",
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec nous, puis mangé."
+        },
+        {
+          "prompt": "Hier, il … au ballon. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : jouer"
+          ],
+          "choices": [
+            "a joué",
+            "joue",
+            "ont joué"
+          ],
+          "answer": "a joué",
+          "correctFeedback": "Oui ! Avoir avec il, puis joué : il a joué.",
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec il, puis joué."
+        }
+      ]
+    },
+    {
+      "answer": "avons fait",
+      "choices": [
+        "avons fait",
+        "faisons",
+        "avez fait"
+      ],
+      "correctFeedback": "Oui ! Avoir avec nous, puis fait : nous avons fait.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-2"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-2"
+        }
+      },
+      "prompt": "Hier, nous … une cabane. Quelle forme complète la phrase ?",
+      "retryFeedback": "Hier, c’est le passé. Cherche avoir avec nous, puis fait.",
+      "visualRows": [
+        "Verbe : faire"
+      ],
+      "variations": [
+        {
+          "prompt": "Hier, vous … le bus. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : prendre"
+          ],
+          "choices": [
+            "avons pris",
+            "avez pris",
+            "prenez"
+          ],
+          "answer": "avez pris",
+          "correctFeedback": "Oui ! Avoir avec vous, puis pris : vous avez pris.",
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis pris."
+        },
+        {
+          "prompt": "Hier, elles … merci. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : dire"
+          ],
+          "choices": [
+            "ont dit",
+            "disent",
+            "a dit"
+          ],
+          "answer": "ont dit",
+          "correctFeedback": "Oui ! Avoir avec elles, puis dit : elles ont dit.",
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec elles, puis dit."
+        }
+      ]
+    },
+    {
+      "answer": "a voulu",
+      "choices": [
+        "veut",
+        "as voulu",
+        "a voulu"
+      ],
+      "correctFeedback": "Oui ! Avoir avec elle, puis voulu : elle a voulu.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-3"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-3"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-3"
+        }
+      },
+      "prompt": "Hier, elle … une glace. Quelle forme complète la phrase ?",
+      "retryFeedback": "Hier, c’est le passé. Cherche avoir avec elle, puis voulu.",
+      "visualRows": [
+        "Verbe : vouloir"
+      ],
+      "variations": [
+        {
+          "prompt": "Hier, elle … venir à la fête. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : pouvoir"
+          ],
+          "choices": [
+            "peut",
+            "as pu",
+            "a pu"
+          ],
+          "answer": "a pu",
+          "correctFeedback": "Oui ! Avoir avec elle, puis pu : elle a pu.",
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec elle, puis pu."
+        },
+        {
+          "prompt": "Hier, vous … faim. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : avoir"
+          ],
+          "choices": [
+            "aurez",
+            "avez eu",
+            "avons eu"
+          ],
+          "answer": "avez eu",
+          "correctFeedback": "Oui ! Avoir avec vous, puis eu : vous avez eu.",
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis eu."
+        }
+      ]
+    },
+    {
+      "answer": "ont pris",
+      "choices": [
+        "a pris",
+        "ont pris",
+        "prennent"
+      ],
+      "correctFeedback": "Oui ! Avoir avec ils, puis pris : ils ont pris.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-4"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-4"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-4"
+        }
+      },
+      "prompt": "Hier, ils … le train. Quelle forme complète la phrase ?",
+      "retryFeedback": "Hier, c’est le passé. Cherche avoir avec ils, puis pris.",
+      "visualRows": [
+        "Verbe : prendre"
+      ],
+      "variations": [
+        {
+          "prompt": "Hier, elles … un lapin. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : voir"
+          ],
+          "choices": [
+            "a vu",
+            "ont vu",
+            "voient"
+          ],
+          "answer": "ont vu",
+          "correctFeedback": "Oui ! Avoir avec elles, puis vu : elles ont vu.",
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec elles, puis vu."
+        },
+        {
+          "prompt": "Hier, ils … leurs devoirs. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : faire"
+          ],
+          "choices": [
+            "ont fait",
+            "font",
+            "a fait"
+          ],
+          "answer": "ont fait",
+          "correctFeedback": "Oui ! Avoir avec ils, puis fait : ils ont fait.",
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec ils, puis fait."
+        }
+      ]
+    },
+    {
+      "answer": "avez vu",
+      "choices": [
+        "avez vu",
+        "avons vu",
+        "voyez"
+      ],
+      "correctFeedback": "Oui ! Avoir avec vous, puis vu : vous avez vu.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-5"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-5"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-5"
+        }
+      },
+      "prompt": "Hier, vous … la mer. Quelle forme complète la phrase ?",
+      "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis vu.",
+      "visualRows": [
+        "Verbe : voir"
+      ],
+      "variations": [
+        {
+          "prompt": "Hier, vous … dans la cour. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : jouer"
+          ],
+          "choices": [
+            "avons joué",
+            "jouez",
+            "avez joué"
+          ],
+          "answer": "avez joué",
+          "correctFeedback": "Oui ! Avoir avec vous, puis joué : vous avez joué.",
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis joué."
+        },
+        {
+          "prompt": "Hier, nous … bonjour au voisin. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : dire"
+          ],
+          "choices": [
+            "disons",
+            "avons dit",
+            "avez dit"
+          ],
+          "answer": "avons dit",
+          "correctFeedback": "Oui ! Avoir avec nous, puis dit : nous avons dit.",
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec nous, puis dit."
+        }
+      ]
+    },
+    {
+      "answer": "vu",
+      "choices": [
+        "vu",
+        "voulu",
+        "venu"
+      ],
+      "correctFeedback": "Oui ! Voir : j’ai vu.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-6"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-6"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-6"
+        }
+      },
+      "prompt": "J’ai … un arc-en-ciel. Quel participe passé complète la phrase ?",
+      "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe voir ?",
+      "visualRows": [
+        "Verbe : voir"
+      ],
+      "variations": [
+        {
+          "prompt": "Nous avons … la table. Quel participe passé complète la phrase ?",
+          "visualRows": [
+            "Verbe : faire"
+          ],
+          "choices": [
+            "dit",
+            "pu",
+            "fait"
+          ],
+          "answer": "fait",
+          "correctFeedback": "Oui ! Faire : nous avons fait.",
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe faire ?"
+        },
+        {
+          "prompt": "Elle a … son sac. Quel participe passé complète la phrase ?",
+          "visualRows": [
+            "Verbe : prendre"
+          ],
+          "choices": [
+            "dit",
+            "pu",
+            "pris"
+          ],
+          "answer": "pris",
+          "correctFeedback": "Oui ! Prendre : elle a pris.",
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe prendre ?"
+        }
+      ]
+    },
+    {
+      "answer": "dit",
+      "choices": [
+        "fait",
+        "dit",
+        "pris"
+      ],
+      "correctFeedback": "Oui ! Dire : tu as dit.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-7"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-7"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-7"
+        }
+      },
+      "prompt": "Tu as … la vérité. Quel participe passé complète la phrase ?",
+      "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe dire ?",
+      "visualRows": [
+        "Verbe : dire"
+      ],
+      "variations": [
+        {
+          "prompt": "Vous avez … un beau dessin. Quel participe passé complète la phrase ?",
+          "visualRows": [
+            "Verbe : faire"
+          ],
+          "choices": [
+            "dit",
+            "fait",
+            "pu"
+          ],
+          "answer": "fait",
+          "correctFeedback": "Oui ! Faire : vous avez fait.",
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe faire ?"
+        },
+        {
+          "prompt": "Ils ont … merci. Quel participe passé complète la phrase ?",
+          "visualRows": [
+            "Verbe : dire"
+          ],
+          "choices": [
+            "pris",
+            "fait",
+            "dit"
+          ],
+          "answer": "dit",
+          "correctFeedback": "Oui ! Dire : ils ont dit.",
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe dire ?"
+        }
+      ]
+    },
+    {
+      "answer": "pu",
+      "choices": [
+        "pris",
+        "eu",
+        "pu"
+      ],
+      "correctFeedback": "Oui ! Pouvoir : nous avons pu.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-8"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-8"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-8"
+        }
+      },
+      "prompt": "Nous avons … partir. Quel participe passé complète la phrase ?",
+      "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe pouvoir ?",
+      "visualRows": [
+        "Verbe : pouvoir"
+      ],
+      "variations": [
+        {
+          "prompt": "Tu as … partir. Quel participe passé complète la phrase ?",
+          "visualRows": [
+            "Verbe : vouloir"
+          ],
+          "choices": [
+            "pris",
+            "dit",
+            "voulu"
+          ],
+          "answer": "voulu",
+          "correctFeedback": "Oui ! Vouloir : tu as voulu.",
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe vouloir ?"
+        },
+        {
+          "prompt": "Vous avez … sauter. Quel participe passé complète la phrase ?",
+          "visualRows": [
+            "Verbe : pouvoir"
+          ],
+          "choices": [
+            "pris",
+            "pu",
+            "eu"
+          ],
+          "answer": "pu",
+          "correctFeedback": "Oui ! Pouvoir : vous avez pu.",
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe pouvoir ?"
+        }
+      ]
+    },
+    {
+      "answer": "eu",
+      "choices": [
+        "été",
+        "eu",
+        "pu"
+      ],
+      "correctFeedback": "Oui ! Avoir : tu as eu.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-9"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-9"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-9"
+        }
+      },
+      "prompt": "Tu as … de la chance. Quel participe passé complète la phrase ?",
+      "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe avoir ?",
+      "visualRows": [
+        "Verbe : avoir"
+      ],
+      "variations": [
+        {
+          "prompt": "Vous avez … du courage. Quel participe passé complète la phrase ?",
+          "visualRows": [
+            "Verbe : avoir"
+          ],
+          "choices": [
+            "pris",
+            "eu",
+            "fait"
+          ],
+          "answer": "eu",
+          "correctFeedback": "Oui ! Avoir : vous avez eu.",
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe avoir ?"
+        },
+        {
+          "prompt": "J’ai … peur. Quel participe passé complète la phrase ?",
+          "visualRows": [
+            "Verbe : avoir"
+          ],
+          "choices": [
+            "dit",
+            "pu",
+            "eu"
+          ],
+          "answer": "eu",
+          "correctFeedback": "Oui ! Avoir : j’ai eu.",
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe avoir ?"
+        }
+      ]
+    },
+    {
+      "answer": "Vous",
+      "choices": [
+        "Nous",
+        "Tu",
+        "Vous"
+      ],
+      "correctFeedback": "Oui ! Avez va avec vous : vous avez mangé.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-10"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-10"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-10"
+        }
+      },
+      "prompt": "Quel sujet va avec « avez mangé la tarte » ?",
+      "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « avez » ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel sujet va avec « avons vu un lapin » ?",
+          "visualRows": [],
+          "choices": [
+            "Vous",
+            "Nous",
+            "Ils"
+          ],
+          "answer": "Nous",
+          "correctFeedback": "Oui ! Avons va avec nous : nous avons vu.",
+          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « avons » ?"
+        },
+        {
+          "prompt": "Quel sujet va avec « ont dit bonjour » ?",
+          "visualRows": [],
+          "choices": [
+            "Il",
+            "Tu",
+            "Elles"
+          ],
+          "answer": "Elles",
+          "correctFeedback": "Oui ! Ont va avec elles : elles ont dit.",
+          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « ont » ?"
+        }
+      ]
+    },
+    {
+      "answer": "a pris",
+      "choices": [
+        "prend",
+        "a pris",
+        "ont pris"
+      ],
+      "correctFeedback": "Oui ! Hier, il a pris le bus : avoir, puis pris.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-11"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-11"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-11"
+        }
+      },
+      "prompt": "Aujourd’hui, il prend le bus. Comment dit-on « il prend le bus » hier ?",
+      "retryFeedback": "Hier, c’est le passé : avoir + pris. Cherche avoir avec il.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Aujourd’hui, tu vois un renard. Comment dit-on « tu vois un renard » hier ?",
+          "visualRows": [],
+          "choices": [
+            "a vu",
+            "vois",
+            "as vu"
+          ],
+          "answer": "as vu",
+          "correctFeedback": "Oui ! Hier, tu as vu un renard : avoir, puis vu.",
+          "retryFeedback": "Hier, c’est le passé : avoir + vu. Cherche avoir avec tu."
+        },
+        {
+          "prompt": "Aujourd’hui, vous jouez dehors. Comment dit-on « vous jouez dehors » hier ?",
+          "visualRows": [],
+          "choices": [
+            "avez joué",
+            "jouez",
+            "avons joué"
+          ],
+          "answer": "avez joué",
+          "correctFeedback": "Oui ! Hier, vous avez joué dehors : avoir, puis joué.",
+          "retryFeedback": "Hier, c’est le passé : avoir + joué. Cherche avoir avec vous."
+        }
+      ]
+    },
+    {
+      "answer": "Hier, ils ont joué.",
+      "choices": [
+        "Hier, ils ont joué.",
+        "Hier, ils a joué.",
+        "Hier, ils jouent."
+      ],
+      "correctFeedback": "Oui ! Avec ils, avoir devient ont : ils ont joué.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-correct-12"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-3-le-passe-compose-prompt-12"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-3-le-passe-compose-retry-12"
+        }
+      },
+      "prompt": "Quelle phrase est bien écrite ?",
+      "retryFeedback": "Hier, c’est le passé : avoir + joué. Cherche avoir avec ils.",
+      "visualRows": [
+        "Verbe : jouer"
+      ],
+      "variations": [
+        {
+          "prompt": "Quelle phrase est correcte ?",
+          "visualRows": [
+            "Verbe : manger"
+          ],
+          "choices": [
+            "Hier, nous avons mangé.",
+            "Hier, nous a mangé.",
+            "Hier, nous mangeons."
+          ],
+          "answer": "Hier, nous avons mangé.",
+          "correctFeedback": "Oui ! Avec nous, avoir devient avons : nous avons mangé.",
+          "retryFeedback": "Hier, c’est le passé : avoir + mangé. Cherche avoir avec nous."
+        },
+        {
+          "prompt": "Quelle phrase est écrite sans faute ?",
+          "visualRows": [
+            "Verbe : chanter"
+          ],
+          "choices": [
+            "Hier, tu a chanté.",
+            "Hier, tu chantes.",
+            "Hier, tu as chanté."
+          ],
+          "answer": "Hier, tu as chanté.",
+          "correctFeedback": "Oui ! Avec tu, avoir devient as : tu as chanté.",
+          "retryFeedback": "Hier, c’est le passé : avoir + chanté. Cherche avoir avec tu."
+        }
+      ]
+    }
+  ],
+  "revision": 5,
+  "schemaVersion": 2,
+  "title": "Conjugaison 3 : le passé composé",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 4,
+  "workedExample": "Exemple : hier, j’ai chanté (avoir + chanté).",
+  "year": "P3"
+}

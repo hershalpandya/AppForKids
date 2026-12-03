@@ -1,0 +1,661 @@
+{
+  "classification": [
+    {
+      "subject": "french",
+      "topics": [
+        "conjugation"
+      ]
+    }
+  ],
+  "completionMessage": "Bravo, tu as conjugué des verbes au futur !",
+  "id": "conjugaison-2-le-futur",
+  "instructions": "Lis bien chaque question. Touche la bonne réponse.",
+  "objective": "Conjugue les verbes au futur de plusieurs façons.",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-conjugaison-2-le-futur-completion"
+    },
+    "workedExample": {
+      "clip": "game-conjugaison-2-le-futur-worked-example"
+    }
+  },
+  "questions": [
+    {
+      "answer": "verrai",
+      "choices": [
+        "verra",
+        "verras",
+        "verrai"
+      ],
+      "correctFeedback": "Oui ! Avec je, le futur finit par « ai » : je verrai.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-1"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-1"
+        }
+      },
+      "prompt": "Demain, je … mes grands-parents. Quelle forme complète la phrase ?",
+      "retryFeedback": "Demain, c’est le futur. Avec je, le futur finit par « ai ».",
+      "visualRows": [
+        "Verbe : voir"
+      ],
+      "variations": [
+        {
+          "prompt": "Demain, je … au zoo. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : aller"
+          ],
+          "choices": [
+            "irai",
+            "ira",
+            "iras"
+          ],
+          "answer": "irai",
+          "correctFeedback": "Oui ! Avec je, le futur finit par « ai » : j’irai.",
+          "retryFeedback": "Demain, c’est le futur. Avec je, le futur finit par « ai »."
+        },
+        {
+          "prompt": "Ce soir, je … jouer dehors. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : pouvoir"
+          ],
+          "choices": [
+            "pourras",
+            "pourra",
+            "pourrai"
+          ],
+          "answer": "pourrai",
+          "correctFeedback": "Oui ! Avec je, le futur finit par « ai » : je pourrai.",
+          "retryFeedback": "Ce soir, c’est le futur. Avec je, le futur finit par « ai »."
+        }
+      ]
+    },
+    {
+      "answer": "viendront",
+      "choices": [
+        "viendront",
+        "viendra",
+        "viendrons"
+      ],
+      "correctFeedback": "Oui ! Avec ils, le futur finit par « ont » : ils viendront.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-2"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-2"
+        }
+      },
+      "prompt": "Demain, ils … chez nous. Quelle forme complète la phrase ?",
+      "retryFeedback": "Avec ils, le futur finit par « ont ». Regarde bien la dernière lettre.",
+      "visualRows": [
+        "Verbe : venir"
+      ],
+      "variations": [
+        {
+          "prompt": "Demain, elles … au cinéma. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : aller"
+          ],
+          "choices": [
+            "ira",
+            "iront",
+            "irez"
+          ],
+          "answer": "iront",
+          "correctFeedback": "Oui ! Avec elles, le futur finit par « ont » : elles iront.",
+          "retryFeedback": "Avec elles, le futur finit par « ont ». Regarde bien la dernière lettre."
+        },
+        {
+          "prompt": "Bientôt, ils … une fête. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : faire"
+          ],
+          "choices": [
+            "ferons",
+            "feront",
+            "fera"
+          ],
+          "answer": "feront",
+          "correctFeedback": "Oui ! Avec ils, le futur finit par « ont » : ils feront.",
+          "retryFeedback": "Avec ils, le futur finit par « ont ». Regarde bien la dernière lettre."
+        }
+      ]
+    },
+    {
+      "answer": "feras",
+      "choices": [
+        "fera",
+        "ferez",
+        "feras"
+      ],
+      "correctFeedback": "Oui ! Avec tu, le futur finit par « as » : tu feras.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-3"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-3"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-3"
+        }
+      },
+      "prompt": "Plus tard, tu … une fusée. Quelle forme complète la phrase ?",
+      "retryFeedback": "Plus tard, c’est le futur. Avec tu, le futur finit par « as ».",
+      "visualRows": [
+        "Verbe : faire"
+      ],
+      "variations": [
+        {
+          "prompt": "Demain, tu … la vérité. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : dire"
+          ],
+          "choices": [
+            "dira",
+            "diras",
+            "direz"
+          ],
+          "answer": "diras",
+          "correctFeedback": "Oui ! Avec tu, le futur finit par « as » : tu diras.",
+          "retryFeedback": "Demain, c’est le futur. Avec tu, le futur finit par « as »."
+        },
+        {
+          "prompt": "Plus tard, tu … pompier. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : être"
+          ],
+          "choices": [
+            "serez",
+            "sera",
+            "seras"
+          ],
+          "answer": "seras",
+          "correctFeedback": "Oui ! Avec tu, le futur finit par « as » : tu seras.",
+          "retryFeedback": "Plus tard, c’est le futur. Avec tu, le futur finit par « as »."
+        }
+      ]
+    },
+    {
+      "answer": "serons",
+      "choices": [
+        "seront",
+        "serons",
+        "serez"
+      ],
+      "correctFeedback": "Oui ! Avec nous, le futur finit par « ons » : nous serons.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-4"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-4"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-4"
+        }
+      },
+      "prompt": "Samedi, nous … à la mer. Quelle forme complète la phrase ?",
+      "retryFeedback": "Avec nous, le futur finit par « ons ». Regarde bien la dernière lettre.",
+      "visualRows": [
+        "Verbe : être"
+      ],
+      "variations": [
+        {
+          "prompt": "Samedi, nous … au parc. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : aller"
+          ],
+          "choices": [
+            "iront",
+            "irez",
+            "irons"
+          ],
+          "answer": "irons",
+          "correctFeedback": "Oui ! Avec nous, le futur finit par « ons » : nous irons.",
+          "retryFeedback": "Avec nous, le futur finit par « ons ». Regarde bien la dernière lettre."
+        },
+        {
+          "prompt": "Cet été, nous … en vacances. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : partir"
+          ],
+          "choices": [
+            "partirez",
+            "partirons",
+            "partiront"
+          ],
+          "answer": "partirons",
+          "correctFeedback": "Oui ! Avec nous, le futur finit par « ons » : nous partirons.",
+          "retryFeedback": "Cet été, c’est le futur. Avec nous, le futur finit par « ons »."
+        }
+      ]
+    },
+    {
+      "answer": "aurons",
+      "choices": [
+        "aurez",
+        "auront",
+        "aurons"
+      ],
+      "correctFeedback": "Oui ! Avec nous, le futur finit par « ons » : nous aurons.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-5"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-5"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-5"
+        }
+      },
+      "prompt": "L’an prochain, nous … un chien. Quelle forme complète la phrase ?",
+      "retryFeedback": "L’an prochain, c’est le futur. Avec nous, le futur finit par « ons ».",
+      "visualRows": [
+        "Verbe : avoir"
+      ],
+      "variations": [
+        {
+          "prompt": "Demain, nous … jouer dehors. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : pouvoir"
+          ],
+          "choices": [
+            "pourrez",
+            "pourront",
+            "pourrons"
+          ],
+          "answer": "pourrons",
+          "correctFeedback": "Oui ! Avec nous, le futur finit par « ons » : nous pourrons.",
+          "retryFeedback": "Demain, c’est le futur. Avec nous, le futur finit par « ons »."
+        },
+        {
+          "prompt": "Demain, nous … le film. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : voir"
+          ],
+          "choices": [
+            "verrons",
+            "verront",
+            "verrez"
+          ],
+          "answer": "verrons",
+          "correctFeedback": "Oui ! Avec nous, le futur finit par « ons » : nous verrons.",
+          "retryFeedback": "Demain, c’est le futur. Avec nous, le futur finit par « ons »."
+        }
+      ]
+    },
+    {
+      "answer": "voudra",
+      "choices": [
+        "voudras",
+        "voudra",
+        "voudront"
+      ],
+      "correctFeedback": "Oui ! Avec elle, le futur finit par « a » : elle voudra.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-6"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-6"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-6"
+        }
+      },
+      "prompt": "Bientôt, elle … partir. Quelle forme complète la phrase ?",
+      "retryFeedback": "Bientôt, c’est le futur. Avec elle, le futur finit par « a ».",
+      "visualRows": [
+        "Verbe : vouloir"
+      ],
+      "variations": [
+        {
+          "prompt": "Demain, elle … venir. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : venir"
+          ],
+          "choices": [
+            "viendront",
+            "viendras",
+            "viendra"
+          ],
+          "answer": "viendra",
+          "correctFeedback": "Oui ! Avec elle, le futur finit par « a » : elle viendra.",
+          "retryFeedback": "Demain, c’est le futur. Avec elle, le futur finit par « a »."
+        },
+        {
+          "prompt": "Samedi, il … au cirque. Quelle forme complète la phrase ?",
+          "visualRows": [
+            "Verbe : aller"
+          ],
+          "choices": [
+            "ira",
+            "iras",
+            "iront"
+          ],
+          "answer": "ira",
+          "correctFeedback": "Oui ! Avec il, le futur finit par « a » : il ira.",
+          "retryFeedback": "Samedi, c’est le futur. Avec il, le futur finit par « a »."
+        }
+      ]
+    },
+    {
+      "answer": "Vous",
+      "choices": [
+        "Vous",
+        "Nous",
+        "Tu"
+      ],
+      "correctFeedback": "Oui ! La fin « ez » va avec vous : vous pourrez.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-7"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-7"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-7"
+        }
+      },
+      "prompt": "Quel sujet va avec « pourrez venir demain » ?",
+      "retryFeedback": "Regarde la fin du verbe : « ez ». Quel sujet va avec « ez » ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel sujet va avec « seras grand un jour » ?",
+          "visualRows": [],
+          "choices": [
+            "Nous",
+            "Tu",
+            "Ils"
+          ],
+          "answer": "Tu",
+          "correctFeedback": "Oui ! La fin « as » va avec tu : tu seras.",
+          "retryFeedback": "Regarde la fin du verbe : « as ». Quel sujet va avec « as » ?"
+        },
+        {
+          "prompt": "Quel sujet va avec « feront un dessin demain » ?",
+          "visualRows": [],
+          "choices": [
+            "Il",
+            "Vous",
+            "Ils"
+          ],
+          "answer": "Ils",
+          "correctFeedback": "Oui ! La fin « ont » va avec ils : ils feront.",
+          "retryFeedback": "Regarde la fin du verbe : « ont ». Quel sujet va avec « ont » ?"
+        }
+      ]
+    },
+    {
+      "answer": "J’",
+      "choices": [
+        "Tu",
+        "Il",
+        "J’"
+      ],
+      "correctFeedback": "Oui ! La fin « ai » va avec je : j’irai.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-8"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-8"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-8"
+        }
+      },
+      "prompt": "Quel sujet va avec « irai à l’école à vélo » ?",
+      "retryFeedback": "Regarde la fin du verbe : « ai ». Quel sujet va avec « ai » ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel sujet va avec « prendrai le bus demain » ?",
+          "visualRows": [],
+          "choices": [
+            "Je",
+            "Il",
+            "Vous"
+          ],
+          "answer": "Je",
+          "correctFeedback": "Oui ! La fin « ai » va avec je : je prendrai.",
+          "retryFeedback": "Regarde la fin du verbe : « ai ». Quel sujet va avec « ai » ?"
+        },
+        {
+          "prompt": "Quel sujet va avec « aurai huit ans » ?",
+          "visualRows": [],
+          "choices": [
+            "Il",
+            "J’",
+            "Nous"
+          ],
+          "answer": "J’",
+          "correctFeedback": "Oui ! La fin « ai » va avec je : j’aurai.",
+          "retryFeedback": "Regarde la fin du verbe : « ai ». Quel sujet va avec « ai » ?"
+        }
+      ]
+    },
+    {
+      "answer": "prendre",
+      "choices": [
+        "partir",
+        "prendre",
+        "pouvoir"
+      ],
+      "correctFeedback": "Oui ! Nous prendrons : il faut prendre le train.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-9"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-9"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-9"
+        }
+      },
+      "prompt": "Nous prendrons le train. Quel est l’infinitif du verbe ?",
+      "retryFeedback": "Dis « il faut » devant le verbe : il faut … le train. Quel verbe va ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Vous viendrez à midi. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": [
+            "voir",
+            "vouloir",
+            "venir"
+          ],
+          "answer": "venir",
+          "correctFeedback": "Oui ! Vous viendrez : il faut venir à midi.",
+          "retryFeedback": "Dis « il faut » devant le verbe : il faut … à midi. Quel verbe va ?"
+        },
+        {
+          "prompt": "Ils verront la mer. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": [
+            "voir",
+            "aller",
+            "être"
+          ],
+          "answer": "voir",
+          "correctFeedback": "Oui ! Ils verront : il faut voir la mer.",
+          "retryFeedback": "Dis « il faut » devant le verbe : il faut … la mer. Quel verbe va ?"
+        }
+      ]
+    },
+    {
+      "answer": "aller",
+      "choices": [
+        "aller",
+        "voir",
+        "dire"
+      ],
+      "correctFeedback": "Oui ! Tu iras : il faut aller au parc. Le verbe aller change beaucoup !",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-10"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-10"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-10"
+        }
+      },
+      "prompt": "Tu iras au parc. Quel est l’infinitif du verbe ?",
+      "retryFeedback": "Dis « il faut » : il faut … au parc. Pense à « je vais » et « nous allons ».",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Vous ferez un gâteau. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": [
+            "dire",
+            "être",
+            "faire"
+          ],
+          "answer": "faire",
+          "correctFeedback": "Oui ! Vous ferez : il faut faire un gâteau. Le verbe faire change beaucoup !",
+          "retryFeedback": "Dis « il faut » : il faut … un gâteau. Pense à « je fais » et « nous faisons »."
+        },
+        {
+          "prompt": "Elle sera en retard. Quel est l’infinitif du verbe ?",
+          "visualRows": [],
+          "choices": [
+            "avoir",
+            "être",
+            "aller"
+          ],
+          "answer": "être",
+          "correctFeedback": "Oui ! Elle sera : il faut être en retard. Le verbe être change beaucoup !",
+          "retryFeedback": "Dis « il faut » : il faut … en retard. Pense à « je suis » et « nous sommes »."
+        }
+      ]
+    },
+    {
+      "answer": "chanterai",
+      "choices": [
+        "chanteras",
+        "chanterai",
+        "chanterons"
+      ],
+      "correctFeedback": "Oui ! Tu as gardé chanter et ajouté « ai » : je chanterai.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-11"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-11"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-11"
+        }
+      },
+      "prompt": "Aujourd’hui, je chante. Comment dit-on « je chante » demain ?",
+      "retryFeedback": "Pour le futur, garde chanter et ajoute la fin de je : « ai ».",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Aujourd’hui, tu joues. Comment dit-on « tu joues » demain ?",
+          "visualRows": [],
+          "choices": [
+            "jouerai",
+            "joueras",
+            "joueront"
+          ],
+          "answer": "joueras",
+          "correctFeedback": "Oui ! Tu as gardé jouer et ajouté « as » : tu joueras.",
+          "retryFeedback": "Pour le futur, garde jouer et ajoute la fin de tu : « as »."
+        },
+        {
+          "prompt": "Aujourd’hui, nous mangeons. Comment dit-on « nous mangeons » demain ?",
+          "visualRows": [],
+          "choices": [
+            "mangeras",
+            "mangerai",
+            "mangerons"
+          ],
+          "answer": "mangerons",
+          "correctFeedback": "Oui ! Tu as gardé manger et ajouté « ons » : nous mangerons.",
+          "retryFeedback": "Pour le futur, garde manger et ajoute la fin de nous : « ons »."
+        }
+      ]
+    },
+    {
+      "answer": "va",
+      "choices": [
+        "va",
+        "vont",
+        "vas"
+      ],
+      "correctFeedback": "Oui ! Le bus va partir : aller au présent, puis partir.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-2-le-futur-correct-12"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-2-le-futur-prompt-12"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-2-le-futur-retry-12"
+        }
+      },
+      "prompt": "Attention, le bus … partir ! Quelle forme complète le futur proche ?",
+      "retryFeedback": "Le bus, c’est il. Récite aller : je vais, tu vas, il …",
+      "visualRows": [
+        "Verbe : aller · futur proche"
+      ],
+      "variations": [
+        {
+          "prompt": "Regarde, les enfants … sauter ! Quelle forme complète le futur proche ?",
+          "visualRows": [
+            "Verbe : aller · futur proche"
+          ],
+          "choices": [
+            "va",
+            "vas",
+            "vont"
+          ],
+          "answer": "vont",
+          "correctFeedback": "Oui ! Les enfants vont sauter : aller au présent, puis sauter.",
+          "retryFeedback": "Les enfants, c’est ils. Récite aller : nous allons, vous allez, ils …"
+        },
+        {
+          "prompt": "Vite, nous … manger ! Quelle forme complète le futur proche ?",
+          "visualRows": [
+            "Verbe : aller · futur proche"
+          ],
+          "choices": [
+            "allez",
+            "allons",
+            "vont"
+          ],
+          "answer": "allons",
+          "correctFeedback": "Oui ! Nous allons manger : aller au présent, puis manger.",
+          "retryFeedback": "Le sujet est nous. Récite aller : je vais, tu vas, il va, nous …"
+        }
+      ]
+    }
+  ],
+  "revision": 5,
+  "schemaVersion": 2,
+  "title": "Conjugaison 2 : le futur",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 4,
+  "workedExample": "Exemple : demain, je (chanter) → je chanterai.",
+  "year": "P3"
+}

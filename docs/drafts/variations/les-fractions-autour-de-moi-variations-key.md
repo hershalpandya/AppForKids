@@ -1,0 +1,211 @@
+# les-fractions-autour-de-moi variations key
+
+## Q1: Dans l’équipe, un joueur sur deux porte un maillot rouge. Quelle fraction des joueurs ? (answer 1/2)
+- V1: À la piscine, un enfant sur deux porte un bonnet bleu. Quelle fraction des enfants ?
+  - visual: [] 
+  - choices: ['1/4', '1/2', '1/8'] -> answer: 1/2
+  - correct: Tu as reconnu un demi : 1 enfant sur 2.
+  - retry: Fais des groupes de 2 enfants. Combien portent un bonnet bleu dans chaque groupe ?
+- V2: Dans la chorale, une chanteuse sur deux a un chapeau. Quelle fraction des chanteuses ?
+  - visual: [] 
+  - choices: ['1/8', '1/4', '1/2'] -> answer: 1/2
+  - correct: Tu as reconnu un demi : 1 chanteuse sur 2.
+  - retry: Fais des groupes de 2 chanteuses. Combien ont un chapeau dans chaque groupe ?
+## Q2: Quelle fraction du gâteau a un glaçage rose ? (answer 3/8)
+- V1: Quelle fraction du gâteau carré a un glaçage rose ?
+  - visual: [] [{'shape': 'square', 'parts': 8, 'highlighted': 5, 'description': 'Gâteau carré coupé en parts égales. Certaines parts ont un glaçage rose.'}]
+  - choices: ['3/8', '5/8', '5/4'] -> answer: 5/8
+  - correct: Tu as repéré 5 parts roses sur 8. Cela fait 5/8.
+  - retry: Compte toutes les parts, puis celles au glaçage rose.
+- V2: Quelle part de ce gâteau est couverte de glaçage rose ?
+  - visual: [] [{'shape': 'round', 'parts': 4, 'highlighted': 3, 'description': 'Gâteau rond coupé en parts égales. Certaines parts sont couvertes de glaçage rose.'}]
+  - choices: ['1/4', '3/4', '3/8'] -> answer: 3/4
+  - correct: Tu as repéré 3 parts roses sur 4. Cela fait 3/4.
+  - retry: Compte toutes les parts, puis compte celles qui sont roses.
+## Q3: On a attendu le bus pendant un quart d’heure. Quelle fraction d’heure ? (answer 1/4)
+- V1: Mia lit un livre pendant un quart d’heure. Quelle fraction d’heure ?
+  - visual: [] 
+  - choices: ['1/8', '1/2', '1/4'] -> answer: 1/4
+  - correct: Tu as reconnu un quart d’heure : 1/4 d’heure.
+  - retry: Le mot quart te donne le nombre de parts de l’heure.
+- V2: Papa fait une pause d’un quart d’heure. Quelle fraction de l’heure ?
+  - visual: [] 
+  - choices: ['1/4', '1/8', '1/2'] -> answer: 1/4
+  - correct: Tu as reconnu un quart d’heure : 1/4 d’heure.
+  - retry: Pense au mot quart : en combien de parts coupe-t-on l’heure ?
+## Q4: Quelle fraction des jetons est coloriée ? (answer 4/8)
+- V1: Quelle fraction des pastilles est coloriée ?
+  - visual: ['● ○ ○ ●', '○ ● ○ ○'] 
+  - choices: ['5/8', '3/8', '3/4'] -> answer: 3/8
+  - correct: Tu as compté 3 pastilles coloriées sur 8. Cela fait 3/8.
+  - retry: Compte d’abord les pastilles coloriées. Compte ensuite toutes les pastilles.
+- V2: Quelle fraction des boutons est coloriée ?
+  - visual: ['● ● ● ○', '● ● ● ○'] 
+  - choices: ['2/8', '6/6', '6/8'] -> answer: 6/8
+  - correct: Tu as compté 6 boutons coloriés sur 8. Cela fait 6/8.
+  - retry: Compte les boutons coloriés sur chaque ligne. Compte ensuite tous les boutons.
+## Q5: Léa plie une bande de papier en 8 bandes égales. Elle en colorie une. Quelle fraction ? (answer 1/8)
+- V1: Tom plie une feuille en 4 parts égales. Il en colorie une. Quelle fraction ?
+  - visual: [] 
+  - choices: ['1/4', '1/8', '1/2'] -> answer: 1/4
+  - correct: Tu as reconnu un quart : 1 part sur 4.
+  - retry: Compte toutes les petites parts. Tom en colorie une seule.
+- V2: Ali partage une feuille en 2 parts égales. Il en colorie une. Quelle fraction ?
+  - visual: [] 
+  - choices: ['1/8', '1/2', '1/4'] -> answer: 1/2
+  - correct: Tu as reconnu un demi : 1 part sur 2.
+  - retry: Compte toutes les parts de la feuille. Ali en colorie une seule.
+## Q6: Quelle fraction n’est pas coloriée sur cette bande ? (answer 2/4)
+- V1: Quelle fraction n’est pas coloriée sur cette barre ?
+  - visual: ['■ □ □ □'] 
+  - choices: ['3/4', '1/4', '4/4'] -> answer: 3/4
+  - correct: Tu as compté les 3 cases sans couleur sur 4. Cela fait 3/4.
+  - retry: Pense aux cases sans couleur et compte-les. Compte aussi toutes les cases.
+- V2: Quelle fraction n’est pas coloriée sur ce ruban ?
+  - visual: ['■ □ ■ ■ ■ □ ■ ■'] 
+  - choices: ['6/8', '2/8', '1/8'] -> answer: 2/8
+  - correct: Tu as compté les 2 cases sans couleur sur 8. Cela fait 2/8.
+  - retry: Compte seulement les cases sans couleur. Compte aussi toutes les cases.
+## Q7: Quelle fraction des billes est coloriée ? (answer 1/8)
+- V1: Quelle fraction des cubes est coloriée ?
+  - visual: ['○ ○ ● ○'] 
+  - choices: ['1/8', '1/4', '1/2'] -> answer: 1/4
+  - correct: Tu as compté 1 cube colorié sur 4 cubes. Cela fait 1/4.
+  - retry: Compte tous les cubes, puis les cubes coloriés.
+- V2: Quelle fraction des jetons est coloriée ?
+  - visual: ['● ○ ○ ○ ● ○ ○ ○'] 
+  - choices: ['2/8', '1/8', '2/2'] -> answer: 2/8
+  - correct: Tu as compté 2 jetons coloriés sur 8 jetons. Cela fait 2/8.
+  - retry: Compte tous les jetons, puis les jetons coloriés.
+## Q8: Dans cette collection, quelle fraction des étoiles est pleine ? (answer 1/4)
+- V1: Sur cette rangée, quelle fraction des étoiles est pleine ?
+  - visual: ['★ ★ ★ ☆'] 
+  - choices: ['1/4', '3/4', '3/8'] -> answer: 3/4
+  - correct: Tu as trouvé 3 étoiles pleines parmi 4 étoiles. Cela fait 3/4.
+  - retry: Compte toutes les étoiles, puis celles qui sont pleines.
+- V2: Parmi ces étoiles, quelle fraction est pleine ?
+  - visual: ['☆ ☆ ★ ★'] 
+  - choices: ['1/4', '3/4', '2/4'] -> answer: 2/4
+  - correct: Tu as trouvé 2 étoiles pleines parmi 4 étoiles. Cela fait 2/4.
+  - retry: Compte aussi les étoiles dont tu vois seulement le contour.
+## Q9: Dans notre classe, un enfant sur quatre a un chat. Quelle fraction des enfants ? (answer 1/4)
+- V1: Dans l’école, un élève sur quatre vient à vélo. Quelle fraction des élèves ?
+  - visual: [] 
+  - choices: ['1/2', '1/8', '1/4'] -> answer: 1/4
+  - correct: Tu as reconnu un quart : 1 élève sur 4.
+  - retry: Fais des groupes de 4 élèves. Combien viennent à vélo dans chaque groupe ?
+- V2: Au club, un enfant sur quatre joue au foot. Quelle fraction des enfants ?
+  - visual: [] 
+  - choices: ['1/8', '1/4', '1/2'] -> answer: 1/4
+  - correct: Tu as reconnu un quart : 1 enfant sur 4.
+  - retry: Fais des groupes de 4 enfants. Combien jouent au foot dans chaque groupe ?
+## Q10: Quelle fraction de la mosaïque est coloriée ? (answer 5/8)
+- V1: Quelle fraction du carrelage est colorié ?
+  - visual: ['■ □ □ □', '■ ■ □ □'] 
+  - choices: ['3/8', '5/8', '3/4'] -> answer: 3/8
+  - correct: Tu as compté 3 carreaux coloriés sur 8. Cela fait 3/8.
+  - retry: Compte les carreaux ligne par ligne. Distingue les carreaux coloriés du total.
+- V2: Quelle fraction du vitrail est coloriée ?
+  - visual: ['■ ■ ■ ■', '■ ■ □ □'] 
+  - choices: ['6/6', '2/8', '6/8'] -> answer: 6/8
+  - correct: Tu as compté 6 morceaux coloriés sur 8. Cela fait 6/8.
+  - retry: Compte les morceaux ligne par ligne. Distingue les morceaux coloriés du total.
+## Q11: Le drapeau est partagé en 2 parts égales. Quelle fraction est coloriée ? (answer 1/2)
+- V1: La barre est partagée en 4 parts égales. Quelle fraction est coloriée ?
+  - visual: ['□ □ ■ □'] 
+  - choices: ['1/2', '1/4', '1/8'] -> answer: 1/4
+  - correct: Tu as reconnu un quart de la barre.
+  - retry: Compte les parts de la barre. Une seule est coloriée.
+- V2: Le tapis est partagé en 2 parts égales. Quelle fraction est coloriée ?
+  - visual: ['□ ■'] 
+  - choices: ['1/2', '1/4', '1/8'] -> answer: 1/2
+  - correct: Tu as reconnu un demi du tapis.
+  - retry: Compte les parts du tapis. Une seule est coloriée.
+## Q12: Quelle fraction du quadrillage occupe la case coloriée ? (answer 1/8)
+- V1: Quelle fraction du damier occupe la case coloriée ?
+  - visual: ['□ □', '□ ■'] 
+  - choices: ['1/2', '1/4', '1/8'] -> answer: 1/4
+  - correct: Tu as repéré 1 case coloriée sur 4. Cela fait 1/4.
+  - retry: Compte les cases des deux lignes.
+- V2: Quelle fraction du quadrillage occupent les cases coloriées ?
+  - visual: ['■ □ □ □', '□ □ □ ■'] 
+  - choices: ['2/8', '2/4', '6/8'] -> answer: 2/8
+  - correct: Tu as repéré 2 cases coloriées sur 8. Cela fait 2/8.
+  - retry: Compte les cases coloriées, puis toutes les cases des deux lignes.
+## Q13: Trois nœuds partagent une corde en morceaux égaux. Quelle fraction de la corde est un morceau ? (answer 1/4)
+- V1: Un nœud partage une corde en morceaux égaux. Quelle fraction de la corde est un morceau ?
+  - visual: [] 
+  - choices: ['1/4', '1/8', '1/2'] -> answer: 1/2
+  - correct: Tu as compté 2 morceaux de chaque côté du nœud. Un morceau est un demi.
+  - retry: Dessine la corde et son nœud. Compte ensuite les morceaux.
+- V2: Sept nœuds partagent une ficelle en morceaux égaux. Quelle fraction de la ficelle est un morceau ?
+  - visual: [] 
+  - choices: ['1/2', '1/8', '1/4'] -> answer: 1/8
+  - correct: Tu as compté 8 morceaux entre les nœuds. Un morceau est un huitième.
+  - retry: Dessine la ficelle et ses sept nœuds. Compte ensuite les morceaux.
+## Q14: Quelle fraction des perles est coloriée ? (answer 7/8)
+- V1: Quelle fraction des fleurs est coloriée ?
+  - visual: ['● ● ● ● ● ● ○ ●'] 
+  - choices: ['7/8', '1/8', '7/7'] -> answer: 7/8
+  - correct: Tu as compté 7 fleurs coloriées parmi les 8 fleurs. Cela fait 7/8.
+  - retry: Compte les fleurs coloriées, puis vérifie le total.
+- V2: Quelle fraction des bonbons est coloriée ?
+  - visual: ['● ● ● ○', '● ○ ● ○'] 
+  - choices: ['3/8', '5/4', '5/8'] -> answer: 5/8
+  - correct: Tu as compté 5 bonbons coloriés parmi les 8 bonbons. Cela fait 5/8.
+  - retry: Compte les bonbons coloriés sur chaque ligne, puis vérifie le total.
+## Q15: La récréation dure une demi-heure. Quelle fraction d’heure ? (answer 1/2)
+- V1: Le trajet en train dure une demi-heure. Quelle fraction d’heure ?
+  - visual: [] 
+  - choices: ['1/2', '1/4', '1/8'] -> answer: 1/2
+  - correct: Tu as reconnu une demi-heure : 1/2 heure.
+  - retry: Pense au mot demi : en combien de parts coupe-t-on l’heure ?
+- V2: Léo joue dehors pendant une demi-heure. Quelle fraction de l’heure ?
+  - visual: [] 
+  - choices: ['1/8', '1/2', '1/4'] -> answer: 1/2
+  - correct: Tu as reconnu une demi-heure : 1/2 heure.
+  - retry: Le mot demi te dit en combien de parts on coupe l’heure.
+## Q16: Quelle fraction de la carte reste sans couleur ? (answer 1/2)
+- V1: Quelle fraction du drapeau reste sans couleur ?
+  - visual: ['■ ■ ■ □'] 
+  - choices: ['3/4', '1/4', '1/2'] -> answer: 1/4
+  - correct: Tu as repéré 1 part sans couleur sur 4. C’est 1/4.
+  - retry: Regarde toutes les parts de même taille. Compte celles sans couleur.
+- V2: Quelle fraction de la bande reste sans couleur ?
+  - visual: ['■ ■ ■ ■ ■ □ ■ ■'] 
+  - choices: ['1/8', '7/8', '1/4'] -> answer: 1/8
+  - correct: Tu as repéré 1 case sans couleur sur 8. C’est 1/8.
+  - retry: Regarde toutes les cases de même taille. Compte celles sans couleur.
+## Q17: Deux porte-monnaie ont chacun 2 pièces. Une seule pièce est coloriée. Quelle fraction des pièces ? (answer 1/4)
+- V1: Deux boîtes ont chacune 4 œufs. Un seul œuf est colorié. Quelle fraction des œufs ?
+  - visual: ['● ○ ○ ○', '○ ○ ○ ○'] 
+  - choices: ['1/4', '1/2', '1/8'] -> answer: 1/8
+  - correct: Tu as compté 1 œuf colorié sur 8 œufs.
+  - retry: Compte les œufs des deux boîtes ensemble.
+- V2: Deux sacs ont chacun 2 balles. Une seule balle est coloriée. Quelle fraction des balles ?
+  - visual: ['○ ● ○ ○'] 
+  - choices: ['1/2', '1/8', '1/4'] -> answer: 1/4
+  - correct: Tu as compté 1 balle coloriée sur 4 balles.
+  - retry: Compte les balles des deux sacs ensemble.
+## Q18: La jauge est partagée en 8 niveaux égaux. L’eau remplit les 6 niveaux du bas. Quelle fraction est remplie ? (answer 6/8)
+- V1: La jauge est partagée en 4 niveaux égaux. L’eau remplit les 3 niveaux du bas. Quelle fraction est remplie ?
+  - visual: [] 
+  - choices: ['3/4', '1/4', '3/3'] -> answer: 3/4
+  - correct: Tu as compté 3 niveaux remplis sur 4. Cela fait 3/4.
+  - retry: Pars du bas de la jauge. Compte les niveaux remplis, puis tous les niveaux.
+- V2: Le thermomètre est partagé en 8 niveaux égaux. Le rouge monte sur les 5 niveaux du bas. Quelle fraction est remplie ?
+  - visual: [] 
+  - choices: ['3/8', '5/8', '5/5'] -> answer: 5/8
+  - correct: Tu as compté 5 niveaux remplis sur 8. Cela fait 5/8.
+  - retry: Pars du bas du thermomètre. Compte les niveaux remplis, puis tous les niveaux.
+## Q19: Une tablette a 4 rangées égales. On a mangé seulement la dernière. Quelle fraction reste ? (answer 3/4)
+- V1: Une plaque de chocolat a 8 carrés égaux. On a mangé seulement 2 carrés. Quelle fraction reste ?
+  - visual: [] 
+  - choices: ['2/8', '6/8', '6/6'] -> answer: 6/8
+  - correct: Tu as retrouvé les 6 carrés qui restent sur les 8 de départ.
+  - retry: Imagine la plaque entière. Retire les carrés mangés.
+- V2: Une pizza est coupée en 8 parts égales. On a mangé seulement 3 parts. Quelle fraction reste ?
+  - visual: [] 
+  - choices: ['3/8', '5/4', '5/8'] -> answer: 5/8
+  - correct: Tu as retrouvé les 5 parts qui restent sur les 8 de départ.
+  - retry: Imagine la pizza entière. Retire les parts mangées.

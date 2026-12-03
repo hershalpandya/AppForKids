@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "id": "les-mots-de-meme-sens",
+  "revision": 2,
+  "year": "P3",
+  "type": "matching",
+  "title": "Les mots de même sens",
+  "objective": "Associe des mots qui veulent dire presque la même chose.",
+  "instructions": "Touche un mot à gauche, puis le mot de même sens à droite. Ces mots sont des synonymes.",
+  "workedExample": "Exemple : vite ↔ rapidement",
+  "completionMessage": "Bravo, tu as retrouvé toutes les paires de synonymes !",
+  "pairs": [
+    {
+      "left": "content",
+      "right": "heureux",
+      "correctFeedback": "Oui ! Sami est content : il est heureux.",
+      "retryFeedback": "Sami est content de gagner. Quel mot dit aussi qu’il a de la joie ?"
+    },
+    {
+      "left": "commencer",
+      "right": "débuter",
+      "correctFeedback": "Oui ! Le spectacle va commencer, il va débuter.",
+      "retryFeedback": "Le spectacle va commencer. Quel mot dit aussi qu’il va se mettre en route ?"
+    },
+    {
+      "left": "joli",
+      "right": "beau",
+      "correctFeedback": "Oui ! Ce dessin est joli, il est beau.",
+      "retryFeedback": "Ce dessin est joli. Quel mot dit aussi qu’il est agréable à regarder ?"
+    }
+  ],
+  "vocabularyVersion": 1,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": [
+        "synonyms"
+      ]
+    }
+  ],
+  "pairVariations": [
+    [
+      {
+        "left": "triste",
+        "right": "malheureux",
+        "correctFeedback": "Oui ! Lou est triste : elle est malheureuse.",
+        "retryFeedback": "Lou est triste de perdre son jouet. Quel mot dit aussi qu’elle a du chagrin ?"
+      },
+      {
+        "left": "finir",
+        "right": "terminer",
+        "correctFeedback": "Oui ! Tu vas finir ton dessin : tu vas le terminer.",
+        "retryFeedback": "Tu vas finir ton dessin. Quel mot dit aussi que tu le mènes jusqu’au bout ?"
+      },
+      {
+        "left": "voiture",
+        "right": "auto",
+        "correctFeedback": "Oui ! Papa lave la voiture : il lave l’auto.",
+        "retryFeedback": "Papa lave la voiture. Quel mot nomme aussi ce véhicule à quatre roues ?"
+      }
+    ],
+    [
+      {
+        "left": "drôle",
+        "right": "amusant",
+        "correctFeedback": "Oui ! Ce clown est drôle : il est amusant.",
+        "retryFeedback": "Ce clown est drôle. Quel mot dit aussi qu’il fait rire ?"
+      },
+      {
+        "left": "médecin",
+        "right": "docteur",
+        "correctFeedback": "Oui ! Le médecin soigne Léa : le docteur la soigne.",
+        "retryFeedback": "Le médecin soigne Léa. Quel mot nomme aussi la personne qui soigne les malades ?"
+      },
+      {
+        "left": "copain",
+        "right": "camarade",
+        "correctFeedback": "Oui ! Léo est mon copain : c’est mon camarade.",
+        "retryFeedback": "Léo est mon copain. Quel mot nomme aussi un enfant que je connais bien ?"
+      }
+    ]
+  ]
+}
