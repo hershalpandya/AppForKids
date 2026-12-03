@@ -260,9 +260,7 @@ def validate_question(
     if "picture" in question:
         validate_picture(question["picture"], f"{location}.picture")
     text_array(question["choices"], f"{location}.choices", 2)
-    choice_keys = {
-        unicodedata.normalize("NFC", choice.strip()) for choice in question["choices"]
-    }
+    choice_keys = {unicodedata.normalize("NFC", choice.strip()) for choice in question["choices"]}
     if len(choice_keys) != len(question["choices"]):
         raise ReleaseError(
             f"{location}.choices: use distinct choices after trimming whitespace and normalizing Unicode"
