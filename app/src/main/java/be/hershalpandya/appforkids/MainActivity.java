@@ -263,7 +263,8 @@ public final class MainActivity extends Activity {
                   question,
                   GameRound.Feedback.valueOf(feedback),
                   attempts,
-                  orderOrNone(state.getIntegerArrayList("order"))));
+                  orderOrNone(state.getIntegerArrayList("order")),
+                  orderOrNone(state.getIntegerArrayList("variants"))));
       if (round == null) screen = Screen.INSTRUCTIONS;
     }
   }
@@ -287,6 +288,7 @@ public final class MainActivity extends Activity {
       state.putString("feedback", round.feedback().name());
       state.putIntegerArrayList("attempts", new ArrayList<>(round.attemptCounts()));
       state.putIntegerArrayList("order", new ArrayList<>(round.order()));
+      state.putIntegerArrayList("variants", new ArrayList<>(round.variants()));
     }
     if (matchingRound != null) {
       state.putIntegerArrayList("matches", matchingRound.matchedPairs());
@@ -961,7 +963,8 @@ public final class MainActivity extends Activity {
                 round.questionIndex(),
                 round.feedback(),
                 round.attemptCounts(),
-                round.order());
+                round.order(),
+                round.variants());
     saved = saved.withSeconds(timer.seconds(SystemClock.elapsedRealtime()));
     if (!localData.saveProgress(selectedChild, game.id, saved)) {
       new AlertDialog.Builder(this)

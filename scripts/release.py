@@ -220,36 +220,60 @@ def validate_questions(questions: Any, source: object, game_id: str | None) -> N
     }
     for index, question in enumerate(questions, 1):
         location = f"{source}: question {index}"
-        fields(
-            question,
-            question_fields,
-            {"presentation", "cakeDiagrams", "picture"} if game_id is not None else set(),
-            location,
-            unsupported_hint="use visualRows for text or symbols",
-        )
-        for key in ("prompt", "answer", "correctFeedback", "retryFeedback"):
-            nonempty(question[key], f"{location}.{key}")
-        text_array(question["visualRows"], f"{location}.visualRows", 0)
-        if "cakeDiagrams" in question:
-            validate_cake_diagrams(question["cakeDiagrams"], f"{location}.cakeDiagrams")
-        if "picture" in question:
-            validate_picture(question["picture"], f"{location}.picture")
-        text_array(question["choices"], f"{location}.choices", 2)
-        choice_keys = {
-            unicodedata.normalize("NFC", choice.strip()) for choice in question["choices"]
-        }
-        if len(choice_keys) != len(question["choices"]):
-            raise ReleaseError(
-                f"{location}.choices: use distinct choices after trimming whitespace and normalizing Unicode"
-            )
-        if question["answer"] not in question["choices"]:
-            raise ReleaseError(f"{location}.answer: must match one of the choices exactly")
-        if game_id is not None and "presentation" in question:
-            choices = {f"choice-{i}" for i in range(1, len(question["choices"]) + 1)}
-            validate_presentation(
-                question["presentation"], {"prompt"} | FEEDBACK_ROLES | choices, game_id, location
-            )
+        validate_question(question, location, game_id, question_fields)
+        if "variations" in question:
+            variations = question["variations"]
+            if not isinstance(variations, list) or not 1 <= len(variations) <= 2:
+                raise ReleaseError(f"{location}.variations: provide one or two variations")
+            for number, variation in enumerate(variations, 1):
+                validate_question(
+                    variation, f"{location}.variations[{number}]", game_id, question_fields, False
+                )
+            forms = [question, *variations]
+            if len({form["prompt"] for form in forms}) != len(forms):
+                raise ReleaseError(f"{location}.variations: each form needs its own prompt")
     validate_answer_positions(questions, source)
+
+
+def validate_question(
+    question: Any,
+    location: str,
+    game_id: str | None,
+    question_fields: set[str],
+    allow_variations: bool = True,
+) -> None:
+    optional = {"presentation", "cakeDiagrams", "picture"}
+    if allow_variations:
+        optional.add("variations")
+    fields(
+        question,
+        question_fields,
+        optional if game_id is not None else set(),
+        location,
+        unsupported_hint="use visualRows for text or symbols",
+    )
+    for key in ("prompt", "answer", "correctFeedback", "retryFeedback"):
+        nonempty(question[key], f"{location}.{key}")
+    text_array(question["visualRows"], f"{location}.visualRows", 0)
+    if "cakeDiagrams" in question:
+        validate_cake_diagrams(question["cakeDiagrams"], f"{location}.cakeDiagrams")
+    if "picture" in question:
+        validate_picture(question["picture"], f"{location}.picture")
+    text_array(question["choices"], f"{location}.choices", 2)
+    choice_keys = {
+        unicodedata.normalize("NFC", choice.strip()) for choice in question["choices"]
+    }
+    if len(choice_keys) != len(question["choices"]):
+        raise ReleaseError(
+            f"{location}.choices: use distinct choices after trimming whitespace and normalizing Unicode"
+        )
+    if question["answer"] not in question["choices"]:
+        raise ReleaseError(f"{location}.answer: must match one of the choices exactly")
+    if game_id is not None and "presentation" in question:
+        choices = {f"choice-{i}" for i in range(1, len(question["choices"]) + 1)}
+        validate_presentation(
+            question["presentation"], {"prompt"} | FEEDBACK_ROLES | choices, game_id, location
+        )
 
 
 def validate_answer_positions(questions: list[Any], source: object) -> None:

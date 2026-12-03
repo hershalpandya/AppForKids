@@ -2,6 +2,7 @@ package be.hershalpandya.appforkids;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import java.io.ByteArrayInputStream;
@@ -119,6 +120,63 @@ public final class WorksheetPresentationTest {
 
     GameDefinition fixed = load(starter("compter-les-etoiles", "mathematics", "counting"));
     assertEquals(java.util.List.of(0, 1, 2), new GameRound(fixed).order());
+  }
+
+  @Test
+  public void roundsAskOneRandomFormOfEachQuestionAndKeepItWhenResumed() throws Exception {
+    JSONObject draft = starter("compter-les-etoiles", "mathematics", "counting");
+    JSONObject first = draft.getJSONArray("questions").getJSONObject(0);
+    draft
+        .getJSONArray("questions")
+        .getJSONObject(0)
+        .put(
+            "variations",
+            new JSONArray()
+                .put(new JSONObject(first.toString()).put("prompt", "Variante A"))
+                .put(new JSONObject(first.toString()).put("prompt", "Variante B")));
+    GameDefinition game = load(draft);
+    assertEquals(2, game.questions.get(0).variations.size());
+    assertEquals(0, game.questions.get(1).variations.size());
+
+    java.util.Set<String> prompts = new java.util.HashSet<>();
+    GameRound round = null;
+    for (int seed = 0; seed < 40; seed++) {
+      GameRound.shuffler = new java.util.Random(seed);
+      round = new GameRound(game);
+      assertEquals(0, (int) round.variants().get(1));
+      prompts.add(round.question().prompt);
+    }
+    assertEquals(
+        java.util.Set.of(first.getString("prompt"), "Variante A", "Variante B"), prompts);
+
+    GameRound.shuffler = new java.util.Random(5);
+    round = new GameRound(game);
+    ExerciseProgress saved =
+        ExerciseProgress.questions(
+            game.revision,
+            0,
+            GameRound.Feedback.NONE,
+            java.util.List.of(0, 0, 0),
+            round.order(),
+            round.variants());
+    GameRound resumed = GameRound.restore(game, ExerciseProgress.fromJson(saved.toJson()));
+    assertEquals(round.variants(), resumed.variants());
+    assertEquals(round.question(), resumed.question());
+
+    ExerciseProgress outOfRange =
+        ExerciseProgress.questions(
+            game.revision,
+            0,
+            GameRound.Feedback.NONE,
+            java.util.List.of(0, 0, 0),
+            java.util.List.of(),
+            java.util.List.of(0, 1, 0));
+    assertNull("question 2 has no variation 1", GameRound.restore(game, outOfRange));
+    ExerciseProgress older =
+        ExerciseProgress.questions(
+            game.revision, 0, GameRound.Feedback.NONE, java.util.List.of(0, 0, 0));
+    assertEquals(
+        first.getString("prompt"), GameRound.restore(game, older).question().prompt);
   }
 
   @Test

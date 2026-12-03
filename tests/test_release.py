@@ -166,6 +166,36 @@ class ReleaseTest(unittest.TestCase):
                 self.assertNotEqual(0, result.returncode)
                 self.assertIn(message, result.stderr)
 
+    def test_variations_need_schema_2_and_a_new_prompt(self) -> None:
+        question = self.game["questions"][0]
+        form = {**question, "prompt": "Une autre façon de poser la question"}
+        question["variations"] = [form, {**form, "prompt": "Encore une autre"}]
+        refused = self.approve()
+        self.assertNotEqual(0, refused.returncode)
+        self.assertIn("variations", refused.stderr)
+
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["counting"]}],
+        )
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+
+        for change, message in (
+            ([], "one or two"),
+            ([form, form, form], "one or two"),
+            ([{**form, "prompt": question["prompt"]}], "own prompt"),
+            ([{**form, "variations": [form]}], "variations"),
+            ([{**form, "answer": "absent"}], "answer"),
+        ):
+            with self.subTest(change=change):
+                self.game["revision"] += 1
+                question["variations"] = change
+                result = self.approve()
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn(message, result.stderr)
+
     def approve_with(self, change: Mapping[str, object]) -> subprocess.CompletedProcess[str]:
         original = {key: self.game.get(key) for key in change}
         self.game.update(change)

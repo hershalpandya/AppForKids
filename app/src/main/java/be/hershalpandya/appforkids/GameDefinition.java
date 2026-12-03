@@ -201,7 +201,15 @@ final class GameDefinition {
     final String retryFeedback;
     private final Map<String, GamePresentation> presentation;
 
+    /** Other forms of this question; a round asks one of this and these at random. */
+    final List<Question> variations;
+
     private Question(JSONObject data, String presentationId) throws JSONException {
+      this(data, presentationId, true);
+    }
+
+    private Question(JSONObject data, String presentationId, boolean allowVariations)
+        throws JSONException {
       prompt = data.getString("prompt");
       visualRows = strings(data.getJSONArray("visualRows"));
       cakeDiagrams = CakeDiagram.load(data, presentationId != null);
@@ -216,6 +224,30 @@ final class GameDefinition {
       List<String> roles = new ArrayList<>(List.of("prompt", "correctFeedback", "retryFeedback"));
       for (int i = 0; i < choices.size(); i++) roles.add(choiceRole(i));
       presentation = GamePresentation.load(data, presentationId, roles);
+      if (!data.has("variations")) {
+        variations = Collections.emptyList();
+      } else {
+        if (presentationId == null || !allowVariations) {
+          throw new JSONException("Variations require schemaVersion 2, on a question only");
+        }
+        JSONArray entries = data.getJSONArray("variations");
+        if (entries.length() == 0 || entries.length() > 2) {
+          throw new JSONException("A question has one or two variations");
+        }
+        List<Question> forms = new ArrayList<>();
+        for (int i = 0; i < entries.length(); i++) {
+          forms.add(new Question(entries.getJSONObject(i), presentationId, false));
+        }
+        variations = Collections.unmodifiableList(forms);
+      }
+    }
+
+    /** This question followed by its variations; a round asks exactly one of them. */
+    List<Question> forms() {
+      List<Question> forms = new ArrayList<>();
+      forms.add(this);
+      forms.addAll(variations);
+      return forms;
     }
 
     private static String choiceRole(int index) {
