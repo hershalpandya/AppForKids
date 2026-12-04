@@ -1,0 +1,737 @@
+{
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["conjugation"]
+    }
+  ],
+  "completionMessage": "Bravo, tu as reconnu le présent, le futur et le passé composé !",
+  "id": "conjugaison-5-hier-aujourd-hui-demain",
+  "instructions": "Lis bien chaque question. Touche la bonne réponse.",
+  "objective": "Reconnais le présent, le futur et le passé composé, puis choisis la bonne forme.",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-conjugaison-5-hier-aujourd-hui-demain-completion"
+    },
+    "workedExample": {
+      "clip": "game-conjugaison-5-hier-aujourd-hui-demain-worked-example"
+    }
+  },
+  "questions": [
+    {
+      "answer": "futur",
+      "choices": ["présent", "futur", "passé composé"],
+      "correctFeedback": "Oui ! On peut dire demain, nous irons : c’est le futur.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-1"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-1"
+        }
+      },
+      "prompt": "Nous irons à la mer. À quel temps est le verbe ?",
+      "retryFeedback": "Peux-tu dire demain devant la phrase ? Alors c’est le futur.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Elle aura un chien. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "futur",
+          "correctFeedback": "Oui ! On peut dire demain, elle aura : c’est le futur.",
+          "retryFeedback": "Peux-tu dire demain devant la phrase ? Alors c’est le futur.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-1"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-31"
+            }
+          }
+        },
+        {
+          "prompt": "Ils feront un gâteau. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "futur",
+          "correctFeedback": "Oui ! On peut dire demain, ils feront : c’est le futur.",
+          "retryFeedback": "Peux-tu dire demain devant la phrase ? Alors c’est le futur.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-6"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-32"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "passé composé",
+      "choices": ["présent", "futur", "passé composé"],
+      "correctFeedback": "Oui ! On peut dire hier, tu as pris : avoir + pris, c’est le passé composé.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-2"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-2"
+        }
+      },
+      "prompt": "Tu as pris ton sac. À quel temps est le verbe ?",
+      "retryFeedback": "Cherche avoir et un mot comme « pris », « vu » ou « dit » : c’est le passé composé.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Nous avons fait une cabane. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "passé composé",
+          "correctFeedback": "Oui ! On peut dire hier, nous avons fait : avoir + fait, c’est le passé composé.",
+          "retryFeedback": "Cherche avoir et un mot comme « pris », « vu » ou « dit » : c’est le passé composé.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-8"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-33"
+            }
+          }
+        },
+        {
+          "prompt": "Ils ont chanté une chanson. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "passé composé",
+          "correctFeedback": "Oui ! On peut dire hier, ils ont chanté : avoir + chanté, c’est le passé composé.",
+          "retryFeedback": "Cherche avoir et un mot comme « pris », « vu » ou « dit » : c’est le passé composé.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-10"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-34"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "présent",
+      "choices": ["présent", "futur", "passé composé"],
+      "correctFeedback": "Oui ! On peut dire aujourd’hui, elles veulent : c’est le présent.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-3"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-3"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-3"
+        }
+      },
+      "prompt": "Elles veulent jouer. À quel temps est le verbe ?",
+      "retryFeedback": "Peux-tu dire maintenant ou en ce moment ? Alors c’est le présent.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Nous faisons un dessin. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "présent",
+          "correctFeedback": "Oui ! On peut dire aujourd’hui, nous faisons : c’est le présent.",
+          "retryFeedback": "Peux-tu dire maintenant ou en ce moment ? Alors c’est le présent.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-12"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-6"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-35"
+            }
+          }
+        },
+        {
+          "prompt": "Ils prennent le bus. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "présent",
+          "correctFeedback": "Oui ! On peut dire aujourd’hui, ils prennent : c’est le présent.",
+          "retryFeedback": "Peux-tu dire maintenant ou en ce moment ? Alors c’est le présent.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-14"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-6"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-36"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "futur",
+      "choices": ["présent", "futur", "passé composé"],
+      "correctFeedback": "Oui ! On peut dire demain, je serai : c’est le futur.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-4"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-4"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-4"
+        }
+      },
+      "prompt": "Je serai grand. À quel temps est le verbe ?",
+      "retryFeedback": "Peux-tu dire demain devant la phrase ? Alors c’est le futur.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tu feras du judo. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "futur",
+          "correctFeedback": "Oui ! On peut dire demain, tu feras : c’est le futur.",
+          "retryFeedback": "Peux-tu dire demain devant la phrase ? Alors c’est le futur.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-16"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-37"
+            }
+          }
+        },
+        {
+          "prompt": "Ils viendront chez nous. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "futur",
+          "correctFeedback": "Oui ! On peut dire demain, ils viendront : c’est le futur.",
+          "retryFeedback": "Peux-tu dire demain devant la phrase ? Alors c’est le futur.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-18"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-38"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "passé composé",
+      "choices": ["présent", "futur", "passé composé"],
+      "correctFeedback": "Oui ! Avoir + vu : c’est le passé composé.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-5"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-5"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-5"
+        }
+      },
+      "prompt": "Vous avez vu le film. À quel temps est le verbe ?",
+      "retryFeedback": "Cherche avoir et un mot comme « pris », « vu » ou « dit » : c’est le passé composé.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "J’ai dit bonjour. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "passé composé",
+          "correctFeedback": "Oui ! Avoir + dit : c’est le passé composé.",
+          "retryFeedback": "Cherche avoir et un mot comme « pris », « vu » ou « dit » : c’est le passé composé.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-20"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-39"
+            }
+          }
+        },
+        {
+          "prompt": "Elles ont voulu un gâteau. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "passé composé",
+          "correctFeedback": "Oui ! Avoir + voulu : c’est le passé composé.",
+          "retryFeedback": "Cherche avoir et un mot comme « pris », « vu » ou « dit » : c’est le passé composé.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-22"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-40"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "présent",
+      "choices": ["présent", "futur", "passé composé"],
+      "correctFeedback": "Oui ! On peut dire aujourd’hui, il fait beau : c’est le présent.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-6"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-6"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-6"
+        }
+      },
+      "prompt": "Il fait beau. À quel temps est le verbe ?",
+      "retryFeedback": "Peux-tu dire maintenant ou en ce moment ? Alors c’est le présent.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Il neige. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "présent",
+          "correctFeedback": "Oui ! On peut dire aujourd’hui, il neige : c’est le présent.",
+          "retryFeedback": "Peux-tu dire maintenant ou en ce moment ? Alors c’est le présent.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-24"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-6"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-41"
+            }
+          }
+        },
+        {
+          "prompt": "Elle peut venir. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "présent",
+          "correctFeedback": "Oui ! On peut dire aujourd’hui, elle peut : c’est le présent.",
+          "retryFeedback": "Peux-tu dire maintenant ou en ce moment ? Alors c’est le présent.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-26"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-6"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-42"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "passé composé",
+      "choices": ["présent", "futur", "passé composé"],
+      "correctFeedback": "Oui ! On peut dire hier, nous avons dit : avoir + dit, c’est le passé composé.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-7"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-7"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+        }
+      },
+      "prompt": "Nous avons dit merci. À quel temps est le verbe ?",
+      "retryFeedback": "Cherche avoir et un mot comme « pris », « vu » ou « dit » : c’est le passé composé.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tu as eu peur. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "passé composé",
+          "correctFeedback": "Oui ! On peut dire hier, tu as eu : avoir + eu, c’est le passé composé.",
+          "retryFeedback": "Cherche avoir et un mot comme « pris », « vu » ou « dit » : c’est le passé composé.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-28"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-43"
+            }
+          }
+        },
+        {
+          "prompt": "Ils ont pu venir. À quel temps est le verbe ?",
+          "visualRows": [],
+          "choices": ["présent", "futur", "passé composé"],
+          "answer": "passé composé",
+          "correctFeedback": "Oui ! On peut dire hier, ils ont pu : avoir + pu, c’est le passé composé.",
+          "retryFeedback": "Cherche avoir et un mot comme « pris », « vu » ou « dit » : c’est le passé composé.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-30"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-44"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "a dit",
+      "choices": ["dira", "a dit", "dis"],
+      "correctFeedback": "Oui ! Hier, c’est le passé : elle a dit.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-8"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-8"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-8"
+        }
+      },
+      "prompt": "Hier, elle … bonjour. Quelle forme va avec le mot du temps ?",
+      "retryFeedback": "Hier, c’est le passé : avoir + le participe. Cherche avoir avec elle.",
+      "visualRows": ["Verbe : dire"],
+      "variations": [
+        {
+          "prompt": "Hier, nous … un film. Quelle forme va avec le mot du temps ?",
+          "visualRows": ["Verbe : voir"],
+          "choices": ["voyons", "verrons", "avons vu"],
+          "answer": "avons vu",
+          "correctFeedback": "Oui ! Hier, c’est le passé : nous avons vu.",
+          "retryFeedback": "Hier, c’est le passé : avoir + le participe. Cherche avoir avec nous.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-45"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-46"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-47"
+            }
+          }
+        },
+        {
+          "prompt": "Hier, tu … un gâteau. Quelle forme va avec le mot du temps ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["as fait", "fais", "feras"],
+          "answer": "as fait",
+          "correctFeedback": "Oui ! Hier, c’est le passé : tu as fait.",
+          "retryFeedback": "Hier, c’est le passé : avoir + le participe. Cherche avoir avec tu.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-48"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-49"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-50"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "auras",
+      "choices": ["auras", "as eu", "aura"],
+      "correctFeedback": "Oui ! Demain, c’est le futur : tu auras.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-9"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-9"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-9"
+        }
+      },
+      "prompt": "Demain, tu … huit ans. Quelle forme va avec le mot du temps ?",
+      "retryFeedback": "Demain, c’est le futur. Avec tu, le futur finit par « as ».",
+      "visualRows": ["Verbe : avoir"],
+      "variations": [
+        {
+          "prompt": "Demain, nous … une fête. Quelle forme va avec le mot du temps ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["avons fait", "feront", "ferons"],
+          "answer": "ferons",
+          "correctFeedback": "Oui ! Demain, c’est le futur : nous ferons.",
+          "retryFeedback": "Demain, c’est le futur. Avec nous, le futur finit par « ons ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-51"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-52"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-69"
+            }
+          }
+        },
+        {
+          "prompt": "Demain, elles … la mer. Quelle forme va avec le mot du temps ?",
+          "visualRows": ["Verbe : voir"],
+          "choices": ["verra", "verront", "ont vu"],
+          "answer": "verront",
+          "correctFeedback": "Oui ! Demain, c’est le futur : elles verront.",
+          "retryFeedback": "Demain, c’est le futur. Avec elles, le futur finit par « ont ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-53"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-54"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-55"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "chantons",
+      "choices": ["chantons", "chanterons", "avons chanté"],
+      "correctFeedback": "Oui ! En ce moment, c’est le présent : nous chantons.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-10"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-10"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-10"
+        }
+      },
+      "prompt": "En ce moment, nous … ensemble. Quelle forme va avec le mot du temps ?",
+      "retryFeedback": "En ce moment, c’est maintenant : c’est le présent.",
+      "visualRows": ["Verbe : chanter"],
+      "variations": [
+        {
+          "prompt": "En ce moment, vous … un gâteau. Quelle forme va avec le mot du temps ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["ferez", "avez fait", "faites"],
+          "answer": "faites",
+          "correctFeedback": "Oui ! En ce moment, c’est le présent : vous faites.",
+          "retryFeedback": "En ce moment, c’est maintenant : c’est le présent.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-11"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-56"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-57"
+            }
+          }
+        },
+        {
+          "prompt": "En ce moment, ils … dans la cour. Quelle forme va avec le mot du temps ?",
+          "visualRows": ["Verbe : jouer"],
+          "choices": ["ont joué", "jouent", "joueront"],
+          "answer": "jouent",
+          "correctFeedback": "Oui ! En ce moment, c’est le présent : ils jouent.",
+          "retryFeedback": "En ce moment, c’est maintenant : c’est le présent.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-11"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-58"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-70"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "prenez",
+      "choices": ["prenez", "prendrez", "avez pris"],
+      "correctFeedback": "Oui ! En ce moment, c’est le présent : vous prenez.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-11"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-11"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-11"
+        }
+      },
+      "prompt": "En ce moment, vous … une photo. Quelle forme va avec le mot du temps ?",
+      "retryFeedback": "En ce moment, c’est maintenant : c’est le présent.",
+      "visualRows": ["Verbe : prendre"],
+      "variations": [
+        {
+          "prompt": "En ce moment, tu … la vérité. Quelle forme va avec le mot du temps ?",
+          "visualRows": ["Verbe : dire"],
+          "choices": ["diras", "dis", "as dit"],
+          "answer": "dis",
+          "correctFeedback": "Oui ! En ce moment, c’est le présent : tu dis.",
+          "retryFeedback": "En ce moment, c’est maintenant : c’est le présent.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-11"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-59"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-60"
+            }
+          }
+        },
+        {
+          "prompt": "En ce moment, elle … un oiseau. Quelle forme va avec le mot du temps ?",
+          "visualRows": ["Verbe : voir"],
+          "choices": ["verra", "a vu", "voit"],
+          "answer": "voit",
+          "correctFeedback": "Oui ! En ce moment, c’est le présent : elle voit.",
+          "retryFeedback": "En ce moment, c’est maintenant : c’est le présent.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-11"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-61"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-62"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "ont vu",
+      "choices": ["verront", "ont vu", "voient"],
+      "correctFeedback": "Oui ! Hier, c’est le passé : ils ont vu.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-correct-12"
+        },
+        "prompt": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-prompt-12"
+        },
+        "retryFeedback": {
+          "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-12"
+        }
+      },
+      "prompt": "Hier, ils … un renard. Quelle forme va avec le mot du temps ?",
+      "retryFeedback": "Hier, c’est le passé : avoir + vu. Cherche avoir avec ils.",
+      "visualRows": ["Verbe : voir"],
+      "variations": [
+        {
+          "prompt": "Hier, vous … le train. Quelle forme va avec le mot du temps ?",
+          "visualRows": ["Verbe : prendre"],
+          "choices": ["avez pris", "prenez", "prendrez"],
+          "answer": "avez pris",
+          "correctFeedback": "Oui ! Hier, c’est le passé : vous avez pris.",
+          "retryFeedback": "Hier, c’est le passé : avoir + pris. Cherche avoir avec vous.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-63"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-64"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-65"
+            }
+          }
+        },
+        {
+          "prompt": "Hier, elle … un gâteau. Quelle forme va avec le mot du temps ?",
+          "visualRows": ["Verbe : faire"],
+          "choices": ["fera", "fait", "a fait"],
+          "answer": "a fait",
+          "correctFeedback": "Oui ! Hier, c’est le passé : elle a fait.",
+          "retryFeedback": "Hier, c’est le passé : avoir + fait. Cherche avoir avec elle.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-66"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-67"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-68"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "revision": 5,
+  "schemaVersion": 2,
+  "title": "Conjugaison 5 : hier, aujourd’hui, demain",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 4,
+  "workedExample": "Exemple : « Nous irons au parc. » → futur, car on peut dire demain.",
+  "year": "P3"
+}

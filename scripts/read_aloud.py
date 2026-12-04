@@ -13,12 +13,14 @@ import re
 import subprocess
 import sys
 import time
+import uuid
 import wave
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+import gemini_batch
 from gemini_limits import (
     LimitError,
     default_rpm,
@@ -45,6 +47,13 @@ SETTINGS = {
     "audioformat": "mp3",
     "audiobitrate": "48",
 }
+# Batch rows carry no style: generateContent has no style annotation (see speech_request).
+BATCH_SETTINGS = {**SETTINGS, "style": ""}
+VOICE_SETTINGS = [
+    {**base, "model": model}
+    for base in (SETTINGS, BATCH_SETTINGS)
+    for model in (DEFAULT_MODEL, FLASH_MODEL)
+]
 # Texts read in one call, cut apart at the long pauses between them. Billing is per token, so
 # batching saves calls (and rate limit), not money; a short batch keeps the cuts reliable.
 BATCH_CHARACTERS = 600
@@ -134,7 +143,7 @@ def check(audio_dir: Path) -> None:
         expected.add(filename)
         fields(clip, {"text", "settings", "approval"}, set(), key)
         nonempty(clip["text"], key)
-        if clip["settings"] not in (SETTINGS, {**SETTINGS, "model": FLASH_MODEL}):
+        if clip["settings"] not in VOICE_SETTINGS:
             raise ReleaseError(f"{key}: unsupported voice settings")
         approval = clip["approval"]
         fields(approval, {"text", "settings", "by", "date", "sha256"}, set(), key)
@@ -389,7 +398,7 @@ def encode_mp3(encoder: Any, audio: bytes) -> bytes:
 
 
 def save_review(path: Path, review: dict[str, Any]) -> None:
-    """Write review.json whole or not at all, so an interrupted run never leaves half a file."""
+    """Write workflow state whole or not at all."""
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n")
     temporary.replace(path)
@@ -401,6 +410,15 @@ def chain_for(model: str) -> tuple[str, ...]:
     if model not in TTS_CHAIN:
         raise ReleaseError(f"Unsupported speech model: {model}")
     return (model,)
+
+
+def validate_request(texts: dict[str, str], output: Path) -> None:
+    for key, text in texts.items():
+        nonempty(text, key)
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+            raise ReleaseError(f"{key!r}: invalid clip key")
+    if output.resolve().is_relative_to(AUDIO):
+        raise ReleaseError("Write the review clips outside the app's audio assets")
 
 
 def generate(
@@ -415,12 +433,7 @@ def generate(
     with requests left today. A review folder from an interrupted run is resumed: clips already in
     its review.json with the same text are kept, so no request is spent twice.
     """
-    for key, text in texts.items():
-        nonempty(text, key)
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
-            raise ReleaseError(f"{key!r}: invalid clip key")
-    if output.resolve().is_relative_to(AUDIO):
-        raise ReleaseError("Write the review clips outside the app's audio assets")
+    validate_request(texts, output)
     chain = chain_for(model)
     review: dict[str, Any] = {}
     review_path = output / "review.json"
@@ -463,6 +476,141 @@ def generate(
     print(json.dumps(review, ensure_ascii=False, indent=2))
 
 
+def speech_request(text: str) -> dict[str, Any]:
+    """One Batch row: the bare text only.
+
+    generateContent has no speech_metadata style annotation. Flash-Lite TTS reads a style line
+    put before the text aloud (435 of 464 clips on 4 December 2026), and rejects a
+    systemInstruction as an invalid argument, so the batch voice carries no style hint.
+    """
+    return {
+        "contents": [{"parts": [{"text": text}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": SETTINGS["voice"]}}
+            },
+        },
+    }
+
+
+def batch_submit(texts: dict[str, str], output: Path, model: str) -> None:
+    validate_request(texts, output)
+    if not texts:
+        raise ReleaseError("Provide at least one clip to generate")
+    output.mkdir(parents=True, exist_ok=True)
+    state_path = output / "batch.json"
+    if state_path.exists():
+        saved = read_json(state_path)
+        raise ReleaseError(
+            f"{output}: existing batch {saved.get('job') or saved['display']}; use batch-collect"
+        )
+    if (output / "review.json").exists():
+        raise ReleaseError(f"{output}: choose a new folder for the batch review")
+
+    lead_by_text: dict[str, str] = {}
+    aliases = {key: lead_by_text.setdefault(text, key) for key, text in texts.items()}
+    api = api_key()
+    display = f"appforkids-read-aloud-{uuid.uuid4().hex[:12]}"
+    state: dict[str, Any] = {"display": display, "model": model, "texts": texts, "aliases": aliases}
+    print(
+        f"Submitting {len(lead_by_text)} distinct phrases for {len(texts)} clip keys as {display}",
+        flush=True,
+    )
+    # Reserve the directory before paying for a job. Keep the display name if creating the job
+    # loses its network response, so the operator can recover it without submitting twice.
+    with state_path.open("x", encoding="utf-8") as file:
+        json.dump(state, file, ensure_ascii=False, indent=2)
+    try:
+        source = gemini_batch.upload(
+            api,
+            display,
+            ({"key": key, "request": speech_request(text)} for text, key in lead_by_text.items()),
+        )
+    except (OSError, ReleaseError) as error:
+        del error
+        state_path.unlink()
+        raise
+    state["job"] = gemini_batch.submit(api, model, display, source)
+    save_review(state_path, state)
+    print(f"{state['job']} queued. Use batch-collect {output} to check or collect it.")
+
+
+def batch_wav(row: dict[str, Any]) -> bytes:
+    parts = (
+        part
+        for candidate in row["response"]["candidates"]
+        for part in candidate.get("content", {}).get("parts", [])
+    )
+    inline = next(part["inlineData"] for part in parts if "inlineData" in part)
+    data = base64.b64decode(inline["data"], validate=True)
+    if data.startswith(b"RIFF"):
+        return data
+    if not inline["mimeType"].lower().startswith(("audio/l16", "audio/pcm")) or len(data) % 2:
+        raise ReleaseError("Unexpected Gemini Batch audio format")
+    rate = re.search(r"rate=(\d+)", inline["mimeType"])
+    output = io.BytesIO()
+    with wave.open(output, "wb") as target:
+        target.setparams((1, 2, int(rate[1]) if rate else 24000, 0, "NONE", "not compressed"))
+        target.writeframes(data)
+    return output.getvalue()
+
+
+def batch_collect(output: Path, job: str | None = None) -> None:
+    state_path = output / "batch.json"
+    state = read_json(state_path)
+    if output.resolve().is_relative_to(AUDIO):
+        raise ReleaseError("Write the review clips outside the app's audio assets")
+    name = state.get("job") or job
+    if not name or (job and job != name):
+        raise ReleaseError(f"Find the job named {state['display']} and pass its name with --job")
+    api = api_key()
+    status = gemini_batch.status(api, name)
+    if status.get("metadata", {}).get("displayName") != state["display"]:
+        raise ReleaseError(f"{name} does not match the saved Batch display name")
+    if "job" not in state:
+        state["job"] = name
+        save_review(state_path, state)
+    print(f"{name}: {status.get('metadata', {}).get('state', 'unknown')}", flush=True)
+    if not status.get("done"):
+        return
+    if status.get("error"):
+        raise ReleaseError(f"{name}: {status['error'].get('message', 'batch failed')}")
+
+    review_path = output / "review.json"
+    review = read_json(review_path) if review_path.exists() else {}
+    remaining: dict[str, list[str]] = {}
+    for clip, source in state["aliases"].items():
+        if clip not in review or not (output / f"{clip}.mp3").is_file():
+            remaining.setdefault(source, []).append(clip)
+    if not remaining:
+        print(f"{len(review)} clips are ready for review.")
+        return
+    encoder = mp3_encoder()
+    for row in gemini_batch.results(api, status):
+        source = row.get("key")
+        if source not in remaining or "error" in row:
+            continue
+        try:
+            mp3 = encode_mp3(encoder(), batch_wav(row))
+            sha = audio_digest(mp3, output / f"{source}.mp3")
+        except (KeyError, StopIteration, ValueError, ReleaseError) as error:
+            print(f"{source}: {error or 'no audio returned'}", file=sys.stderr)
+            continue
+        for clip in remaining.pop(source):
+            (output / f"{clip}.mp3").write_bytes(mp3)
+            review[clip] = {
+                "text": state["texts"][clip],
+                "settings": {**BATCH_SETTINGS, "model": state["model"]},
+                "sha256": sha,
+            }
+        save_review(review_path, review)
+    print(f"{len(review)} clips are ready for review.")
+    if remaining:
+        failed = (clip for clips in remaining.values() for clip in clips)
+        raise ReleaseError(f"No usable Batch audio for: {', '.join(failed)}")
+
+
 def plan(texts: dict[str, str], model: str, characters: int) -> None:
     """Print how many requests a generate run needs, and what each model has left today."""
     chain = chain_for(model)
@@ -477,70 +625,150 @@ def plan(texts: dict[str, str], model: str, characters: int) -> None:
 
 
 TRANSCRIBE_MODEL = "gemini-3.8-flash"
+TRANSCRIBE_GROUP = 8
 TRANSCRIBE_PROMPT = (
-    "Transcris mot pour mot ce que dit la voix, en français. Écris les nombres en chiffres."
-    " Réponds seulement avec la transcription. Si tu entends du bruit, de la musique ou une voix"
-    " coupée, ajoute à la fin [PROBLÈME: …]."
+    "Transcris mot pour mot chaque extrait audio français, séparément et dans l'ordre."
+    " Écris les petits nombres en lettres. Si un extrait a du bruit, de la musique, une voix"
+    " coupée ou deux phrases sans lien, ajoute à la fin de sa transcription [PROBLÈME: …]."
 )
 
 
+NUMBER_WORDS = {
+    "zéro": "0",
+    "un": "1",
+    "deux": "2",
+    "trois": "3",
+    "quatre": "4",
+    "cinq": "5",
+    "six": "6",
+    "sept": "7",
+    "huit": "8",
+    "neuf": "9",
+    "dix": "10",
+    "onze": "11",
+    "douze": "12",
+    "treize": "13",
+    "quatorze": "14",
+    "quinze": "15",
+    "seize": "16",
+    "vingt": "20",
+    "une": "1",
+}
+
+
+FRACTION_WORDS = {"2": "demi", "3": "tiers", "4": "quart", "8": "huitième"}
+SINGULAR = {
+    "demis": "demi",
+    "quarts": "quart",
+    "huitièmes": "huitième",
+    "moitiés": "moitié",
+    "ses": "ces",
+}
+
+
 def comparable(text: str) -> str:
-    """Lowercase words only, so « Sur » and « sur. » compare equal."""
-    return " ".join(re.findall(r"[\w]+", text.lower()))
+    """Lowercase words, small numbers as digits, « 3/4 » as « 3 quart » and silent endings
+    dropped, so a transcript matches any spelling that sounds the same: « trois quarts » matches
+    « 3/4 », « elle » matches « elles ». A different word, a filled-in « … » blank or a cut still
+    differs.
+
+    « un » is also the article; a transcript that reads « 1 » for it matches too, which is safe.
+    """
+    text = re.sub(
+        r"(\d+)\s*/\s*([2348])\b",
+        lambda match: f"{match[1]} {FRACTION_WORDS[match[2]]}",
+        text.lower().replace("’", "'"),
+    )
+    text = text.replace("+", " plus ").replace("î", "i").replace("û", "u")
+    words = (NUMBER_WORDS.get(word, word) for word in re.findall(r"[\w]+", text))
+    # Spaces dropped too: « bleu-vert » and « bleu vert » read alike.
+    return "".join(sound(SINGULAR.get(word, word)) for word in words)
+
+
+def sound(word: str) -> str:
+    """Drop the silent endings a transcript cannot hear: « elles » and « elle », « mangent » and
+    « mange », « devrons » and « devront », « joué » and « jouer » sound the same."""
+    for _ in range(2):  # « restent » and « reste » both become « rest »
+        word = re.sub(r"(?<=\w\w)(ent|s|x|t|d|e)$", "", word)
+    return re.sub(r"(er|ez|é)$", "é", word)
+
+
+def transcribe_group(review: Path, keys: list[str], model: str, api: str) -> list[str]:
+    """Transcribe up to TRANSCRIBE_GROUP clips in one request; one transcript per clip, in order."""
+    parts: list[dict[str, Any]] = [{"text": TRANSCRIBE_PROMPT}]
+    for number, clip_key in enumerate(keys, 1):
+        audio = base64.b64encode((review / f"{clip_key}.mp3").read_bytes()).decode()
+        parts += [
+            {"text": f"Extrait {number} :"},
+            {"inline_data": {"mime_type": "audio/mpeg", "data": audio}},
+        ]
+    body = {
+        "contents": [{"parts": parts}],
+        "generationConfig": {
+            "thinkingConfig": {"thinkingBudget": 0},
+            "responseMimeType": "application/json",
+            "responseSchema": {
+                "type": "ARRAY",
+                "items": {"type": "STRING"},
+                "minItems": len(keys),
+                "maxItems": len(keys),
+            },
+        },
+    }
+    request = Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json", "x-goog-api-key": api},
+    )
+    for attempt in range(RETRIES):
+        pace_request(model)
+        try:
+            with urlopen(request, timeout=120) as response:
+                result = json.load(response)
+            text = "".join(
+                part.get("text", "")
+                for part in result["candidates"][0]["content"]["parts"]
+                if not part.get("thought")
+            )
+            heard = json.loads(text)
+            if not isinstance(heard, list) or len(heard) != len(keys):
+                raise ValueError("a transcript count that differs from the clip count")
+            return [str(item).strip() for item in heard]
+        except HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == RETRIES - 1:
+                raise ReleaseError(f"{keys[0]}…: transcription failed ({error.code})") from error
+            wait_to_retry(retry_delay(error), model)
+        except (URLError, TimeoutError, ValueError, KeyError, IndexError) as error:
+            if attempt == RETRIES - 1:
+                raise ReleaseError(f"{keys[0]}…: transcription failed ({error})") from error
+            print(f"Transcription retry: {type(error).__name__}", file=sys.stderr, flush=True)
+    raise AssertionError("unreachable")
 
 
 def transcribe(review: Path, model: str = TRANSCRIBE_MODEL) -> list[str]:
     """Transcribe each reviewed clip with Gemini and return the keys whose words differ.
 
-    A transcript is a check for the parent who delegated listening, not a substitute for their
-    ear when they review: read every flagged clip's transcript and regenerate the bad ones.
+    Sends TRANSCRIBE_GROUP clips per request and saves transcripts.json after each one, so a
+    stopped run resumes where it left off. A transcript is a check for the parent who delegated
+    listening, not a substitute for their ear: read every flagged transcript before regenerating.
     """
     expected = read_json(review / "review.json")
-    key = api_key()
-    heard: dict[str, str] = {}
+    path = review / "transcripts.json"
+    heard: dict[str, str] = read_json(path) if path.exists() else {}
+    todo = [key for key in expected if key not in heard]
+    api = api_key() if todo else ""
+    for start in range(0, len(todo), TRANSCRIBE_GROUP):
+        group = todo[start : start + TRANSCRIBE_GROUP]
+        heard.update(zip(group, transcribe_group(review, group, model, api), strict=True))
+        save_review(path, heard)
+        print(f"{len(heard)}/{len(expected)} transcribed", flush=True)
     flagged = []
     for clip_key, entry in expected.items():
-        audio = (review / f"{clip_key}.mp3").read_bytes()
-        body = {
-            "contents": [
-                {
-                    "parts": [
-                        {
-                            "inline_data": {
-                                "mime_type": "audio/mpeg",
-                                "data": base64.b64encode(audio).decode(),
-                            }
-                        },
-                        {"text": TRANSCRIBE_PROMPT},
-                    ]
-                }
-            ]
-        }
-        request = Request(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-            data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json", "x-goog-api-key": key},
-        )
-        for attempt in range(RETRIES):
-            pace_request(model)
-            try:
-                with urlopen(request, timeout=120) as response:
-                    result = json.load(response)
-                break
-            except HTTPError as error:
-                if error.code not in (429, 500, 503) or attempt == RETRIES - 1:
-                    raise ReleaseError(
-                        f"{clip_key}: transcription failed ({error.code})"
-                    ) from error
-                wait_to_retry(retry_delay(error), model)
-        parts = result["candidates"][0]["content"]["parts"]
-        heard[clip_key] = "".join(part.get("text", "") for part in parts).strip()
         same = comparable(heard[clip_key]) == comparable(entry["text"])
-        if not same or "PROBLÈME" in heard[clip_key]:
+        if not same or "PROBLÈME" in heard[clip_key].upper():
             flagged.append(clip_key)
-        mark = "  " if same else "≠ "
-        print(f"{mark}{clip_key}: {entry['text']!r} → {heard[clip_key]!r}", flush=True)
-    (review / "transcripts.json").write_text(json.dumps(heard, ensure_ascii=False, indent=2) + "\n")
+            print(f"≠ {clip_key}: {entry['text']!r} → {heard[clip_key]!r}", flush=True)
+    print(f"{len(expected) - len(flagged)} of {len(expected)} clips match their text")
     return flagged
 
 
@@ -548,6 +776,13 @@ RPM_HELP = (
     "requests per minute; default: 60%% of the stored limit for the model "
     "(GEMINI_LIMITS, read on LIMITS_READ_ON)"
 )
+
+
+def read_texts(path: Path) -> dict[str, str]:
+    texts = read_json(path)
+    if not isinstance(texts, dict) or not all(isinstance(text, str) for text in texts.values()):
+        raise ReleaseError(f"{path}: expected an object of clip key to text")
+    return texts
 
 
 def main() -> int:
@@ -578,10 +813,26 @@ def main() -> int:
     transcription.add_argument("review", type=Path, help="a folder written by generate")
     transcription.add_argument("--model", default=TRANSCRIBE_MODEL, help="a Gemini audio model")
     transcription.add_argument("--rpm", type=float, help=RPM_HELP)
+    submission = commands.add_parser(
+        "batch-submit",
+        help="queue one Gemini Batch job, one request per distinct text, half the live price",
+    )
+    submission.add_argument("texts", type=Path, help='JSON file: {"<key>": "<text>"}')
+    submission.add_argument("output", type=Path, help="new folder outside the app's assets")
+    submission.add_argument("--model", choices=TTS_CHAIN, default=TTS_CHAIN[0])
+    collection = commands.add_parser(
+        "batch-collect", help="check a queued Batch job; once done, write its clips for review"
+    )
+    collection.add_argument("output", type=Path, help="the folder given to batch-submit")
+    collection.add_argument("--job", help="batches/… name, if batch-submit lost the response")
     args = parser.parse_args()
     try:
         if args.command == "check":
             check(args.audio_dir)
+        elif args.command == "batch-collect":
+            batch_collect(args.output, args.job)
+        elif args.command == "batch-submit":
+            batch_submit(read_texts(args.texts), args.output, args.model)
         elif args.command == "transcribe":
             if args.rpm is not None:
                 set_rpm(args.rpm)
@@ -590,11 +841,7 @@ def main() -> int:
                 print(f"Regenerate or review: {', '.join(flagged)}", file=sys.stderr)
                 return 1
         else:
-            texts = read_json(args.texts)
-            if not isinstance(texts, dict) or not all(
-                isinstance(text, str) for text in texts.values()
-            ):
-                raise ReleaseError(f"{args.texts}: expected an object of clip key to text")
+            texts = read_texts(args.texts)
             if args.command == "plan":
                 plan(texts, args.model, args.batch_characters)
             else:

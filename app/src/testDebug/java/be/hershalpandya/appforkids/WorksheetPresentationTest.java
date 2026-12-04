@@ -258,7 +258,7 @@ public final class WorksheetPresentationTest {
   }
 
   private static JSONObject starter(String id, String subject, String topic) throws Exception {
-    Path source = Path.of("src", "main", "assets", "games", id + ".json");
+    Path source = Path.of("..", "tests", "fixtures", "starter-catalogue", id + ".json");
     return new JSONObject(new String(Files.readAllBytes(source), StandardCharsets.UTF_8))
         .put("schemaVersion", 2)
         .put("revision", 2)

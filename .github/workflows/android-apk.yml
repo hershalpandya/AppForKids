@@ -100,9 +100,14 @@ jobs:
         run: bash scripts/install-android-sdk.sh
 
       - name: Compare every screen with its golden image
+        env:
+          APPFORKIDS_TEST_STARTERS: "1"
         run: |
           ./gradlew --no-daemon :app:verifyRoborazziCoverage :app:verifyRoborazziDebug 2>&1 \
             | tee build/ci/gradle-screenshots.log
+
+      - name: Build the coverage APK with the bundled catalogue
+        run: ./gradlew --no-daemon :app:assembleCoverage
 
       - name: Upload image diffs and test reports
         if: failure()
@@ -120,6 +125,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
+      APPFORKIDS_TEST_STARTERS: "1"
       ANDROID_TABLET_IMAGE: "system-images;android-35;default;x86_64"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -215,6 +221,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
+      APPFORKIDS_TEST_STARTERS: "1"
       ANDROID_TABLET_IMAGE: "system-images;android-35;default;x86_64"
       APPFORKIDS_PACKAGE: be.hershalpandya.appforkids.coverage
       APPFORKIDS_COVERAGE_DIR: build/ci/app-coverage

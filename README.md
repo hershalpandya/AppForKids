@@ -38,7 +38,7 @@ npm run lint:android
 The Python coverage gate covers the production release tool; the other Python files drive tests. Android lint treats new warnings as errors; existing findings are tracked in [the lint baseline](app/lint-baseline.xml). Android line coverage is enforced on pushes to `main`, on nightly runs and via manual workflow dispatch. The pull request gate runs change-scope, quality, Grype and JVM screenshot checks, with screenshots skipped for prose-only changes. For coverage, the `app-coverage` job installs the JaCoCo-instrumented `coverage` build (`be.hershalpandya.appforkids.coverage`, debug-signed, never for family devices), runs the installed-app suites in a shuffled order seeded by the run number, and fails below 70% of app lines. To replay it on a disposable, rooted, offline emulator — never a device with family data:
 
 ```bash
-./gradlew :app:assembleCoverage
+APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:assembleCoverage
 adb install -r app/build/outputs/apk/coverage/app-coverage.apk
 APPFORKIDS_PACKAGE=be.hershalpandya.appforkids.coverage APPFORKIDS_COVERAGE_DIR=build/app-coverage python3 scripts/installed_suites.py --seed 11 build/app-coverage-reports
 ./gradlew :app:appCoverageReport :app:appCoverageVerification -PappforkidsCoverageData=build/app-coverage

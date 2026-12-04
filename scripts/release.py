@@ -18,6 +18,9 @@ from typing import Any, cast
 REPO = Path(__file__).resolve().parents[1]
 STARTER = REPO / "app/src/main/assets/games"
 STARTER_APPROVALS = REPO / "app/starter-approvals.json"
+if os.environ.get("APPFORKIDS_TEST_STARTERS") == "1":
+    STARTER = REPO / "tests/fixtures/starter-catalogue"
+    STARTER_APPROVALS = STARTER / "approvals.json"
 VOCABULARY_DIGESTS = {
     1: "c4e6e36b10b81ae08d309ef1383aed936f243cbc28a461a484225d275d741e4d",
     2: "a1af09ae933e33b3eeb2e6ae2a2132f0cecb0b0d3c46f57d7cc949da6b0cbbca",
@@ -491,8 +494,9 @@ def release_games(store: Path | None, identifiers: list[str]) -> dict[str, dict[
             raise ReleaseError(
                 f"{path}: approval does not match its game; restore the approved snapshot"
             )
+        # A saved release selection can still list an approval already shipped in the catalogue.
         if game_id in games and game["revision"] <= games[game_id]["revision"]:
-            raise ReleaseError(f"{path}: revision must be higher than the bundled starter revision")
+            continue
         games[game_id] = game
     return games
 

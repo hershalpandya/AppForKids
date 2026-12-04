@@ -149,7 +149,7 @@ build_signed "$family_keystore" "$family_alias" \
   --version-code 1 --output "$family_apk_dir/appforkids-v1.apk"
 ```
 
-For an update, set `family_previous_apk` to the saved APK currently installed on the tablet and choose a higher Android version code. Replace `family_selector` with the selector printed for your approved family revision. Repeat `--game ID@REVISION` for each other approved game you want to retain. The P1 and P3 starters are included automatically. Selecting an approved correction under the same game ID replaces the old revision in the catalogue. Existing schema 1 approvals remain usable without changing their snapshots: only the exact original starter revisions have mapped labels; other schema 1 games show **À classer**. See the [classification contract](classification-contract.md).
+For an update, set `family_previous_apk` to the saved APK currently installed on the tablet and choose a higher Android version code. The bundled catalogue is included automatically. Use `--game ID@REVISION` for each additional privately approved game or newer approved revision. Replace `family_selector` with the selector printed at approval. If a saved selector lists an approval at or below the bundled revision, the build uses the bundled revision. Existing schema 1 approvals remain usable without changing their snapshots. The original starter revisions have mapped labels. Other schema 1 games show **À classer**. See the [classification contract](classification-contract.md).
 
 ```bash
 family_previous_apk="/absolute/path/to/the-installed-family-release.apk"
@@ -162,7 +162,7 @@ build_signed "$family_keystore" "$family_alias" \
   --output "$family_update_apk"
 ```
 
-The build checks the Android app ID, signing certificate and version code. Keep the APK for each installed release and record which game revisions it contains. If validation or building fails, keep using the last good APK, fix the error shown in the terminal and build again. To restore earlier content after installing an update, select its earlier approved revisions and build another APK with a version code higher than the installed one.
+The build checks the Android app ID, signing certificate and version code. Keep the APK for each installed release and record which game revisions it contains. If validation or building fails, keep using the last good APK, fix the error shown in the terminal and build again. To restore content older than the bundled revisions, build from the earlier release's source with a version code higher than the installed one.
 
 ## Transfer and install on the tablet
 

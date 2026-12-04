@@ -1,5 +1,6 @@
 """Exercise approval and release through the parent-facing command."""
 
+import hashlib
 import json
 import os
 import shutil
@@ -389,6 +390,9 @@ class ReleaseTest(unittest.TestCase):
         legacy = self.store / "les-jetons-a-reunir@2.json"
         original = legacy.read_bytes()
         self.game = json.loads(MATCHING_FIXTURE.read_text(encoding="utf-8"))
+        bundled = REPO / "app/src/main/assets/games/les-mots-de-meme-sens.json"
+        self.game["revision"] = json.loads(bundled.read_text(encoding="utf-8"))["revision"] + 1
+        selector = f"les-mots-de-meme-sens@{self.game['revision']}"
         self.game.update(
             schemaVersion=2,
             vocabularyVersion=1,
@@ -402,7 +406,7 @@ class ReleaseTest(unittest.TestCase):
             json.dumps(
                 {
                     "store": str(self.store),
-                    "games": ["les-jetons-a-reunir@2", "les-mots-de-meme-sens@2"],
+                    "games": ["les-jetons-a-reunir@2", selector],
                 }
             ),
             encoding="utf-8",
@@ -453,13 +457,16 @@ class ReleaseTest(unittest.TestCase):
 
     def test_p3_matching_draft_is_approved_and_packaged_with_p1(self) -> None:
         self.game = json.loads(MATCHING_FIXTURE.read_text(encoding="utf-8"))
+        bundled = REPO / "app/src/main/assets/games/les-mots-de-meme-sens.json"
+        self.game["revision"] = json.loads(bundled.read_text(encoding="utf-8"))["revision"] + 1
+        selector = f"les-mots-de-meme-sens@{self.game['revision']}"
         approved = self.approve()
         self.assertEqual(0, approved.returncode, approved.stderr)
-        self.assertIn("Approved les-mots-de-meme-sens@2", approved.stdout)
+        self.assertIn(f"Approved {selector}", approved.stdout)
 
         selection = self.workspace / "selection.json"
         selection.write_text(
-            json.dumps({"store": str(self.store), "games": ["les-mots-de-meme-sens@2"]}),
+            json.dumps({"store": str(self.store), "games": [selector]}),
             encoding="utf-8",
         )
         assets = self.workspace / "assets"
@@ -499,6 +506,39 @@ class ReleaseTest(unittest.TestCase):
         self.assertNotEqual(0, invalid.returncode)
         self.assertIn("Duplicate game ID 'les-jetons-a-reunir'", invalid.stderr)
         self.assertFalse(self.output.exists())
+
+    def test_saved_selection_keeps_the_promoted_bundled_revision(self) -> None:
+        bundled = REPO / "app/src/main/assets/games/les-mots-de-meme-sens.json"
+        promoted = json.loads(bundled.read_text(encoding="utf-8"))
+        for revision in (promoted["revision"] - 1, promoted["revision"]):
+            with self.subTest(revision=revision):
+                former = {**promoted, "revision": revision, "title": "Ancienne activité"}
+                selector = f"{former['id']}@{revision}"
+                self.store.mkdir(exist_ok=True)
+                encoded = json.dumps(former, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+                receipt = {"game": former, "sha256": hashlib.sha256(encoded.encode()).hexdigest()}
+                (self.store / f"{selector}.json").write_text(json.dumps(receipt), encoding="utf-8")
+                selection = self.workspace / "selection.json"
+                selection.write_text(
+                    json.dumps({"store": str(self.store), "games": [selector]}), encoding="utf-8"
+                )
+                assets = self.workspace / "assets"
+                packaged = subprocess.run(
+                    [
+                        sys.executable,
+                        COMMAND,
+                        "package-catalogue",
+                        assets,
+                        "--selection",
+                        selection,
+                    ],
+                    capture_output=True,
+                    text=True,
+                    cwd=REPO,
+                )
+                self.assertEqual(0, packaged.returncode, packaged.stderr)
+                packaged_game = assets / "games" / bundled.name
+                self.assertEqual(promoted, json.loads(packaged_game.read_text(encoding="utf-8")))
 
     def test_invalid_drafts_report_what_to_fix(self) -> None:
         for field, value, diagnostic in (

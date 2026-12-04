@@ -1,0 +1,907 @@
+{
+  "classification": [
+    {
+      "subject": "science",
+      "topics": ["solar-system"]
+    }
+  ],
+  "completionMessage": "Bravo, tu as reconnu le Soleil et les huit planètes !",
+  "id": "les-planetes",
+  "instructions": "Regarde l’image. Touche le bon nom.",
+  "objective": "Reconnaitre le Soleil et les huit planètes sur une image.",
+  "picture": {
+    "art": "planets/systeme-solaire",
+    "description": "Une grande boule lumineuse à gauche, puis huit planètes alignées à sa droite."
+  },
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-les-planetes-completion"
+    }
+  },
+  "questionOrder": "shuffled",
+  "questions": [
+    {
+      "answer": "Le Soleil",
+      "choices": ["Le Soleil", "La Terre", "Jupiter"],
+      "correctFeedback": "Oui, tu as reconnu le Soleil. Il brille et il chauffe !",
+      "picture": {
+        "art": "planets/soleil",
+        "description": "Une grosse boule jaune et brillante"
+      },
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-soleil"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-jupiter"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-1"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-1"
+        }
+      },
+      "prompt": "Comment s’appelle cette étoile ?",
+      "retryFeedback": "Regarde : cette étoile est jaune et brille fort. Qui nous chauffe ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel est le nom de cette étoile ?",
+          "visualRows": [],
+          "choices": ["Mars", "Le Soleil", "Neptune"],
+          "answer": "Le Soleil",
+          "correctFeedback": "Oui, tu as trouvé le Soleil. C’est l’étoile qui chauffe.",
+          "retryFeedback": "Regarde la boule jaune qui brille fort. Quelle étoile nous chauffe ?",
+          "picture": {
+            "art": "planets/soleil",
+            "description": "Une boule jaune qui brille très fort"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-1-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-soleil"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-32"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-33"
+            }
+          }
+        },
+        {
+          "prompt": "Touche le nom de cette étoile.",
+          "visualRows": [],
+          "choices": ["Vénus", "Saturne", "Le Soleil"],
+          "answer": "Le Soleil",
+          "correctFeedback": "Oui, tu as trouvé le Soleil, l’étoile qui donne de la lumière.",
+          "retryFeedback": "Regarde ce qui brille et donne de la lumière. Cherche le nom de cette étoile.",
+          "picture": {
+            "art": "planets/soleil",
+            "description": "Une grande boule jaune et lumineuse"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-1-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-soleil"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-34"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-35"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "Mercure",
+      "choices": ["Mars", "Neptune", "Mercure"],
+      "correctFeedback": "Oui, tu as reconnu Mercure, la plus petite planète.",
+      "picture": {
+        "art": "planets/mercure",
+        "description": "Une petite planète grise avec des cratères"
+      },
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mercure"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-2"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-2"
+        }
+      },
+      "prompt": "Comment s’appelle cette planète ?",
+      "retryFeedback": "Regarde sa taille et sa couleur grise. Compare avec les autres noms.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel est le nom de cette planète ?",
+          "visualRows": [],
+          "choices": ["Jupiter", "Mercure", "La Terre"],
+          "answer": "Mercure",
+          "correctFeedback": "Oui, tu as trouvé Mercure, une petite planète grise.",
+          "retryFeedback": "Regarde sa couleur grise et ses cratères. Compare avec les autres noms.",
+          "picture": {
+            "art": "planets/mercure",
+            "description": "Une petite boule grise avec des cratères"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-36"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-37"
+            }
+          }
+        },
+        {
+          "prompt": "Touche le nom de cette planète.",
+          "visualRows": [],
+          "choices": ["Saturne", "Mercure", "Uranus"],
+          "answer": "Mercure",
+          "correctFeedback": "Oui, tu as trouvé Mercure, la plus petite planète.",
+          "retryFeedback": "Regarde sa petite taille et ses cratères gris. Quel nom va avec cette planète ?",
+          "picture": {
+            "art": "planets/mercure",
+            "description": "Une petite planète grise couverte de cratères"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-38"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-39"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "Vénus",
+      "choices": ["La Terre", "Vénus", "Uranus"],
+      "correctFeedback": "Oui, tu as reconnu Vénus, cachée sous ses nuages.",
+      "picture": {
+        "art": "planets/venus",
+        "description": "Une planète jaune pâle couverte de nuages"
+      },
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-venus"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-3"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-3"
+        }
+      },
+      "prompt": "Comment s’appelle cette planète ?",
+      "retryFeedback": "Regarde ses épais nuages jaune pâle.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel est le nom de cette planète ?",
+          "visualRows": [],
+          "choices": ["Vénus", "Mars", "Saturne"],
+          "answer": "Vénus",
+          "correctFeedback": "Oui, tu as trouvé Vénus, cachée sous ses nuages.",
+          "retryFeedback": "Regarde les nuages épais qui couvrent la planète. Elle est jaune pâle.",
+          "picture": {
+            "art": "planets/venus",
+            "description": "Une planète jaune pâle cachée par des nuages"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-40"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-41"
+            }
+          }
+        },
+        {
+          "prompt": "Touche le nom de cette planète.",
+          "visualRows": [],
+          "choices": ["Neptune", "Jupiter", "Vénus"],
+          "answer": "Vénus",
+          "correctFeedback": "Oui, tu as trouvé Vénus, la planète aux épais nuages.",
+          "retryFeedback": "Cherche la planète jaune pâle. Ses nuages épais la cachent.",
+          "picture": {
+            "art": "planets/venus",
+            "description": "Une planète aux épais nuages jaune pâle"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-42"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-43"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "La Terre",
+      "choices": ["La Terre", "Neptune", "Mars"],
+      "correctFeedback": "Oui, tu as reconnu la Terre, la planète où tu vis.",
+      "picture": {
+        "art": "planets/terre",
+        "description": "Une planète bleue et verte avec des nuages blancs"
+      },
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-4"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-4"
+        }
+      },
+      "prompt": "Comment s’appelle cette planète ?",
+      "retryFeedback": "Regarde le bleu des mers et le vert des forêts. Où vis-tu ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel est le nom de cette planète ?",
+          "visualRows": [],
+          "choices": ["Vénus", "Jupiter", "La Terre"],
+          "answer": "La Terre",
+          "correctFeedback": "Oui, tu as trouvé la Terre, la planète où tu vis.",
+          "retryFeedback": "Regarde le bleu des mers et le vert des forêts. Où habites-tu ?",
+          "picture": {
+            "art": "planets/terre",
+            "description": "Une planète avec des mers bleues, des terres vertes et des nuages blancs"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-44"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-45"
+            }
+          }
+        },
+        {
+          "prompt": "Touche le nom de cette planète.",
+          "visualRows": [],
+          "choices": ["Saturne", "Uranus", "La Terre"],
+          "answer": "La Terre",
+          "correctFeedback": "Oui, tu as trouvé la Terre, bleue et verte.",
+          "retryFeedback": "Pense à la planète où tu vis. Elle est bleue et verte, avec des nuages blancs.",
+          "picture": {
+            "art": "planets/terre",
+            "description": "Une planète bleue et verte entourée de nuages blancs"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-46"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-47"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "Mars",
+      "choices": ["Vénus", "Mercure", "Mars"],
+      "correctFeedback": "Oui, tu as reconnu Mars, la planète rouge.",
+      "picture": {
+        "art": "planets/mars",
+        "description": "Une planète rouge"
+      },
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-venus"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-mercure"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-5"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-5"
+        }
+      },
+      "prompt": "Comment s’appelle cette planète ?",
+      "retryFeedback": "Regarde bien sa couleur. Quelle planète est rouge ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel est le nom de cette planète ?",
+          "visualRows": [],
+          "choices": ["Mars", "Saturne", "Neptune"],
+          "answer": "Mars",
+          "correctFeedback": "Oui, tu as trouvé Mars, la planète rouge.",
+          "retryFeedback": "Regarde bien sa couleur. Cherche le nom de la planète rouge.",
+          "picture": {
+            "art": "planets/mars",
+            "description": "Une planète toute rouge"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-17"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-48"
+            }
+          }
+        },
+        {
+          "prompt": "Touche le nom de cette planète.",
+          "visualRows": [],
+          "choices": ["La Terre", "Mars", "Uranus"],
+          "answer": "Mars",
+          "correctFeedback": "Oui, tu as trouvé Mars, qui est rouge.",
+          "retryFeedback": "Pense à la couleur de la planète. Quelle planète est rouge ?",
+          "picture": {
+            "art": "planets/mars",
+            "description": "Une planète de couleur rouge"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-49"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-50"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "Jupiter",
+      "choices": ["La Terre", "Jupiter", "Saturne"],
+      "correctFeedback": "Oui, tu as reconnu Jupiter, la plus grosse planète.",
+      "picture": {
+        "art": "planets/jupiter",
+        "description": "Une très grosse planète avec des bandes et une tache rouge"
+      },
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-jupiter"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-saturne"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-6"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-6"
+        }
+      },
+      "prompt": "Comment s’appelle cette planète ?",
+      "retryFeedback": "Regarde ses bandes et sa tache rouge.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel est le nom de cette planète ?",
+          "visualRows": [],
+          "choices": ["Jupiter", "Neptune", "Mars"],
+          "answer": "Jupiter",
+          "correctFeedback": "Oui, tu as trouvé Jupiter, la plus grosse planète.",
+          "retryFeedback": "Regarde sa grande taille, ses bandes et sa tache rouge.",
+          "picture": {
+            "art": "planets/jupiter",
+            "description": "Une énorme planète rayée de bandes, avec une tache rouge"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-21"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-51"
+            }
+          }
+        },
+        {
+          "prompt": "Touche le nom de cette planète.",
+          "visualRows": [],
+          "choices": ["Jupiter", "Mercure", "Vénus"],
+          "answer": "Jupiter",
+          "correctFeedback": "Oui, tu as trouvé Jupiter, avec ses bandes et sa tache rouge.",
+          "retryFeedback": "Regarde les bandes et la tache rouge. Quelle planète est très grosse ?",
+          "picture": {
+            "art": "planets/jupiter",
+            "description": "Une planète géante avec des bandes et une grande tache rouge"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-52"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-53"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "Saturne",
+      "choices": ["Saturne", "Jupiter", "Uranus"],
+      "correctFeedback": "Oui, tu as reconnu Saturne, avec ses grands anneaux.",
+      "picture": {
+        "art": "planets/saturne",
+        "description": "Une planète avec de grands anneaux"
+      },
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-saturne"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-jupiter"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-7"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-7"
+        }
+      },
+      "prompt": "Comment s’appelle cette planète ?",
+      "retryFeedback": "Regarde autour de la planète : ses anneaux sont grands et faciles à voir.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel est le nom de cette planète ?",
+          "visualRows": [],
+          "choices": ["Mars", "Saturne", "Mercure"],
+          "answer": "Saturne",
+          "correctFeedback": "Oui, tu as trouvé Saturne et ses grands anneaux.",
+          "retryFeedback": "Regarde autour de la planète. Ses grands anneaux sont faciles à voir.",
+          "picture": {
+            "art": "planets/saturne",
+            "description": "Une planète entourée de grands anneaux"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-25"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-54"
+            }
+          }
+        },
+        {
+          "prompt": "Touche le nom de cette planète.",
+          "visualRows": [],
+          "choices": ["Vénus", "Neptune", "Saturne"],
+          "answer": "Saturne",
+          "correctFeedback": "Oui, tu as trouvé Saturne, la planète aux grands anneaux.",
+          "retryFeedback": "Cherche la planète dont les grands anneaux se voient bien.",
+          "picture": {
+            "art": "planets/saturne",
+            "description": "Une planète avec de grands anneaux autour d’elle"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-55"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-56"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "Uranus",
+      "choices": ["Mars", "Saturne", "Uranus"],
+      "correctFeedback": "Oui, tu as reconnu Uranus, couchée sur le côté.",
+      "picture": {
+        "art": "planets/uranus",
+        "description": "Une planète bleu-vert pâle"
+      },
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-saturne"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-8"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-8"
+        }
+      },
+      "prompt": "Comment s’appelle cette planète ?",
+      "retryFeedback": "Regarde sa couleur bleu-vert pâle.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel est le nom de cette planète ?",
+          "visualRows": [],
+          "choices": ["Uranus", "Mercure", "Jupiter"],
+          "answer": "Uranus",
+          "correctFeedback": "Oui, tu as trouvé Uranus, la planète bleu-vert pâle.",
+          "retryFeedback": "Regarde sa couleur bleu-vert pâle. Compare avec les autres noms.",
+          "picture": {
+            "art": "planets/uranus",
+            "description": "Une boule bleu-vert pâle"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-57"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-58"
+            }
+          }
+        },
+        {
+          "prompt": "Touche le nom de cette planète.",
+          "visualRows": [],
+          "choices": ["Vénus", "Uranus", "La Terre"],
+          "answer": "Uranus",
+          "correctFeedback": "Oui, tu as trouvé Uranus, couchée sur le côté.",
+          "retryFeedback": "Cherche une planète d’un bleu-vert pâle. Quel nom va avec elle ?",
+          "picture": {
+            "art": "planets/uranus",
+            "description": "Une planète d’un bleu-vert très clair"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-31"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-59"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "answer": "Neptune",
+      "choices": ["Vénus", "Neptune", "Mercure"],
+      "correctFeedback": "Oui, tu as reconnu Neptune. C’est la planète la plus éloignée du Soleil.",
+      "picture": {
+        "art": "planets/neptune",
+        "description": "Sur ce dessin, une planète est représentée en bleu foncé."
+      },
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-venus"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mercure"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        }
+      },
+      "prompt": "Comment s’appelle cette planète ?",
+      "retryFeedback": "Compare les noms. Cherche celui de la planète la plus éloignée du Soleil.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quel est le nom de cette planète ?",
+          "visualRows": [],
+          "choices": ["Neptune", "Mars", "La Terre"],
+          "answer": "Neptune",
+          "correctFeedback": "Oui, tu as trouvé Neptune, la planète la plus éloignée du Soleil.",
+          "retryFeedback": "Pense à l’ordre des planètes. Cherche celle qui est la plus loin du Soleil.",
+          "picture": {
+            "art": "planets/neptune",
+            "description": "Sur ce dessin, une planète est représentée en bleu foncé."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-60"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-61"
+            }
+          }
+        },
+        {
+          "prompt": "Touche le nom de cette planète.",
+          "visualRows": [],
+          "choices": ["Saturne", "Jupiter", "Neptune"],
+          "answer": "Neptune",
+          "correctFeedback": "Oui, tu as trouvé Neptune, la dernière planète.",
+          "retryFeedback": "Pense à la dernière planète du système solaire. Quel nom va avec elle ?",
+          "picture": {
+            "art": "planets/neptune",
+            "description": "Sur ce dessin, une planète est représentée en bleu foncé."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-62"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-63"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "revision": 3,
+  "schemaVersion": 2,
+  "title": "Les planètes",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 3,
+  "workedExample": "Exemple : la planète rouge, c’est Mars.",
+  "year": "P1"
+}

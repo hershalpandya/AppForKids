@@ -1,1 +1,18 @@
-{"games": ["compter-les-etoiles.json", "les-mots-de-meme-sens.json"]}
+{
+  "games": [
+    "compter-les-etoiles.json",
+    "conjugaison-1-le-present.json",
+    "conjugaison-2-le-futur.json",
+    "conjugaison-3-le-passe-compose.json",
+    "conjugaison-4-retrouve-l-infinitif.json",
+    "conjugaison-5-hier-aujourd-hui-demain.json",
+    "ecrire-et-decouper-les-fractions.json",
+    "l-atelier-des-fractions.json",
+    "les-fractions-autour-de-moi.json",
+    "les-mots-de-meme-sens.json",
+    "les-planetes.json",
+    "les-syllabes-des-planetes.json",
+    "partager-et-comparer-les-parts.json",
+    "qui-suis-je-dans-le-systeme-solaire.json"
+  ]
+}
