@@ -3341,7 +3341,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -3350,13 +3350,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
-        "by": "Codex (review delegated by the parent)",
-        "date": "2026-11-29",
-        "sha256": "d12671d62e543bdd8d58c44458b3c18255d5e6dc708026d562b6cdb898226d82"
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-04",
+        "sha256": "b7621fdb8d5f8a2eb07a3f931852cdbd453fa65f04bbb0ae12cfa216331f9b45"
       }
     },
     "game-l-atelier-des-fractions-q6-prompt": {
@@ -3640,7 +3640,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -3649,13 +3649,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
-        "by": "Codex (review delegated by the parent)",
-        "date": "2026-11-30",
-        "sha256": "07e67f6c04edd895512bd8552a6ce836fd1ec208d2b8163510fba38fb20cf42d"
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-04",
+        "sha256": "510570f5d022541942790b75d9329d0c5585d9ab2aa4505b332b26410edf9717"
       }
     },
     "game-les-fractions-autour-de-moi-completion": {
@@ -4192,7 +4192,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -4201,13 +4201,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
-        "by": "Codex (review delegated by the parent)",
-        "date": "2026-11-29",
-        "sha256": "b9261da28dee46a623edb71219dce87588fdf362de4cedbd3a1e4ca2ccb77fa2"
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-04",
+        "sha256": "f9eeb7ca8f9f9f962f6be732ee7daf6305d78caf397c47b854eff5dbe02d1e8c"
       }
     },
     "game-les-fractions-autour-de-moi-q16-prompt": {
@@ -5710,7 +5710,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -5719,13 +5719,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
-        "by": "Codex (review delegated by the parent)",
-        "date": "2026-11-29",
-        "sha256": "29daaa2047092def47bd88431f77640cdf4ccd81d8d679835d2101fd6a9b16e5"
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-04",
+        "sha256": "00cf5a0f62c96762bb8be1d3f9c34ec6fd87ed5f498a9f1b3162983e8383a5f1"
       }
     },
     "game-partager-et-comparer-les-parts-q15-retry": {
@@ -6423,7 +6423,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -6432,13 +6432,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
-        "by": "Codex (review delegated by the parent)",
-        "date": "2026-11-29",
-        "sha256": "cefb1842fa8b43d96a5239e5ada35e13825f9638464e5249955012516ca81096"
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-04",
+        "sha256": "05d74463d2cc0ae565067c4201a5407e8a631532c8d780e365daad27861ea542"
       }
     },
     "game-partager-et-comparer-les-parts-q7-correct": {
@@ -6561,7 +6561,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -6570,13 +6570,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
-        "by": "Codex (review delegated by the parent)",
-        "date": "2026-11-29",
-        "sha256": "5d08d1f0ac66d0267566a6aa917119426b524cb103beff260702091abb8047d5"
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-04",
+        "sha256": "43cb424c630f0928e678fe0f026c70f7bd9f3e0a6f343d9b26baddd3618364d3"
       }
     },
     "game-partager-et-comparer-les-parts-q9-correct": {
@@ -6676,7 +6676,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -6685,13 +6685,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
-        "by": "Codex (review delegated by the parent)",
-        "date": "2026-11-30",
-        "sha256": "dc0d3cc0913fada6005a4ec9387f9364974920e89e4756eb979e005fcce4183c"
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-04",
+        "sha256": "f40666f59947c9ee329f501710b8f43067d67f8d7dd549eba1a2a51ecfa57e1e"
       }
     },
     "game-previous-done": {
@@ -18383,7 +18383,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -18392,13 +18392,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "3248277802355cd4ced2ba6fef3b6e3c24adf7b9782c9cf9bc62ae8cfdadf57a"
+        "sha256": "b6c7cc6ed316a699dafd335a8e5f32be858cf92872721b7bed4c79daeb6de7f4"
       }
     },
     "game-conjugaison-1-le-present-variation-audio-131": {
@@ -18406,7 +18406,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -18415,13 +18415,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "4439e5f8d1d99e20b5397f5a054c55a7784e7a51b1f62a7c112f47c16dfc61ee"
+        "sha256": "5e41f37a6e3165648d27bfd62334dd631d3bcca3edcf2b978172b98709c2c508"
       }
     },
     "game-conjugaison-1-le-present-variation-audio-132": {
@@ -18452,7 +18452,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -18461,13 +18461,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "e338bffc7c32a338fd18c20818dd7cd7a7faf20c876b1295bb2f0363a844ad06"
+        "sha256": "8b689cd733fa233f635c33b3e635b4e1eb71a490edf3ce1a6476107c25e38e60"
       }
     },
     "game-conjugaison-1-le-present-variation-audio-134": {
@@ -18544,7 +18544,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -18553,13 +18553,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "b5c2e053622e53dc458f8aad996f5a65448c411c65496322fe7b2172a5a9be53"
+        "sha256": "7c27ecd8a9c548c5b84bce5a02a57727d2a09888198968ce6091e77ba22beb81"
       }
     },
     "game-conjugaison-1-le-present-variation-audio-138": {
@@ -18567,7 +18567,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -18576,13 +18576,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "f61a0b967181d2843c2729a26f6c3042d299c163e1bcfefa2c55d35c638ee91f"
+        "sha256": "5e09e4ff0efc136cc7871edc331fcf884fb1e5e4ed4121e2871796b60090bf2b"
       }
     },
     "game-conjugaison-1-le-present-variation-audio-139": {
@@ -19947,7 +19947,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -19956,13 +19956,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "b5c2e053622e53dc458f8aad996f5a65448c411c65496322fe7b2172a5a9be53"
+        "sha256": "7c27ecd8a9c548c5b84bce5a02a57727d2a09888198968ce6091e77ba22beb81"
       }
     },
     "game-conjugaison-2-le-futur-variation-audio-137": {
@@ -21557,7 +21557,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -21566,13 +21566,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "df3ecf018325b808ce5dc558b4b5ee273cf6f0d973a60bd989907fd233888903"
+        "sha256": "c1a3b6166e0c0f0c6867e9b421ca4c01b19fc15e8e624be459815a0efd0186e0"
       }
     },
     "game-conjugaison-3-le-passe-compose-variation-audio-169": {
@@ -21603,7 +21603,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -21612,13 +21612,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "5032a091f5aeb5c862232b5594dfc3d6e7f5acc84f261f5015befc7f810abcf5"
+        "sha256": "664dd86cacd4034404a55ce9f86c4afbafa38a9f9aa82cc0e29f6c06d1e69338"
       }
     },
     "game-conjugaison-4-retrouve-l-infinitif-variation-audio-1": {
@@ -21626,7 +21626,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -21635,13 +21635,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "05e4df6ea7da96bf46379ced30803ac71d2126db0dea2ae5cb26e21d25f134f1"
+        "sha256": "bcec30795844527a3dbee4efef41f342e757cba33a115fde5820046dd7abd03b"
       }
     },
     "game-conjugaison-4-retrouve-l-infinitif-variation-audio-2": {
@@ -21649,7 +21649,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -21658,13 +21658,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "d0e94009ee81a6f1872d7755a467243df2276622c61e9edc068a5684bf6c2de0"
+        "sha256": "90bae4f7b23f7994b01b3bffa90b95c6b4c4e659aa81de2c45ff735e269bfa8d"
       }
     },
     "game-conjugaison-4-retrouve-l-infinitif-variation-audio-3": {
@@ -21672,7 +21672,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -21681,13 +21681,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "d2b9d70b7dfee3bcdb9cc5ac7e3a9f02c285f496ffb87ebfac1a825ba23c5550"
+        "sha256": "1443d41105bf6b19067ca2dfb4b6eeb33b887e75cb3b1901a30765771f0fc7ee"
       }
     },
     "game-conjugaison-4-retrouve-l-infinitif-variation-audio-4": {
@@ -21695,7 +21695,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -21704,13 +21704,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "889fe7529e99710eada99aabb8c7b37ee1b1069b31607f5319f79ff890166025"
+        "sha256": "86f8b5a6e8fc00c2afc85ef089f1b5151b20a4f3b0665af01ca0b822a1bba128"
       }
     },
     "game-conjugaison-4-retrouve-l-infinitif-variation-audio-5": {
@@ -21718,7 +21718,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -21727,13 +21727,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "6c8f5befb53211e726946e7fca62aff6f67971198e8a931fd0caa8395058d79c"
+        "sha256": "babdcc1ccb0f4f6773eeea4cc481fe8cefccb39eb2aa7af8c6b6493ba481a80a"
       }
     },
     "game-conjugaison-4-retrouve-l-infinitif-variation-audio-6": {
@@ -21741,7 +21741,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -21750,13 +21750,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "1788b6548fb2e97849c95c470331524cfc40ad68eefa167731e4832d18c8419b"
+        "sha256": "967ea4ebf0dee40e68395df81f6264db2610b4b6d38676ad5043508de61b666e"
       }
     },
     "game-conjugaison-4-retrouve-l-infinitif-variation-audio-7": {
@@ -23443,7 +23443,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -23452,13 +23452,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "bdc84ab6d6cb8d10ed40617254f6271c37a290b2e3aee8ef9857aef3f958c566"
+        "sha256": "5091bd87f8e5c648e44ef9435066b743c1edc5fd80fe9f81973357cef98e107f"
       }
     },
     "game-ecrire-et-decouper-les-fractions-variation-audio-145": {
@@ -23489,7 +23489,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -23498,13 +23498,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "9f194b483a92a70a5464e8cc6cef274be55ffe25f8939a7d8f774ee8eed6f440"
+        "sha256": "4d1a061a9647ac7a3359ce7b091cb67d3abfab8456706be84b0ca4cdca4d5eba"
       }
     },
     "game-ecrire-et-decouper-les-fractions-variation-audio-147": {
@@ -23604,7 +23604,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -23613,13 +23613,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "cf31f57ef85e887c587e44d37cda749061c0013464e2537534397147184927da"
+        "sha256": "54f9bcd0bba46e3323e21c80957bf662a72a184e4d95f51580a8f91fdb8e5768"
       }
     },
     "game-ecrire-et-decouper-les-fractions-variation-audio-152": {
@@ -23650,7 +23650,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -23659,13 +23659,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "5432c8dc051aa24f897646d774e5b3eb42fa9ef8685dac708e92cf6965404c4b"
+        "sha256": "fbbe4b5a62a69a221e5a7988eb4ffc9f011037fd8ee43481b9a046e32bacd40e"
       }
     },
     "game-ecrire-et-decouper-les-fractions-variation-audio-154": {
@@ -25329,7 +25329,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -25338,13 +25338,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "6fd001969ed024b8fd60ab10aee75ce138e7eda3fc69264f7b245c4f7d667ccc"
+        "sha256": "e4783cd4fe39f0d87d473e2f8cf2a777f5b8eff1852cd692f297b788b1b1749c"
       }
     },
     "game-l-atelier-des-fractions-variation-audio-104": {
@@ -25467,7 +25467,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -25476,13 +25476,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "0f5bc5a8517913b02ed8289b65dea6f185e8c33fd6f30ad5c678a1126cf78efd"
+        "sha256": "341efb6efbee3cb839acf6d2bf69a1c6c86bee89a3b277cd017604936bbef216"
       }
     },
     "game-l-atelier-des-fractions-variation-audio-110": {
@@ -25513,7 +25513,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -25522,13 +25522,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "02c09b9aba45cd3aae27803baa321dad114e7a6035a40546ddbba291276bf703"
+        "sha256": "ec21025a65a2eecd7495481d30a7a442f54abd7751bff1245447f6f36c51b19d"
       }
     },
     "game-l-atelier-des-fractions-variation-audio-112": {
@@ -25536,7 +25536,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -25545,13 +25545,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "81238c1f1b13a180ccc660c306c0b5b30b0e0fe5fc740ee397275ee8878abe68"
+        "sha256": "4d91c9bdbdd6885016e71bb9b3f388aa194379fa792d312fb97e1a442b6197ea"
       }
     },
     "game-l-atelier-des-fractions-variation-audio-113": {
@@ -25651,7 +25651,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -25660,13 +25660,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "d215632ae3000bfa0cd2bf59bc8395d5f138f8d4629f24f75adaa799af136b40"
+        "sha256": "0f12d37a4fb9614c6043833e9a644216d447420491a5eefeb43fb4b8a35e598c"
       }
     },
     "game-l-atelier-des-fractions-variation-audio-118": {
@@ -25720,7 +25720,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -25729,13 +25729,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "a7003bb4d40d7626dbdce4dc77aa8854c93e5f129c01a9999499849ad8427ae9"
+        "sha256": "05469ce51c7fdb677d3343f478cda46ff172f5201585958d670f47c0e0580e3c"
       }
     },
     "game-l-atelier-des-fractions-variation-audio-121": {
@@ -26732,7 +26732,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -26741,13 +26741,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "3c2d77941e54aba6a56c88d1e2b39a9e80dce461cb38f2afcbf35b71eda2a01a"
+        "sha256": "ef721525fdde4ae6b0f0b5e45db144393035cbbbf53a4572b00d6203f6308cef"
       }
     },
     "game-les-fractions-autour-de-moi-variation-audio-97": {
@@ -26755,7 +26755,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -26764,13 +26764,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "7c04d1d50739c03dfe02d14c4b0d9329d4a2661b7237e5cf6477b94088596990"
+        "sha256": "24fe25afc34f839050de59df0ce43cbf84fb92a4ff071d9a7841b8f542bebc4b"
       }
     },
     "game-les-fractions-autour-de-moi-variation-audio-98": {
@@ -26824,7 +26824,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -26833,13 +26833,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "5aa049495274c857b501cc5fd19993bf50ace505bfbc704151e840b1f30a4ea1"
+        "sha256": "0372e79fcb73a3d8d8a52ca1650dd9f29991ee9f2e4a8840cb02a3502e6ba6f2"
       }
     },
     "game-les-fractions-autour-de-moi-variation-audio-101": {
@@ -31332,7 +31332,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -31341,13 +31341,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "e33c1b28cee75bda278430a549760755b9b26c0d3cb504569c128f77b5028017"
+        "sha256": "b7aa4ca18656b9448f63c90edf4e34c5b3747c8719360c980844ad764a6e948c"
       }
     },
     "game-partager-et-comparer-les-parts-variation-audio-138": {
@@ -31355,7 +31355,7 @@
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "style": "",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
@@ -31364,13 +31364,13 @@
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "style": "",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
-        "sha256": "69fe36eb93da354815aa81ce35bb97d38b9e040a00f15b6d082cd986333ae87b"
+        "sha256": "cc190fbe15bde56395ab4680d0e833a9c97e35ba6db0ec0830b0ff1202f86fda"
       }
     },
     "game-partager-et-comparer-les-parts-variation-audio-139": {

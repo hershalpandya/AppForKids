@@ -99,6 +99,14 @@ class ReadAloudApprovalTest(unittest.TestCase):
         self.write_manifest({})
         self.assert_rejected("truncated MP3 audio")
 
+    def test_a_recording_too_long_for_its_text_cannot_ship(self) -> None:
+        # 400 frames of 24 ms: 9.6 s, as when a clip also speaks its style line (#137).
+        audio = MP3_FRAME * 400
+        self.clip.write_bytes(audio)
+        self.approval["sha256"] = hashlib.sha256(audio).hexdigest()
+        self.write_manifest({})
+        self.assert_rejected("welcome: 9.6 s is too long for its text")
+
     def test_missing_clip_for_required_text_fails(self) -> None:
         self.write_manifest({"retry": "Réessaie."})
         self.assert_rejected("retry: required text")
@@ -265,12 +273,47 @@ class SplitSpeechTest(unittest.TestCase):
             patch.object(read_aloud, "synthesize", synthesize),
             patch.object(read_aloud, "split_speech", split),
             patch.object(read_aloud, "remaining_today", return_value=50),
+            patch.object(read_aloud, "wav_seconds", return_value=1.0),
         ):
             pieces = read_aloud.synthesize_group(group, "key", chain)
         # The whole batch, then 2 + 3 texts; the 3 split again: 1 alone, then a pair.
         self.assertEqual([b"a!", b"b!", b"c", b"d!", b"e!"], [piece for piece, _model in pieces])
         self.assertIn("long pause", calls[0])
         self.assertEqual({"gemini-3.8-flash-lite-tts"}, {model for _piece, model in pieces})
+
+    def test_a_lone_text_read_with_extra_words_is_retried_then_refused(self) -> None:
+        # A clean reading of « Oui ! » lasts about a second; the spoken style line adds ~8 s.
+        lengths = iter([9.0, 1.0, 9.0, 9.0])
+        chain = ("gemini-3.8-flash-lite-tts",)
+        with (
+            patch.object(read_aloud, "synthesize", return_value=b"wav"),
+            patch.object(read_aloud, "wav_seconds", side_effect=lambda _audio: next(lengths)),
+            patch.object(read_aloud, "remaining_today", return_value=50),
+        ):
+            self.assertEqual(
+                [(b"wav", chain[0])], read_aloud.synthesize_group(["Oui !"], "key", chain)
+            )
+            with self.assertRaisesRegex(ReleaseError, "more than the text twice"):
+                read_aloud.synthesize_group(["Oui !"], "key", chain)
+
+    def test_a_cut_piece_too_long_for_its_text_splits_the_batch(self) -> None:
+        calls = []
+
+        def synthesize(text: str, key: str, model: str) -> bytes:
+            calls.append(text)
+            return text.encode()
+
+        chain = ("gemini-3.8-flash-lite-tts",)
+        with (
+            patch.object(read_aloud, "synthesize", synthesize),
+            patch.object(read_aloud, "split_speech", return_value=[b"Oui", b"Non"]),
+            patch.object(read_aloud, "remaining_today", return_value=50),
+            # The batch's first piece holds the style line; read alone, each text is short.
+            patch.object(read_aloud, "wav_seconds", side_effect=[9.0, 1.0, 1.0, 1.0]),
+        ):
+            pieces = read_aloud.synthesize_group(["Oui", "Non"], "key", chain)
+        self.assertEqual(calls[1:], ["Oui", "Non"])
+        self.assertEqual([b"Oui", b"Non"], [piece for piece, _model in pieces])
 
     def test_a_run_stopped_by_a_spent_limit_keeps_its_clips_and_resumes(self) -> None:
         texts = {"one": "Un … deux.", "two": "Deux … trois.", "three": "Trois … quatre."}
@@ -362,6 +405,37 @@ class GeminiBatchTest(unittest.TestCase):
         self.assertEqual(request["contents"], [{"parts": [{"text": "Bravo !"}]}])
         self.assertNotIn("systemInstruction", request)
 
+    def test_a_text_holding_a_voice_instruction_is_never_sent(self) -> None:
+        styled = "Parle doucement, à un enfant de six ans. Lis seulement le texte : Oui !"
+        for text in (styled, "Lis seulement ce texte : Oui !"):
+            with (
+                patch.object(gemini_batch, "upload") as upload,
+                self.assertRaisesRegex(ReleaseError, "instruction to the voice"),
+            ):
+                read_aloud.batch_submit({"yes": text}, self.review, read_aloud.DEFAULT_MODEL)
+            upload.assert_not_called()
+
+    def test_a_batch_clip_too_long_for_its_text_is_not_kept(self) -> None:
+        texts = {"one": "Bravo !", "three": "Encore"}
+        with (
+            patch.object(gemini_batch, "upload", return_value="files/x"),
+            patch.object(gemini_batch, "submit", return_value="batches/x"),
+        ):
+            read_aloud.batch_submit(texts, self.review, read_aloud.DEFAULT_MODEL)
+        display = read_json(self.review / "batch.json")["display"]
+        done = {"done": True, "metadata": {"displayName": display}}
+        with (
+            patch.object(gemini_batch, "status", return_value=done),
+            patch.object(gemini_batch, "results", return_value=[pcm_row("one"), pcm_row("three")]),
+            patch.object(read_aloud, "mp3_encoder", return_value=lambda: None),
+            # 400 frames of 24 ms: 9.6 s for « Bravo ! », as with a spoken style line.
+            patch.object(read_aloud, "encode_mp3", side_effect=[MP3_FRAME * 400, MP3_FRAME * 2]),
+            self.assertRaisesRegex(ReleaseError, "No usable Batch audio for: one"),
+        ):
+            read_aloud.batch_collect(self.review)
+        self.assertEqual(set(read_json(self.review / "review.json")), {"three"})
+        self.assertFalse((self.review / "one.mp3").exists())
+
     def test_duplicate_texts_are_sent_once_and_collected_for_every_key(self) -> None:
         texts = {"one": "Bravo !", "two": "Bravo !", "three": "Encore"}
         with (
@@ -396,6 +470,17 @@ class GeminiBatchTest(unittest.TestCase):
 
 
 class TranscribeTest(unittest.TestCase):
+    def test_a_clip_too_long_for_its_text_is_flagged_despite_a_clean_transcript(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        review = Path(directory.name)
+        (review / "short.mp3").write_bytes(MP3_FRAME * 40)
+        (review / "styled.mp3").write_bytes(MP3_FRAME * 400)
+        expected = {"short": {"text": "Oui !"}, "styled": {"text": "Oui !"}}
+        (review / "review.json").write_text(json.dumps(expected))
+        (review / "transcripts.json").write_text(json.dumps({"short": "Oui", "styled": "Oui"}))
+        self.assertEqual(read_aloud.transcribe(review), ["styled"])
+
     def test_clips_are_sent_in_groups_and_a_stopped_run_resumes(self) -> None:
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
