@@ -35,7 +35,8 @@ def request(
         with error:
             try:
                 message = json.load(error).get("error", {}).get("message", error.reason)
-            except ValueError, AttributeError:
+            except (ValueError, AttributeError) as unreadable:
+                del unreadable
                 message = error.reason
         raise BatchRequestError(error.code, message) from error
     except (TimeoutError, URLError) as error:

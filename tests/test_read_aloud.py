@@ -129,7 +129,9 @@ class ReadAloudApprovalTest(unittest.TestCase):
 
 class RequestPacingTest(unittest.TestCase):
     def test_script_parses_with_android_build_python(self) -> None:
-        ast.parse(COMMAND.read_text(), filename=str(COMMAND), feature_version=(3, 13))
+        # The build's Python 3.13 runs read_aloud.py and the gemini_batch module it imports.
+        for script in (COMMAND, COMMAND.with_name("gemini_batch.py")):
+            ast.parse(script.read_text(), filename=str(script), feature_version=(3, 13))
 
     def test_a_wait_of_hours_stops_instead_of_sleeping(self) -> None:
         with patch("read_aloud.time.sleep") as sleep, self.assertRaises(ReleaseError):
