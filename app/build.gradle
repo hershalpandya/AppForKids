@@ -103,7 +103,9 @@ android {
 
     sourceSets {
         main.assets.srcDirs = []
-        debug.assets.srcDir 'src/main/assets'
+        debug.assets.srcDir releaseAssets.get().asFile
+        debug.assets.srcDir stagedAudioAssets.get().asFile
+        debug.assets.srcDir stagedArtAssets.get().asFile
         release.assets.srcDir releaseAssets.get().asFile
         coverage.assets.srcDir releaseAssets.get().asFile
         release.assets.srcDir stagedAudioAssets.get().asFile
@@ -193,7 +195,7 @@ jacoco {
     toolVersion = jacocoVersion
 }
 
-tasks.matching { it.name in ['preReleaseBuild', 'preCoverageBuild'] }.configureEach {
+tasks.matching { it.name in ['preDebugBuild', 'preReleaseBuild', 'preCoverageBuild'] }.configureEach {
     dependsOn prepareReleaseCatalogue, stageReadAloud, stageArt
 }
 tasks.named('preBuild').configure {

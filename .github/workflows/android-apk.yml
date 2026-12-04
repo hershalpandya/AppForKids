@@ -88,6 +88,8 @@ jobs:
     name: Layout screenshots
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      APPFORKIDS_TEST_STARTERS: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
@@ -120,6 +122,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
+      APPFORKIDS_TEST_STARTERS: "1"
       ANDROID_TABLET_IMAGE: "system-images;android-35;default;x86_64"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -215,6 +218,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
+      APPFORKIDS_TEST_STARTERS: "1"
       ANDROID_TABLET_IMAGE: "system-images;android-35;default;x86_64"
       APPFORKIDS_PACKAGE: be.hershalpandya.appforkids.coverage
       APPFORKIDS_COVERAGE_DIR: build/ci/app-coverage

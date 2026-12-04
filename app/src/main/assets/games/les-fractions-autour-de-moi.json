@@ -1,0 +1,753 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["fractions"]
+    }
+  ],
+  "completionMessage": "Bravo, tu as reconnu des fractions dans des dessins et des situations.",
+  "id": "les-fractions-autour-de-moi",
+  "instructions": "Regarde le dessin ou lis la situation. Touche ta réponse.",
+  "objective": "Reconnais des fractions dans des dessins et des situations.",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-les-fractions-autour-de-moi-completion"
+    }
+  },
+  "questions": [
+    {
+      "answer": "1/2",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Tu as reconnu un demi : 1 joueur sur 2.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q1-retry"
+        }
+      },
+      "prompt": "Dans l’équipe, un joueur sur deux porte un maillot rouge. Quelle fraction des joueurs ?",
+      "retryFeedback": "Fais des groupes de 2 joueurs. Combien portent du rouge dans chaque groupe ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "À la piscine, un enfant sur deux porte un bonnet bleu. Quelle fraction des enfants ?",
+          "visualRows": [],
+          "choices": ["1/4", "1/2", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "Tu as reconnu un demi : 1 enfant sur 2.",
+          "retryFeedback": "Fais des groupes de 2 enfants. Combien portent un bonnet bleu dans chaque groupe ?"
+        },
+        {
+          "prompt": "Dans la chorale, une chanteuse sur deux a un chapeau. Quelle fraction des chanteuses ?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Tu as reconnu un demi : 1 chanteuse sur 2.",
+          "retryFeedback": "Fais des groupes de 2 chanteuses. Combien ont un chapeau dans chaque groupe ?"
+        }
+      ]
+    },
+    {
+      "answer": "3/8",
+      "cakeDiagrams": [
+        {
+          "description": "Gâteau rond coupé en 8 parts égales. 3 parts ont un glaçage rose.",
+          "highlighted": 3,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "choices": ["5/8", "3/4", "3/8"],
+      "correctFeedback": "Tu as repéré 3 parts roses sur 8. Cela fait 3/8.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q2-retry"
+        }
+      },
+      "prompt": "Quelle fraction du gâteau a un glaçage rose ?",
+      "retryFeedback": "Compte toutes les parts, puis celles au glaçage rose.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Quelle fraction du gâteau carré a un glaçage rose ?",
+          "visualRows": [],
+          "choices": ["3/8", "5/8", "5/4"],
+          "answer": "5/8",
+          "correctFeedback": "Tu as repéré 5 parts roses sur 8. Cela fait 5/8.",
+          "retryFeedback": "Compte toutes les parts, puis celles au glaçage rose.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 8,
+              "highlighted": 5,
+              "description": "Gâteau carré coupé en parts égales. Certaines parts ont un glaçage rose."
+            }
+          ]
+        },
+        {
+          "prompt": "Quelle part de ce gâteau est couverte de glaçage rose ?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "3/8"],
+          "answer": "3/4",
+          "correctFeedback": "Tu as repéré 3 parts roses sur 4. Cela fait 3/4.",
+          "retryFeedback": "Compte toutes les parts, puis compte celles qui sont roses.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 3,
+              "description": "Gâteau rond coupé en parts égales. Certaines parts sont couvertes de glaçage rose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Tu as reconnu un quart d’heure : 1/4 d’heure.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q3-retry"
+        }
+      },
+      "prompt": "On a attendu le bus pendant un quart d’heure. Quelle fraction d’heure ?",
+      "retryFeedback": "Le mot quart te donne le nombre de parts de l’heure.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Mia lit un livre pendant un quart d’heure. Quelle fraction d’heure ?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as reconnu un quart d’heure : 1/4 d’heure.",
+          "retryFeedback": "Le mot quart te donne le nombre de parts de l’heure."
+        },
+        {
+          "prompt": "Papa fait une pause d’un quart d’heure. Quelle fraction de l’heure ?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as reconnu un quart d’heure : 1/4 d’heure.",
+          "retryFeedback": "Pense au mot quart : en combien de parts coupe-t-on l’heure ?"
+        }
+      ]
+    },
+    {
+      "answer": "4/8",
+      "choices": ["1/8", "4/8", "4/4"],
+      "correctFeedback": "Tu as compté 4 jetons coloriés sur 8. Cela fait 4/8.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q4-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q4-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q4-retry"
+        }
+      },
+      "prompt": "Quelle fraction des jetons est coloriée ?",
+      "retryFeedback": "Compte d’abord les jetons coloriés. Compte ensuite tous les jetons.",
+      "visualRows": ["● ○ ● ○", "● ○ ● ○"],
+      "variations": [
+        {
+          "prompt": "Quelle fraction des pastilles est coloriée ?",
+          "visualRows": ["● ○ ○ ●", "○ ● ○ ○"],
+          "choices": ["5/8", "3/8", "3/4"],
+          "answer": "3/8",
+          "correctFeedback": "Tu as compté 3 pastilles coloriées sur 8. Cela fait 3/8.",
+          "retryFeedback": "Compte d’abord les pastilles coloriées. Compte ensuite toutes les pastilles."
+        },
+        {
+          "prompt": "Quelle fraction des boutons est coloriée ?",
+          "visualRows": ["● ● ● ○", "● ● ● ○"],
+          "choices": ["2/8", "6/6", "6/8"],
+          "answer": "6/8",
+          "correctFeedback": "Tu as compté 6 boutons coloriés sur 8. Cela fait 6/8.",
+          "retryFeedback": "Compte les boutons coloriés sur chaque ligne. Compte ensuite tous les boutons."
+        }
+      ]
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/8", "1/2", "1/4"],
+      "correctFeedback": "Tu as reconnu un huitième : 1 bande sur 8.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q5-retry"
+        }
+      },
+      "prompt": "Léa plie une bande de papier en 8 bandes égales. Elle en colorie une. Quelle fraction ?",
+      "retryFeedback": "Compte toutes les petites bandes. Léa en colorie une seule.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tom plie une feuille en 4 parts égales. Il en colorie une. Quelle fraction ?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as reconnu un quart : 1 part sur 4.",
+          "retryFeedback": "Compte toutes les petites parts. Tom en colorie une seule."
+        },
+        {
+          "prompt": "Ali partage une feuille en 2 parts égales. Il en colorie une. Quelle fraction ?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/2",
+          "correctFeedback": "Tu as reconnu un demi : 1 part sur 2.",
+          "retryFeedback": "Compte toutes les parts de la feuille. Ali en colorie une seule."
+        }
+      ]
+    },
+    {
+      "answer": "2/4",
+      "choices": ["1/4", "4/4", "2/4"],
+      "correctFeedback": "Tu as compté les 2 cases sans couleur sur 4. Cela fait 2/4.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q6-retry"
+        }
+      },
+      "prompt": "Quelle fraction n’est pas coloriée sur cette bande ?",
+      "retryFeedback": "Pense aux cases sans couleur et compte-les. Compte aussi toutes les cases.",
+      "visualRows": ["□ ■ ■ □"],
+      "variations": [
+        {
+          "prompt": "Quelle fraction n’est pas coloriée sur cette barre ?",
+          "visualRows": ["■ □ □ □"],
+          "choices": ["3/4", "1/4", "4/4"],
+          "answer": "3/4",
+          "correctFeedback": "Tu as compté les 3 cases sans couleur sur 4. Cela fait 3/4.",
+          "retryFeedback": "Pense aux cases sans couleur et compte-les. Compte aussi toutes les cases."
+        },
+        {
+          "prompt": "Quelle fraction n’est pas coloriée sur ce ruban ?",
+          "visualRows": ["■ □ ■ ■ ■ □ ■ ■"],
+          "choices": ["6/8", "2/8", "1/8"],
+          "answer": "2/8",
+          "correctFeedback": "Tu as compté les 2 cases sans couleur sur 8. Cela fait 2/8.",
+          "retryFeedback": "Compte seulement les cases sans couleur. Compte aussi toutes les cases."
+        }
+      ]
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/4", "1/2", "1/8"],
+      "correctFeedback": "Tu as compté 1 bille coloriée sur 8 billes.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q7-retry"
+        }
+      },
+      "prompt": "Quelle fraction des billes est coloriée ?",
+      "retryFeedback": "Compte toutes les billes, puis les billes coloriées.",
+      "visualRows": ["● ○ ○ ○ ○ ○ ○ ○"],
+      "variations": [
+        {
+          "prompt": "Quelle fraction des cubes est coloriée ?",
+          "visualRows": ["○ ○ ● ○"],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as compté 1 cube colorié sur 4 cubes. Cela fait 1/4.",
+          "retryFeedback": "Compte tous les cubes, puis les cubes coloriés."
+        },
+        {
+          "prompt": "Quelle fraction des jetons est coloriée ?",
+          "visualRows": ["● ○ ○ ○ ● ○ ○ ○"],
+          "choices": ["2/8", "1/8", "2/2"],
+          "answer": "2/8",
+          "correctFeedback": "Tu as compté 2 jetons coloriés sur 8 jetons. Cela fait 2/8.",
+          "retryFeedback": "Compte tous les jetons, puis les jetons coloriés."
+        }
+      ]
+    },
+    {
+      "answer": "1/4",
+      "choices": ["3/4", "1/4", "1/8"],
+      "correctFeedback": "Tu as trouvé 1 étoile pleine parmi 4 étoiles. Cela fait 1/4.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q8-retry"
+        }
+      },
+      "prompt": "Dans cette collection, quelle fraction des étoiles est pleine ?",
+      "retryFeedback": "Compte aussi les étoiles dont tu vois seulement le contour.",
+      "visualRows": ["★ ☆ ☆ ☆"],
+      "variations": [
+        {
+          "prompt": "Sur cette rangée, quelle fraction des étoiles est pleine ?",
+          "visualRows": ["★ ★ ★ ☆"],
+          "choices": ["1/4", "3/4", "3/8"],
+          "answer": "3/4",
+          "correctFeedback": "Tu as trouvé 3 étoiles pleines parmi 4 étoiles. Cela fait 3/4.",
+          "retryFeedback": "Compte toutes les étoiles, puis celles qui sont pleines."
+        },
+        {
+          "prompt": "Parmi ces étoiles, quelle fraction est pleine ?",
+          "visualRows": ["☆ ☆ ★ ★"],
+          "choices": ["1/4", "3/4", "2/4"],
+          "answer": "2/4",
+          "correctFeedback": "Tu as trouvé 2 étoiles pleines parmi 4 étoiles. Cela fait 2/4.",
+          "retryFeedback": "Compte aussi les étoiles dont tu vois seulement le contour."
+        }
+      ]
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/4", "1/2", "1/8"],
+      "correctFeedback": "Tu as reconnu un quart : 1 enfant sur 4.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q9-retry"
+        }
+      },
+      "prompt": "Dans notre classe, un enfant sur quatre a un chat. Quelle fraction des enfants ?",
+      "retryFeedback": "Fais des groupes de 4 enfants. Combien ont un chat dans chaque groupe ?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Dans l’école, un élève sur quatre vient à vélo. Quelle fraction des élèves ?",
+          "visualRows": [],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as reconnu un quart : 1 élève sur 4.",
+          "retryFeedback": "Fais des groupes de 4 élèves. Combien viennent à vélo dans chaque groupe ?"
+        },
+        {
+          "prompt": "Au club, un enfant sur quatre joue au foot. Quelle fraction des enfants ?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as reconnu un quart : 1 enfant sur 4.",
+          "retryFeedback": "Fais des groupes de 4 enfants. Combien jouent au foot dans chaque groupe ?"
+        }
+      ]
+    },
+    {
+      "answer": "5/8",
+      "choices": ["5/8", "3/8", "5/4"],
+      "correctFeedback": "Tu as compté 5 carreaux coloriés sur 8. Cela fait 5/8.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q10-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q10-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q10-retry"
+        }
+      },
+      "prompt": "Quelle fraction de la mosaïque est coloriée ?",
+      "retryFeedback": "Compte les carreaux ligne par ligne. Distingue les carreaux coloriés du total.",
+      "visualRows": ["■ ■ ■ ■", "■ □ □ □"],
+      "variations": [
+        {
+          "prompt": "Quelle fraction du carrelage est colorié ?",
+          "visualRows": ["■ □ □ □", "■ ■ □ □"],
+          "choices": ["3/8", "5/8", "3/4"],
+          "answer": "3/8",
+          "correctFeedback": "Tu as compté 3 carreaux coloriés sur 8. Cela fait 3/8.",
+          "retryFeedback": "Compte les carreaux ligne par ligne. Distingue les carreaux coloriés du total."
+        },
+        {
+          "prompt": "Quelle fraction du vitrail est coloriée ?",
+          "visualRows": ["■ ■ ■ ■", "■ ■ □ □"],
+          "choices": ["6/6", "2/8", "6/8"],
+          "answer": "6/8",
+          "correctFeedback": "Tu as compté 6 morceaux coloriés sur 8. Cela fait 6/8.",
+          "retryFeedback": "Compte les morceaux ligne par ligne. Distingue les morceaux coloriés du total."
+        }
+      ]
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "Tu as reconnu un demi du drapeau.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q11-retry"
+        }
+      },
+      "prompt": "Le drapeau est partagé en 2 parts égales. Quelle fraction est coloriée ?",
+      "retryFeedback": "Compte les parts du drapeau. Une seule est coloriée.",
+      "visualRows": ["■ □"],
+      "variations": [
+        {
+          "prompt": "La barre est partagée en 4 parts égales. Quelle fraction est coloriée ?",
+          "visualRows": ["□ □ ■ □"],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as reconnu un quart de la barre.",
+          "retryFeedback": "Compte les parts de la barre. Une seule est coloriée."
+        },
+        {
+          "prompt": "Le tapis est partagé en 2 parts égales. Quelle fraction est coloriée ?",
+          "visualRows": ["□ ■"],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "Tu as reconnu un demi du tapis.",
+          "retryFeedback": "Compte les parts du tapis. Une seule est coloriée."
+        }
+      ]
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/4", "1/8", "7/8"],
+      "correctFeedback": "Tu as repéré 1 case coloriée sur 8. Cela fait 1/8.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q12-retry"
+        }
+      },
+      "prompt": "Quelle fraction du quadrillage occupe la case coloriée ?",
+      "retryFeedback": "Compte les cases des deux lignes.",
+      "visualRows": ["□ □ □ ■", "□ □ □ □"],
+      "variations": [
+        {
+          "prompt": "Quelle fraction du damier occupe la case coloriée ?",
+          "visualRows": ["□ □", "□ ■"],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as repéré 1 case coloriée sur 4. Cela fait 1/4.",
+          "retryFeedback": "Compte les cases des deux lignes."
+        },
+        {
+          "prompt": "Quelle fraction du quadrillage occupent les cases coloriées ?",
+          "visualRows": ["■ □ □ □", "□ □ □ ■"],
+          "choices": ["2/8", "2/4", "6/8"],
+          "answer": "2/8",
+          "correctFeedback": "Tu as repéré 2 cases coloriées sur 8. Cela fait 2/8.",
+          "retryFeedback": "Compte les cases coloriées, puis toutes les cases des deux lignes."
+        }
+      ]
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Tu as compté 4 morceaux entre les nœuds. Un morceau est un quart.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q13-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q13-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q13-retry"
+        }
+      },
+      "prompt": "Trois nœuds partagent une corde en morceaux égaux. Quelle fraction de la corde est un morceau ?",
+      "retryFeedback": "Dessine la corde et ses trois nœuds. Compte ensuite les morceaux.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Un nœud partage une corde en morceaux égaux. Quelle fraction de la corde est un morceau ?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Tu as compté 2 morceaux de chaque côté du nœud. Un morceau est un demi.",
+          "retryFeedback": "Dessine la corde et son nœud. Compte ensuite les morceaux."
+        },
+        {
+          "prompt": "Sept nœuds partagent une ficelle en morceaux égaux. Quelle fraction de la ficelle est un morceau ?",
+          "visualRows": [],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/8",
+          "correctFeedback": "Tu as compté 8 morceaux entre les nœuds. Un morceau est un huitième.",
+          "retryFeedback": "Dessine la ficelle et ses sept nœuds. Compte ensuite les morceaux."
+        }
+      ]
+    },
+    {
+      "answer": "7/8",
+      "choices": ["7/8", "1/8", "7/4"],
+      "correctFeedback": "Tu as compté 7 perles coloriées parmi les 8 perles. Cela fait 7/8.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q14-retry"
+        }
+      },
+      "prompt": "Quelle fraction des perles est coloriée ?",
+      "retryFeedback": "Compte les perles coloriées sur chaque ligne, puis vérifie le total.",
+      "visualRows": ["● ● ● ○", "● ● ● ●"],
+      "variations": [
+        {
+          "prompt": "Quelle fraction des fleurs est coloriée ?",
+          "visualRows": ["● ● ● ● ● ● ○ ●"],
+          "choices": ["7/8", "1/8", "7/7"],
+          "answer": "7/8",
+          "correctFeedback": "Tu as compté 7 fleurs coloriées parmi les 8 fleurs. Cela fait 7/8.",
+          "retryFeedback": "Compte les fleurs coloriées, puis vérifie le total."
+        },
+        {
+          "prompt": "Quelle fraction des bonbons est coloriée ?",
+          "visualRows": ["● ● ● ○", "● ○ ● ○"],
+          "choices": ["3/8", "5/4", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "Tu as compté 5 bonbons coloriés parmi les 8 bonbons. Cela fait 5/8.",
+          "retryFeedback": "Compte les bonbons coloriés sur chaque ligne, puis vérifie le total."
+        }
+      ]
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "Tu as reconnu une demi-heure : 1/2 heure.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q15-retry"
+        }
+      },
+      "prompt": "La récréation dure une demi-heure. Quelle fraction d’heure ?",
+      "retryFeedback": "Le mot demi te dit en combien de parts on coupe l’heure.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Le trajet en train dure une demi-heure. Quelle fraction d’heure ?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "Tu as reconnu une demi-heure : 1/2 heure.",
+          "retryFeedback": "Pense au mot demi : en combien de parts coupe-t-on l’heure ?"
+        },
+        {
+          "prompt": "Léo joue dehors pendant une demi-heure. Quelle fraction de l’heure ?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/2",
+          "correctFeedback": "Tu as reconnu une demi-heure : 1/2 heure.",
+          "retryFeedback": "Le mot demi te dit en combien de parts on coupe l’heure."
+        }
+      ]
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "2/2", "1/2"],
+      "correctFeedback": "Tu as repéré une moitié sans couleur. C’est 1 part sur 2.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q16-retry"
+        }
+      },
+      "prompt": "Quelle fraction de la carte reste sans couleur ?",
+      "retryFeedback": "Regarde les deux zones de même taille. Compte celles sans couleur.",
+      "visualRows": ["■ □"],
+      "variations": [
+        {
+          "prompt": "Quelle fraction du drapeau reste sans couleur ?",
+          "visualRows": ["■ ■ ■ □"],
+          "choices": ["3/4", "1/4", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as repéré 1 part sans couleur sur 4. C’est 1/4.",
+          "retryFeedback": "Regarde toutes les parts de même taille. Compte celles sans couleur."
+        },
+        {
+          "prompt": "Quelle fraction de la bande reste sans couleur ?",
+          "visualRows": ["■ ■ ■ ■ ■ □ ■ ■"],
+          "choices": ["1/8", "7/8", "1/4"],
+          "answer": "1/8",
+          "correctFeedback": "Tu as repéré 1 case sans couleur sur 8. C’est 1/8.",
+          "retryFeedback": "Regarde toutes les cases de même taille. Compte celles sans couleur."
+        }
+      ]
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Tu as compté 1 pièce coloriée sur 4 pièces.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q17-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q17-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q17-retry"
+        }
+      },
+      "prompt": "Deux porte-monnaie ont chacun 2 pièces. Une seule pièce est coloriée. Quelle fraction des pièces ?",
+      "retryFeedback": "Compte les pièces des deux porte-monnaie ensemble.",
+      "visualRows": ["● ○ ○ ○"],
+      "variations": [
+        {
+          "prompt": "Deux boites ont chacune 4 œufs. Un seul œuf est colorié. Quelle fraction des œufs ?",
+          "visualRows": ["● ○ ○ ○", "○ ○ ○ ○"],
+          "choices": ["1/4", "1/2", "1/8"],
+          "answer": "1/8",
+          "correctFeedback": "Tu as compté 1 œuf colorié sur 8 œufs.",
+          "retryFeedback": "Compte les œufs des deux boites ensemble."
+        },
+        {
+          "prompt": "Deux sacs ont chacun 2 balles. Une seule balle est coloriée. Quelle fraction des balles ?",
+          "visualRows": ["○ ● ○ ○"],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Tu as compté 1 balle coloriée sur 4 balles.",
+          "retryFeedback": "Compte les balles des deux sacs ensemble."
+        }
+      ]
+    },
+    {
+      "answer": "6/8",
+      "choices": ["6/8", "2/8", "6/6"],
+      "correctFeedback": "Tu as compté 6 niveaux remplis sur 8. Cela fait 6/8.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q18-retry"
+        }
+      },
+      "prompt": "La jauge est partagée en 8 niveaux égaux. L’eau remplit les 6 niveaux du bas. Quelle fraction est remplie ?",
+      "retryFeedback": "Pars du bas de la jauge. Compte les niveaux remplis, puis tous les niveaux.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "La jauge est partagée en 4 niveaux égaux. L’eau remplit les 3 niveaux du bas. Quelle fraction est remplie ?",
+          "visualRows": [],
+          "choices": ["3/4", "1/4", "3/3"],
+          "answer": "3/4",
+          "correctFeedback": "Tu as compté 3 niveaux remplis sur 4. Cela fait 3/4.",
+          "retryFeedback": "Pars du bas de la jauge. Compte les niveaux remplis, puis tous les niveaux."
+        },
+        {
+          "prompt": "Le thermomètre est partagé en 8 niveaux égaux. Le rouge monte sur les 5 niveaux du bas. Quelle fraction est remplie ?",
+          "visualRows": [],
+          "choices": ["3/8", "5/8", "5/5"],
+          "answer": "5/8",
+          "correctFeedback": "Tu as compté 5 niveaux remplis sur 8. Cela fait 5/8.",
+          "retryFeedback": "Pars du bas du thermomètre. Compte les niveaux remplis, puis tous les niveaux."
+        }
+      ]
+    },
+    {
+      "answer": "3/4",
+      "choices": ["3/4", "1/4", "4/4"],
+      "correctFeedback": "Tu as retrouvé les 3 rangées qui restent sur les 4 de départ.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q19-retry"
+        }
+      },
+      "prompt": "Une tablette a 4 rangées égales. On a mangé seulement la dernière. Quelle fraction reste ?",
+      "retryFeedback": "Imagine la tablette entière. Retire la rangée mangée.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Une plaque de chocolat a 8 carrés égaux. On a mangé seulement 2 carrés. Quelle fraction reste ?",
+          "visualRows": [],
+          "choices": ["2/8", "6/8", "6/6"],
+          "answer": "6/8",
+          "correctFeedback": "Tu as retrouvé les 6 carrés qui restent sur les 8 de départ.",
+          "retryFeedback": "Imagine la plaque entière. Retire les carrés mangés."
+        },
+        {
+          "prompt": "Une pizza est coupée en 8 parts égales. On a mangé seulement 3 parts. Quelle fraction reste ?",
+          "visualRows": [],
+          "choices": ["3/8", "5/4", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "Tu as retrouvé les 5 parts qui restent sur les 8 de départ.",
+          "retryFeedback": "Imagine la pizza entière. Retire les parts mangées."
+        }
+      ]
+    }
+  ],
+  "revision": 4,
+  "schemaVersion": 2,
+  "title": "Les fractions autour de moi",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Une orange a 8 quartiers égaux. Tu en manges 1. Tu as mangé un huitième (1/8).",
+  "year": "P3"
+}

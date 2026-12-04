@@ -389,6 +389,9 @@ class ReleaseTest(unittest.TestCase):
         legacy = self.store / "les-jetons-a-reunir@2.json"
         original = legacy.read_bytes()
         self.game = json.loads(MATCHING_FIXTURE.read_text(encoding="utf-8"))
+        bundled = REPO / "app/src/main/assets/games/les-mots-de-meme-sens.json"
+        self.game["revision"] = json.loads(bundled.read_text(encoding="utf-8"))["revision"] + 1
+        selector = f"les-mots-de-meme-sens@{self.game['revision']}"
         self.game.update(
             schemaVersion=2,
             vocabularyVersion=1,
@@ -402,7 +405,7 @@ class ReleaseTest(unittest.TestCase):
             json.dumps(
                 {
                     "store": str(self.store),
-                    "games": ["les-jetons-a-reunir@2", "les-mots-de-meme-sens@2"],
+                    "games": ["les-jetons-a-reunir@2", selector],
                 }
             ),
             encoding="utf-8",
@@ -453,13 +456,16 @@ class ReleaseTest(unittest.TestCase):
 
     def test_p3_matching_draft_is_approved_and_packaged_with_p1(self) -> None:
         self.game = json.loads(MATCHING_FIXTURE.read_text(encoding="utf-8"))
+        bundled = REPO / "app/src/main/assets/games/les-mots-de-meme-sens.json"
+        self.game["revision"] = json.loads(bundled.read_text(encoding="utf-8"))["revision"] + 1
+        selector = f"les-mots-de-meme-sens@{self.game['revision']}"
         approved = self.approve()
         self.assertEqual(0, approved.returncode, approved.stderr)
-        self.assertIn("Approved les-mots-de-meme-sens@2", approved.stdout)
+        self.assertIn(f"Approved {selector}", approved.stdout)
 
         selection = self.workspace / "selection.json"
         selection.write_text(
-            json.dumps({"store": str(self.store), "games": ["les-mots-de-meme-sens@2"]}),
+            json.dumps({"store": str(self.store), "games": [selector]}),
             encoding="utf-8",
         )
         assets = self.workspace / "assets"
