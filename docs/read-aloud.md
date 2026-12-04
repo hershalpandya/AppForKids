@@ -63,8 +63,11 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
    text needs: a transcript can leave out extra speech. In
    [#137](https://github.com/hershalpandya/AppForKids/issues/137), 29 clips spoke a style line put
    before their text (« Parle doucement… à un enfant de six ans ») and 7 held a sentence from
-   another clip, all with clean transcripts. Never put a style line or any other instruction in the
-   text sent to TTS. When the parent has delegated listening (30 November 2026), a
+   another clip, all with clean transcripts. The generator guards against both before review:
+   `generate` and `batch-submit` refuse a text that holds an instruction to the voice (« parle
+   doucement », « lis seulement… », « enfant de six ans »), live `generate` re-cuts or retries a
+   clip that is too long and stops after a second long reading, and `batch-collect` keeps no
+   too-long clip and names it for resubmission. When the parent has delegated listening (30 November 2026), a
    clean transcript is the approval: put `Claude (transcript check delegated by the parent)` in `by`.
    Otherwise have the parent listen to the entire file and confirm the text, pronunciation and absence of
    noise or music. Put the approved bytes in `app/src/main/assets/audio/<key>.mp3` and add the

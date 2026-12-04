@@ -162,6 +162,20 @@ LEAD_SECONDS = 0.5
 EXTRA_SECONDS = 6.0
 
 
+# TTS reads every word it is sent, instructions included (#137): a text must be only what the
+# child hears.
+VOICE_INSTRUCTION = re.compile(
+    r"\b(?:parle|lis|lit|dis|prononce)\b[^.!?]*\b(?:doucement|distinctement|lentement|seulement"
+    r"|clairement|voix)\b|enfant de (?:six|6) ans|\bstyle\b",
+    re.IGNORECASE,
+)
+
+
+def wav_seconds(audio: bytes) -> float:
+    with wave.open(io.BytesIO(audio)) as source:
+        return float(source.getnframes() / source.getframerate())
+
+
 def too_long(text: str, seconds: float) -> bool:
     """Whether a clip is too long to be a reading of its text alone."""
     letters = len(re.findall(r"\w", text))
@@ -351,10 +365,20 @@ def synthesize_group(group: list[str], key: str, chain: tuple[str, ...]) -> list
     """
     model = pick_model(chain)
     if len(group) == 1:
-        return [(synthesize(group[0], key, model), model)]
+        for _attempt in range(2):
+            audio = synthesize(group[0], key, model)
+            if not too_long(group[0], wav_seconds(audio)):
+                return [(audio, model)]
+            print(f"Too long for its text, once more: {group[0]!r}", file=sys.stderr, flush=True)
+            model = pick_model(chain)
+        raise ReleaseError(f"Gemini read more than the text twice: {group[0]!r}")
     heard = synthesize(PAUSE.join(group), key, model)
     try:
         pieces = split_speech(heard, group)
+        if any(
+            too_long(text, wav_seconds(piece)) for text, piece in zip(group, pieces, strict=True)
+        ):
+            raise ReleaseError("A cut piece is too long for its text")
         print(f"One call for {len(group)} texts", file=sys.stderr, flush=True)
         return [(piece, model) for piece in pieces]
     except ReleaseError as error:
@@ -463,6 +487,11 @@ def validate_request(texts: dict[str, str], output: Path) -> None:
         nonempty(text, key)
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
             raise ReleaseError(f"{key!r}: invalid clip key")
+        if VOICE_INSTRUCTION.search(text):
+            raise ReleaseError(
+                f"{key}: the text holds an instruction to the voice, which TTS would read aloud."
+                " Send only the words the child hears."
+            )
     if output.resolve().is_relative_to(AUDIO):
         raise ReleaseError("Write the review clips outside the app's audio assets")
 
@@ -640,6 +669,9 @@ def batch_collect(output: Path, job: str | None = None) -> None:
         try:
             mp3 = encode_mp3(encoder(), batch_wav(row))
             sha = audio_digest(mp3, output / f"{source}.mp3")
+            seconds = mp3_seconds(mp3, output / f"{source}.mp3")
+            if too_long(state["texts"][source], seconds):
+                raise ReleaseError(f"{seconds:.1f} s is too long for its text; resubmit it")
         except (KeyError, StopIteration, ValueError, ReleaseError) as error:
             print(f"{source}: {error or 'no audio returned'}", file=sys.stderr)
             continue
