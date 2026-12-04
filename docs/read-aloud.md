@@ -15,32 +15,52 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
 
 ## Generate and approve
 
-1. Put the clips' keys and exact texts in a JSON file, such as `{"play": "Jouer"}`, and choose a new
-   review folder outside the app's asset directory. The tool reads up to 600 characters of text in
-   one call (tested on 3 December 2026: one 30-text, 1,468-character batch did not cut, and its halves cost about 13 requests against 3 at 600 characters, so do not raise the cap), with long pauses between texts, then cuts the audio at those pauses. If a cut doesn't
-   match its text, it splits the batch in halves, and a text with a « … » blank or a worked
-   example is always sent alone. Gemini bills by token, but its daily limit counts requests, so
-   batching saves requests. Speech goes to the cheapest model with requests left today
-   (Flash-Lite TTS, then Flash TTS). The tool starts requests at 60% of the model's stored limit
-   and counts each one against 90% of its daily limit (`scripts/gemini_limits.py`, with the date
-   the limits were read; `--rpm` overrides the pace), retries included. It refuses a run that
-   needs more requests than are left today. `read_aloud.py plan texts.json` shows the count first.
-   On a 429, it waits at least a minute and honors any longer retry delay from Gemini. It writes `<key>.mp3` (48 kbps mono, about 6 KB per second) for
-   each text, and `review.json` with the exact text, settings and file hash to approve, after each
-   clip. If a run stops, run the same command on the same folder to resume it.
+1. Put the clips' keys and exact texts in a JSON file, such as `{"play": "Jouer"}`, and choose a
+   durable review folder outside the app's asset directory. For bulk recordings that can wait,
+   submit once with the Batch API and collect the same job later:
+
+   ```sh
+   uv run --with lameenc python scripts/read_aloud.py batch-submit texts.json "$review"
+   uv run --with lameenc python scripts/read_aloud.py batch-collect "$review"
+   ```
+
+   Batch is the default for anything more than a screenful of texts: each text is its own
+   request, so there are no cuts to go wrong, and it costs half the live price. On 4 December 2026
+   two jobs of 464 and 435 clips each finished within about ten minutes. The default model is
+   Flash-Lite TTS; pass `--model gemini-3.8-flash-tts` for the clips Flash-Lite garbles. The review
+   folder keeps the job name and texts in `batch.json`: keep it until the clips are approved. Run
+   `batch-collect` again while the job is pending; never submit the same folder twice. Exact
+   duplicate texts are sent once and copied to each key.
+
+   A Batch row carries the bare text and nothing else. `generateContent` has no style annotation:
+   Flash-Lite TTS read a style line placed before the text aloud in 435 of 464 clips, and it
+   rejects a `systemInstruction`. Batch clips are therefore recorded with `"style": ""` in their
+   settings, in the same Kore voice. Always transcribe a batch before bundling it.
+
+   [Google's Batch API documentation](https://ai.google.dev/gemini-api/docs/batch-api) gives a
+   24-hour target, not a deadline, and a separate quota. Follow the `gemini-calls` skill before
+   calling Gemini.
+
+   For an immediate preview, use live generation instead:
 
    ```sh
    uv run --with lameenc python scripts/read_aloud.py generate texts.json "$review"
    ```
 
-2. Run `uv run python scripts/read_aloud.py transcribe "$review"`. It transcribes each
-   clip with Gemini, marks the ones whose words differ from the text with `≠` and exits 1 if any
-   do. Regenerate those, alone or with `--model gemini-3.8-flash-tts`: Flash-Lite garbles a lone
-   short word such as « un », and the transcript catches it. The transcript also flags words that
-   only sound alike, such as « ses » and « ces », and numbers written as digits: read each `≠`
-   before regenerating it. When the parent has delegated
-   listening (30 November 2026), a clean transcript is the approval: put
-   `Claude (transcript check delegated by the parent)` in `by`.
+   Live generation combines up to 600 characters per call and cuts the pauses between texts.
+   Failed cuts split in halves; a text with a « … » blank or worked example is sent alone. Do not
+   raise the cap: a 1,468-character batch failed to cut and cost more requests than 600-character
+   batches. `read_aloud.py plan texts.json` estimates requests; live runs use 60% of stored RPM and
+   stop at 90% of RPD, including retries. `--rpm` overrides the pace. Resume a stopped live run
+   with the same command and folder. Both paths write MP3s and `review.json` for approval.
+
+2. Run `uv run python scripts/read_aloud.py transcribe "$review"`. It sends 8 clips per live
+   request, saves `transcripts.json` after each, and resumes from it if stopped. It marks words
+   that differ from the exact text with `≠` and exits 1 if any differ. Read each difference before
+   regenerating: the transcript can flag homophones such as « ses » and « ces », or digits. For
+   actual errors, regenerate alone or with `--model gemini-3.8-flash-tts`; Flash-Lite can garble a
+   lone short word such as « un ». When the parent has delegated listening (30 November 2026), a
+   clean transcript is the approval: put `Claude (transcript check delegated by the parent)` in `by`.
    Otherwise have the parent listen to the entire file and confirm the text, pronunciation and absence of
    noise or music. Put the approved bytes in `app/src/main/assets/audio/<key>.mp3` and add the
    entry under `clips` in `app/src/main/assets/audio/manifest.json`. Use a lowercase,

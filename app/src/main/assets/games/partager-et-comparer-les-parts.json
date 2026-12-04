@@ -56,7 +56,18 @@
               "highlighted": 1,
               "description": "Gâteau rond coupé en 2 parts égales. Une part a un glaçage rose."
             }
-          ]
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-87"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-88"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-89"
+            }
+          }
         },
         {
           "prompt": "Le gâteau carré est coupé par ses deux diagonales. Quelle fraction représente la part rose ?",
@@ -72,7 +83,18 @@
               "highlighted": 1,
               "description": "Gâteau carré coupé par ses 2 diagonales. Une des 4 parts a un glaçage rose."
             }
-          ]
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-90"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-91"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-92"
+            }
+          }
         }
       ]
     },
@@ -148,6 +170,9 @@
             },
             "prompt": {
               "clip": "game-partager-et-comparer-les-parts-variation-audio-11"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-93"
             }
           }
         },
@@ -184,6 +209,9 @@
             },
             "prompt": {
               "clip": "game-partager-et-comparer-les-parts-variation-audio-13"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-181"
             }
           }
         }
@@ -214,7 +242,18 @@
           "choices": ["1/8", "1/4", "1/2"],
           "answer": "1/8",
           "correctFeedback": "Tu as trouvé un huitième du ruban.",
-          "retryFeedback": "Pense à un seul morceau parmi tous les morceaux du ruban."
+          "retryFeedback": "Pense à un seul morceau parmi tous les morceaux du ruban.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-94"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-95"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-96"
+            }
+          }
         },
         {
           "prompt": "Tu partages une pizza en 2 parts égales. Quelle fraction vaut une part ?",
@@ -222,7 +261,18 @@
           "choices": ["1/4", "1/8", "1/2"],
           "answer": "1/2",
           "correctFeedback": "Tu as trouvé un demi de la pizza.",
-          "retryFeedback": "Pense à une seule part parmi toutes les parts de la pizza."
+          "retryFeedback": "Pense à une seule part parmi toutes les parts de la pizza.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-97"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-98"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-99"
+            }
+          }
         }
       ]
     },
@@ -248,7 +298,18 @@
           "choices": ["Celui en 8", "Celui en 4", "Celui en 2"],
           "answer": "Celui en 2",
           "correctFeedback": "Tu as choisi le ruban en 2. Ses parts égales sont les plus longues.",
-          "retryFeedback": "Imagine la même longueur partagée en moins de morceaux."
+          "retryFeedback": "Imagine la même longueur partagée en moins de morceaux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-100"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-101"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-102"
+            }
+          }
         },
         {
           "prompt": "Tom et Léa ont deux cordes de même longueur. Tom coupe la sienne en 4 morceaux égaux. Léa coupe la sienne en 8 morceaux égaux. Qui a les morceaux les plus courts ?",
@@ -256,7 +317,18 @@
           "choices": ["Léa", "Tom", "Pareil"],
           "answer": "Léa",
           "correctFeedback": "Tu as comparé les morceaux. Avec 8 morceaux, chacun est plus court.",
-          "retryFeedback": "Imagine les deux cordes de même longueur. Compare un morceau de Tom et un morceau de Léa."
+          "retryFeedback": "Imagine les deux cordes de même longueur. Compare un morceau de Tom et un morceau de Léa.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-103"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-104"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-105"
+            }
+          }
         }
       ]
     },
@@ -292,6 +364,9 @@
             },
             "prompt": {
               "clip": "game-partager-et-comparer-les-parts-variation-audio-33"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-106"
             }
           }
         },
@@ -308,6 +383,9 @@
             },
             "prompt": {
               "clip": "game-partager-et-comparer-les-parts-variation-audio-35"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-107"
             }
           }
         }
@@ -338,7 +416,18 @@
           "choices": ["Léo", "Inès", "Égalité"],
           "answer": "Léo",
           "correctFeedback": "Tu as comparé les quantités. Un quart de litre dépasse un huitième de litre.",
-          "retryFeedback": "Imagine deux bouteilles d’un litre. Compare un partage en 4 et un partage en 8."
+          "retryFeedback": "Imagine deux bouteilles d’un litre. Compare un partage en 4 et un partage en 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-108"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-109"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-110"
+            }
+          }
         },
         {
           "prompt": "Max mange 1/2 d’une pizza. Anna mange 1/8 de la même pizza. Qui mange le moins ?",
@@ -346,7 +435,18 @@
           "choices": ["Max", "Égalité", "Anna"],
           "answer": "Anna",
           "correctFeedback": "Tu as comparé les parts de pizza. Un huitième est plus petit qu’un demi.",
-          "retryFeedback": "Imagine deux pizzas identiques. Compare la moitié et le huitième."
+          "retryFeedback": "Imagine deux pizzas identiques. Compare la moitié et le huitième.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-111"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-112"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-113"
+            }
+          }
         }
       ]
     },
@@ -379,6 +479,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-partager-et-comparer-les-parts-q7-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-114"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-115"
             }
           }
         },
@@ -389,7 +495,17 @@
           "answer": "8",
           "correctFeedback": "Tu as compté 4 groupes de 2 morceaux. Cela fait 8.",
           "retryFeedback": "Compte de 2 en 2, une fois pour chaque morceau de départ.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-116"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-117"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-118"
+            }
+          }
         }
       ]
     },
@@ -422,6 +538,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-partager-et-comparer-les-parts-variation-audio-57"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-119"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-120"
             }
           }
         },
@@ -435,6 +557,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-partager-et-comparer-les-parts-variation-audio-60"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-121"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-122"
             }
           }
         }
@@ -482,7 +610,17 @@
               "description": "Gâteau rond coupé en 8 parts égales."
             }
           ],
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-123"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-124"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-125"
+            }
+          }
         },
         {
           "prompt": "Un gâteau est coupé en 8 parts égales. Combien de petites parts forment un quart du gâteau ?",
@@ -494,6 +632,12 @@
           "presentation": {
             "correctFeedback": {
               "clip": "game-partager-et-comparer-les-parts-q9-correct"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-126"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-127"
             }
           }
         }
@@ -528,6 +672,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-partager-et-comparer-les-parts-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-128"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-129"
             }
           }
         },
@@ -541,6 +691,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-partager-et-comparer-les-parts-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-131"
             }
           }
         }
@@ -578,6 +734,9 @@
             },
             "prompt": {
               "clip": "game-partager-et-comparer-les-parts-variation-audio-75"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-132"
             }
           }
         },
@@ -587,7 +746,18 @@
           "choices": ["Parts égales", "Gâteau entier", "Parts inégales"],
           "answer": "Parts égales",
           "correctFeedback": "Tu as choisi quatre parts égales. Chacun reçoit un quart.",
-          "retryFeedback": "Les quatre enfants doivent recevoir la même quantité."
+          "retryFeedback": "Les quatre enfants doivent recevoir la même quantité.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-133"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-134"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-135"
+            }
+          }
         }
       ]
     },
@@ -620,6 +790,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-partager-et-comparer-les-parts-q12-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-136"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-137"
             }
           }
         },
@@ -636,6 +812,9 @@
             },
             "prompt": {
               "clip": "game-partager-et-comparer-les-parts-variation-audio-86"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-138"
             }
           }
         }
@@ -664,7 +843,17 @@
           "answer": "4",
           "correctFeedback": "Tu as partagé 8 raisins en 2 groupes de 4.",
           "retryFeedback": "Distribue un raisin à chaque enfant, puis recommence s’il en reste.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-139"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-141"
+            }
+          }
         },
         {
           "prompt": "Tu partages 12 stylos entre 4 enfants, autant pour chacun. Combien par enfant ?",
@@ -673,7 +862,17 @@
           "answer": "3",
           "correctFeedback": "Tu as partagé 12 stylos en 4 groupes de 3.",
           "retryFeedback": "Distribue un stylo à chaque enfant, puis recommence s’il en reste.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-142"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-143"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-144"
+            }
+          }
         }
       ]
     },
@@ -702,7 +901,18 @@
           "choices": ["1/4", "2/4", "3/4"],
           "answer": "3/4",
           "correctFeedback": "Tu as repéré la boite avec le plus de chocolats. Elle contient 3 chocolats sur 4.",
-          "retryFeedback": "Les boites ont la même capacité. Compare le nombre de chocolats qui restent."
+          "retryFeedback": "Les boites ont la même capacité. Compare le nombre de chocolats qui restent.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-145"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-146"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-182"
+            }
+          }
         },
         {
           "prompt": "Trois bouteilles de même taille sont remplies à 2/8, 6/8 et 4/8. Quelle fraction indique la bouteille la plus remplie ?",
@@ -710,7 +920,18 @@
           "choices": ["2/8", "6/8", "4/8"],
           "answer": "6/8",
           "correctFeedback": "Tu as comparé les parts remplies de même taille. La bouteille qui contient six parts sur huit est la plus remplie.",
-          "retryFeedback": "Les bouteilles ont la même capacité. Compare le nombre de parts remplies."
+          "retryFeedback": "Les bouteilles ont la même capacité. Compare le nombre de parts remplies.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-147"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-148"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-149"
+            }
+          }
         }
       ]
     },
@@ -740,7 +961,17 @@
           "answer": "8",
           "correctFeedback": "Tu as compté 2 morceaux dans chacun des 4 quarts. Cela fait 8.",
           "retryFeedback": "Imagine 2 morceaux dans chaque quart.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-150"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-151"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-152"
+            }
+          }
         },
         {
           "prompt": "Tu coupes chaque moitié d’un gâteau en deux. Combien de parts de même taille obtiens-tu ?",
@@ -749,7 +980,17 @@
           "answer": "4",
           "correctFeedback": "Tu as compté 2 parts dans chaque moitié. Cela fait 4.",
           "retryFeedback": "Imagine 2 parts à gauche et 2 parts à droite.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-153"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-154"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-155"
+            }
+          }
         }
       ]
     },
@@ -778,7 +1019,18 @@
           "choices": ["Bouteille B", "Même place", "Bouteille A"],
           "answer": "Bouteille A",
           "correctFeedback": "Tu as comparé ce qui reste libre. Trois quarts sont libres dans A.",
-          "retryFeedback": "Imagine les deux bouteilles divisées en quarts. Compare seulement les places vides."
+          "retryFeedback": "Imagine les deux bouteilles divisées en quarts. Compare seulement les places vides.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-156"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-157"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-158"
+            }
+          }
         },
         {
           "prompt": "Deux sacs ont la même taille. Le sac X est rempli à 5/8. Le sac Y est rempli à 7/8. Lequel a le plus de place libre ?",
@@ -786,7 +1038,18 @@
           "choices": ["Sac X", "Sac Y", "Même place"],
           "answer": "Sac X",
           "correctFeedback": "Tu as comparé ce qui reste libre. Trois huitièmes sont libres dans X.",
-          "retryFeedback": "Imagine les deux sacs divisés en huitièmes. Compare seulement les places vides."
+          "retryFeedback": "Imagine les deux sacs divisés en huitièmes. Compare seulement les places vides.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-159"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-160"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-161"
+            }
+          }
         }
       ]
     },
@@ -815,7 +1078,18 @@
           "choices": ["1/2", "1/8", "1/4"],
           "answer": "1/4",
           "correctFeedback": "Tu as trouvé un quart de litre par verre.",
-          "retryFeedback": "Compte un verre pour chaque part du litre."
+          "retryFeedback": "Compte un verre pour chaque part du litre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-162"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-163"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-164"
+            }
+          }
         },
         {
           "prompt": "Tu verses 1 litre de sirop dans 2 bouteilles identiques, en parts égales. Quelle fraction du litre reçoit une bouteille ?",
@@ -823,7 +1097,18 @@
           "choices": ["1/2", "1/4", "1/8"],
           "answer": "1/2",
           "correctFeedback": "Tu as trouvé un demi-litre par bouteille.",
-          "retryFeedback": "Compte une bouteille pour chaque part du litre."
+          "retryFeedback": "Compte une bouteille pour chaque part du litre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-165"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-166"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-167"
+            }
+          }
         }
       ]
     },
@@ -856,6 +1141,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-partager-et-comparer-les-parts-q18-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-168"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-169"
             }
           }
         },
@@ -869,6 +1160,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-partager-et-comparer-les-parts-q18-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-170"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-171"
             }
           }
         }
@@ -903,6 +1200,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-partager-et-comparer-les-parts-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-172"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-173"
             }
           }
         },
@@ -913,7 +1216,17 @@
           "answer": "5",
           "correctFeedback": "Tu as réparti les 20 crayons en 4 groupes de 5.",
           "retryFeedback": "Distribue un crayon par plumier à chaque passage.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-174"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-175"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-176"
+            }
+          }
         }
       ]
     },
@@ -942,7 +1255,18 @@
           "choices": ["Rita", "Théo", "Même durée"],
           "answer": "Rita",
           "correctFeedback": "Tu as comparé les durées. Un quart d’heure dure moins qu’une demi-heure.",
-          "retryFeedback": "L’unité est la même heure. Compare un partage en 2 et un partage en 4."
+          "retryFeedback": "L’unité est la même heure. Compare un partage en 2 et un partage en 4.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-177"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-178"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-183"
+            }
+          }
         },
         {
           "prompt": "Yanis lit pendant 1/8 d’heure. Emma lit pendant 1/2 heure. Qui lit le plus longtemps ?",
@@ -950,7 +1274,18 @@
           "choices": ["Yanis", "Même durée", "Emma"],
           "answer": "Emma",
           "correctFeedback": "Tu as comparé les durées. Une demi-heure dure plus qu’un huitième d’heure.",
-          "retryFeedback": "L’unité est la même heure. Compare un partage en 2 et un partage en 8."
+          "retryFeedback": "L’unité est la même heure. Compare un partage en 2 et un partage en 8.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-179"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-180"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-184"
+            }
+          }
         }
       ]
     }

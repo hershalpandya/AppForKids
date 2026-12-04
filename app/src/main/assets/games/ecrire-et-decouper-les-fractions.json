@@ -47,6 +47,9 @@
             },
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-127"
             }
           }
         },
@@ -63,6 +66,9 @@
             },
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-128"
             }
           }
         }
@@ -93,7 +99,18 @@
           "choices": ["Égales", "Très petites", "Différentes"],
           "answer": "Égales",
           "correctFeedback": "Tu as retenu l’essentiel : des quarts sont des parts égales.",
-          "retryFeedback": "Pense à des amis qui se partagent une pizza. Chacun doit recevoir la même part."
+          "retryFeedback": "Pense à des amis qui se partagent une pizza. Chacun doit recevoir la même part.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-129"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-131"
+            }
+          }
         },
         {
           "prompt": "Une fraction partage l’unité. Que faut-il savoir sur la taille des parts ?",
@@ -109,6 +126,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-17"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-132"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-133"
             }
           }
         }
@@ -140,7 +163,17 @@
           "answer": "8",
           "correctFeedback": "Tu as choisi 8. Le dénominateur compte toutes les parts égales.",
           "retryFeedback": "Cherche le nombre de parts du ruban entier.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-134"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-135"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-136"
+            }
+          }
         },
         {
           "prompt": "On partage un pain en 2 parts égales et on en mange 1. Quel dénominateur faut-il écrire ?",
@@ -149,7 +182,17 @@
           "answer": "2",
           "correctFeedback": "Tu as choisi 2. Le dénominateur compte toutes les parts égales.",
           "retryFeedback": "Cherche le nombre de parts du pain entier.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-137"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-138"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-139"
+            }
+          }
         }
       ]
     },
@@ -182,6 +225,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-30"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-141"
             }
           }
         },
@@ -195,6 +244,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-36"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-142"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-143"
             }
           }
         }
@@ -232,6 +287,9 @@
             },
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-144"
             }
           }
         },
@@ -245,6 +303,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-145"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-146"
             }
           }
         }
@@ -325,6 +389,9 @@
             },
             "correctFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-147"
             }
           }
         }
@@ -378,6 +445,12 @@
           "presentation": {
             "correctFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q7-correct"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-148"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-149"
             }
           }
         }
@@ -495,6 +568,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q9-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-150"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-151"
             }
           }
         },
@@ -508,6 +587,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q9-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-152"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-153"
             }
           }
         }
@@ -532,7 +617,18 @@
           "choices": ["1/2", "1/4", "1/8"],
           "answer": "1/8",
           "correctFeedback": "Tu as divisé un quart par 2 : tu obtiens un huitième.",
-          "retryFeedback": "Imagine que chaque part du tout est coupée en 2 parts égales. Combien de petites parts y aurait-il en tout ?"
+          "retryFeedback": "Imagine que chaque part du tout est coupée en 2 parts égales. Combien de petites parts y aurait-il en tout ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-154"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-155"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-156"
+            }
+          }
         },
         {
           "prompt": "Une tarte est coupée en 2 parts égales. Tu coupes chaque part en 2 parts égales. Quelle fraction de la tarte est chaque petite part ?",
@@ -540,7 +636,18 @@
           "choices": ["1/8", "1/2", "1/4"],
           "answer": "1/4",
           "correctFeedback": "Tu as coupé chaque demi en 2 parts égales : tu obtiens des quarts.",
-          "retryFeedback": "Imagine que chaque part du tout est coupée en 2 parts égales. Combien de petites parts y aurait-il en tout ?"
+          "retryFeedback": "Imagine que chaque part du tout est coupée en 2 parts égales. Combien de petites parts y aurait-il en tout ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-157"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-155"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-158"
+            }
+          }
         }
       ]
     },
@@ -573,6 +680,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-159"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-160"
             }
           }
         },
@@ -586,6 +699,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-161"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-162"
             }
           }
         }
@@ -620,6 +739,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-73"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-163"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-164"
             }
           }
         },
@@ -633,6 +758,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-q12-retry"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-165"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-166"
             }
           }
         }
@@ -664,7 +795,17 @@
           "answer": "3",
           "correctFeedback": "Tu as choisi le 3. Trois morceaux sont peints.",
           "retryFeedback": "Repère combien de morceaux sont peints.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-167"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-168"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-169"
+            }
+          }
         },
         {
           "prompt": "Un chemin est partagé en 8 parties égales. On en parcourt 5. Quel est le numérateur ?",
@@ -673,7 +814,17 @@
           "answer": "5",
           "correctFeedback": "Tu as choisi le 5. Cinq parties sont parcourues.",
           "retryFeedback": "Repère combien de parties sont parcourues.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-170"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-171"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-172"
+            }
+          }
         }
       ]
     },
@@ -706,6 +857,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-84"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-173"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-174"
             }
           }
         },
@@ -716,7 +873,17 @@
           "answer": "2",
           "correctFeedback": "Tu as trouvé : 1 divisé par 2 donne un demi.",
           "retryFeedback": "Combien de parts égales veux-tu obtenir dans l’unité ?",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-175"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-173"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-176"
+            }
+          }
         }
       ]
     },
@@ -752,6 +919,9 @@
             },
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-89"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-177"
             }
           }
         },
@@ -765,6 +935,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-178"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-179"
             }
           }
         }
@@ -796,7 +972,17 @@
           "answer": "4",
           "correctFeedback": "Tu as pris les 4 quarts. Ils reforment le ruban entier.",
           "retryFeedback": "Pour reformer le ruban, il faut prendre TOUS les morceaux.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-180"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-181"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-182"
+            }
+          }
         },
         {
           "prompt": "Pour reconstituer une pizza entière avec des huitièmes, combien de parts faut-il ?",
@@ -808,6 +994,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-102"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-183"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-184"
             }
           }
         }
@@ -864,6 +1056,9 @@
             },
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q17-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-185"
             }
           }
         }
@@ -898,6 +1093,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-111"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-186"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-187"
             }
           }
         },
@@ -911,6 +1112,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-114"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-188"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-189"
             }
           }
         }
@@ -945,6 +1152,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-190"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-191"
             }
           }
         },
@@ -958,6 +1171,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-192"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-193"
             }
           }
         }
@@ -995,6 +1214,9 @@
             },
             "correctFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-194"
             }
           }
         },
@@ -1011,6 +1233,9 @@
             },
             "correctFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q8-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-195"
             }
           }
         }

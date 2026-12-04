@@ -37,6 +37,12 @@
             },
             "choice-3": {
               "clip": "game-compter-les-etoiles-variation-audio-5"
+            },
+            "retryFeedback": {
+              "clip": "game-compter-les-etoiles-variation-audio-15"
+            },
+            "correctFeedback": {
+              "clip": "game-compter-les-etoiles-variation-audio-16"
             }
           }
         },
@@ -62,6 +68,9 @@
             },
             "choice-3": {
               "clip": "game-compter-les-etoiles-variation-audio-4"
+            },
+            "correctFeedback": {
+              "clip": "game-compter-les-etoiles-variation-audio-17"
             }
           }
         }
@@ -97,6 +106,9 @@
             },
             "choice-3": {
               "clip": "game-compter-les-etoiles-variation-audio-11"
+            },
+            "correctFeedback": {
+              "clip": "game-compter-les-etoiles-variation-audio-18"
             }
           }
         },
@@ -122,6 +134,9 @@
             },
             "choice-3": {
               "clip": "game-compter-les-etoiles-variation-audio-5"
+            },
+            "correctFeedback": {
+              "clip": "game-compter-les-etoiles-variation-audio-16"
             }
           }
         }
@@ -157,6 +172,9 @@
             },
             "choice-3": {
               "clip": "game-compter-les-etoiles-variation-audio-14"
+            },
+            "correctFeedback": {
+              "clip": "game-compter-les-etoiles-variation-audio-19"
             }
           }
         },
@@ -182,6 +200,9 @@
             },
             "choice-3": {
               "clip": "game-compter-les-etoiles-variation-audio-11"
+            },
+            "correctFeedback": {
+              "clip": "game-compter-les-etoiles-variation-audio-20"
             }
           }
         }

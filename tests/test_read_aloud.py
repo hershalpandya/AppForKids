@@ -12,14 +12,16 @@ import unittest
 import wave
 from email.message import Message
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+import gemini_batch  # noqa: E402
 import read_aloud  # noqa: E402
 from gemini_limits import LimitError  # noqa: E402
-from release import ReleaseError  # noqa: E402
+from release import ReleaseError, read_json  # noqa: E402
 
 COMMAND = Path(__file__).resolve().parents[1] / "scripts/read_aloud.py"
 MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
@@ -333,3 +335,85 @@ class SplitSpeechTest(unittest.TestCase):
         self.assertEqual([["Jouer", "Rejouer"]], read_aloud.batches(["Jouer", "Rejouer"]))
         long = "x" * read_aloud.BATCH_CHARACTERS
         self.assertEqual([["Jouer"], [long]], read_aloud.batches(["Jouer", long]))
+
+
+def pcm_row(key: str, samples: bytes = b"\x10\x00" * 2400) -> dict[str, Any]:
+    import base64
+
+    data = base64.b64encode(samples).decode()
+    part = {"inlineData": {"mimeType": "audio/L16;codec=pcm;rate=24000", "data": data}}
+    return {"key": key, "response": {"candidates": [{"content": {"parts": [part]}}]}}
+
+
+class GeminiBatchTest(unittest.TestCase):
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.review = Path(directory.name) / "review"
+        patcher = patch.object(read_aloud, "api_key", return_value="key")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_a_batch_row_carries_only_the_text(self) -> None:
+        # A style line before the text is read aloud by the TTS model.
+        request = read_aloud.speech_request("Bravo !")
+        self.assertEqual(request["contents"], [{"parts": [{"text": "Bravo !"}]}])
+        self.assertNotIn("systemInstruction", request)
+
+    def test_duplicate_texts_are_sent_once_and_collected_for_every_key(self) -> None:
+        texts = {"one": "Bravo !", "two": "Bravo !", "three": "Encore"}
+        with (
+            patch.object(gemini_batch, "upload", return_value="files/x") as upload,
+            patch.object(gemini_batch, "submit", return_value="batches/x"),
+        ):
+            read_aloud.batch_submit(texts, self.review, read_aloud.DEFAULT_MODEL)
+        rows = list(upload.call_args.args[2])
+        self.assertEqual([row["key"] for row in rows], ["one", "three"])
+        with self.assertRaises(ReleaseError):
+            read_aloud.batch_submit(texts, self.review, read_aloud.DEFAULT_MODEL)
+
+        display = read_json(self.review / "batch.json")["display"]
+        done = {
+            "done": True,
+            "metadata": {"displayName": display, "state": "BATCH_STATE_SUCCEEDED"},
+        }
+        with (
+            patch.object(gemini_batch, "status", return_value=done),
+            patch.object(gemini_batch, "results", return_value=[pcm_row("one"), pcm_row("three")]),
+            patch.object(read_aloud, "mp3_encoder", return_value=lambda: None),
+            patch.object(read_aloud, "encode_mp3", return_value=MP3_FRAME * 2),
+        ):
+            read_aloud.batch_collect(self.review)
+        review = read_json(self.review / "review.json")
+        self.assertEqual(set(review), set(texts))
+        self.assertEqual(
+            review["two"]["settings"],
+            {**read_aloud.BATCH_SETTINGS, "model": read_aloud.DEFAULT_MODEL},
+        )
+        self.assertIn(review["two"]["settings"], read_aloud.VOICE_SETTINGS)
+
+
+class TranscribeTest(unittest.TestCase):
+    def test_clips_are_sent_in_groups_and_a_stopped_run_resumes(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        review = Path(directory.name)
+        expected = {f"c{n}": {"text": f"mot {n}"} for n in range(10)}
+        for key in expected:
+            (review / f"{key}.mp3").write_bytes(MP3_FRAME)
+        (review / "review.json").write_text(json.dumps(expected))
+        (review / "transcripts.json").write_text(json.dumps({"c0": "mot 0", "c1": "mot 1"}))
+        groups = []
+
+        def heard(_review: Path, keys: list[str], _model: str, _api: str) -> list[str]:
+            groups.append(keys)
+            return ["faux" if key == "c9" else expected[key]["text"] for key in keys]
+
+        with (
+            patch.object(read_aloud, "transcribe_group", side_effect=heard),
+            patch.object(read_aloud, "api_key", return_value="key"),
+        ):
+            flagged = read_aloud.transcribe(review)
+        self.assertEqual([len(group) for group in groups], [8])
+        self.assertEqual(flagged, ["c9"])
+        self.assertEqual(len(read_json(review / "transcripts.json")), 10)

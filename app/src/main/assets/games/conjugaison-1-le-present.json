@@ -43,7 +43,18 @@
           "choices": ["vont", "vas", "allez"],
           "answer": "allez",
           "correctFeedback": "Oui ! Avec vous, tu as choisi la fin en « ez » : vous allez.",
-          "retryFeedback": "Le sujet est vous. Pense à « vous chantez » : quelle forme finit de la même façon ?"
+          "retryFeedback": "Le sujet est vous. Pense à « vous chantez » : quelle forme finit de la même façon ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-111"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-112"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-113"
+            }
+          }
         },
         {
           "prompt": "Mes parents … au marché. Quelle forme complète la phrase ?",
@@ -51,7 +62,15 @@
           "choices": ["va", "vont", "allons"],
           "answer": "vont",
           "correctFeedback": "Oui ! À la place de mes parents, on peut dire ils : ils vont.",
-          "retryFeedback": "Mes parents : on peut dire ils. Récite aller : je vais, nous allons, vous allez, ils …"
+          "retryFeedback": "Mes parents : on peut dire ils. Récite aller : je vais, nous allons, vous allez, ils …",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-114"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-115"
+            }
+          }
         }
       ]
     },
@@ -80,7 +99,18 @@
           "choices": ["prends", "prend", "prenez"],
           "answer": "prends",
           "correctFeedback": "Oui ! Tu as pensé au s : tu prends.",
-          "retryFeedback": "Le sujet est tu. Pense à « tu chantes » : quelle forme finit par la même lettre ?"
+          "retryFeedback": "Le sujet est tu. Pense à « tu chantes » : quelle forme finit par la même lettre ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-116"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-117"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-118"
+            }
+          }
         },
         {
           "prompt": "Tu … un oiseau. Quelle forme complète la phrase ?",
@@ -88,7 +118,18 @@
           "choices": ["voit", "voyez", "vois"],
           "answer": "vois",
           "correctFeedback": "Oui ! Tu as pensé au s : tu vois.",
-          "retryFeedback": "Le sujet est tu. Pense à « tu chantes » : quelle forme finit par la même lettre ?"
+          "retryFeedback": "Le sujet est tu. Pense à « tu chantes » : quelle forme finit par la même lettre ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-119"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-117"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-120"
+            }
+          }
         }
       ]
     },
@@ -117,7 +158,18 @@
           "choices": ["joue", "jouent", "jouons"],
           "answer": "jouent",
           "correctFeedback": "Oui ! À la place de mes amis, on peut dire ils : ils jouent.",
-          "retryFeedback": "Mes amis : on peut dire ils. Avec ils, le verbe finit par « ent »."
+          "retryFeedback": "Mes amis : on peut dire ils. Avec ils, le verbe finit par « ent ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-121"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-122"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-123"
+            }
+          }
         },
         {
           "prompt": "Les élèves … la leçon. Quelle forme complète la phrase ?",
@@ -125,7 +177,18 @@
           "choices": ["écoutent", "écoutons", "écoute"],
           "answer": "écoutent",
           "correctFeedback": "Oui ! À la place des élèves, on peut dire ils : ils écoutent.",
-          "retryFeedback": "Les élèves : on peut dire ils. Avec ils, le verbe finit par « ent »."
+          "retryFeedback": "Les élèves : on peut dire ils. Avec ils, le verbe finit par « ent ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-124"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-125"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-126"
+            }
+          }
         }
       ]
     },
@@ -158,6 +221,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-1-le-present-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-127"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-162"
             }
           }
         },
@@ -171,6 +240,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-40"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-128"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-129"
             }
           }
         }
@@ -205,6 +280,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-45"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-131"
             }
           }
         },
@@ -218,6 +299,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-49"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-132"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-133"
             }
           }
         }
@@ -252,6 +339,9 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-53"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-134"
             }
           }
         },
@@ -265,6 +355,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-57"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-135"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-136"
             }
           }
         }
@@ -299,6 +395,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-61"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-137"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-138"
             }
           }
         },
@@ -312,6 +414,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-67"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-139"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-140"
             }
           }
         }
@@ -346,6 +454,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-73"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-141"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-142"
             }
           }
         },
@@ -359,6 +473,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-79"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-143"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-144"
             }
           }
         }
@@ -389,7 +509,18 @@
           "choices": ["veut", "voulons", "veulent"],
           "answer": "veulent",
           "correctFeedback": "Oui ! Elle veut, elles veulent : tu as changé la fin.",
-          "retryFeedback": "Elles sont plusieurs : cherche la forme qui finit par « ent »."
+          "retryFeedback": "Elles sont plusieurs : cherche la forme qui finit par « ent ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-145"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-146"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-147"
+            }
+          }
         },
         {
           "prompt": "Il a faim. Avec ils, que devient « a » ?",
@@ -397,7 +528,18 @@
           "choices": ["a", "ont", "avons"],
           "answer": "ont",
           "correctFeedback": "Oui ! Il a, ils ont : tu as changé la forme.",
-          "retryFeedback": "Ils sont plusieurs. Récite avoir : il a, nous avons, vous avez, ils …"
+          "retryFeedback": "Ils sont plusieurs. Récite avoir : il a, nous avons, vous avez, ils …",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-148"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-149"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-150"
+            }
+          }
         }
       ]
     },
@@ -430,6 +572,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-96"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-151"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-152"
             }
           }
         },
@@ -443,6 +591,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-99"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-146"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-153"
             }
           }
         }
@@ -481,6 +635,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-104"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-154"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-155"
             }
           }
         },
@@ -498,6 +658,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-110"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-156"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-157"
             }
           }
         }
@@ -536,6 +702,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-104"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-158"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-159"
             }
           }
         },
@@ -553,6 +725,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-110"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-160"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-161"
             }
           }
         }

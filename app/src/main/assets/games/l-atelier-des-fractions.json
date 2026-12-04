@@ -90,6 +90,9 @@
             },
             "prompt": {
               "clip": "game-l-atelier-des-fractions-variation-audio-5"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-73"
             }
           }
         }
@@ -121,7 +124,17 @@
           "answer": "2",
           "correctFeedback": "Tu as trouvé les 2 huitièmes qui manquent pour finir le puzzle.",
           "retryFeedback": "Pars de six huitièmes et compte jusqu’au tout.",
-          "presentation": {}
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-74"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-75"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-165"
+            }
+          }
         },
         {
           "prompt": "Une frise est formée de 4 quarts. Tu en as déjà posé 1. Combien de quarts manquent ?",
@@ -130,7 +143,17 @@
           "answer": "3",
           "correctFeedback": "Tu as trouvé les 3 quarts qui manquent pour finir la frise.",
           "retryFeedback": "Pars d’un quart et compte jusqu’au tout.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-76"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-77"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-78"
+            }
+          }
         }
       ]
     },
@@ -163,6 +186,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q3-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-79"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-80"
             }
           }
         },
@@ -176,6 +205,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q3-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-81"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-82"
             }
           }
         }
@@ -210,6 +245,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-l-atelier-des-fractions-variation-audio-26"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-83"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-84"
             }
           }
         },
@@ -223,6 +264,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-l-atelier-des-fractions-variation-audio-30"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-85"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-86"
             }
           }
         }
@@ -253,7 +300,18 @@
           "choices": ["1/2", "1/4", "1/8"],
           "answer": "1/4",
           "correctFeedback": "Tu as vu que les 2 cartes rouges forment le quart des 8 cartes.",
-          "retryFeedback": "Imagine quatre piles de même taille. Combien de piles sont rouges ?"
+          "retryFeedback": "Imagine quatre piles de même taille. Combien de piles sont rouges ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-87"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-88"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-89"
+            }
+          }
         },
         {
           "prompt": "Parmi 4 jetons, 2 sont bleus. Quelle fraction des jetons est bleue ?",
@@ -261,7 +319,18 @@
           "choices": ["1/8", "1/4", "1/2"],
           "answer": "1/2",
           "correctFeedback": "Tu as vu que les 2 jetons bleus forment la moitié des 4 jetons.",
-          "retryFeedback": "Imagine deux piles de même taille. Combien de piles sont bleues ?"
+          "retryFeedback": "Imagine deux piles de même taille. Combien de piles sont bleues ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-90"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-91"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-92"
+            }
+          }
         }
       ]
     },
@@ -294,6 +363,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q6-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-93"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-94"
             }
           }
         },
@@ -307,6 +382,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q6-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-95"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-166"
             }
           }
         }
@@ -338,7 +419,17 @@
           "answer": "4",
           "correctFeedback": "Tu as associé 2 petites parts à chacun des 2 quarts. Cela fait 4.",
           "retryFeedback": "Compte de 2 en 2 pour chacun des deux quarts.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-96"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-97"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-98"
+            }
+          }
         },
         {
           "prompt": "Chaque quart d’un gâteau est coupé en 2 petites parts. Combien de petites parts valent 4 quarts ?",
@@ -347,7 +438,17 @@
           "answer": "8",
           "correctFeedback": "Tu as associé 2 petites parts à chacun des 4 quarts. Cela fait 8.",
           "retryFeedback": "Compte de 2 en 2 pour chacun des quatre quarts.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-99"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-100"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-101"
+            }
+          }
         }
       ]
     },
@@ -399,6 +500,9 @@
             },
             "prompt": {
               "clip": "game-l-atelier-des-fractions-variation-audio-51"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-102"
             }
           }
         },
@@ -420,6 +524,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q8-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-103"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-104"
             }
           }
         }
@@ -454,6 +564,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q9-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-105"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-106"
             }
           }
         },
@@ -464,7 +580,17 @@
           "answer": "2",
           "correctFeedback": "Tu as regroupé les huitièmes deux par deux. Ils font deux quarts.",
           "retryFeedback": "Groupe les huitièmes par deux pour former des quarts.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-107"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-108"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-109"
+            }
+          }
         }
       ]
     },
@@ -493,7 +619,18 @@
           "choices": ["7/8", "1/4", "1/8"],
           "answer": "1/8",
           "correctFeedback": "Tu as trouvé le huitième qui complète le litre.",
-          "retryFeedback": "Imagine huit verres qui contiennent chacun un huitième de litre. Repère ce qui reste à verser."
+          "retryFeedback": "Imagine huit verres qui contiennent chacun un huitième de litre. Repère ce qui reste à verser.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-110"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-111"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-112"
+            }
+          }
         },
         {
           "prompt": "Tu as déjà un quart de litre. Quelle fraction du litre manque pour arriver à un litre ?",
@@ -508,6 +645,9 @@
             },
             "prompt": {
               "clip": "game-l-atelier-des-fractions-variation-audio-67"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-167"
             }
           }
         }
@@ -542,6 +682,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-l-atelier-des-fractions-variation-audio-69"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-113"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-114"
             }
           }
         },
@@ -555,6 +701,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-l-atelier-des-fractions-variation-audio-72"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-115"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-116"
             }
           }
         }
@@ -586,7 +738,17 @@
           "answer": "2",
           "correctFeedback": "Tu as réuni 2 demi-heures. Elles font une heure entière.",
           "retryFeedback": "Imagine le cadran de l’horloge partagé en moitiés. Compte les zones du cadran.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-117"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-118"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-119"
+            }
+          }
         },
         {
           "prompt": "Combien de quarts de litre faut-il pour faire un litre entier ?",
@@ -595,7 +757,17 @@
           "answer": "4",
           "correctFeedback": "Tu as réuni 4 quarts de litre. Ils font un litre entier.",
           "retryFeedback": "Imagine le litre partagé en quarts. Compte les parts.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-120"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-121"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-122"
+            }
+          }
         }
       ]
     },
@@ -625,6 +797,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q13-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-123"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-124"
             }
           }
         },
@@ -638,6 +816,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q13-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-125"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-126"
             }
           }
         }
@@ -668,7 +852,18 @@
           "choices": ["3/8", "8/8", "5/8"],
           "answer": "5/8",
           "correctFeedback": "Tu as retrouvé les 5 parts mangées sur les 8 de départ.",
-          "retryFeedback": "Imagine 8 parts. Mets de côté les 3 qui restent."
+          "retryFeedback": "Imagine 8 parts. Mets de côté les 3 qui restent.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-127"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-128"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-129"
+            }
+          }
         },
         {
           "prompt": "Il reste 1 quart d’un gâteau. Quelle fraction a été mangée ?",
@@ -676,7 +871,18 @@
           "choices": ["3/4", "1/4", "4/4"],
           "answer": "3/4",
           "correctFeedback": "Tu as retrouvé les 3 parts mangées sur les 4 de départ.",
-          "retryFeedback": "Imagine 4 parts. Mets de côté celle qui reste."
+          "retryFeedback": "Imagine 4 parts. Mets de côté celle qui reste.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-131"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-168"
+            }
+          }
         }
       ]
     },
@@ -705,7 +911,18 @@
           "choices": ["2/4", "4/4", "1/2"],
           "answer": "4/4",
           "correctFeedback": "Tu as reconnu une bouteille pleine. Quatre quarts la remplissent aussi.",
-          "retryFeedback": "Demande-toi si la bouteille est pleine. Cherche la même quantité en quarts."
+          "retryFeedback": "Demande-toi si la bouteille est pleine. Cherche la même quantité en quarts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-132"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-133"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-134"
+            }
+          }
         },
         {
           "prompt": "Un seau est rempli à 8/8. Quelle autre écriture donne la même quantité ?",
@@ -713,7 +930,18 @@
           "choices": ["2/2", "4/8", "1/8"],
           "answer": "2/2",
           "correctFeedback": "Tu as reconnu un seau plein. Deux demis le remplissent aussi.",
-          "retryFeedback": "Demande-toi si le seau est plein. Cherche la même quantité en demis."
+          "retryFeedback": "Demande-toi si le seau est plein. Cherche la même quantité en demis.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-135"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-136"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-137"
+            }
+          }
         }
       ]
     },
@@ -742,7 +970,18 @@
           "choices": ["5/8", "3/8", "1/8"],
           "answer": "3/8",
           "correctFeedback": "Tu as compté les 3 parts restantes sur les 8 du départ.",
-          "retryFeedback": "Imagine 8 parts. Mets de côté celles de Léa, puis celles de Tom."
+          "retryFeedback": "Imagine 8 parts. Mets de côté celles de Léa, puis celles de Tom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-138"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-139"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-140"
+            }
+          }
         },
         {
           "prompt": "Mia prend 1/4 d’une tarte. Noé prend aussi 1/4 de la même tarte. Quelle fraction reste pour les autres ?",
@@ -750,7 +989,18 @@
           "choices": ["2/4", "1/4", "3/4"],
           "answer": "2/4",
           "correctFeedback": "Tu as compté les 2 parts restantes sur les 4 du départ.",
-          "retryFeedback": "Imagine 4 parts. Mets de côté celle de Mia, puis celle de Noé."
+          "retryFeedback": "Imagine 4 parts. Mets de côté celle de Mia, puis celle de Noé.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-141"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-142"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-143"
+            }
+          }
         }
       ]
     },
@@ -780,6 +1030,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q17-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-144"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-145"
             }
           }
         },
@@ -790,7 +1046,17 @@
           "answer": "2",
           "correctFeedback": "Tu as retrouvé 2 niveaux sur 8. Cela donne un quart de la hauteur.",
           "retryFeedback": "Sépare les niveaux en quatre groupes de même taille.",
-          "presentation": {}
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-146"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-147"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-148"
+            }
+          }
         }
       ]
     },
@@ -819,7 +1085,18 @@
           "choices": ["4/4", "3/4", "1/4"],
           "answer": "3/4",
           "correctFeedback": "Tu as réuni deux quarts bleus et un blanc. Cela fait 3/4.",
-          "retryFeedback": "Imagine la moitié bleue coupée en deux quarts, puis ajoute le quart blanc."
+          "retryFeedback": "Imagine la moitié bleue coupée en deux quarts, puis ajoute le quart blanc.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-149"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-150"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-151"
+            }
+          }
         },
         {
           "prompt": "Un tapis a une moitié verte et deux quarts jaunes. Quelle fraction en quarts représente tout le tapis ?",
@@ -827,7 +1104,18 @@
           "choices": ["2/4", "3/4", "4/4"],
           "answer": "4/4",
           "correctFeedback": "Tu as réuni deux quarts verts et deux jaunes. Cela fait 4/4.",
-          "retryFeedback": "Imagine la moitié verte coupée en deux quarts, puis ajoute les quarts jaunes."
+          "retryFeedback": "Imagine la moitié verte coupée en deux quarts, puis ajoute les quarts jaunes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-152"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-153"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-154"
+            }
+          }
         }
       ]
     },
@@ -856,7 +1144,18 @@
           "choices": ["1/4 litre", "1/8 litre", "1/2 litre"],
           "answer": "1/2 litre",
           "correctFeedback": "Tu as choisi un demi-litre, qui vaut quatre huitièmes.",
-          "retryFeedback": "Imagine le litre partagé en huitièmes. Regroupe ces parts par quatre pour former des demis."
+          "retryFeedback": "Imagine le litre partagé en huitièmes. Regroupe ces parts par quatre pour former des demis.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-155"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-156"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-169"
+            }
+          }
         },
         {
           "prompt": "Une recette demande six huitièmes de litre. Quel verre mesure exactement cette quantité ?",
@@ -868,6 +1167,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-157"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-158"
             }
           }
         }
@@ -898,7 +1203,18 @@
           "choices": ["1/4 m", "1/8 m", "1/2 m"],
           "answer": "1/2 m",
           "correctFeedback": "Tu as trouvé les deux quarts de mètre qui manquent. Ils valent un demi-mètre.",
-          "retryFeedback": "Compte tes deux quarts de mètre, puis cherche ce qui manque pour arriver à quatre quarts."
+          "retryFeedback": "Compte tes deux quarts de mètre, puis cherche ce qui manque pour arriver à quatre quarts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-159"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-160"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-161"
+            }
+          }
         },
         {
           "prompt": "Tu as déjà un demi-litre de jus. Tu ajoutes un quart de litre. Quelle quantité manque pour faire un litre ?",
@@ -906,7 +1222,18 @@
           "choices": ["1/2 litre", "1/4 litre", "1/8 litre"],
           "answer": "1/4 litre",
           "correctFeedback": "Tu as trouvé le dernier quart de litre.",
-          "retryFeedback": "Compte ton demi-litre en quarts, puis ajoute le quart déjà versé."
+          "retryFeedback": "Compte ton demi-litre en quarts, puis ajoute le quart déjà versé.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-162"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-163"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-164"
+            }
+          }
         }
       ]
     }

@@ -43,7 +43,18 @@
           "choices": ["avez mangé", "mangeons", "avons mangé"],
           "answer": "avons mangé",
           "correctFeedback": "Oui ! Avoir avec nous, puis mangé : nous avons mangé.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec nous, puis mangé."
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec nous, puis mangé.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-113"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-114"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-171"
+            }
+          }
         },
         {
           "prompt": "Hier, il … au ballon. Quelle forme complète la phrase ?",
@@ -51,7 +62,18 @@
           "choices": ["a joué", "joue", "ont joué"],
           "answer": "a joué",
           "correctFeedback": "Oui ! Avoir avec il, puis joué : il a joué.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec il, puis joué."
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec il, puis joué.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-115"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-116"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-117"
+            }
+          }
         }
       ]
     },
@@ -80,7 +102,18 @@
           "choices": ["avons pris", "avez pris", "prenez"],
           "answer": "avez pris",
           "correctFeedback": "Oui ! Avoir avec vous, puis pris : vous avez pris.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis pris."
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis pris.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-118"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-119"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-120"
+            }
+          }
         },
         {
           "prompt": "Hier, elles … merci. Quelle forme complète la phrase ?",
@@ -88,7 +121,18 @@
           "choices": ["ont dit", "disent", "a dit"],
           "answer": "ont dit",
           "correctFeedback": "Oui ! Avoir avec elles, puis dit : elles ont dit.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec elles, puis dit."
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec elles, puis dit.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-121"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-122"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-123"
+            }
+          }
         }
       ]
     },
@@ -117,7 +161,18 @@
           "choices": ["peut", "as pu", "a pu"],
           "answer": "a pu",
           "correctFeedback": "Oui ! Avoir avec elle, puis pu : elle a pu.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec elle, puis pu."
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec elle, puis pu.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-124"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-125"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-126"
+            }
+          }
         },
         {
           "prompt": "Hier, vous … faim. Quelle forme complète la phrase ?",
@@ -125,7 +180,18 @@
           "choices": ["aurez", "avez eu", "avons eu"],
           "answer": "avez eu",
           "correctFeedback": "Oui ! Avoir avec vous, puis eu : vous avez eu.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis eu."
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis eu.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-127"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-128"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-172"
+            }
+          }
         }
       ]
     },
@@ -154,7 +220,18 @@
           "choices": ["a vu", "ont vu", "voient"],
           "answer": "ont vu",
           "correctFeedback": "Oui ! Avoir avec elles, puis vu : elles ont vu.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec elles, puis vu."
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec elles, puis vu.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-129"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-131"
+            }
+          }
         },
         {
           "prompt": "Hier, ils … leurs devoirs. Quelle forme complète la phrase ?",
@@ -162,7 +239,18 @@
           "choices": ["ont fait", "font", "a fait"],
           "answer": "ont fait",
           "correctFeedback": "Oui ! Avoir avec ils, puis fait : ils ont fait.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec ils, puis fait."
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec ils, puis fait.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-132"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-133"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-134"
+            }
+          }
         }
       ]
     },
@@ -191,7 +279,15 @@
           "choices": ["avons joué", "jouez", "avez joué"],
           "answer": "avez joué",
           "correctFeedback": "Oui ! Avoir avec vous, puis joué : vous avez joué.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis joué."
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis joué.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-135"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-136"
+            }
+          }
         },
         {
           "prompt": "Hier, nous … bonjour au voisin. Quelle forme complète la phrase ?",
@@ -199,7 +295,18 @@
           "choices": ["disons", "avons dit", "avez dit"],
           "answer": "avons dit",
           "correctFeedback": "Oui ! Avoir avec nous, puis dit : nous avons dit.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec nous, puis dit."
+          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec nous, puis dit.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-137"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-138"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-173"
+            }
+          }
         }
       ]
     },
@@ -228,7 +335,18 @@
           "choices": ["dit", "pu", "fait"],
           "answer": "fait",
           "correctFeedback": "Oui ! Faire : nous avons fait.",
-          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe faire ?"
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe faire ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-139"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-141"
+            }
+          }
         },
         {
           "prompt": "Elle a … son sac. Quel participe passé complète la phrase ?",
@@ -236,7 +354,18 @@
           "choices": ["dit", "pu", "pris"],
           "answer": "pris",
           "correctFeedback": "Oui ! Prendre : elle a pris.",
-          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe prendre ?"
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe prendre ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-142"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-143"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-144"
+            }
+          }
         }
       ]
     },
@@ -265,7 +394,18 @@
           "choices": ["dit", "fait", "pu"],
           "answer": "fait",
           "correctFeedback": "Oui ! Faire : vous avez fait.",
-          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe faire ?"
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe faire ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-145"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-146"
+            }
+          }
         },
         {
           "prompt": "Ils ont … merci. Quel participe passé complète la phrase ?",
@@ -277,6 +417,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-retry-7"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-147"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-148"
             }
           }
         }
@@ -307,7 +453,18 @@
           "choices": ["pris", "dit", "voulu"],
           "answer": "voulu",
           "correctFeedback": "Oui ! Vouloir : tu as voulu.",
-          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe vouloir ?"
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe vouloir ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-149"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-150"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-151"
+            }
+          }
         },
         {
           "prompt": "Vous avez … sauter. Quel participe passé complète la phrase ?",
@@ -319,6 +476,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-retry-8"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-152"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-153"
             }
           }
         }
@@ -353,6 +516,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-retry-9"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-154"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-155"
             }
           }
         },
@@ -366,6 +535,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-retry-9"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-156"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-157"
             }
           }
         }
@@ -400,6 +575,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-86"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-158"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-159"
             }
           }
         },
@@ -409,7 +590,18 @@
           "choices": ["Il", "Tu", "Elles"],
           "answer": "Elles",
           "correctFeedback": "Oui ! Ont va avec elles : elles ont dit.",
-          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « ont » ?"
+          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « ont » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-160"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-161"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-162"
+            }
+          }
         }
       ]
     },
@@ -442,6 +634,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-98"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-163"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-164"
             }
           }
         },
@@ -455,6 +653,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-103"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-165"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-166"
             }
           }
         }
@@ -497,6 +701,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-106"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-167"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-168"
             }
           }
         },
@@ -514,6 +724,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-112"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-169"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-170"
             }
           }
         }

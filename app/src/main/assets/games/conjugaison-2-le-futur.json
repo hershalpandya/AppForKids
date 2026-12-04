@@ -47,6 +47,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-2-le-futur-retry-1"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-100"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-101"
             }
           }
         },
@@ -56,7 +62,18 @@
           "choices": ["pourras", "pourra", "pourrai"],
           "answer": "pourrai",
           "correctFeedback": "Oui ! Avec je, le futur finit par « ai » : je pourrai.",
-          "retryFeedback": "Ce soir, c’est le futur. Avec je, le futur finit par « ai »."
+          "retryFeedback": "Ce soir, c’est le futur. Avec je, le futur finit par « ai ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-102"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-103"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-151"
+            }
+          }
         }
       ]
     },
@@ -85,7 +102,18 @@
           "choices": ["ira", "iront", "irez"],
           "answer": "iront",
           "correctFeedback": "Oui ! Avec elles, le futur finit par « ont » : elles iront.",
-          "retryFeedback": "Avec elles, le futur finit par « ont ». Regarde bien la dernière lettre."
+          "retryFeedback": "Avec elles, le futur finit par « ont ». Regarde bien la dernière lettre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-104"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-105"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-106"
+            }
+          }
         },
         {
           "prompt": "Bientôt, ils … une fête. Quelle forme complète la phrase ?",
@@ -97,6 +125,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-2-le-futur-retry-2"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-107"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-108"
             }
           }
         }
@@ -131,6 +165,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-24"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-109"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-110"
             }
           }
         },
@@ -144,6 +184,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-2-le-futur-retry-3"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-111"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-152"
             }
           }
         }
@@ -178,6 +224,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-2-le-futur-retry-4"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-112"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-113"
             }
           }
         },
@@ -187,7 +239,18 @@
           "choices": ["partirez", "partirons", "partiront"],
           "answer": "partirons",
           "correctFeedback": "Oui ! Avec nous, le futur finit par « ons » : nous partirons.",
-          "retryFeedback": "Cet été, c’est le futur. Avec nous, le futur finit par « ons »."
+          "retryFeedback": "Cet été, c’est le futur. Avec nous, le futur finit par « ons ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-114"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-115"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-116"
+            }
+          }
         }
       ]
     },
@@ -216,7 +279,18 @@
           "choices": ["pourrez", "pourront", "pourrons"],
           "answer": "pourrons",
           "correctFeedback": "Oui ! Avec nous, le futur finit par « ons » : nous pourrons.",
-          "retryFeedback": "Demain, c’est le futur. Avec nous, le futur finit par « ons »."
+          "retryFeedback": "Demain, c’est le futur. Avec nous, le futur finit par « ons ».",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-117"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-153"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-154"
+            }
+          }
         },
         {
           "prompt": "Demain, nous … le film. Quelle forme complète la phrase ?",
@@ -224,7 +298,18 @@
           "choices": ["verrons", "verront", "verrez"],
           "answer": "verrons",
           "correctFeedback": "Oui ! Avec nous, le futur finit par « ons » : nous verrons.",
-          "retryFeedback": "Demain, c’est le futur. Avec nous, le futur finit par « ons »."
+          "retryFeedback": "Demain, c’est le futur. Avec nous, le futur finit par « ons ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-118"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-119"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-154"
+            }
+          }
         }
       ]
     },
@@ -253,7 +338,18 @@
           "choices": ["viendront", "viendras", "viendra"],
           "answer": "viendra",
           "correctFeedback": "Oui ! Avec elle, le futur finit par « a » : elle viendra.",
-          "retryFeedback": "Demain, c’est le futur. Avec elle, le futur finit par « a »."
+          "retryFeedback": "Demain, c’est le futur. Avec elle, le futur finit par « a ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-120"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-121"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-122"
+            }
+          }
         },
         {
           "prompt": "Samedi, il … au cirque. Quelle forme complète la phrase ?",
@@ -261,7 +357,18 @@
           "choices": ["ira", "iras", "iront"],
           "answer": "ira",
           "correctFeedback": "Oui ! Avec il, le futur finit par « a » : il ira.",
-          "retryFeedback": "Samedi, c’est le futur. Avec il, le futur finit par « a »."
+          "retryFeedback": "Samedi, c’est le futur. Avec il, le futur finit par « a ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-123"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-124"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-125"
+            }
+          }
         }
       ]
     },
@@ -290,7 +397,18 @@
           "choices": ["Nous", "Tu", "Ils"],
           "answer": "Tu",
           "correctFeedback": "Oui ! La fin « as » va avec tu : tu seras.",
-          "retryFeedback": "Regarde la fin du verbe : « as ». Quel sujet va avec « as » ?"
+          "retryFeedback": "Regarde la fin du verbe : « as ». Quel sujet va avec « as » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-126"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-127"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-155"
+            }
+          }
         },
         {
           "prompt": "Quel sujet va avec « feront un dessin demain » ?",
@@ -302,6 +420,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-68"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-128"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-129"
             }
           }
         }
@@ -336,6 +460,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-2-le-futur-retry-8"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-131"
             }
           }
         },
@@ -349,6 +479,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-2-le-futur-retry-8"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-132"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-133"
             }
           }
         }
@@ -383,6 +519,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-79"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-134"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-135"
             }
           }
         },
@@ -396,6 +538,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-85"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-136"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-137"
             }
           }
         }
@@ -430,6 +578,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-90"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-138"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-139"
             }
           }
         },
@@ -443,6 +597,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-95"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-141"
             }
           }
         }
@@ -477,6 +637,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-99"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-142"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-143"
             }
           }
         },
@@ -486,7 +652,18 @@
           "choices": ["mangeras", "mangerai", "mangerons"],
           "answer": "mangerons",
           "correctFeedback": "Oui ! Tu as gardé manger et ajouté « ons » : nous mangerons.",
-          "retryFeedback": "Pour le futur, garde manger et ajoute la fin de nous : « ons »."
+          "retryFeedback": "Pour le futur, garde manger et ajoute la fin de nous : « ons ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-144"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-145"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-146"
+            }
+          }
         }
       ]
     },
@@ -515,7 +692,15 @@
           "choices": ["va", "vas", "vont"],
           "answer": "vont",
           "correctFeedback": "Oui ! Les enfants vont sauter : aller au présent, puis sauter.",
-          "retryFeedback": "Les enfants, c’est ils. Récite aller : nous allons, vous allez, ils …"
+          "retryFeedback": "Les enfants, c’est ils. Récite aller : nous allons, vous allez, ils …",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-147"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-148"
+            }
+          }
         },
         {
           "prompt": "Vite, nous … manger ! Quelle forme complète le futur proche ?",
@@ -523,7 +708,18 @@
           "choices": ["allez", "allons", "vont"],
           "answer": "allons",
           "correctFeedback": "Oui ! Nous allons manger : aller au présent, puis manger.",
-          "retryFeedback": "Le sujet est nous. Récite aller : je vais, tu vas, il va, nous …"
+          "retryFeedback": "Le sujet est nous. Récite aller : je vais, tu vas, il va, nous …",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-149"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-150"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-2-le-futur-variation-audio-156"
+            }
+          }
         }
       ]
     }

@@ -50,6 +50,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-31"
             }
           }
         },
@@ -66,6 +69,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-32"
             }
           }
         }
@@ -103,6 +109,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-33"
             }
           }
         },
@@ -119,6 +128,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-34"
             }
           }
         }
@@ -156,6 +168,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-6"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-35"
             }
           }
         },
@@ -172,6 +187,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-6"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-36"
             }
           }
         }
@@ -209,6 +227,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-37"
             }
           }
         },
@@ -225,6 +246,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-38"
             }
           }
         }
@@ -262,6 +286,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-39"
             }
           }
         },
@@ -278,6 +305,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-40"
             }
           }
         }
@@ -315,6 +345,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-6"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-41"
             }
           }
         },
@@ -331,6 +364,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-6"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-42"
             }
           }
         }
@@ -368,6 +404,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-43"
             }
           }
         },
@@ -384,6 +423,9 @@
             },
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-44"
             }
           }
         }
@@ -414,7 +456,18 @@
           "choices": ["voyons", "verrons", "avons vu"],
           "answer": "avons vu",
           "correctFeedback": "Oui ! Hier, c’est le passé : nous avons vu.",
-          "retryFeedback": "Hier, c’est le passé : avoir + le participe. Cherche avoir avec nous."
+          "retryFeedback": "Hier, c’est le passé : avoir + le participe. Cherche avoir avec nous.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-45"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-46"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-47"
+            }
+          }
         },
         {
           "prompt": "Hier, tu … un gâteau. Quelle forme va avec le mot du temps ?",
@@ -422,7 +475,18 @@
           "choices": ["as fait", "fais", "feras"],
           "answer": "as fait",
           "correctFeedback": "Oui ! Hier, c’est le passé : tu as fait.",
-          "retryFeedback": "Hier, c’est le passé : avoir + le participe. Cherche avoir avec tu."
+          "retryFeedback": "Hier, c’est le passé : avoir + le participe. Cherche avoir avec tu.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-48"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-49"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-50"
+            }
+          }
         }
       ]
     },
@@ -451,7 +515,18 @@
           "choices": ["avons fait", "feront", "ferons"],
           "answer": "ferons",
           "correctFeedback": "Oui ! Demain, c’est le futur : nous ferons.",
-          "retryFeedback": "Demain, c’est le futur. Avec nous, le futur finit par « ons »."
+          "retryFeedback": "Demain, c’est le futur. Avec nous, le futur finit par « ons ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-51"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-52"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-69"
+            }
+          }
         },
         {
           "prompt": "Demain, elles … la mer. Quelle forme va avec le mot du temps ?",
@@ -459,7 +534,18 @@
           "choices": ["verra", "verront", "ont vu"],
           "answer": "verront",
           "correctFeedback": "Oui ! Demain, c’est le futur : elles verront.",
-          "retryFeedback": "Demain, c’est le futur. Avec elles, le futur finit par « ont »."
+          "retryFeedback": "Demain, c’est le futur. Avec elles, le futur finit par « ont ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-53"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-54"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-55"
+            }
+          }
         }
       ]
     },
@@ -492,6 +578,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-11"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-56"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-57"
             }
           }
         },
@@ -505,6 +597,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-11"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-58"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-70"
             }
           }
         }
@@ -539,6 +637,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-11"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-59"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-60"
             }
           }
         },
@@ -552,6 +656,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-conjugaison-5-hier-aujourd-hui-demain-retry-11"
+            },
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-61"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-62"
             }
           }
         }
@@ -582,7 +692,18 @@
           "choices": ["avez pris", "prenez", "prendrez"],
           "answer": "avez pris",
           "correctFeedback": "Oui ! Hier, c’est le passé : vous avez pris.",
-          "retryFeedback": "Hier, c’est le passé : avoir + pris. Cherche avoir avec vous."
+          "retryFeedback": "Hier, c’est le passé : avoir + pris. Cherche avoir avec vous.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-63"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-64"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-65"
+            }
+          }
         },
         {
           "prompt": "Hier, elle … un gâteau. Quelle forme va avec le mot du temps ?",
@@ -590,7 +711,18 @@
           "choices": ["fera", "fait", "a fait"],
           "answer": "a fait",
           "correctFeedback": "Oui ! Hier, c’est le passé : elle a fait.",
-          "retryFeedback": "Hier, c’est le passé : avoir + fait. Cherche avoir avec elle."
+          "retryFeedback": "Hier, c’est le passé : avoir + fait. Cherche avoir avec elle.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-66"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-67"
+            },
+            "correctFeedback": {
+              "clip": "game-conjugaison-5-hier-aujourd-hui-demain-variation-audio-68"
+            }
+          }
         }
       ]
     }

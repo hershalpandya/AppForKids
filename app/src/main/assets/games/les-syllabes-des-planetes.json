@@ -50,6 +50,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-1-form-0"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-2"
             }
           }
         },
@@ -67,6 +73,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-1-form-0"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-2"
             }
           }
         }
@@ -114,6 +126,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-3"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-4"
             }
           }
         },
@@ -134,6 +152,9 @@
             },
             "correctFeedback": {
               "clip": "game-les-syllabes-des-planetes-correct-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-5"
             }
           }
         }
@@ -179,6 +200,9 @@
             },
             "retryFeedback": {
               "clip": "game-les-syllabes-des-planetes-retry-3"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-6"
             }
           }
         },
@@ -196,6 +220,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-7"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-6"
             }
           }
         }
@@ -241,6 +271,9 @@
             },
             "retryFeedback": {
               "clip": "game-les-syllabes-des-planetes-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-8"
             }
           }
         },
@@ -261,6 +294,9 @@
             },
             "correctFeedback": {
               "clip": "game-les-syllabes-des-planetes-correct-4"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-9"
             }
           }
         }
@@ -306,6 +342,9 @@
             },
             "retryFeedback": {
               "clip": "game-les-syllabes-des-planetes-retry-5"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-10"
             }
           }
         },
@@ -323,6 +362,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-5-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-11"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-10"
             }
           }
         }
@@ -359,6 +404,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-12"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-13"
             }
           }
         },
@@ -376,6 +427,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-14"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-15"
             }
           }
         }
@@ -421,6 +478,9 @@
             },
             "retryFeedback": {
               "clip": "game-les-syllabes-des-planetes-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-16"
             }
           }
         },
@@ -438,6 +498,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-17"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-16"
             }
           }
         }
@@ -480,6 +546,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-18"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-23"
             }
           }
         },
@@ -500,6 +572,9 @@
             },
             "retryFeedback": {
               "clip": "game-les-syllabes-des-planetes-retry-8"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-19"
             }
           }
         }
@@ -545,6 +620,9 @@
             },
             "correctFeedback": {
               "clip": "game-les-syllabes-des-planetes-correct-9"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-20"
             }
           }
         },
@@ -562,6 +640,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-21"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-22"
             }
           }
         }

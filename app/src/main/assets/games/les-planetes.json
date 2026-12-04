@@ -75,6 +75,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-32"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-33"
             }
           }
         },
@@ -101,6 +107,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-soleil"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-34"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-35"
             }
           }
         }
@@ -161,6 +173,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-36"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-37"
             }
           }
         },
@@ -187,6 +205,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-uranus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-38"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-39"
             }
           }
         }
@@ -247,6 +271,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-40"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-41"
             }
           }
         },
@@ -273,6 +303,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-42"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-43"
             }
           }
         }
@@ -333,6 +369,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-44"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-45"
             }
           }
         },
@@ -359,6 +401,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-46"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-47"
             }
           }
         }
@@ -422,6 +470,9 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-48"
             }
           }
         },
@@ -448,6 +499,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-uranus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-49"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-50"
             }
           }
         }
@@ -511,6 +568,9 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-mars"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-51"
             }
           }
         },
@@ -537,6 +597,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-52"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-53"
             }
           }
         }
@@ -600,6 +666,9 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-mercure"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-54"
             }
           }
         },
@@ -626,6 +695,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-55"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-56"
             }
           }
         }
@@ -686,6 +761,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-57"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-58"
             }
           }
         },
@@ -715,6 +796,9 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-59"
             }
           }
         }
@@ -769,6 +853,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-60"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-61"
             }
           }
         },
@@ -795,6 +885,12 @@
             },
             "choice-3": {
               "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-62"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-63"
             }
           }
         }

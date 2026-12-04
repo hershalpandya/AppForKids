@@ -42,19 +42,43 @@
         "left": "triste",
         "right": "malheureux",
         "correctFeedback": "Oui ! Lou est triste : elle est malheureuse.",
-        "retryFeedback": "Lou est triste de perdre son jouet. Quel mot dit aussi qu’elle a du chagrin ?"
+        "retryFeedback": "Lou est triste de perdre son jouet. Quel mot dit aussi qu’elle a du chagrin ?",
+        "presentation": {
+          "retryFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-1"
+          },
+          "correctFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-2"
+          }
+        }
       },
       {
         "left": "finir",
         "right": "terminer",
         "correctFeedback": "Oui ! Tu vas finir ton dessin : tu vas le terminer.",
-        "retryFeedback": "Tu vas finir ton dessin. Quel mot dit aussi que tu le mènes jusqu’au bout ?"
+        "retryFeedback": "Tu vas finir ton dessin. Quel mot dit aussi que tu le mènes jusqu’au bout ?",
+        "presentation": {
+          "retryFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-3"
+          },
+          "correctFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-4"
+          }
+        }
       },
       {
         "left": "voiture",
         "right": "auto",
         "correctFeedback": "Oui ! Papa lave la voiture : il lave l’auto.",
-        "retryFeedback": "Papa lave la voiture. Quel mot nomme aussi ce véhicule à quatre roues ?"
+        "retryFeedback": "Papa lave la voiture. Quel mot nomme aussi ce véhicule à quatre roues ?",
+        "presentation": {
+          "retryFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-5"
+          },
+          "correctFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-6"
+          }
+        }
       }
     ],
     [
@@ -62,19 +86,43 @@
         "left": "drôle",
         "right": "amusant",
         "correctFeedback": "Oui ! Ce clown est drôle : il est amusant.",
-        "retryFeedback": "Ce clown est drôle. Quel mot dit aussi qu’il fait rire ?"
+        "retryFeedback": "Ce clown est drôle. Quel mot dit aussi qu’il fait rire ?",
+        "presentation": {
+          "retryFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-7"
+          },
+          "correctFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-8"
+          }
+        }
       },
       {
         "left": "médecin",
         "right": "docteur",
         "correctFeedback": "Oui ! Le médecin soigne Léa : le docteur la soigne.",
-        "retryFeedback": "Le médecin soigne Léa. Quel mot nomme aussi la personne qui soigne les malades ?"
+        "retryFeedback": "Le médecin soigne Léa. Quel mot nomme aussi la personne qui soigne les malades ?",
+        "presentation": {
+          "retryFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-9"
+          },
+          "correctFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-10"
+          }
+        }
       },
       {
         "left": "copain",
         "right": "camarade",
         "correctFeedback": "Oui ! Léo est mon copain : c’est mon camarade.",
-        "retryFeedback": "Léo est mon copain. Quel mot nomme aussi un enfant que je connais bien ?"
+        "retryFeedback": "Léo est mon copain. Quel mot nomme aussi un enfant que je connais bien ?",
+        "presentation": {
+          "retryFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-11"
+          },
+          "correctFeedback": {
+            "clip": "game-les-mots-de-meme-sens-variation-audio-12"
+          }
+        }
       }
     ]
   ]

@@ -75,6 +75,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-1"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-2"
             }
           }
         },
@@ -101,6 +107,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-soleil"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-3"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-4"
             }
           }
         }
@@ -161,6 +173,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-5"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-6"
             }
           }
         },
@@ -187,6 +205,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-7"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-8"
             }
           }
         }
@@ -247,6 +271,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-9"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-10"
             }
           }
         },
@@ -276,6 +306,9 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-11"
             }
           }
         }
@@ -339,6 +372,9 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-12"
             }
           }
         },
@@ -365,6 +401,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-13"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-14"
             }
           }
         }
@@ -425,6 +467,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-15"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-16"
             }
           }
         },
@@ -451,6 +499,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-17"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-18"
             }
           }
         }
@@ -511,6 +565,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-19"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-20"
             }
           }
         },
@@ -537,6 +597,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-21"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-29"
             }
           }
         }
@@ -597,6 +663,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-22"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-23"
             }
           }
         },
@@ -626,6 +698,9 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-24"
             }
           }
         }
@@ -718,6 +793,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-25"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-30"
             }
           }
         }
@@ -781,6 +862,9 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-26"
             }
           }
         },
@@ -807,6 +891,12 @@
             },
             "choice-3": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-27"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-28"
             }
           }
         }

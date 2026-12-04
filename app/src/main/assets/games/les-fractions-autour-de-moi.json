@@ -40,7 +40,18 @@
           "choices": ["1/4", "1/2", "1/8"],
           "answer": "1/2",
           "correctFeedback": "Tu as reconnu un demi : 1 enfant sur 2.",
-          "retryFeedback": "Fais des groupes de 2 enfants. Combien portent un bonnet bleu dans chaque groupe ?"
+          "retryFeedback": "Fais des groupes de 2 enfants. Combien portent un bonnet bleu dans chaque groupe ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-97"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-98"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-99"
+            }
+          }
         },
         {
           "prompt": "Dans la chorale, une chanteuse sur deux a un chapeau. Quelle fraction des chanteuses ?",
@@ -48,7 +59,18 @@
           "choices": ["1/8", "1/4", "1/2"],
           "answer": "1/2",
           "correctFeedback": "Tu as reconnu un demi : 1 chanteuse sur 2.",
-          "retryFeedback": "Fais des groupes de 2 chanteuses. Combien ont un chapeau dans chaque groupe ?"
+          "retryFeedback": "Fais des groupes de 2 chanteuses. Combien ont un chapeau dans chaque groupe ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-100"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-101"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-102"
+            }
+          }
         }
       ]
     },
@@ -100,6 +122,9 @@
             },
             "retryFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q2-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-103"
             }
           }
         },
@@ -121,6 +146,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-15"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-104"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-105"
             }
           }
         }
@@ -174,6 +205,12 @@
           "presentation": {
             "correctFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q3-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-106"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-107"
             }
           }
         }
@@ -208,6 +245,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-22"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-108"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-109"
             }
           }
         },
@@ -221,6 +264,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-25"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-110"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-111"
             }
           }
         }
@@ -251,7 +300,18 @@
           "choices": ["1/4", "1/8", "1/2"],
           "answer": "1/4",
           "correctFeedback": "Tu as reconnu un quart : 1 part sur 4.",
-          "retryFeedback": "Compte toutes les petites parts. Tom en colorie une seule."
+          "retryFeedback": "Compte toutes les petites parts. Tom en colorie une seule.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-112"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-113"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-114"
+            }
+          }
         },
         {
           "prompt": "Ali partage une feuille en 2 parts égales. Il en colorie une. Quelle fraction ?",
@@ -259,7 +319,18 @@
           "choices": ["1/8", "1/2", "1/4"],
           "answer": "1/2",
           "correctFeedback": "Tu as reconnu un demi : 1 part sur 2.",
-          "retryFeedback": "Compte toutes les parts de la feuille. Ali en colorie une seule."
+          "retryFeedback": "Compte toutes les parts de la feuille. Ali en colorie une seule.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-115"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-116"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-117"
+            }
+          }
         }
       ]
     },
@@ -295,6 +366,9 @@
             },
             "retryFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q6-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-118"
             }
           }
         },
@@ -308,6 +382,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-40"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-119"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-120"
             }
           }
         }
@@ -338,7 +418,18 @@
           "choices": ["1/8", "1/4", "1/2"],
           "answer": "1/4",
           "correctFeedback": "Tu as compté 1 cube colorié sur 4 cubes. Cela fait 1/4.",
-          "retryFeedback": "Compte tous les cubes, puis les cubes coloriés."
+          "retryFeedback": "Compte tous les cubes, puis les cubes coloriés.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-121"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-122"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-123"
+            }
+          }
         },
         {
           "prompt": "Quelle fraction des jetons est coloriée ?",
@@ -350,6 +441,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-q4-prompt"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-124"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-125"
             }
           }
         }
@@ -384,6 +481,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-49"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-126"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-127"
             }
           }
         },
@@ -400,6 +503,9 @@
             },
             "retryFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q8-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-128"
             }
           }
         }
@@ -434,6 +540,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-55"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-129"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-130"
             }
           }
         },
@@ -450,6 +562,9 @@
             },
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-58"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-131"
             }
           }
         }
@@ -484,6 +599,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-132"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-133"
             }
           }
         },
@@ -497,6 +618,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-62"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-134"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-135"
             }
           }
         }
@@ -527,7 +654,18 @@
           "choices": ["1/2", "1/4", "1/8"],
           "answer": "1/4",
           "correctFeedback": "Tu as reconnu un quart de la barre.",
-          "retryFeedback": "Compte les parts de la barre. Une seule est coloriée."
+          "retryFeedback": "Compte les parts de la barre. Une seule est coloriée.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-136"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-137"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-138"
+            }
+          }
         },
         {
           "prompt": "Le tapis est partagé en 2 parts égales. Quelle fraction est coloriée ?",
@@ -535,7 +673,18 @@
           "choices": ["1/2", "1/4", "1/8"],
           "answer": "1/2",
           "correctFeedback": "Tu as reconnu un demi du tapis.",
-          "retryFeedback": "Compte les parts du tapis. Une seule est coloriée."
+          "retryFeedback": "Compte les parts du tapis. Une seule est coloriée.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-139"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-141"
+            }
+          }
         }
       ]
     },
@@ -571,6 +720,9 @@
             },
             "retryFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q12-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-142"
             }
           }
         },
@@ -580,7 +732,18 @@
           "choices": ["2/8", "2/4", "6/8"],
           "answer": "2/8",
           "correctFeedback": "Tu as repéré 2 cases coloriées sur 8. Cela fait 2/8.",
-          "retryFeedback": "Compte les cases coloriées, puis toutes les cases des deux lignes."
+          "retryFeedback": "Compte les cases coloriées, puis toutes les cases des deux lignes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-143"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-144"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-145"
+            }
+          }
         }
       ]
     },
@@ -609,7 +772,18 @@
           "choices": ["1/4", "1/8", "1/2"],
           "answer": "1/2",
           "correctFeedback": "Tu as compté 2 morceaux de chaque côté du nœud. Un morceau est un demi.",
-          "retryFeedback": "Dessine la corde et son nœud. Compte ensuite les morceaux."
+          "retryFeedback": "Dessine la corde et son nœud. Compte ensuite les morceaux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-146"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-147"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-148"
+            }
+          }
         },
         {
           "prompt": "Sept nœuds partagent une ficelle en morceaux égaux. Quelle fraction de la ficelle est un morceau ?",
@@ -617,7 +791,18 @@
           "choices": ["1/2", "1/8", "1/4"],
           "answer": "1/8",
           "correctFeedback": "Tu as compté 8 morceaux entre les nœuds. Un morceau est un huitième.",
-          "retryFeedback": "Dessine la ficelle et ses sept nœuds. Compte ensuite les morceaux."
+          "retryFeedback": "Dessine la ficelle et ses sept nœuds. Compte ensuite les morceaux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-149"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-150"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-151"
+            }
+          }
         }
       ]
     },
@@ -650,6 +835,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-82"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-152"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-153"
             }
           }
         },
@@ -663,6 +854,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-87"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-154"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-155"
             }
           }
         }
@@ -697,6 +894,12 @@
           "presentation": {
             "correctFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q15-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-156"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-157"
             }
           }
         },
@@ -713,6 +916,9 @@
             },
             "correctFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q15-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-158"
             }
           }
         }
@@ -747,6 +953,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-93"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-159"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-160"
             }
           }
         },
@@ -760,6 +972,12 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-fractions-autour-de-moi-variation-audio-96"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-161"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-162"
             }
           }
         }
@@ -790,7 +1008,18 @@
           "choices": ["1/4", "1/2", "1/8"],
           "answer": "1/8",
           "correctFeedback": "Tu as compté 1 œuf colorié sur 8 œufs.",
-          "retryFeedback": "Compte les œufs des deux boites ensemble."
+          "retryFeedback": "Compte les œufs des deux boites ensemble.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-163"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-164"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-165"
+            }
+          }
         },
         {
           "prompt": "Deux sacs ont chacun 2 balles. Une seule balle est coloriée. Quelle fraction des balles ?",
@@ -798,7 +1027,18 @@
           "choices": ["1/2", "1/8", "1/4"],
           "answer": "1/4",
           "correctFeedback": "Tu as compté 1 balle coloriée sur 4 balles.",
-          "retryFeedback": "Compte les balles des deux sacs ensemble."
+          "retryFeedback": "Compte les balles des deux sacs ensemble.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-166"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-167"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-168"
+            }
+          }
         }
       ]
     },
@@ -831,6 +1071,12 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q18-retry"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-169"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-170"
             }
           }
         },
@@ -840,7 +1086,18 @@
           "choices": ["3/8", "5/8", "5/5"],
           "answer": "5/8",
           "correctFeedback": "Tu as compté 5 niveaux remplis sur 8. Cela fait 5/8.",
-          "retryFeedback": "Pars du bas du thermomètre. Compte les niveaux remplis, puis tous les niveaux."
+          "retryFeedback": "Pars du bas du thermomètre. Compte les niveaux remplis, puis tous les niveaux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-171"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-172"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-173"
+            }
+          }
         }
       ]
     },
@@ -869,7 +1126,18 @@
           "choices": ["2/8", "6/8", "6/6"],
           "answer": "6/8",
           "correctFeedback": "Tu as retrouvé les 6 carrés qui restent sur les 8 de départ.",
-          "retryFeedback": "Imagine la plaque entière. Retire les carrés mangés."
+          "retryFeedback": "Imagine la plaque entière. Retire les carrés mangés.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-174"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-175"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-176"
+            }
+          }
         },
         {
           "prompt": "Une pizza est coupée en 8 parts égales. On a mangé seulement 3 parts. Quelle fraction reste ?",
@@ -877,7 +1145,18 @@
           "choices": ["3/8", "5/4", "5/8"],
           "answer": "5/8",
           "correctFeedback": "Tu as retrouvé les 5 parts qui restent sur les 8 de départ.",
-          "retryFeedback": "Imagine la pizza entière. Retire les parts mangées."
+          "retryFeedback": "Imagine la pizza entière. Retire les parts mangées.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-177"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-178"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-179"
+            }
+          }
         }
       ]
     }
