@@ -166,6 +166,168 @@ class ReleaseTest(unittest.TestCase):
                 self.assertNotEqual(0, result.returncode)
                 self.assertIn(message, result.stderr)
 
+    def test_variations_need_schema_2_and_a_new_prompt(self) -> None:
+        question = self.game["questions"][0]
+        form = {**question, "prompt": "Une autre façon de poser la question"}
+        question["variations"] = [form, {**form, "prompt": "Encore une autre"}]
+        refused = self.approve()
+        self.assertNotEqual(0, refused.returncode)
+        self.assertIn("variations", refused.stderr)
+
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["counting"]}],
+        )
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+
+        for change, message in (
+            ([], "one or two"),
+            ([form, form, form], "one or two"),
+            (
+                [{key: value for key, value in question.items() if key != "variations"}],
+                "something different",
+            ),
+            ([{**form, "variations": [form]}], "variations"),
+            ([{**form, "answer": "absent"}], "answer"),
+        ):
+            with self.subTest(change=change):
+                self.game["revision"] += 1
+                question["variations"] = change
+                result = self.approve()
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn(message, result.stderr)
+
+    def test_variations_may_repeat_a_prompt_when_the_task_changes(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["counting"]}],
+        )
+        question = self.game["questions"][0]
+        question["variations"] = [{**question, "visualRows": ["★ ★"], "answer": "2"}]
+        question["variations"][0]["choices"] = ["2", "3"]
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+
+    def test_variations_compare_the_visible_task_before_grading(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["counting"]}],
+        )
+        base = self.game["questions"][0]
+        base.update(prompt="Combien de café ?", visualRows=["★ ★"], choices=["1", "2"], answer="2")
+        cake = {"shape": "round", "parts": 4, "highlighted": 2, "description": "Deux parts"}
+        base.update(picture={"art": "planets/mars", "description": "Mars"}, cakeDiagrams=[cake])
+        form = dict(base)
+        cases: list[dict[str, object]] = [
+            {"answer": "1"},
+            {"choices": ["2", "1"]},
+            {"prompt": "  Combien de cafe\u0301 ?  "},
+            {"visualRows": ["★★"]},
+            {"picture": {"art": "planets/mars", "description": "Planète rouge"}},
+            {"cakeDiagrams": [{**cake, "description": "La moitié"}]},
+            {"choices": [" 1 ", "2"]},
+        ]
+        for change in cases:
+            with self.subTest(change=change):
+                candidate = {**form, **change}
+                base["variations"] = [candidate]
+                result = self.approve()
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("something different", result.stderr)
+        distinct_cases: tuple[dict[str, object], ...] = (
+            {"visualRows": ["★★★"]},
+            {"picture": {"art": "planets/systeme-solaire", "description": "Système solaire"}},
+            {"cakeDiagrams": [{**cake, "highlighted": 1}]},
+            {"choices": ["2", "3"]},
+        )
+        for change in distinct_cases:
+            with self.subTest(change=change):
+                base["variations"] = [{**form, **change}]
+                self.game["revision"] += 1
+                result = self.approve()
+                self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_matching_variation_identity_normalizes_labels_and_order(self) -> None:
+        pairs = [
+            {"left": left, "right": right, "correctFeedback": "Oui.", "retryFeedback": "Réessaie."}
+            for left, right in (("café", "chaud"), ("petit", "minuscule"))
+        ]
+        self.game.pop("questions")
+        self.game.update(
+            type="matching",
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "french", "topics": ["synonyms"]}],
+            pairs=pairs,
+            pairVariations=[[pairs[1], {**pairs[0], "left": " cafe\u0301 ", "right": " chaud "}]],
+        )
+        result = self.approve()
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("different pairs", result.stderr)
+
+    def test_no_answer_position_may_be_available_in_every_question(self) -> None:
+        self.game.update(
+            schemaVersion=2,
+            vocabularyVersion=1,
+            classification=[{"subject": "mathematics", "topics": ["counting"]}],
+        )
+        base = self.game["questions"][0]
+
+        def form(prompt: str, position: int) -> dict[str, object]:
+            choices = ["x", "y"]
+            choices.insert(position, "right")
+            return {**base, "prompt": prompt, "choices": choices, "answer": "right"}
+
+        def questions(alternates: tuple[int, int, int]) -> list[dict[str, object]]:
+            return [
+                {**form(f"Q{n}", n - 1), "variations": [form(f"Q{n} bis", alternates[n - 1])]}
+                for n in (1, 2, 3)
+            ]
+
+        self.game["questions"] = questions((2, 2, 2))
+        refused = self.approve()
+        self.assertNotEqual(0, refused.returncode)
+        self.assertIn("every question in a round", refused.stderr)
+        self.game["questions"] = questions((1, 2, 0))
+        self.game["revision"] += 1
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+
+    def test_matching_games_take_pair_variations_of_the_same_size(self) -> None:
+        matching = {
+            **self.game,
+            "type": "matching",
+            "schemaVersion": 2,
+            "vocabularyVersion": 1,
+            "classification": [{"subject": "french", "topics": ["synonyms"]}],
+        }
+        matching.pop("questions")
+        pairs = [
+            {"left": a, "right": b, "correctFeedback": "Oui.", "retryFeedback": "Réessaie."}
+            for a, b in (("grand", "immense"), ("petit", "minuscule"))
+        ]
+        other = [{**p, "left": p["left"] + "e", "right": p["right"] + "s"} for p in pairs]
+        self.game.clear()
+        self.game.update(matching, pairs=pairs, pairVariations=[other])
+        accepted = self.approve()
+        self.assertEqual(0, accepted.returncode, accepted.stderr)
+        for change, message in (
+            ([], "one or two"),
+            ([[*other, {**pairs[0], "left": "x", "right": "y"}]], "as many pairs"),
+            ([[other[0], {**other[1], "left": other[0]["left"]}]], "distinct labels"),
+            ([list(reversed(pairs))], "different pairs"),
+        ):
+            with self.subTest(change=change):
+                self.game["revision"] += 1
+                self.game["pairVariations"] = change
+                result = self.approve()
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn(message, result.stderr)
+
     def approve_with(self, change: Mapping[str, object]) -> subprocess.CompletedProcess[str]:
         original = {key: self.game.get(key) for key in change}
         self.game.update(change)

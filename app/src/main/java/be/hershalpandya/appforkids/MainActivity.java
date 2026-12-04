@@ -235,11 +235,12 @@ public final class MainActivity extends Activity {
     if (game.type == GameDefinition.Type.MATCHING) {
       matchingRound =
           MatchingRound.restore(
-              game.pairs,
+              game.pairsFor(state.getInt("variant", 0)),
               state.getIntegerArrayList("matches"),
               state.getIntegerArrayList("attempts"),
               state.getInt("selectedPair", MatchingRound.NO_SELECTION),
-              state.getString("matchingFeedback"));
+              state.getString("matchingFeedback"),
+              state.getInt("variant", 0));
       if (matchingRound == null || (screen == Screen.COMPLETE && !matchingRound.isComplete())) {
         screen = Screen.INSTRUCTIONS;
       }
@@ -264,7 +265,8 @@ public final class MainActivity extends Activity {
                   question,
                   GameRound.Feedback.valueOf(feedback),
                   attempts,
-                  orderOrNone(state.getIntegerArrayList("order"))));
+                  orderOrNone(state.getIntegerArrayList("order")),
+                  orderOrNone(state.getIntegerArrayList("variants"))));
       if (round == null) screen = Screen.INSTRUCTIONS;
     }
   }
@@ -288,11 +290,13 @@ public final class MainActivity extends Activity {
       state.putString("feedback", round.feedback().name());
       state.putIntegerArrayList("attempts", new ArrayList<>(round.attemptCounts()));
       state.putIntegerArrayList("order", new ArrayList<>(round.order()));
+      state.putIntegerArrayList("variants", new ArrayList<>(round.variants()));
     }
     if (matchingRound != null) {
       state.putIntegerArrayList("matches", matchingRound.matchedPairs());
       state.putIntegerArrayList("attempts", matchingRound.attemptCounts());
       state.putInt("selectedPair", matchingRound.selected());
+      state.putInt("variant", matchingRound.variant());
       state.putString("matchingFeedback", matchingRound.feedbackMessage());
     }
   }
@@ -865,7 +869,7 @@ public final class MainActivity extends Activity {
 
   private static int[] answeredOutOf(GameDefinition entry, ExerciseProgress saved) {
     if (entry.type == GameDefinition.Type.MATCHING) {
-      MatchingRound restored = MatchingRound.restore(entry.pairs, saved);
+      MatchingRound restored = MatchingRound.restore(entry.pairsFor(saved), saved);
       return new int[] {restored == null ? 0 : restored.matchedCount(), entry.pairs.size()};
     }
     GameRound restored = GameRound.restore(entry, saved);
@@ -874,7 +878,7 @@ public final class MainActivity extends Activity {
 
   private String progressLabel(GameDefinition entry, ExerciseProgress saved) {
     if (entry.type == GameDefinition.Type.MATCHING) {
-      MatchingRound restored = MatchingRound.restore(entry.pairs, saved);
+      MatchingRound restored = MatchingRound.restore(entry.pairsFor(saved), saved);
       if (restored == null) return null;
       return "En cours : "
           + restored.score()
@@ -938,7 +942,7 @@ public final class MainActivity extends Activity {
       ExerciseProgress saved = localData.progress(selectedChild, game.id);
       if (saved != null && saved.revision == game.revision) {
         if (game.type == GameDefinition.Type.MATCHING) {
-          matchingRound = MatchingRound.restore(game.pairs, saved);
+          matchingRound = MatchingRound.restore(game.pairsFor(saved), saved);
         } else {
           round = GameRound.restore(game, saved);
         }
@@ -961,13 +965,15 @@ public final class MainActivity extends Activity {
                 matchingRound.matchedPairs(),
                 matchingRound.attemptCounts(),
                 matchingRound.selected(),
-                matchingRound.feedbackMessage())
+                matchingRound.feedbackMessage(),
+                matchingRound.variant())
             : ExerciseProgress.questions(
                 game.revision,
                 round.questionIndex(),
                 round.feedback(),
                 round.attemptCounts(),
-                round.order());
+                round.order(),
+                round.variants());
     saved = saved.withSeconds(timer.seconds(SystemClock.elapsedRealtime()));
     if (!localData.saveProgress(selectedChild, game.id, saved)) {
       new AlertDialog.Builder(this)
@@ -1204,7 +1210,7 @@ public final class MainActivity extends Activity {
   private void startRound() {
     timer.reset(0);
     if (game.type == GameDefinition.Type.MATCHING) {
-      matchingRound = new MatchingRound(game.pairs);
+      matchingRound = MatchingRound.start(game);
     } else {
       round = new GameRound(game);
     }
@@ -1325,14 +1331,14 @@ public final class MainActivity extends Activity {
       LinearLayout right = column(board, "À droite", 0);
       for (int i = 0; i < leftTiles.length; i++) {
         int leftIndex = i;
-        GameDefinition.Pair leftPair = game.pairs.get(leftIndex);
+        GameDefinition.Pair leftPair = matchingRound.pairs().get(leftIndex);
         leftTiles[leftIndex] = makeButton(leftPair.left, 28, false, () -> select(leftIndex));
         add(left, leftTiles[leftIndex], 8);
         presentTile(leftTiles[leftIndex], leftPair.left, leftPair.presentation("left"));
 
         // Offset the answers so the halves of a pair start on different rows.
         int rightIndex = (i + 1) % rightTiles.length;
-        GameDefinition.Pair rightPair = game.pairs.get(rightIndex);
+        GameDefinition.Pair rightPair = matchingRound.pairs().get(rightIndex);
         rightTiles[rightIndex] = makeButton(rightPair.right, 28, false, () -> match(rightIndex));
         add(right, rightTiles[rightIndex], 8);
         presentTile(rightTiles[rightIndex], rightPair.right, rightPair.presentation("right"));
@@ -1435,14 +1441,15 @@ public final class MainActivity extends Activity {
       selection.setText(
           selected == MatchingRound.NO_SELECTION
               ? "Touche un mot à gauche."
-              : getString(R.string.chosen_word, game.pairs.get(selected).left));
+              : getString(R.string.chosen_word, matchingRound.pairs().get(selected).left));
       selection.setVisibility(complete ? View.GONE : View.VISIBLE);
       for (int i = 0; i < leftTiles.length; i++) {
         boolean matched = matchingRound.isMatched(i);
-        refreshTile(leftTiles[i], game.pairs.get(i).left, matched, i == selected, true, false);
+        refreshTile(
+            leftTiles[i], matchingRound.pairs().get(i).left, matched, i == selected, true, false);
         refreshTile(
             rightTiles[i],
-            game.pairs.get(i).right,
+            matchingRound.pairs().get(i).right,
             matched,
             false,
             selected != MatchingRound.NO_SELECTION,

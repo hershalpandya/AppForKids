@@ -23,6 +23,9 @@ final class ExerciseProgress {
   /** The question play order; empty means the game's own order. */
   final List<Integer> order;
 
+  /** The form asked for each question; empty means every question as written. */
+  final List<Integer> variants;
+
   private ExerciseProgress(
       int revision,
       GameDefinition.Type type,
@@ -33,6 +36,7 @@ final class ExerciseProgress {
       int selectedPair,
       String matchingFeedback,
       List<Integer> order,
+      List<Integer> variants,
       int seconds) {
     this.revision = revision;
     this.type = type;
@@ -43,6 +47,7 @@ final class ExerciseProgress {
     this.selectedPair = selectedPair;
     this.matchingFeedback = matchingFeedback;
     this.order = List.copyOf(order);
+    this.variants = List.copyOf(variants);
     this.seconds = seconds;
   }
 
@@ -57,6 +62,7 @@ final class ExerciseProgress {
         selectedPair,
         matchingFeedback,
         order,
+        variants,
         Math.max(0, played));
   }
 
@@ -71,6 +77,16 @@ final class ExerciseProgress {
       GameRound.Feedback feedback,
       List<Integer> attempts,
       List<Integer> order) {
+    return questions(revision, questionIndex, feedback, attempts, order, List.of());
+  }
+
+  static ExerciseProgress questions(
+      int revision,
+      int questionIndex,
+      GameRound.Feedback feedback,
+      List<Integer> attempts,
+      List<Integer> order,
+      List<Integer> variants) {
     return new ExerciseProgress(
         revision,
         GameDefinition.Type.TAP_TO_CHOOSE,
@@ -81,11 +97,22 @@ final class ExerciseProgress {
         MatchingRound.NO_SELECTION,
         null,
         order,
+        variants,
         0);
   }
 
   static ExerciseProgress matching(
       int revision, List<Integer> matched, List<Integer> attempts, int selected, String feedback) {
+    return matching(revision, matched, attempts, selected, feedback, 0);
+  }
+
+  static ExerciseProgress matching(
+      int revision,
+      List<Integer> matched,
+      List<Integer> attempts,
+      int selected,
+      String feedback,
+      int variant) {
     return new ExerciseProgress(
         revision,
         GameDefinition.Type.MATCHING,
@@ -96,6 +123,7 @@ final class ExerciseProgress {
         selected,
         feedback,
         List.of(),
+        variant == 0 ? List.of() : List.of(variant),
         0);
   }
 
@@ -110,6 +138,7 @@ final class ExerciseProgress {
     value.put("selectedPair", selectedPair);
     if (matchingFeedback != null) value.put("matchingFeedback", matchingFeedback);
     if (!order.isEmpty()) value.put("order", array(order));
+    if (!variants.isEmpty()) value.put("variants", array(variants));
     if (seconds > 0) value.put("seconds", seconds);
     return value;
   }
@@ -132,6 +161,15 @@ final class ExerciseProgress {
             || order.size() != attempts.size()
             || !isPermutation(order))) {
       throw new JSONException("Invalid question order");
+    }
+    List<Integer> variants =
+        value.has("variants") ? readArray(value.getJSONArray("variants")) : List.of();
+    if (!variants.isEmpty()) {
+      int expected = type == GameDefinition.Type.MATCHING ? 1 : attempts.size();
+      if (variants.size() != expected) throw new JSONException("Invalid question variants");
+      for (int variant : variants) {
+        if (variant < 0 || variant > 2) throw new JSONException("Invalid question variants");
+      }
     }
     if (revision < 1 || attempts.isEmpty()) throw new JSONException("Invalid exercise progress");
     for (int count : attempts) {
@@ -171,6 +209,7 @@ final class ExerciseProgress {
         selected,
         matchingFeedback,
         order,
+        variants,
         seconds);
   }
 

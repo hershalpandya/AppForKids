@@ -22,12 +22,21 @@ final class GameRound {
   /** Which of the game's questions comes at each step of this round. */
   private final int[] order;
 
+  /** Which form of each question this round asks: 0 is the question itself, then its variations. */
+  private final int[] variants;
+
   GameRound(GameDefinition game) {
-    this(game, 0, Feedback.NONE, new int[game.questions.size()], newOrder(game));
+    this(game, 0, Feedback.NONE, new int[game.questions.size()], newOrder(game), newVariants(game));
   }
 
   private GameRound(
-      GameDefinition game, int questionIndex, Feedback feedback, int[] attempts, int[] order) {
+      GameDefinition game,
+      int questionIndex,
+      Feedback feedback,
+      int[] attempts,
+      int[] order,
+      int[] variants) {
+    this.variants = variants;
     this.game = game;
     this.questionIndex = questionIndex;
     this.feedback = feedback;
@@ -45,6 +54,15 @@ final class GameRound {
       order[j] = swap;
     }
     return order;
+  }
+
+  private static int[] newVariants(GameDefinition game) {
+    int[] variants = new int[game.questions.size()];
+    for (int i = 0; i < variants.length; i++) {
+      int forms = game.questions.get(i).variations.size() + 1;
+      variants[i] = forms == 1 ? 0 : shuffler.nextInt(forms);
+    }
+    return variants;
   }
 
   private static int[] identity(int size) {
@@ -79,11 +97,27 @@ final class GameRound {
         order[i] = index;
       }
     }
-    return new GameRound(game, progress.questionIndex, feedback, attempts, order);
+    int[] variants = new int[attempts.length];
+    if (!progress.variants.isEmpty()) {
+      if (progress.variants.size() != attempts.length) return null;
+      for (int i = 0; i < variants.length; i++) {
+        variants[i] = progress.variants.get(i);
+        if (variants[i] < 0 || variants[i] > game.questions.get(i).variations.size()) return null;
+      }
+    }
+    return new GameRound(game, progress.questionIndex, feedback, attempts, order, variants);
   }
 
   GameDefinition.Question question() {
-    return game.questions.get(order[questionIndex]);
+    int slot = order[questionIndex];
+    return game.questions.get(slot).forms().get(variants[slot]);
+  }
+
+  /** The form chosen for each question, saved so a resumed round asks the same ones. */
+  List<Integer> variants() {
+    List<Integer> values = new ArrayList<>();
+    for (int variant : variants) values.add(variant);
+    return values;
   }
 
   /** The play order, saved so a resumed round asks the same questions in the same order. */

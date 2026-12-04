@@ -144,7 +144,11 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
         game,
         text_fields | classification_fields | {"schemaVersion", "id", "revision", "year", "type"},
         {"completionMessage", "questions", "pairs"}
-        | ({"presentation", "picture", "questionOrder"} if version == 2 else set()),
+        | (
+            {"presentation", "picture", "questionOrder", "pairVariations"}
+            if version == 2
+            else set()
+        ),
         source,
         unsupported_hint=visual_hint,
     )
@@ -188,6 +192,10 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
             f"{source}.questionOrder: expected fixed or shuffled, for tap-to-choose only"
         )
     validate_content(game[required], source, game_id)
+    if "pairVariations" in game:
+        if game["type"] != "matching":
+            raise ReleaseError(f"{source}.pairVariations: for matching games only")
+        validate_pair_variations(game)
     return cast(dict[str, Any], game)
 
 
@@ -220,36 +228,102 @@ def validate_questions(questions: Any, source: object, game_id: str | None) -> N
     }
     for index, question in enumerate(questions, 1):
         location = f"{source}: question {index}"
-        fields(
-            question,
-            question_fields,
-            {"presentation", "cakeDiagrams", "picture"} if game_id is not None else set(),
-            location,
-            unsupported_hint="use visualRows for text or symbols",
-        )
-        for key in ("prompt", "answer", "correctFeedback", "retryFeedback"):
-            nonempty(question[key], f"{location}.{key}")
-        text_array(question["visualRows"], f"{location}.visualRows", 0)
-        if "cakeDiagrams" in question:
-            validate_cake_diagrams(question["cakeDiagrams"], f"{location}.cakeDiagrams")
-        if "picture" in question:
-            validate_picture(question["picture"], f"{location}.picture")
-        text_array(question["choices"], f"{location}.choices", 2)
-        choice_keys = {
-            unicodedata.normalize("NFC", choice.strip()) for choice in question["choices"]
-        }
-        if len(choice_keys) != len(question["choices"]):
-            raise ReleaseError(
-                f"{location}.choices: use distinct choices after trimming whitespace and normalizing Unicode"
-            )
-        if question["answer"] not in question["choices"]:
-            raise ReleaseError(f"{location}.answer: must match one of the choices exactly")
-        if game_id is not None and "presentation" in question:
-            choices = {f"choice-{i}" for i in range(1, len(question["choices"]) + 1)}
-            validate_presentation(
-                question["presentation"], {"prompt"} | FEEDBACK_ROLES | choices, game_id, location
-            )
+        validate_question(question, location, game_id, question_fields)
+        if "variations" in question:
+            variations = question["variations"]
+            if not isinstance(variations, list) or not 1 <= len(variations) <= 2:
+                raise ReleaseError(f"{location}.variations: provide one or two variations")
+            for number, variation in enumerate(variations, 1):
+                validate_question(
+                    variation, f"{location}.variations[{number}]", game_id, question_fields, False
+                )
+            forms = [question, *variations]
+            shown = {json.dumps(question_content(form), sort_keys=True) for form in forms}
+            if len(shown) != len(forms):
+                raise ReleaseError(
+                    f"{location}.variations: each form must show something different"
+                    " (prompt, visuals or choices)"
+                )
     validate_answer_positions(questions, source)
+    validate_form_positions(questions, source)
+
+
+def normalized_text(value: str) -> str:
+    return unicodedata.normalize("NFC", value.strip())
+
+
+def question_content(form: dict[str, Any]) -> dict[str, Any]:
+    """The visible task before answering, independent of grading and choice order."""
+    rows = []
+    for row in form["visualRows"]:
+        row = normalized_text(row)
+        stars = row.replace(" ", "")
+        rows.append(stars if stars and set(stars) == {"★"} else row)
+    return {
+        "prompt": normalized_text(form["prompt"]),
+        "visualRows": rows,
+        "cakeDiagrams": [
+            (cake["shape"], cake["parts"], cake["highlighted"])
+            for cake in form.get("cakeDiagrams", [])
+        ],
+        "picture": form.get("picture", {}).get("art"),
+        "choices": sorted(normalized_text(choice) for choice in form["choices"]),
+    }
+
+
+def validate_form_positions(questions: list[Any], source: object) -> None:
+    """A round asks one form per question, so no position may be right in every question."""
+    if len(questions) < 3 or not any("variations" in question for question in questions):
+        return
+    common: set[int] | None = None
+    for question in questions:
+        forms = [question, *question.get("variations", [])]
+        positions = {form["choices"].index(form["answer"]) for form in forms}
+        common = positions if common is None else common & positions
+    if common:
+        raise ReleaseError(
+            f"{source}: choice {min(common) + 1} can be the answer of every question in a round;"
+            " move the answer in some forms so no position is available in every question"
+        )
+
+
+def validate_question(
+    question: Any,
+    location: str,
+    game_id: str | None,
+    question_fields: set[str],
+    allow_variations: bool = True,
+) -> None:
+    optional = {"presentation", "cakeDiagrams", "picture"}
+    if allow_variations:
+        optional.add("variations")
+    fields(
+        question,
+        question_fields,
+        optional if game_id is not None else set(),
+        location,
+        unsupported_hint="use visualRows for text or symbols",
+    )
+    for key in ("prompt", "answer", "correctFeedback", "retryFeedback"):
+        nonempty(question[key], f"{location}.{key}")
+    text_array(question["visualRows"], f"{location}.visualRows", 0)
+    if "cakeDiagrams" in question:
+        validate_cake_diagrams(question["cakeDiagrams"], f"{location}.cakeDiagrams")
+    if "picture" in question:
+        validate_picture(question["picture"], f"{location}.picture")
+    text_array(question["choices"], f"{location}.choices", 2)
+    choice_keys = {unicodedata.normalize("NFC", choice.strip()) for choice in question["choices"]}
+    if len(choice_keys) != len(question["choices"]):
+        raise ReleaseError(
+            f"{location}.choices: use distinct choices after trimming whitespace and normalizing Unicode"
+        )
+    if question["answer"] not in question["choices"]:
+        raise ReleaseError(f"{location}.answer: must match one of the choices exactly")
+    if game_id is not None and "presentation" in question:
+        choices = {f"choice-{i}" for i in range(1, len(question["choices"]) + 1)}
+        validate_presentation(
+            question["presentation"], {"prompt"} | FEEDBACK_ROLES | choices, game_id, location
+        )
 
 
 def validate_answer_positions(questions: list[Any], source: object) -> None:
@@ -289,6 +363,28 @@ def validate_cake_diagrams(diagrams: Any, location: str) -> None:
         nonempty(diagram["description"], f"{item}.description")
 
 
+def validate_pair_variations(game: dict[str, Any]) -> None:
+    source = game.get("id", "game")
+    sets = game["pairVariations"]
+    if not isinstance(sets, list) or not 1 <= len(sets) <= 2:
+        raise ReleaseError(f"{source}.pairVariations: provide one or two sets of pairs")
+    for number, pairs in enumerate(sets, 1):
+        location = f"{source}.pairVariations[{number}]"
+        validate_pairs(pairs, location, game["id"])
+        if len(pairs) != len(game["pairs"]):
+            raise ReleaseError(f"{location}: provide as many pairs as the game's pairs")
+    boards = [
+        {(normalized_text(pair["left"]), normalized_text(pair["right"])) for pair in pairs}
+        for pairs in boards_of(game)
+    ]
+    if any(boards[i] == boards[j] for i in range(len(boards)) for j in range(i)):
+        raise ReleaseError(f"{source}.pairVariations: each set needs different pairs")
+
+
+def boards_of(game: dict[str, Any]) -> list[list[dict[str, Any]]]:
+    return [game["pairs"], *game["pairVariations"]]
+
+
 def validate_pairs(pairs: Any, source: object, game_id: str | None) -> None:
     if not isinstance(pairs, list) or len(pairs) < 2:
         raise ReleaseError(f"{source}: pairs must contain at least two pairs")
@@ -300,7 +396,7 @@ def validate_pairs(pairs: Any, source: object, game_id: str | None) -> None:
         for key in pair_fields:
             nonempty(pair[key], f"{location}.{key}")
         for side, labels in columns.items():
-            label = unicodedata.normalize("NFC", pair[side].strip())
+            label = normalized_text(pair[side])
             if label in labels:
                 raise ReleaseError(
                     f"{location}.{side}: use distinct labels in each matching column"
