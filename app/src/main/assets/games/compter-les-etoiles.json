@@ -28,6 +28,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-compter-les-etoiles-r2-prompt-1-form-1"
+            },
+            "choice-1": {
+              "clip": "game-compter-les-etoiles-variation-audio-3"
+            },
+            "choice-2": {
+              "clip": "game-compter-les-etoiles-variation-audio-4"
+            },
+            "choice-3": {
+              "clip": "game-compter-les-etoiles-variation-audio-5"
             }
           }
         },
@@ -41,6 +50,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-compter-les-etoiles-r2-prompt-1-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-compter-les-etoiles-retry-1"
+            },
+            "choice-1": {
+              "clip": "game-compter-les-etoiles-variation-audio-7"
+            },
+            "choice-2": {
+              "clip": "game-compter-les-etoiles-variation-audio-8"
+            },
+            "choice-3": {
+              "clip": "game-compter-les-etoiles-variation-audio-4"
             }
           }
         }
@@ -64,6 +85,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-compter-les-etoiles-r2-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-compter-les-etoiles-retry-2"
+            },
+            "choice-1": {
+              "clip": "game-compter-les-etoiles-variation-audio-10"
+            },
+            "choice-2": {
+              "clip": "game-compter-les-etoiles-variation-audio-3"
+            },
+            "choice-3": {
+              "clip": "game-compter-les-etoiles-variation-audio-11"
             }
           }
         },
@@ -77,6 +110,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-compter-les-etoiles-r2-prompt-2-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-compter-les-etoiles-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-compter-les-etoiles-variation-audio-4"
+            },
+            "choice-2": {
+              "clip": "game-compter-les-etoiles-variation-audio-3"
+            },
+            "choice-3": {
+              "clip": "game-compter-les-etoiles-variation-audio-5"
             }
           }
         }
@@ -100,6 +145,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-compter-les-etoiles-r2-prompt-3-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-compter-les-etoiles-retry-2"
+            },
+            "choice-1": {
+              "clip": "game-compter-les-etoiles-variation-audio-11"
+            },
+            "choice-2": {
+              "clip": "game-compter-les-etoiles-variation-audio-13"
+            },
+            "choice-3": {
+              "clip": "game-compter-les-etoiles-variation-audio-14"
             }
           }
         },
@@ -113,6 +170,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-compter-les-etoiles-r2-prompt-3-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-compter-les-etoiles-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-compter-les-etoiles-variation-audio-13"
+            },
+            "choice-2": {
+              "clip": "game-compter-les-etoiles-variation-audio-14"
+            },
+            "choice-3": {
+              "clip": "game-compter-les-etoiles-variation-audio-11"
             }
           }
         }

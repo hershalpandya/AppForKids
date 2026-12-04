@@ -154,7 +154,12 @@
           "choices": ["Je", "Nous", "Elles"],
           "answer": "Elles",
           "correctFeedback": "Oui ! La fin « ent » va avec elles : elles mangent une pomme.",
-          "retryFeedback": "Regarde la fin du verbe : « ent ». Quel sujet va avec « ent » ?"
+          "retryFeedback": "Regarde la fin du verbe : « ent ». Quel sujet va avec « ent » ?",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-retry-4"
+            }
+          }
         },
         {
           "prompt": "Quel sujet va avec « avons faim » ?",
@@ -162,7 +167,12 @@
           "choices": ["Il", "Nous", "Vous"],
           "answer": "Nous",
           "correctFeedback": "Oui ! La fin « ons » va avec nous : nous avons faim.",
-          "retryFeedback": "Regarde la fin du verbe : « ons ». Quel sujet va avec « ons » ?"
+          "retryFeedback": "Regarde la fin du verbe : « ons ». Quel sujet va avec « ons » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-40"
+            }
+          }
         }
       ]
     },
@@ -191,7 +201,12 @@
           "choices": ["Vous", "Ils", "Nous"],
           "answer": "Nous",
           "correctFeedback": "Oui ! Tu as trouvé la bonne forme : nous sommes.",
-          "retryFeedback": "Récite le verbe être avec chaque sujet. Quel sujet va avec « sommes » ?"
+          "retryFeedback": "Récite le verbe être avec chaque sujet. Quel sujet va avec « sommes » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-45"
+            }
+          }
         },
         {
           "prompt": "Quel sujet va avec « est dans le jardin » ?",
@@ -199,7 +214,12 @@
           "choices": ["Elle", "Vous", "Ils"],
           "answer": "Elle",
           "correctFeedback": "Oui ! Tu as trouvé la bonne forme : elle est.",
-          "retryFeedback": "Récite le verbe être avec chaque sujet. Quel sujet va avec « est » ?"
+          "retryFeedback": "Récite le verbe être avec chaque sujet. Quel sujet va avec « est » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-49"
+            }
+          }
         }
       ]
     },
@@ -228,7 +248,12 @@
           "choices": ["Nous", "Il", "J’"],
           "answer": "J’",
           "correctFeedback": "Oui ! Avec j’, on dit j’ai : j’ai un vélo.",
-          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « ai » ?"
+          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « ai » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-53"
+            }
+          }
         },
         {
           "prompt": "Quel sujet va avec « ont un chien » ?",
@@ -236,7 +261,12 @@
           "choices": ["Elles", "Tu", "Nous"],
           "answer": "Elles",
           "correctFeedback": "Oui ! Avec elles, on dit elles ont : elles ont un chien.",
-          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « ont » ?"
+          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « ont » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-57"
+            }
+          }
         }
       ]
     },
@@ -265,7 +295,12 @@
           "choices": ["venir", "vouloir", "voir"],
           "answer": "voir",
           "correctFeedback": "Oui ! Nous voyons : il faut voir la mer.",
-          "retryFeedback": "Dis « il faut » devant le verbe : il faut … la mer. Quel verbe va ?"
+          "retryFeedback": "Dis « il faut » devant le verbe : il faut … la mer. Quel verbe va ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-61"
+            }
+          }
         },
         {
           "prompt": "Il prend son sac. Quel est l’infinitif du verbe ?",
@@ -273,7 +308,12 @@
           "choices": ["pouvoir", "prendre", "partir"],
           "answer": "prendre",
           "correctFeedback": "Oui ! Il prend : il faut prendre son sac.",
-          "retryFeedback": "Dis « il faut » devant le verbe : il faut … son sac. Quel verbe va ?"
+          "retryFeedback": "Dis « il faut » devant le verbe : il faut … son sac. Quel verbe va ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-67"
+            }
+          }
         }
       ]
     },
@@ -302,7 +342,12 @@
           "choices": ["dire", "être", "faire"],
           "answer": "dire",
           "correctFeedback": "Oui ! Vous dites : il faut dire bonjour.",
-          "retryFeedback": "Dis « il faut » devant le verbe : il faut … bonjour. Quel verbe va ?"
+          "retryFeedback": "Dis « il faut » devant le verbe : il faut … bonjour. Quel verbe va ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-73"
+            }
+          }
         },
         {
           "prompt": "Elles sont en classe. Quel est l’infinitif du verbe ?",
@@ -310,7 +355,12 @@
           "choices": ["aller", "avoir", "être"],
           "answer": "être",
           "correctFeedback": "Oui ! Elles sont : il faut être en classe.",
-          "retryFeedback": "Dis « il faut » devant le verbe : il faut … en classe. Quel verbe va ?"
+          "retryFeedback": "Dis « il faut » devant le verbe : il faut … en classe. Quel verbe va ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-79"
+            }
+          }
         }
       ]
     },
@@ -376,7 +426,12 @@
           "choices": ["va", "vont", "allons"],
           "answer": "vont",
           "correctFeedback": "Oui ! Il va, ils vont : tu as changé la forme.",
-          "retryFeedback": "Ils sont plusieurs. Récite aller : je vais, nous allons, vous allez, ils …"
+          "retryFeedback": "Ils sont plusieurs. Récite aller : je vais, nous allons, vous allez, ils …",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-96"
+            }
+          }
         },
         {
           "prompt": "Elle dit oui. Avec elles, que devient « dit » ?",
@@ -384,7 +439,12 @@
           "choices": ["dit", "disons", "disent"],
           "answer": "disent",
           "correctFeedback": "Oui ! Elle dit, elles disent : tu as changé la fin.",
-          "retryFeedback": "Elles sont plusieurs : cherche la forme qui finit par « ent »."
+          "retryFeedback": "Elles sont plusieurs : cherche la forme qui finit par « ent ».",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-99"
+            }
+          }
         }
       ]
     },
@@ -417,7 +477,12 @@
           "choices": ["Tu peut jouer.", "Tu pouvons jouer.", "Tu peux jouer."],
           "answer": "Tu peux jouer.",
           "correctFeedback": "Oui ! Tu peux : avec tu, pouvoir prend un x.",
-          "retryFeedback": "Regarde la fin du verbe avec tu. Pense à « tu veux » : pouvoir finit de la même façon."
+          "retryFeedback": "Regarde la fin du verbe avec tu. Pense à « tu veux » : pouvoir finit de la même façon.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-104"
+            }
+          }
         },
         {
           "prompt": "Quelle phrase est écrite sans faute ?",
@@ -429,7 +494,12 @@
           ],
           "answer": "Ils veulent jouer.",
           "correctFeedback": "Oui ! Avec ils, vouloir finit par « ent » : ils veulent.",
-          "retryFeedback": "Regarde la fin du verbe avec ils. Pense à « ils chantent » : vouloir finit de la même façon."
+          "retryFeedback": "Regarde la fin du verbe avec ils. Pense à « ils chantent » : vouloir finit de la même façon.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-110"
+            }
+          }
         }
       ]
     },
@@ -462,7 +532,12 @@
           ],
           "answer": "Vous faites un dessin.",
           "correctFeedback": "Oui ! Tu as trouvé la forme spéciale : vous faites.",
-          "retryFeedback": "Faire est spécial avec vous, comme dire : vous dites. Cherche la même fin."
+          "retryFeedback": "Faire est spécial avec vous, comme dire : vous dites. Cherche la même fin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-104"
+            }
+          }
         },
         {
           "prompt": "Quelle phrase est écrite sans faute ?",
@@ -474,7 +549,12 @@
           ],
           "answer": "Vous êtes prêts.",
           "correctFeedback": "Oui ! Tu as trouvé la forme spéciale : vous êtes.",
-          "retryFeedback": "Être est spécial avec vous. Récite : nous sommes, vous …"
+          "retryFeedback": "Être est spécial avec vous. Récite : nous sommes, vous …",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-1-le-present-variation-audio-110"
+            }
+          }
         }
       ]
     }

@@ -56,7 +56,15 @@
               "highlighted": 2,
               "description": "Gâteau rond coupé en 4 parts égales. Deux des 4 parts ont un glaçage rose."
             }
-          ]
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q1-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-q1-correct"
+            }
+          }
         },
         {
           "prompt": "Voici un gâteau coupé en huitièmes. Quelle autre fraction valent les deux parts roses ?",
@@ -72,7 +80,12 @@
               "highlighted": 2,
               "description": "Gâteau rond coupé en 8 parts égales. Deux des 8 parts ont un glaçage rose."
             }
-          ]
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q1-retry"
+            }
+          }
         }
       ]
     },
@@ -101,7 +114,18 @@
           "choices": ["4", "2", "6"],
           "answer": "2",
           "correctFeedback": "Tu as trouvé les 2 huitièmes qui manquent pour finir le puzzle.",
-          "retryFeedback": "Pars de six huitièmes et compte jusqu’au tout."
+          "retryFeedback": "Pars de six huitièmes et compte jusqu’au tout.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-12"
+            }
+          }
         },
         {
           "prompt": "Une frise est formée de 4 quarts. Tu en as déjà posé 1. Combien de quarts manquent ?",
@@ -109,7 +133,18 @@
           "choices": ["3", "1", "2"],
           "answer": "3",
           "correctFeedback": "Tu as trouvé les 3 quarts qui manquent pour finir la frise.",
-          "retryFeedback": "Pars d’un quart et compte jusqu’au tout."
+          "retryFeedback": "Pars d’un quart et compte jusqu’au tout.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-16"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-17"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            }
+          }
         }
       ]
     },
@@ -138,7 +173,12 @@
           "choices": ["8/8", "2/8", "4/8"],
           "answer": "4/8",
           "correctFeedback": "Tu as compté 4 cases noires sur 8.",
-          "retryFeedback": "Pour écrire la fraction en huitièmes, compte les petites cases noires."
+          "retryFeedback": "Pour écrire la fraction en huitièmes, compte les petites cases noires.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q3-retry"
+            }
+          }
         },
         {
           "prompt": "Sur la bande, chaque petite case vaut un huitième. Quelle fraction en huitièmes montre la partie noire ?",
@@ -146,7 +186,12 @@
           "choices": ["2/8", "6/8", "8/8"],
           "answer": "6/8",
           "correctFeedback": "Tu as compté 6 cases noires sur 8.",
-          "retryFeedback": "Pour écrire la fraction en huitièmes, compte les petites cases noires."
+          "retryFeedback": "Pour écrire la fraction en huitièmes, compte les petites cases noires.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q3-retry"
+            }
+          }
         }
       ]
     },
@@ -249,7 +294,21 @@
           "choices": ["3", "5", "8"],
           "answer": "5",
           "correctFeedback": "Tu as complété les 3 parts avec 5 autres parts.",
-          "retryFeedback": "Compte les parts qui manquent pour arriver à 8."
+          "retryFeedback": "Compte les parts qui manquent pour arriver à 8.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q6-retry"
+            },
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-16"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-41"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-42"
+            }
+          }
         },
         {
           "prompt": "Tu as tricoté 2 huitièmes d’une écharpe. Combien de huitièmes manquent pour la finir ?",
@@ -257,7 +316,21 @@
           "choices": ["6", "2", "8"],
           "answer": "6",
           "correctFeedback": "Tu as complété les 2 parts avec 6 autres parts.",
-          "retryFeedback": "Compte les parts qui manquent pour arriver à 8."
+          "retryFeedback": "Compte les parts qui manquent pour arriver à 8.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q6-retry"
+            },
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-12"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-42"
+            }
+          }
         }
       ]
     },
@@ -286,7 +359,18 @@
           "choices": ["6", "2", "4"],
           "answer": "4",
           "correctFeedback": "Tu as associé 2 petites parts à chacun des 2 quarts. Cela fait 4.",
-          "retryFeedback": "Compte de 2 en 2 pour chacun des deux quarts."
+          "retryFeedback": "Compte de 2 en 2 pour chacun des deux quarts.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-12"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            }
+          }
         },
         {
           "prompt": "Chaque quart d’un gâteau est coupé en 2 petites parts. Combien de petites parts valent 4 quarts ?",
@@ -294,7 +378,18 @@
           "choices": ["8", "6", "4"],
           "answer": "8",
           "correctFeedback": "Tu as associé 2 petites parts à chacun des 4 quarts. Cela fait 8.",
-          "retryFeedback": "Compte de 2 en 2 pour chacun des quatre quarts."
+          "retryFeedback": "Compte de 2 en 2 pour chacun des quatre quarts.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-42"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-12"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            }
+          }
         }
       ]
     },
@@ -339,7 +434,12 @@
               "highlighted": 4,
               "description": "Gâteau rond coupé en 4 parts égales. Toutes les parts ont un glaçage rose."
             }
-          ]
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q8-retry"
+            }
+          }
         },
         {
           "prompt": "Quelle fraction représente toutes les parts roses de ce gâteau carré ?",
@@ -355,7 +455,12 @@
               "highlighted": 2,
               "description": "Gâteau carré coupé en 2 parts égales par une diagonale. Les deux parts ont un glaçage rose."
             }
-          ]
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q8-retry"
+            }
+          }
         }
       ]
     },
@@ -384,7 +489,21 @@
           "choices": ["2", "4", "1"],
           "answer": "1",
           "correctFeedback": "Tu as regroupé 2 quarts. Ils font un demi.",
-          "retryFeedback": "Groupe les quarts par deux pour former des demis."
+          "retryFeedback": "Groupe les quarts par deux pour former des demis.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q9-retry"
+            },
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-17"
+            }
+          }
         },
         {
           "prompt": "4 huitièmes de litre font combien de quarts de litre ?",
@@ -392,7 +511,18 @@
           "choices": ["4", "2", "1"],
           "answer": "2",
           "correctFeedback": "Tu as regroupé les huitièmes deux par deux. Ils font deux quarts.",
-          "retryFeedback": "Groupe les huitièmes par deux pour former des quarts."
+          "retryFeedback": "Groupe les huitièmes par deux pour former des quarts.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-17"
+            }
+          }
         }
       ]
     },
@@ -429,7 +559,12 @@
           "choices": ["1/4", "3/4", "1/2"],
           "answer": "3/4",
           "correctFeedback": "Tu as trouvé les trois quarts qui complètent le litre.",
-          "retryFeedback": "Imagine quatre verres qui contiennent chacun un quart de litre. Repère ce qui reste à verser."
+          "retryFeedback": "Imagine quatre verres qui contiennent chacun un quart de litre. Repère ce qui reste à verser.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q10-retry"
+            }
+          }
         }
       ]
     },
@@ -458,7 +593,21 @@
           "choices": ["1", "2", "4"],
           "answer": "2",
           "correctFeedback": "Tu as réuni 2 huitièmes. Ils valent un quart.",
-          "retryFeedback": "Imagine que tu recoupes seulement chaque quart en deux."
+          "retryFeedback": "Imagine que tu recoupes seulement chaque quart en deux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-69"
+            },
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-17"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            }
+          }
         },
         {
           "prompt": "Combien de huitièmes font la moitié d’une tablette ?",
@@ -466,7 +615,21 @@
           "choices": ["2", "8", "4"],
           "answer": "4",
           "correctFeedback": "Tu as réuni 4 huitièmes. Ils valent un demi.",
-          "retryFeedback": "Imagine que tu recoupes seulement chaque moitié en quatre."
+          "retryFeedback": "Imagine que tu recoupes seulement chaque moitié en quatre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-72"
+            },
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-42"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            }
+          }
         }
       ]
     },
@@ -495,7 +658,18 @@
           "choices": ["4", "1", "2"],
           "answer": "2",
           "correctFeedback": "Tu as réuni 2 demi-heures. Elles font une heure entière.",
-          "retryFeedback": "Imagine le cadran de l’horloge partagé en moitiés. Compte les zones du cadran."
+          "retryFeedback": "Imagine le cadran de l’horloge partagé en moitiés. Compte les zones du cadran.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-17"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            }
+          }
         },
         {
           "prompt": "Combien de quarts de litre faut-il pour faire un litre entier ?",
@@ -503,7 +677,18 @@
           "choices": ["4", "2", "8"],
           "answer": "4",
           "correctFeedback": "Tu as réuni 4 quarts de litre. Ils font un litre entier.",
-          "retryFeedback": "Imagine le litre partagé en quarts. Compte les parts."
+          "retryFeedback": "Imagine le litre partagé en quarts. Compte les parts.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-42"
+            }
+          }
         }
       ]
     },
@@ -529,7 +714,12 @@
           "choices": ["1/4", "2/4", "4/4"],
           "answer": "1/4",
           "correctFeedback": "Tu as regroupé les huitièmes par deux. La même surface vaut 1/4.",
-          "retryFeedback": "Regroupe tous les morceaux deux par deux. Compte les groupes pris."
+          "retryFeedback": "Regroupe tous les morceaux deux par deux. Compte les groupes pris.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q13-retry"
+            }
+          }
         },
         {
           "prompt": "Tu prends 6 morceaux sur 8 morceaux de même taille d’une tarte rectangulaire. Quelle écriture en quarts donne la même surface ?",
@@ -537,7 +727,12 @@
           "choices": ["1/4", "3/4", "2/4"],
           "answer": "3/4",
           "correctFeedback": "Tu as regroupé les huitièmes par deux. La même surface vaut 3/4.",
-          "retryFeedback": "Regroupe tous les morceaux deux par deux. Compte les groupes pris."
+          "retryFeedback": "Regroupe tous les morceaux deux par deux. Compte les groupes pris.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q13-retry"
+            }
+          }
         }
       ]
     },
@@ -674,7 +869,21 @@
           "choices": ["4", "1", "2"],
           "answer": "2",
           "correctFeedback": "Tu as retrouvé 2 niveaux sur 4. Cela donne la moitié de la hauteur.",
-          "retryFeedback": "Sépare les niveaux en deux groupes de même taille."
+          "retryFeedback": "Sépare les niveaux en deux groupes de même taille.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q17-retry"
+            },
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-17"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            }
+          }
         },
         {
           "prompt": "L’eau arrive au quart de la hauteur d’un verre. Imagine 8 niveaux de même hauteur. Combien sont remplis ?",
@@ -682,7 +891,18 @@
           "choices": ["8", "2", "4"],
           "answer": "2",
           "correctFeedback": "Tu as retrouvé 2 niveaux sur 8. Cela donne un quart de la hauteur.",
-          "retryFeedback": "Sépare les niveaux en quatre groupes de même taille."
+          "retryFeedback": "Sépare les niveaux en quatre groupes de même taille.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-42"
+            },
+            "choice-2": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-11"
+            },
+            "choice-3": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-10"
+            }
+          }
         }
       ]
     },
@@ -756,7 +976,12 @@
           "choices": ["1/2 litre", "3/4 litre", "1/4 litre"],
           "answer": "3/4 litre",
           "correctFeedback": "Tu as choisi trois quarts de litre, qui valent six huitièmes.",
-          "retryFeedback": "Imagine le litre partagé en huitièmes. Regroupe ces parts par deux pour former des quarts."
+          "retryFeedback": "Imagine le litre partagé en huitièmes. Regroupe ces parts par deux pour former des quarts.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q19-retry"
+            }
+          }
         }
       ]
     },

@@ -273,7 +273,12 @@
           "choices": ["pris", "fait", "dit"],
           "answer": "dit",
           "correctFeedback": "Oui ! Dire : ils ont dit.",
-          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe dire ?"
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe dire ?",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-retry-7"
+            }
+          }
         }
       ]
     },
@@ -310,7 +315,12 @@
           "choices": ["pris", "pu", "eu"],
           "answer": "pu",
           "correctFeedback": "Oui ! Pouvoir : vous avez pu.",
-          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe pouvoir ?"
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe pouvoir ?",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-retry-8"
+            }
+          }
         }
       ]
     },
@@ -339,7 +349,12 @@
           "choices": ["pris", "eu", "fait"],
           "answer": "eu",
           "correctFeedback": "Oui ! Avoir : vous avez eu.",
-          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe avoir ?"
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe avoir ?",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-retry-9"
+            }
+          }
         },
         {
           "prompt": "J’ai … peur. Quel participe passé complète la phrase ?",
@@ -347,7 +362,12 @@
           "choices": ["dit", "pu", "eu"],
           "answer": "eu",
           "correctFeedback": "Oui ! Avoir : j’ai eu.",
-          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe avoir ?"
+          "retryFeedback": "Lis la phrase avec chaque mot. Lequel vient du verbe avoir ?",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-retry-9"
+            }
+          }
         }
       ]
     },
@@ -376,7 +396,12 @@
           "choices": ["Vous", "Nous", "Ils"],
           "answer": "Nous",
           "correctFeedback": "Oui ! Avons va avec nous : nous avons vu.",
-          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « avons » ?"
+          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « avons » ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-86"
+            }
+          }
         },
         {
           "prompt": "Quel sujet va avec « ont dit bonjour » ?",
@@ -458,7 +483,12 @@
           ],
           "answer": "Hier, nous avons mangé.",
           "correctFeedback": "Oui ! Avec nous, avoir devient avons : nous avons mangé.",
-          "retryFeedback": "Hier, c’est le passé : avoir + mangé. Cherche avoir avec nous."
+          "retryFeedback": "Hier, c’est le passé : avoir + mangé. Cherche avoir avec nous.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-106"
+            }
+          }
         },
         {
           "prompt": "Quelle phrase est écrite sans faute ?",
@@ -470,7 +500,12 @@
           ],
           "answer": "Hier, tu as chanté.",
           "correctFeedback": "Oui ! Avec tu, avoir devient as : tu as chanté.",
-          "retryFeedback": "Hier, c’est le passé : avoir + chanté. Cherche avoir avec tu."
+          "retryFeedback": "Hier, c’est le passé : avoir + chanté. Cherche avoir avec tu.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-112"
+            }
+          }
         }
       ]
     }

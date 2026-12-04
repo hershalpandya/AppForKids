@@ -66,6 +66,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-1-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-soleil"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
             }
           }
         },
@@ -83,6 +92,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-1-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-soleil"
             }
           }
         }
@@ -134,6 +152,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
             }
           }
         },
@@ -151,6 +178,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-uranus"
             }
           }
         }
@@ -202,6 +238,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-saturne"
             }
           }
         },
@@ -219,6 +264,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-venus"
             }
           }
         }
@@ -270,6 +324,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
             }
           }
         },
@@ -287,6 +350,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
             }
           }
         }
@@ -338,6 +410,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-17"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
             }
           }
         },
@@ -355,6 +439,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-uranus"
             }
           }
         }
@@ -406,6 +499,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-21"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-mars"
             }
           }
         },
@@ -423,6 +528,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-venus"
             }
           }
         }
@@ -474,6 +588,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-25"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-mercure"
             }
           }
         },
@@ -491,6 +617,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-saturne"
             }
           }
         }
@@ -542,6 +677,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-jupiter"
             }
           }
         },
@@ -559,6 +703,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-31"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
             }
           }
         }
@@ -604,6 +760,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
             }
           }
         },
@@ -621,6 +786,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
             }
           }
         }

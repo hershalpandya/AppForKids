@@ -141,7 +141,12 @@
               "highlighted": 1,
               "description": "Troisième gâteau, de même taille, coupé en 8 parts égales. Une part a un glaçage rose."
             }
-          ]
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q2-retry"
+            }
+          }
         },
         {
           "prompt": "Pour ces gâteaux carrés de même taille, quelle part rose est la plus grande ?",
@@ -169,7 +174,12 @@
               "highlighted": 1,
               "description": "Troisième gâteau carré, de même taille, coupé en 8 parts égales. Une part a un glaçage rose."
             }
-          ]
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q2-retry"
+            }
+          }
         }
       ]
     },
@@ -269,7 +279,12 @@
           "choices": ["1/8", "1/2", "1/4"],
           "answer": "1/4",
           "correctFeedback": "Tu as donné un quart à chaque ami.",
-          "retryFeedback": "Imagine une part pour chaque ami. Compte combien il en faut."
+          "retryFeedback": "Imagine une part pour chaque ami. Compte combien il en faut.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q5-retry"
+            }
+          }
         },
         {
           "prompt": "Deux amis se partagent un gâteau en parts égales. Quelle fraction reçoit chaque ami ?",
@@ -277,7 +292,12 @@
           "choices": ["1/2", "1/4", "1/8"],
           "answer": "1/2",
           "correctFeedback": "Tu as donné un demi à chaque ami.",
-          "retryFeedback": "Imagine une part pour chaque ami. Compte combien il en faut."
+          "retryFeedback": "Imagine une part pour chaque ami. Compte combien il en faut.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q5-retry"
+            }
+          }
         }
       ]
     },
@@ -343,7 +363,21 @@
           "choices": ["4", "2", "8"],
           "answer": "4",
           "correctFeedback": "Tu as compté 2 groupes de 2 parts. Cela fait 4.",
-          "retryFeedback": "Compte de 2 en 2, une fois pour chaque part de départ."
+          "retryFeedback": "Compte de 2 en 2, une fois pour chaque part de départ.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q7-retry"
+            },
+            "choice-1": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-50"
+            },
+            "choice-2": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-51"
+            },
+            "choice-3": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-52"
+            }
+          }
         },
         {
           "prompt": "Un ruban est coupé en 4 morceaux égaux. Chaque morceau est ensuite coupé en deux. Combien y a-t-il de petits morceaux ?",
@@ -351,7 +385,18 @@
           "choices": ["8", "4", "6"],
           "answer": "8",
           "correctFeedback": "Tu as compté 4 groupes de 2 morceaux. Cela fait 8.",
-          "retryFeedback": "Compte de 2 en 2, une fois pour chaque morceau de départ."
+          "retryFeedback": "Compte de 2 en 2, une fois pour chaque morceau de départ.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-52"
+            },
+            "choice-2": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-50"
+            },
+            "choice-3": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-56"
+            }
+          }
         }
       ]
     },
@@ -380,7 +425,12 @@
           "choices": ["1/8", "1/2", "1/4"],
           "answer": "1/2",
           "correctFeedback": "Tu as repéré le demi. Il vaut deux quarts.",
-          "retryFeedback": "Compare un morceau quand la plaque est divisée en 2, puis en 4."
+          "retryFeedback": "Compare un morceau quand la plaque est divisée en 2, puis en 4.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-57"
+            }
+          }
         },
         {
           "prompt": "Quel morceau d’une même tablette est plus petit que 1/2 ?",
@@ -388,7 +438,12 @@
           "choices": ["2/2", "1/2", "1/4"],
           "answer": "1/4",
           "correctFeedback": "Tu as repéré le quart. Il faut deux quarts pour faire un demi.",
-          "retryFeedback": "Compare un morceau quand la tablette est divisée en 2, puis en 4."
+          "retryFeedback": "Compare un morceau quand la tablette est divisée en 2, puis en 4.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-60"
+            }
+          }
         }
       ]
     },
@@ -433,7 +488,18 @@
               "highlighted": 0,
               "description": "Gâteau rond coupé en 8 parts égales."
             }
-          ]
+          ],
+          "presentation": {
+            "choice-1": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-51"
+            },
+            "choice-2": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-52"
+            },
+            "choice-3": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-50"
+            }
+          }
         },
         {
           "prompt": "Un gâteau est coupé en 8 parts égales. Combien de petites parts forment un quart du gâteau ?",
@@ -441,7 +507,21 @@
           "choices": ["4", "8", "2"],
           "answer": "2",
           "correctFeedback": "Tu as retrouvé 2 petites parts dans un quart.",
-          "retryFeedback": "Imagine le gâteau en 4 groupes de même taille. Compte les parts d’un groupe."
+          "retryFeedback": "Imagine le gâteau en 4 groupes de même taille. Compte les parts d’un groupe.",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q9-correct"
+            },
+            "choice-1": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-50"
+            },
+            "choice-2": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-52"
+            },
+            "choice-3": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-51"
+            }
+          }
         }
       ]
     },
@@ -470,7 +550,12 @@
           "choices": ["3/8", "Égalité", "5/8"],
           "answer": "5/8",
           "correctFeedback": "Tu as comparé les nombres de parts de même taille. Cinq parts dépassent trois parts.",
-          "retryFeedback": "Les parts ont la même taille. Compte combien il y en a dans chaque quantité."
+          "retryFeedback": "Les parts ont la même taille. Compte combien il y en a dans chaque quantité.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q10-retry"
+            }
+          }
         },
         {
           "prompt": "Tu remplis 3/4 d’un seau et 1/4 d’un autre seau de même taille. Quelle fraction est la plus grande ?",
@@ -478,7 +563,12 @@
           "choices": ["1/4", "3/4", "Égalité"],
           "answer": "3/4",
           "correctFeedback": "Tu as comparé les nombres de parts de même taille. Trois parts dépassent une part.",
-          "retryFeedback": "Les parts ont la même taille. Compte combien il y en a dans chaque quantité."
+          "retryFeedback": "Les parts ont la même taille. Compte combien il y en a dans chaque quantité.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q10-retry"
+            }
+          }
         }
       ]
     },
@@ -507,7 +597,12 @@
           "choices": ["Pizza entière", "Parts égales", "Parts inégales"],
           "answer": "Parts égales",
           "correctFeedback": "Tu as choisi deux parts égales. Chacun reçoit un demi.",
-          "retryFeedback": "Les deux amis doivent recevoir la même quantité."
+          "retryFeedback": "Les deux amis doivent recevoir la même quantité.",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q11-correct"
+            }
+          }
         },
         {
           "prompt": "Quatre enfants se partagent un gâteau. Quel partage donne un quart à chacun ?",
@@ -544,7 +639,12 @@
           "choices": ["5/8", "3/8", "1/8"],
           "answer": "1/8",
           "correctFeedback": "Tu as repéré qu’un huitième est plus petit que trois ou cinq huitièmes.",
-          "retryFeedback": "Les parts ont toutes la même taille. Compare les nombres avant la barre."
+          "retryFeedback": "Les parts ont toutes la même taille. Compare les nombres avant la barre.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q12-retry"
+            }
+          }
         },
         {
           "prompt": "Tu verses 1/4, 2/4 et 3/4 d’une bouteille d’eau. Quelle quantité est la plus grande ?",
@@ -552,7 +652,12 @@
           "choices": ["1/4", "3/4", "2/4"],
           "answer": "3/4",
           "correctFeedback": "Tu as repéré que trois quarts est plus grand qu’un ou deux quarts.",
-          "retryFeedback": "Les parts ont toutes la même taille. Compare les nombres avant la barre."
+          "retryFeedback": "Les parts ont toutes la même taille. Compare les nombres avant la barre.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q12-retry"
+            }
+          }
         }
       ]
     },
@@ -578,7 +683,18 @@
           "choices": ["2", "4", "8"],
           "answer": "4",
           "correctFeedback": "Tu as partagé 8 raisins en 2 groupes de 4.",
-          "retryFeedback": "Distribue un raisin à chaque enfant, puis recommence s’il en reste."
+          "retryFeedback": "Distribue un raisin à chaque enfant, puis recommence s’il en reste.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-51"
+            },
+            "choice-2": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-50"
+            },
+            "choice-3": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-52"
+            }
+          }
         },
         {
           "prompt": "Tu partages 12 stylos entre 4 enfants, autant pour chacun. Combien par enfant ?",
@@ -586,7 +702,18 @@
           "choices": ["3", "4", "6"],
           "answer": "3",
           "correctFeedback": "Tu as partagé 12 stylos en 4 groupes de 3.",
-          "retryFeedback": "Distribue un stylo à chaque enfant, puis recommence s’il en reste."
+          "retryFeedback": "Distribue un stylo à chaque enfant, puis recommence s’il en reste.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-95"
+            },
+            "choice-2": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-50"
+            },
+            "choice-3": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-56"
+            }
+          }
         }
       ]
     },
@@ -652,7 +779,18 @@
           "choices": ["4", "8", "2"],
           "answer": "8",
           "correctFeedback": "Tu as compté 2 morceaux dans chacun des 4 quarts. Cela fait 8.",
-          "retryFeedback": "Imagine 2 morceaux dans chaque quart."
+          "retryFeedback": "Imagine 2 morceaux dans chaque quart.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-50"
+            },
+            "choice-2": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-52"
+            },
+            "choice-3": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-51"
+            }
+          }
         },
         {
           "prompt": "Tu coupes chaque moitié d’un gâteau en deux. Combien de parts de même taille obtiens-tu ?",
@@ -660,7 +798,18 @@
           "choices": ["4", "2", "8"],
           "answer": "4",
           "correctFeedback": "Tu as compté 2 parts dans chaque moitié. Cela fait 4.",
-          "retryFeedback": "Imagine 2 parts à gauche et 2 parts à droite."
+          "retryFeedback": "Imagine 2 parts à gauche et 2 parts à droite.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-50"
+            },
+            "choice-2": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-51"
+            },
+            "choice-3": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-52"
+            }
+          }
         }
       ]
     },
@@ -763,7 +912,12 @@
           "choices": ["Bande A", "Même taille", "Bande B"],
           "answer": "Bande B",
           "correctFeedback": "Tu as comparé les cases. Diviser la bande en 2 donne des cases plus longues.",
-          "retryFeedback": "Imagine les deux bandes côte à côte et compare une seule case."
+          "retryFeedback": "Imagine les deux bandes côte à côte et compare une seule case.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q18-retry"
+            }
+          }
         },
         {
           "prompt": "La bande A a 2 cases égales. La bande B, de même longueur, en a 4. Dans quelle bande une case est-elle la plus courte ?",
@@ -771,7 +925,12 @@
           "choices": ["Même taille", "Bande B", "Bande A"],
           "answer": "Bande B",
           "correctFeedback": "Tu as comparé les cases. Diviser la bande en 4 donne des cases plus courtes.",
-          "retryFeedback": "Imagine les deux bandes côte à côte et compare une seule case."
+          "retryFeedback": "Imagine les deux bandes côte à côte et compare une seule case.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q18-retry"
+            }
+          }
         }
       ]
     },
@@ -800,7 +959,21 @@
           "choices": ["4", "6", "3"],
           "answer": "3",
           "correctFeedback": "Tu as réparti les 12 billes en 4 groupes de 3.",
-          "retryFeedback": "Distribue une bille par sac à chaque passage."
+          "retryFeedback": "Distribue une bille par sac à chaque passage.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q19-retry"
+            },
+            "choice-1": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-50"
+            },
+            "choice-2": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-56"
+            },
+            "choice-3": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-95"
+            }
+          }
         },
         {
           "prompt": "Tu partages 20 crayons en 4 plumiers, avec autant de crayons par plumier. Combien mets-tu de crayons dans un plumier ?",
@@ -808,7 +981,18 @@
           "choices": ["10", "5", "4"],
           "answer": "5",
           "correctFeedback": "Tu as réparti les 20 crayons en 4 groupes de 5.",
-          "retryFeedback": "Distribue un crayon par plumier à chaque passage."
+          "retryFeedback": "Distribue un crayon par plumier à chaque passage.",
+          "presentation": {
+            "choice-1": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-140"
+            },
+            "choice-2": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-141"
+            },
+            "choice-3": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-50"
+            }
+          }
         }
       ]
     },

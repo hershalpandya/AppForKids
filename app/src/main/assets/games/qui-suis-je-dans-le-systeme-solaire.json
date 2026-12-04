@@ -66,6 +66,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-1-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-soleil"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
             }
           }
         },
@@ -83,6 +92,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-1-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-soleil"
             }
           }
         }
@@ -134,6 +152,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
             }
           }
         },
@@ -151,6 +178,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
             }
           }
         }
@@ -202,6 +238,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-3-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
             }
           }
         },
@@ -219,6 +264,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-3-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-3"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
             }
           }
         }
@@ -270,6 +327,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-4-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-4"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
             }
           }
         },
@@ -287,6 +356,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-4-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
             }
           }
         }
@@ -338,6 +416,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-5-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
             }
           }
         },
@@ -355,6 +442,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-5-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
             }
           }
         }
@@ -406,6 +502,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-6-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
             }
           }
         },
@@ -423,6 +528,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-6-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
             }
           }
         }
@@ -474,6 +588,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-7-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
             }
           }
         },
@@ -491,6 +614,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-7-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-7"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
             }
           }
         }
@@ -542,6 +677,21 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-8-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-8"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-8"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
             }
           }
         },
@@ -559,6 +709,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-8-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
             }
           }
         }
@@ -610,6 +769,18 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-9-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-9"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
             }
           }
         },
@@ -627,6 +798,15 @@
           "presentation": {
             "prompt": {
               "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-9-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
             }
           }
         }

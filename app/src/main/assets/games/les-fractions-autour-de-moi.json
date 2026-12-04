@@ -93,7 +93,15 @@
               "highlighted": 5,
               "description": "Gâteau carré coupé en parts égales. Certaines parts ont un glaçage rose."
             }
-          ]
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-10"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q2-retry"
+            }
+          }
         },
         {
           "prompt": "Quelle part de ce gâteau est couverte de glaçage rose ?",
@@ -109,7 +117,12 @@
               "highlighted": 3,
               "description": "Gâteau rond coupé en parts égales. Certaines parts sont couvertes de glaçage rose."
             }
-          ]
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-15"
+            }
+          }
         }
       ]
     },
@@ -138,7 +151,15 @@
           "choices": ["1/8", "1/2", "1/4"],
           "answer": "1/4",
           "correctFeedback": "Tu as reconnu un quart d’heure : 1/4 d’heure.",
-          "retryFeedback": "Le mot quart te donne le nombre de parts de l’heure."
+          "retryFeedback": "Le mot quart te donne le nombre de parts de l’heure.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q3-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q3-correct"
+            }
+          }
         },
         {
           "prompt": "Papa fait une pause d’un quart d’heure. Quelle fraction de l’heure ?",
@@ -146,7 +167,12 @@
           "choices": ["1/4", "1/8", "1/2"],
           "answer": "1/4",
           "correctFeedback": "Tu as reconnu un quart d’heure : 1/4 d’heure.",
-          "retryFeedback": "Pense au mot quart : en combien de parts coupe-t-on l’heure ?"
+          "retryFeedback": "Pense au mot quart : en combien de parts coupe-t-on l’heure ?",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q3-correct"
+            }
+          }
         }
       ]
     },
@@ -175,7 +201,12 @@
           "choices": ["5/8", "3/8", "3/4"],
           "answer": "3/8",
           "correctFeedback": "Tu as compté 3 pastilles coloriées sur 8. Cela fait 3/8.",
-          "retryFeedback": "Compte d’abord les pastilles coloriées. Compte ensuite toutes les pastilles."
+          "retryFeedback": "Compte d’abord les pastilles coloriées. Compte ensuite toutes les pastilles.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-22"
+            }
+          }
         },
         {
           "prompt": "Quelle fraction des boutons est coloriée ?",
@@ -183,7 +214,12 @@
           "choices": ["2/8", "6/6", "6/8"],
           "answer": "6/8",
           "correctFeedback": "Tu as compté 6 boutons coloriés sur 8. Cela fait 6/8.",
-          "retryFeedback": "Compte les boutons coloriés sur chaque ligne. Compte ensuite tous les boutons."
+          "retryFeedback": "Compte les boutons coloriés sur chaque ligne. Compte ensuite tous les boutons.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-25"
+            }
+          }
         }
       ]
     },
@@ -249,7 +285,15 @@
           "choices": ["3/4", "1/4", "4/4"],
           "answer": "3/4",
           "correctFeedback": "Tu as compté les 3 cases sans couleur sur 4. Cela fait 3/4.",
-          "retryFeedback": "Pense aux cases sans couleur et compte-les. Compte aussi toutes les cases."
+          "retryFeedback": "Pense aux cases sans couleur et compte-les. Compte aussi toutes les cases.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-37"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q6-retry"
+            }
+          }
         },
         {
           "prompt": "Quelle fraction n’est pas coloriée sur ce ruban ?",
@@ -257,7 +301,12 @@
           "choices": ["6/8", "2/8", "1/8"],
           "answer": "2/8",
           "correctFeedback": "Tu as compté les 2 cases sans couleur sur 8. Cela fait 2/8.",
-          "retryFeedback": "Compte seulement les cases sans couleur. Compte aussi toutes les cases."
+          "retryFeedback": "Compte seulement les cases sans couleur. Compte aussi toutes les cases.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-40"
+            }
+          }
         }
       ]
     },
@@ -294,7 +343,12 @@
           "choices": ["2/8", "1/8", "2/2"],
           "answer": "2/8",
           "correctFeedback": "Tu as compté 2 jetons coloriés sur 8 jetons. Cela fait 2/8.",
-          "retryFeedback": "Compte tous les jetons, puis les jetons coloriés."
+          "retryFeedback": "Compte tous les jetons, puis les jetons coloriés.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-q4-prompt"
+            }
+          }
         }
       ]
     },
@@ -323,7 +377,12 @@
           "choices": ["1/4", "3/4", "3/8"],
           "answer": "3/4",
           "correctFeedback": "Tu as trouvé 3 étoiles pleines parmi 4 étoiles. Cela fait 3/4.",
-          "retryFeedback": "Compte toutes les étoiles, puis celles qui sont pleines."
+          "retryFeedback": "Compte toutes les étoiles, puis celles qui sont pleines.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-49"
+            }
+          }
         },
         {
           "prompt": "Parmi ces étoiles, quelle fraction est pleine ?",
@@ -331,7 +390,15 @@
           "choices": ["1/4", "3/4", "2/4"],
           "answer": "2/4",
           "correctFeedback": "Tu as trouvé 2 étoiles pleines parmi 4 étoiles. Cela fait 2/4.",
-          "retryFeedback": "Compte aussi les étoiles dont tu vois seulement le contour."
+          "retryFeedback": "Compte aussi les étoiles dont tu vois seulement le contour.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-52"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q8-retry"
+            }
+          }
         }
       ]
     },
@@ -368,7 +435,12 @@
           "choices": ["1/8", "1/4", "1/2"],
           "answer": "1/4",
           "correctFeedback": "Tu as reconnu un quart : 1 enfant sur 4.",
-          "retryFeedback": "Fais des groupes de 4 enfants. Combien jouent au foot dans chaque groupe ?"
+          "retryFeedback": "Fais des groupes de 4 enfants. Combien jouent au foot dans chaque groupe ?",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q9-correct"
+            }
+          }
         }
       ]
     },
@@ -397,7 +469,12 @@
           "choices": ["3/8", "5/8", "3/4"],
           "answer": "3/8",
           "correctFeedback": "Tu as compté 3 carreaux coloriés sur 8. Cela fait 3/8.",
-          "retryFeedback": "Compte les carreaux ligne par ligne. Distingue les carreaux coloriés du total."
+          "retryFeedback": "Compte les carreaux ligne par ligne. Distingue les carreaux coloriés du total.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q10-retry"
+            }
+          }
         },
         {
           "prompt": "Quelle fraction du vitrail est coloriée ?",
@@ -405,7 +482,12 @@
           "choices": ["6/6", "2/8", "6/8"],
           "answer": "6/8",
           "correctFeedback": "Tu as compté 6 morceaux coloriés sur 8. Cela fait 6/8.",
-          "retryFeedback": "Compte les morceaux ligne par ligne. Distingue les morceaux coloriés du total."
+          "retryFeedback": "Compte les morceaux ligne par ligne. Distingue les morceaux coloriés du total.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-62"
+            }
+          }
         }
       ]
     },
@@ -471,7 +553,15 @@
           "choices": ["1/2", "1/4", "1/8"],
           "answer": "1/4",
           "correctFeedback": "Tu as repéré 1 case coloriée sur 4. Cela fait 1/4.",
-          "retryFeedback": "Compte les cases des deux lignes."
+          "retryFeedback": "Compte les cases des deux lignes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-71"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q12-retry"
+            }
+          }
         },
         {
           "prompt": "Quelle fraction du quadrillage occupent les cases coloriées ?",
@@ -545,7 +635,12 @@
           "choices": ["7/8", "1/8", "7/7"],
           "answer": "7/8",
           "correctFeedback": "Tu as compté 7 fleurs coloriées parmi les 8 fleurs. Cela fait 7/8.",
-          "retryFeedback": "Compte les fleurs coloriées, puis vérifie le total."
+          "retryFeedback": "Compte les fleurs coloriées, puis vérifie le total.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-82"
+            }
+          }
         },
         {
           "prompt": "Quelle fraction des bonbons est coloriée ?",
@@ -553,7 +648,12 @@
           "choices": ["3/8", "5/4", "5/8"],
           "answer": "5/8",
           "correctFeedback": "Tu as compté 5 bonbons coloriés parmi les 8 bonbons. Cela fait 5/8.",
-          "retryFeedback": "Compte les bonbons coloriés sur chaque ligne, puis vérifie le total."
+          "retryFeedback": "Compte les bonbons coloriés sur chaque ligne, puis vérifie le total.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-87"
+            }
+          }
         }
       ]
     },
@@ -582,7 +682,12 @@
           "choices": ["1/2", "1/4", "1/8"],
           "answer": "1/2",
           "correctFeedback": "Tu as reconnu une demi-heure : 1/2 heure.",
-          "retryFeedback": "Pense au mot demi : en combien de parts coupe-t-on l’heure ?"
+          "retryFeedback": "Pense au mot demi : en combien de parts coupe-t-on l’heure ?",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q15-correct"
+            }
+          }
         },
         {
           "prompt": "Léo joue dehors pendant une demi-heure. Quelle fraction de l’heure ?",
@@ -590,7 +695,15 @@
           "choices": ["1/8", "1/2", "1/4"],
           "answer": "1/2",
           "correctFeedback": "Tu as reconnu une demi-heure : 1/2 heure.",
-          "retryFeedback": "Le mot demi te dit en combien de parts on coupe l’heure."
+          "retryFeedback": "Le mot demi te dit en combien de parts on coupe l’heure.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q15-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q15-correct"
+            }
+          }
         }
       ]
     },
@@ -619,7 +732,12 @@
           "choices": ["3/4", "1/4", "1/2"],
           "answer": "1/4",
           "correctFeedback": "Tu as repéré 1 part sans couleur sur 4. C’est 1/4.",
-          "retryFeedback": "Regarde toutes les parts de même taille. Compte celles sans couleur."
+          "retryFeedback": "Regarde toutes les parts de même taille. Compte celles sans couleur.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-93"
+            }
+          }
         },
         {
           "prompt": "Quelle fraction de la bande reste sans couleur ?",
@@ -627,7 +745,12 @@
           "choices": ["1/8", "7/8", "1/4"],
           "answer": "1/8",
           "correctFeedback": "Tu as repéré 1 case sans couleur sur 8. C’est 1/8.",
-          "retryFeedback": "Regarde toutes les cases de même taille. Compte celles sans couleur."
+          "retryFeedback": "Regarde toutes les cases de même taille. Compte celles sans couleur.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-96"
+            }
+          }
         }
       ]
     },
@@ -693,7 +816,12 @@
           "choices": ["3/4", "1/4", "3/3"],
           "answer": "3/4",
           "correctFeedback": "Tu as compté 3 niveaux remplis sur 4. Cela fait 3/4.",
-          "retryFeedback": "Pars du bas de la jauge. Compte les niveaux remplis, puis tous les niveaux."
+          "retryFeedback": "Pars du bas de la jauge. Compte les niveaux remplis, puis tous les niveaux.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q18-retry"
+            }
+          }
         },
         {
           "prompt": "Le thermomètre est partagé en 8 niveaux égaux. Le rouge monte sur les 5 niveaux du bas. Quelle fraction est remplie ?",
