@@ -32,10 +32,10 @@ JVM screenshot tests check every screen's layout before an emulator or the table
 
 ```bash
 # Compare every screen with its golden image (CI runs this).
-./gradlew :app:verifyRoborazziCoverage :app:verifyRoborazziDebug
+APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:verifyRoborazziCoverage :app:verifyRoborazziDebug
 
 # Re-record the goldens after an intentional UI change.
-./gradlew :app:recordRoborazziCoverage :app:recordRoborazziDebug
+APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:recordRoborazziCoverage :app:recordRoborazziDebug
 ```
 
 - A failure lists its layout faults in words first, for example `Button « Jouer » cuts off its text: needs 98 px of height, has 96`. When only the image changed, `app/build/outputs/roborazzi/` holds a `_compare.png` for each changed screen, showing the golden, the new render and the difference. In CI, the `screenshot-diffs` artifact holds the same files.

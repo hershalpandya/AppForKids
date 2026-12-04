@@ -334,7 +334,7 @@
       "variations": [
         {
           "prompt": "Quelle fraction des cubes est coloriée ?",
-          "visualRows": ["○ ○ ● ○"],
+          "visualRows": ["□ □ ■ □"],
           "choices": ["1/8", "1/4", "1/2"],
           "answer": "1/4",
           "correctFeedback": "Tu as compté 1 cube colorié sur 4 cubes. Cela fait 1/4.",
@@ -475,7 +475,7 @@
       "visualRows": ["■ ■ ■ ■", "■ □ □ □"],
       "variations": [
         {
-          "prompt": "Quelle fraction du carrelage est colorié ?",
+          "prompt": "Quelle fraction du carrelage est coloriée ?",
           "visualRows": ["■ □ □ □", "■ ■ □ □"],
           "choices": ["3/8", "5/8", "3/4"],
           "answer": "3/8",

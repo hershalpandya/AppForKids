@@ -494,8 +494,9 @@ def release_games(store: Path | None, identifiers: list[str]) -> dict[str, dict[
             raise ReleaseError(
                 f"{path}: approval does not match its game; restore the approved snapshot"
             )
+        # A saved release selection can still list an approval already shipped in the catalogue.
         if game_id in games and game["revision"] <= games[game_id]["revision"]:
-            raise ReleaseError(f"{path}: revision must be higher than the bundled starter revision")
+            continue
         games[game_id] = game
     return games
 

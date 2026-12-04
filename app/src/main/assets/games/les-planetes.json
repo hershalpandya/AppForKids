@@ -11,7 +11,7 @@
   "objective": "Reconnaitre le Soleil et les huit planètes sur une image.",
   "picture": {
     "art": "planets/systeme-solaire",
-    "description": "Le Soleil au centre et les huit planètes autour de lui"
+    "description": "Une grande boule lumineuse à gauche, puis huit planètes alignées à sa droite."
   },
   "presentation": {
     "completionMessage": {

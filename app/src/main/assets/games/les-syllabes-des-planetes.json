@@ -15,7 +15,7 @@
   "objective": "Lire les syllabes des noms du Soleil et des planètes.",
   "picture": {
     "art": "planets/systeme-solaire",
-    "description": "Le Soleil au centre et les huit planètes autour de lui"
+    "description": "Une grande boule lumineuse à gauche, puis huit planètes alignées à sa droite."
   },
   "presentation": {
     "completionMessage": {
@@ -545,9 +545,6 @@
             },
             "correctFeedback": {
               "clip": "game-les-syllabes-des-planetes-correct-9"
-            },
-            "choice-2": {
-              "clip": "game-les-syllabes-des-planetes-variation-audio-37"
             }
           }
         },
@@ -565,9 +562,6 @@
           "presentation": {
             "prompt": {
               "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-2"
-            },
-            "choice-3": {
-              "clip": "game-les-syllabes-des-planetes-variation-audio-37"
             }
           }
         }

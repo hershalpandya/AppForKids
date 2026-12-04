@@ -23,7 +23,7 @@ Gotchas the README and config don't state. For toolchain versions, quality gates
 
 ## Layout changes
 
-- Check a layout change with the screenshot tests first: `./gradlew :app:verifyRoborazziCoverage :app:verifyRoborazziDebug`. Look at the failing `_compare.png` files in `app/build/outputs/roborazzi/` (shrink them with `sips -Z 1000`). Re-record with `recordRoborazziCoverage recordRoborazziDebug` only when the change is intended, and commit the new goldens in the same pull request. See [quality practices](../quality-practices.md#screenshot-tests).
+- Check a layout change with the [screenshot tests](../quality-practices.md#screenshot-tests). Look at the failing `_compare.png` files in `app/build/outputs/roborazzi/` (shrink them with `sips -Z 1000`). Re-record after an intended change and commit the new goldens in the same pull request.
 - Iterate on the computer, then use one tablet session per feature for what a JVM render can't show: the Samsung keyboard, real touch and the cover sleep ([ADR 0003](../adr/0003-jvm-screenshot-tests.md#limits)).
 - The first run downloads Robolectric's SDK 35 and SDK 31 jars (about 200 MB each) into `~/.m2`. After that the whole suite takes under a minute.
 - `sips` and Gradle can't write their temporary files inside the Claude Code sandbox, so run both outside it.
@@ -36,9 +36,10 @@ Put each decision only the family can make as a numbered question in the issue: 
 
 - `$TMPDIR` differs inside and outside the Claude Code sandbox. Write anything a later command
   needs, such as a review folder, under the session's scratchpad or the private folder instead.
-- To test with the family's approved games, build the `coverage` APK with
-  `-PappforkidsReleaseSelection="$HOME/AppForKids-private/coverage-selection.json"`. Add each newly
-  approved `id@revision` to that file. Without it the build has only the two starters.
+- A default `coverage` APK includes the bundled game catalogue. To add privately approved games or
+  newer approved revisions, pass
+  `-PappforkidsReleaseSelection="$HOME/AppForKids-private/coverage-selection.json"` and list their
+  `id@revision` selectors in that file.
 - Signing a family APK needs the key password, which only the parent types. Write the
   `build_signed` call from the [parent handoff](../parent-handoff.md#build-the-family-apk) into a
   script and start it with the Terminal panel's `run_in_terminal`; the parent types the password
