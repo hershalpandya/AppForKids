@@ -99,6 +99,14 @@ class ReadAloudApprovalTest(unittest.TestCase):
         self.write_manifest({})
         self.assert_rejected("truncated MP3 audio")
 
+    def test_a_recording_too_long_for_its_text_cannot_ship(self) -> None:
+        # 400 frames of 24 ms: 9.6 s, as when a clip also speaks its style line (#137).
+        audio = MP3_FRAME * 400
+        self.clip.write_bytes(audio)
+        self.approval["sha256"] = hashlib.sha256(audio).hexdigest()
+        self.write_manifest({})
+        self.assert_rejected("welcome: 9.6 s is too long for its text")
+
     def test_missing_clip_for_required_text_fails(self) -> None:
         self.write_manifest({"retry": "Réessaie."})
         self.assert_rejected("retry: required text")
@@ -396,6 +404,17 @@ class GeminiBatchTest(unittest.TestCase):
 
 
 class TranscribeTest(unittest.TestCase):
+    def test_a_clip_too_long_for_its_text_is_flagged_despite_a_clean_transcript(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        review = Path(directory.name)
+        (review / "short.mp3").write_bytes(MP3_FRAME * 40)
+        (review / "styled.mp3").write_bytes(MP3_FRAME * 400)
+        expected = {"short": {"text": "Oui !"}, "styled": {"text": "Oui !"}}
+        (review / "review.json").write_text(json.dumps(expected))
+        (review / "transcripts.json").write_text(json.dumps({"short": "Oui", "styled": "Oui"}))
+        self.assertEqual(read_aloud.transcribe(review), ["styled"])
+
     def test_clips_are_sent_in_groups_and_a_stopped_run_resumes(self) -> None:
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

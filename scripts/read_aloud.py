@@ -98,13 +98,8 @@ def pick_model(chain: tuple[str, ...]) -> str:
     )
 
 
-def audio_digest(audio: bytes, location: Path) -> str:
-    # Skip an optional ID3v2 tag, then require a complete MPEG Layer III frame.
-    offset = 0
-    if audio.startswith(b"ID3") and len(audio) >= 10 and all(b < 128 for b in audio[6:10]):
-        offset = 10 + sum(byte << (7 * (3 - index)) for index, byte in enumerate(audio[6:10]))
-        if audio[5] & 0x10:
-            offset += 10
+def mp3_frame(audio: bytes, offset: int, location: Path) -> tuple[int, float]:
+    """The size in bytes and length in seconds of the MPEG Layer III frame at offset."""
     header = int.from_bytes(audio[offset : offset + 4], "big")
     version = (header >> 19) & 3
     bitrate_index = (header >> 12) & 15
@@ -125,7 +120,52 @@ def audio_digest(audio: bytes, location: Path) -> str:
     frame_size += (header >> 9) & 1
     if offset + frame_size > len(audio):
         raise ReleaseError(f"{location}: truncated MP3 audio")
+    return frame_size, (1152 if version == 3 else 576) / sample_rate
+
+
+def mp3_start(audio: bytes) -> int:
+    """Skip an optional ID3v2 tag."""
+    offset = 0
+    if audio.startswith(b"ID3") and len(audio) >= 10 and all(b < 128 for b in audio[6:10]):
+        offset = 10 + sum(byte << (7 * (3 - index)) for index, byte in enumerate(audio[6:10]))
+        if audio[5] & 0x10:
+            offset += 10
+    return offset
+
+
+def audio_digest(audio: bytes, location: Path) -> str:
+    """Require a complete MPEG Layer III frame, then return the audio's SHA-256."""
+    mp3_frame(audio, mp3_start(audio), location)
     return hashlib.sha256(audio).hexdigest()
+
+
+def mp3_seconds(audio: bytes, location: Path) -> float:
+    """The length of the MP3's audio, summed over its frames."""
+    offset, seconds = mp3_start(audio), 0.0
+    while offset + 4 <= len(audio):
+        try:
+            size, length = mp3_frame(audio, offset, location)
+        except ReleaseError:
+            if seconds:
+                break  # trailing bytes after the last frame
+            raise
+        offset, seconds = offset + size, seconds + length
+    return seconds
+
+
+# Kore reads about 0.1 s per letter, plus a short lead-in. A clip longer than that by more than
+# EXTRA_SECONDS says something its text doesn't: in issue #137, 29 clips spoke their style line
+# (« Parle doucement… à un enfant de six ans ») 7 to 13 s too long, and 7 held a sentence from
+# another clip. Transcripts missed all of them; legitimate slow clips stay under 5 s extra.
+SECONDS_PER_LETTER = 0.103
+LEAD_SECONDS = 0.5
+EXTRA_SECONDS = 6.0
+
+
+def too_long(text: str, seconds: float) -> bool:
+    """Whether a clip is too long to be a reading of its text alone."""
+    letters = len(re.findall(r"\w", text))
+    return seconds > LEAD_SECONDS + SECONDS_PER_LETTER * letters + EXTRA_SECONDS
 
 
 def check(audio_dir: Path) -> None:
@@ -162,6 +202,12 @@ def check(audio_dir: Path) -> None:
             or approval["sha256"] != audio_digest(path.read_bytes(), path)
         ):
             raise ReleaseError(f"{key}: approval does not match the text, settings and audio")
+        seconds = mp3_seconds(path.read_bytes(), path)
+        if too_long(clip["text"], seconds):
+            raise ReleaseError(
+                f"{key}: {seconds:.1f} s is too long for its text; it may speak a style line or"
+                " another clip's words. Listen to it, then regenerate it."
+            )
 
     for key, text in required.items():
         nonempty(text, key)
@@ -765,7 +811,13 @@ def transcribe(review: Path, model: str = TRANSCRIBE_MODEL) -> list[str]:
     flagged = []
     for clip_key, entry in expected.items():
         same = comparable(heard[clip_key]) == comparable(entry["text"])
-        if not same or "PROBLÈME" in heard[clip_key].upper():
+        clip = review / f"{clip_key}.mp3"
+        # A transcript can leave out extra speech, such as a spoken style line (#137).
+        seconds = mp3_seconds(clip.read_bytes(), clip)
+        if too_long(entry["text"], seconds):
+            flagged.append(clip_key)
+            print(f"⏱ {clip_key}: {seconds:.1f} s is too long for {entry['text']!r}", flush=True)
+        elif not same or "PROBLÈME" in heard[clip_key].upper():
             flagged.append(clip_key)
             print(f"≠ {clip_key}: {entry['text']!r} → {heard[clip_key]!r}", flush=True)
     print(f"{len(expected) - len(flagged)} of {len(expected)} clips match their text")
