@@ -17802,6 +17802,512 @@
         "date": "2026-11-30",
         "sha256": "04a5b2b456f25165a3d3c362f2888ff886b83414cd3cae278cde97741beeee49"
       }
+    },
+    "game-conjugaison-3-le-passe-compose-variation-audio-98": {
+      "text": "Aujourd’hui, tu vois un renard. Comment dit-on « tu vois un renard » hier ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Aujourd’hui, tu vois un renard. Comment dit-on « tu vois un renard » hier ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "4a2a4f00a998f7d7846edb675183ce1cd7efb327f3d0ca729a1b245f9b4a1d9c",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-conjugaison-3-le-passe-compose-variation-audio-103": {
+      "text": "Aujourd’hui, vous jouez dehors. Comment dit-on « vous jouez dehors » hier ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Aujourd’hui, vous jouez dehors. Comment dit-on « vous jouez dehors » hier ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "362f6e5e1af71b8dfe9e451784a0c72e90158781ad41f77fe0a3f35610fd8cd4",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-ecrire-et-decouper-les-fractions-variation-audio-17": {
+      "text": "Une fraction partage l’unité. Que faut-il savoir sur la taille des parts ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Une fraction partage l’unité. Que faut-il savoir sur la taille des parts ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "1c28e27c85ef19ba22d1adfd2ddddc668804b3b47f6fef61b5881f1481fc60ae",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-ecrire-et-decouper-les-fractions-variation-audio-84": {
+      "text": "Pour couper l’unité en quarts d’un seul coup, par combien divises-tu ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pour couper l’unité en quarts d’un seul coup, par combien divises-tu ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "c0640e147318fb023e024393c263f74c285d0f40e4e8ec8cc9a7f6ee5e661c81",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-ecrire-et-decouper-les-fractions-variation-audio-89": {
+      "text": "Un partage donne cinq huitièmes. Comment écris-tu cette fraction ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Un partage donne cinq huitièmes. Comment écris-tu cette fraction ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "e568977635b3c4090e210307aebc81cbabc31efbc3886662d39fd972cd14fe2e",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-ecrire-et-decouper-les-fractions-variation-audio-102": {
+      "text": "Pour reconstituer une pizza entière avec des huitièmes, combien de parts faut-il ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pour reconstituer une pizza entière avec des huitièmes, combien de parts faut-il ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "52e9d9db0f79460624c8e0e24420a00bcac3523df29429b495dfdd99cc1038db",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-ecrire-et-decouper-les-fractions-variation-audio-114": {
+      "text": "Pour reconstituer une bande de papier avec des demis, combien en faut-il ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pour reconstituer une bande de papier avec des demis, combien en faut-il ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "db407d75781e03f3d35c00e475376fc685009e9a834a3c4df24468d63d4ae49c",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-l-atelier-des-fractions-variation-audio-1": {
+      "text": "Voici un gâteau rond coupé en quarts. Quelle autre fraction valent les deux parts roses ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Voici un gâteau rond coupé en quarts. Quelle autre fraction valent les deux parts roses ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "6206db58f69ec7712247c8647413cea95e306a369e543ecf84bea79c57d6c5fb",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-l-atelier-des-fractions-variation-audio-5": {
+      "text": "Voici un gâteau coupé en huitièmes. Quelle autre fraction valent les deux parts roses ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Voici un gâteau coupé en huitièmes. Quelle autre fraction valent les deux parts roses ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "04c7c403fe9af1c165195a6a91ae004c50b2ba9c4e0e390e8e066a97dda980f7",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-l-atelier-des-fractions-variation-audio-26": {
+      "text": "Le verre est plein aux trois quarts. Quelle fraction du verre faut-il encore verser ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le verre est plein aux trois quarts. Quelle fraction du verre faut-il encore verser ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "79e0c77b4cfe8f4be2144481a710c30050c41193d292681724a8b9c28bb7ca43",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-l-atelier-des-fractions-variation-audio-30": {
+      "text": "Le pot est rempli de 4/8. Quelle fraction du pot faut-il encore verser pour le remplir ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Le pot est rempli de 4/8. Quelle fraction du pot faut-il encore verser pour le remplir ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "76b21b9d2f9bf750d16b33ab32d19f2a6ce9504ad3f88034e8ccb1e4abb921b5",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-l-atelier-des-fractions-variation-audio-51": {
+      "text": "Voici un gâteau rond coupé en quarts. Quelle fraction représente toutes les parts roses ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Voici un gâteau rond coupé en quarts. Quelle fraction représente toutes les parts roses ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "591043fe2247d7422e354e65967eb9d19e32de07c4ea17e7d219d0bc8348d1aa",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-l-atelier-des-fractions-variation-audio-67": {
+      "text": "Tu as déjà un quart de litre. Quelle fraction du litre manque pour arriver à un litre ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu as déjà un quart de litre. Quelle fraction du litre manque pour arriver à un litre ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "42388bdc5937e0ce7cb2cea264c43d94ea3998e87b9c0395321815df198d7577",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-les-fractions-autour-de-moi-variation-audio-19": {
+      "text": "Mia lit un livre pendant un quart d’heure. Quelle fraction d’heure ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Mia lit un livre pendant un quart d’heure. Quelle fraction d’heure ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "56fc5499e22e9cc5333368a99f848c9a27e3eb9016293cbd9500eb4c11321873",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-les-fractions-autour-de-moi-variation-audio-55": {
+      "text": "Dans l’école, un élève sur quatre vient à vélo. Quelle fraction des élèves ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Dans l’école, un élève sur quatre vient à vélo. Quelle fraction des élèves ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "b2b56b65cb1ac7bd8d031a20865a56c2153f46582b19f83d0c923600683d3d48",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-les-fractions-autour-de-moi-variation-audio-58": {
+      "text": "Au club, un enfant sur quatre joue au foot. Quelle fraction des enfants ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Au club, un enfant sur quatre joue au foot. Quelle fraction des enfants ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "5263135788ceb69af6c8758c2b20ce2106ec5209b3d2e48fcb3c5abbbc456016",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-partager-et-comparer-les-parts-variation-audio-11": {
+      "text": "Ces gâteaux ont la même taille. Quelle part rose est la plus petite ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ces gâteaux ont la même taille. Quelle part rose est la plus petite ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "1b1b2f13f62f57e9353fbc4695544c61a8865f16fe1dc17d3a16157c4974ac61",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-partager-et-comparer-les-parts-variation-audio-13": {
+      "text": "Pour ces gâteaux carrés de même taille, quelle part rose est la plus grande ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pour ces gâteaux carrés de même taille, quelle part rose est la plus grande ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "908b53ee48303994a30f801742392df321d2930b35e485829328681c3f58c3aa",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-partager-et-comparer-les-parts-variation-audio-33": {
+      "text": "Quatre amis se partagent une pizza en parts égales. Quelle fraction reçoit chaque ami ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quatre amis se partagent une pizza en parts égales. Quelle fraction reçoit chaque ami ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "69bbe812fefa80ba26bdd539accfff4f3856aa1f907858ab6e3924269829e9ae",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-partager-et-comparer-les-parts-variation-audio-35": {
+      "text": "Deux amis se partagent un gâteau en parts égales. Quelle fraction reçoit chaque ami ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Deux amis se partagent un gâteau en parts égales. Quelle fraction reçoit chaque ami ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "ac263b74c4c7f9df8c365532d70722e8bd43041e3db550e71c20e4913db29f62",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-partager-et-comparer-les-parts-variation-audio-75": {
+      "text": "Deux amis se partagent une pizza. Quel partage donne un demi à chacun ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Deux amis se partagent une pizza. Quel partage donne un demi à chacun ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "b1f670428c95f9922d3af031543bd9daef4e22a75ca8e4acf0f261793804aa63",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
+    },
+    "game-partager-et-comparer-les-parts-variation-audio-86": {
+      "text": "Tu verses 1/4, 2/4 et 3/4 d’une bouteille d’eau. Quelle quantité est la plus grande ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tu verses 1/4, 2/4 et 3/4 d’une bouteille d’eau. Quelle quantité est la plus grande ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "491187ad66fdedaf71d3e711c790278f646eebaad4376faa93250fe105a7ddd9",
+        "by": "Codex transcript check delegated by the parent",
+        "date": "2026-12-04"
+      }
     }
   }
 }

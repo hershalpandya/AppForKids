@@ -123,7 +123,12 @@
           ],
           "answer": "Elles ont la même taille",
           "correctFeedback": "Tu as retenu l’essentiel : les parts d’une fraction ont la même taille.",
-          "retryFeedback": "Pense à du chocolat partagé entre frères et sœurs. Chacun veut la même part."
+          "retryFeedback": "Pense à du chocolat partagé entre frères et sœurs. Chacun veut la même part.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-17"
+            }
+          }
         }
       ]
     },
@@ -867,6 +872,9 @@
             },
             "choice-3": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-3"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-84"
             }
           }
         },
@@ -920,6 +928,9 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-89"
             }
           }
         },
@@ -992,6 +1003,9 @@
             },
             "choice-3": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-3"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-102"
             }
           }
         }
@@ -1110,6 +1124,9 @@
             },
             "choice-3": {
               "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-8"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-114"
             }
           }
         }

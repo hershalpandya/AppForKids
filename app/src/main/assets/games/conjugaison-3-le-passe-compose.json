@@ -438,7 +438,12 @@
           "choices": ["a vu", "vois", "as vu"],
           "answer": "as vu",
           "correctFeedback": "Oui ! Hier, tu as vu un renard : avoir, puis vu.",
-          "retryFeedback": "Hier, c’est le passé : avoir + vu. Cherche avoir avec tu."
+          "retryFeedback": "Hier, c’est le passé : avoir + vu. Cherche avoir avec tu.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-98"
+            }
+          }
         },
         {
           "prompt": "Aujourd’hui, vous jouez dehors. Comment dit-on « vous jouez dehors » hier ?",
@@ -446,7 +451,12 @@
           "choices": ["avez joué", "jouez", "avons joué"],
           "answer": "avez joué",
           "correctFeedback": "Oui ! Hier, vous avez joué dehors : avoir, puis joué.",
-          "retryFeedback": "Hier, c’est le passé : avoir + joué. Cherche avoir avec vous."
+          "retryFeedback": "Hier, c’est le passé : avoir + joué. Cherche avoir avec vous.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-conjugaison-3-le-passe-compose-variation-audio-103"
+            }
+          }
         }
       ]
     },

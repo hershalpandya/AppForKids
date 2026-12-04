@@ -158,6 +158,9 @@
             },
             "correctFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q3-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-19"
             }
           }
         },
@@ -427,7 +430,12 @@
           "choices": ["1/2", "1/8", "1/4"],
           "answer": "1/4",
           "correctFeedback": "Tu as reconnu un quart : 1 élève sur 4.",
-          "retryFeedback": "Fais des groupes de 4 élèves. Combien viennent à vélo dans chaque groupe ?"
+          "retryFeedback": "Fais des groupes de 4 élèves. Combien viennent à vélo dans chaque groupe ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-55"
+            }
+          }
         },
         {
           "prompt": "Au club, un enfant sur quatre joue au foot. Quelle fraction des enfants ?",
@@ -439,6 +447,9 @@
           "presentation": {
             "correctFeedback": {
               "clip": "game-les-fractions-autour-de-moi-q9-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-58"
             }
           }
         }

@@ -63,6 +63,9 @@
             },
             "correctFeedback": {
               "clip": "game-l-atelier-des-fractions-q1-correct"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-1"
             }
           }
         },
@@ -84,6 +87,9 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q1-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-5"
             }
           }
         }
@@ -220,7 +226,12 @@
           "choices": ["1/2", "3/4", "1/4"],
           "answer": "1/4",
           "correctFeedback": "Tu as trouvé le quart qui manque pour remplir le verre.",
-          "retryFeedback": "Imagine le verre coupé en quatre parts de même capacité. Compte celles qui restent vides."
+          "retryFeedback": "Imagine le verre coupé en quatre parts de même capacité. Compte celles qui restent vides.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-26"
+            }
+          }
         },
         {
           "prompt": "Le pot est rempli de 4/8. Quelle fraction du pot faut-il encore verser pour le remplir ?",
@@ -228,7 +239,12 @@
           "choices": ["4/8", "1/8", "8/8"],
           "answer": "4/8",
           "correctFeedback": "Tu as trouvé les 4 huitièmes qui manquent pour remplir le pot.",
-          "retryFeedback": "Imagine le pot coupé en huit parts de même capacité. Compte celles qui restent vides."
+          "retryFeedback": "Imagine le pot coupé en huit parts de même capacité. Compte celles qui restent vides.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-30"
+            }
+          }
         }
       ]
     },
@@ -438,6 +454,9 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q8-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-51"
             }
           }
         },
@@ -563,6 +582,9 @@
           "presentation": {
             "retryFeedback": {
               "clip": "game-l-atelier-des-fractions-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-67"
             }
           }
         }
