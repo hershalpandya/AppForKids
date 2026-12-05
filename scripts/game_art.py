@@ -342,10 +342,10 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def read_manifest() -> dict[str, Any]:
-    if not MANIFEST.exists():
+def read_manifest(path: Path = MANIFEST) -> dict[str, Any]:
+    if not path.exists():
         return {}
-    entries: dict[str, Any] = json.loads(MANIFEST.read_text())
+    entries: dict[str, Any] = json.loads(path.read_text())
     return entries
 
 
@@ -366,16 +366,16 @@ def approve(review: Path, paths: list[str]) -> None:
     )
 
 
-def check() -> None:
+def check(art_dir: Path = ART) -> None:
     """Every bundled picture is in the manifest with its exact contents, and nothing else is."""
-    manifest = read_manifest()
-    bundled = {str(path.relative_to(ART)) for path in ART.rglob("*.webp") if path.is_file()}
+    manifest = read_manifest(art_dir / "manifest.json")
+    bundled = {str(path.relative_to(art_dir)) for path in art_dir.rglob("*.webp") if path.is_file()}
     problems = [f"Not approved: {path}" for path in sorted(bundled - set(manifest))]
     problems += [f"Missing: {path}" for path in sorted(set(manifest) - bundled)]
     problems += [
         f"Changed since approval: {path}"
         for path in sorted(set(manifest) & bundled)
-        if digest(ART / path) != manifest[path]["sha256"]
+        if digest(art_dir / path) != manifest[path]["sha256"]
     ]
     problems += [
         f"Missing: argile/{asset}.webp" for asset in ASSETS if f"argile/{asset}.webp" not in bundled

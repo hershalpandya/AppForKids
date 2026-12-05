@@ -83,7 +83,7 @@ builtApps.each { app ->
             // The local approvals directory is outside the checkout and may change between builds.
             outputs.upToDateWhen { false }
             commandLine 'python3', rootProject.file('scripts/release.py'), 'package-catalogue',
-                    catalogue.get().asFile, '--app', app.id
+                    catalogue.get().asFile, '--app', app.id, '--with-media'
             if (releaseSelection.present) {
                 args '--selection', releaseSelection.get()
             }
@@ -106,7 +106,10 @@ builtApps.each { app ->
     }
     appStaging[flavor] = [
         app: app, profile: profile, catalogue: catalogue, stagedAudio: stagedAudio,
-        tasks: [generateProfile, prepareCatalogue, stageReadAloud, stageArt],
+        packaged: app.id in releasePackagedApps,
+        tasks: app.id in releasePackagedApps
+            ? [generateProfile, prepareCatalogue]
+            : [generateProfile, prepareCatalogue, stageReadAloud, stageArt],
     ]
 }
 
@@ -158,10 +161,11 @@ android {
                 assets.srcDirs = []
             }
             buildTypeNames.each { buildType ->
-                maybeCreate("${flavor}${buildType.capitalize()}").assets.srcDirs(
-                        staged.catalogue.get().asFile,
-                        staged.stagedAudio.get().asFile,
-                        stagedArtAssets.get().asFile)
+                def assets = maybeCreate("${flavor}${buildType.capitalize()}").assets
+                assets.srcDir(staged.catalogue.get().asFile)
+                if (!staged.packaged) {
+                    assets.srcDirs(staged.stagedAudio.get().asFile, stagedArtAssets.get().asFile)
+                }
             }
         }
     }
@@ -271,9 +275,6 @@ appStaging.each { flavor, staged ->
     tasks.matching { it.name in names }.configureEach {
         dependsOn staged.tasks
     }
-}
-tasks.named('preBuild').configure {
-    dependsOn checkArt
 }
 
 // Execution data pulled from the installed coverage APK by scripts/app_coverage.py. Line

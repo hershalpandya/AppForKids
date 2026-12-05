@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-usage='Usage: bash scripts/preview-worksheet.sh --review /path/to/review.json [--app ID] [--build] [--look bonbon|papier|cosmos|argile] /path/to/game-draft.json'
+usage='Usage: bash scripts/preview-worksheet.sh --review /path/to/review.json [--app ID] [--snapshot /private/opened.json] [--build] [--look bonbon|papier|cosmos|argile] /path/to/game-draft.json'
 app=petits-pas
 review=
+snapshot=
 build_preview=false
 look=
 while [[ ${1:-} == --* ]]; do
@@ -11,6 +12,11 @@ while [[ ${1:-} == --* ]]; do
         --review)
             [[ -n ${2:-} ]] || { echo "$usage" >&2; exit 2; }
             review=$2
+            shift 2
+            ;;
+        --snapshot)
+            [[ -n ${2:-} ]] || { echo "$usage" >&2; exit 2; }
+            snapshot=$2
             shift 2
             ;;
         --app)
@@ -70,12 +76,32 @@ fi
 
 installed=$(adb shell pm path "$package" | tr -d '\r')
 [[ $installed == package:*.apk && $installed != *$'\n'* ]] || { echo 'Expected single preview APK is not installed.' >&2; exit 1; }
-temporary_apk=$(mktemp "${TMPDIR:-/tmp}/worksheet-preview.XXXXXX")
-trap 'rm -f "$temporary_apk"' EXIT
+scratch=$(mktemp -d "${TMPDIR:-/tmp}/worksheet-preview.XXXXXX")
+trap 'rm -rf "$scratch"' EXIT
+temporary_apk="$scratch/preview.apk"
 adb pull "${installed#package:}" "$temporary_apk" >/dev/null
 identity=$("$aapt" dump badging "$temporary_apk")
 [[ $identity == "package: name='$package' "* ]] || { echo 'Unexpected installed preview package.' >&2; exit 1; }
-python3 "$repo/scripts/preview_review.py" --app "$app" --review "$review" --apk "$temporary_apk" "$1"
+draft=$1
+freeze_args=()
+if [[ -n $snapshot ]]; then
+    freeze_args=(--freeze "$scratch/opened.json" --game-output "$scratch/game.json")
+    draft="$scratch/game.json"
+fi
+python3 "$repo/scripts/preview_review.py" --app "$app" --review "$review" --apk "$temporary_apk" ${freeze_args[@]+"${freeze_args[@]}"} "$1"
+
+if [[ -n $snapshot ]]; then
+    PYTHONPATH="$repo/scripts" python3 - "$scratch/opened.json" "$snapshot" <<'PYTHON'
+import sys
+from pathlib import Path
+from release import encoded, read_json
+from worksheet_drafts import private
+
+source, output = Path(sys.argv[1]), private(Path(sys.argv[2]))
+if output.exists() and output.read_bytes() != encoded({"openedPreview": read_json(source)}):
+    sys.exit(f"Preview already recorded at {output}. Choose a new snapshot path.")
+PYTHON
+fi
 
 # Move the complete definition into place inside the preview app's private storage.
 install_draft='
@@ -86,7 +112,7 @@ install_draft='
         exit 1
     fi
 '
-if ! adb shell -T "run-as $package sh -c '$install_draft'" < "$1"; then
+if ! adb shell -T "run-as $package sh -c '$install_draft'" < "$draft"; then
     echo 'Could not load the draft. Check the adb device and install the debug APK first.' >&2
     exit 1
 fi
@@ -103,3 +129,30 @@ if ! launch_output=$(adb shell am start -W -S -f 0x10008000 \
     exit 1
 fi
 printf '%s\n' "$launch_output"
+if [[ -n $snapshot ]]; then
+    PYTHONPATH="$repo/scripts" python3 - "$scratch/opened.json" "$snapshot" <<'PYTHON'
+import os
+import sys
+import tempfile
+from pathlib import Path
+from release import encoded, read_json
+from worksheet_drafts import private
+
+source, output = Path(sys.argv[1]), private(Path(sys.argv[2]))
+data = encoded({"openedPreview": read_json(source)})
+output.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+    temporary = Path(directory) / "preview.json"
+    temporary.write_bytes(data)
+    try:
+        os.link(temporary, output)
+    except FileExistsError:
+        if output.read_bytes() != data:
+            sys.exit(f"Preview already recorded at {output}. Choose a new snapshot path.")
+snapshot = read_json(source)
+payload = snapshot["snapshot"]
+game = payload["game"]
+print(f"Opened {payload['app']} {game['id']}@{game['revision']} — {payload['classification']}")
+print(f"Fingerprint: {snapshot['sha256']}")
+PYTHON
+fi

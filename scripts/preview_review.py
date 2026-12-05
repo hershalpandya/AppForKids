@@ -2,6 +2,7 @@
 """Check private, revision-bound review evidence before a Petits Pas preview."""
 
 import argparse
+import base64
 import hashlib
 import json
 import sys
@@ -11,7 +12,8 @@ from zipfile import ZipFile
 
 from app_registry import PETITS_PAS, registry
 from check_french_typography import findings
-from release import ReleaseError, fields, nonempty, read_json, validate_game
+from release import ReleaseError, context_for, encoded, fields, nonempty, read_json, validate_game
+from release_snapshot import capture, opened, verify_preview_apk
 from worksheet_drafts import DraftError, check_preview, private
 
 REPO = Path(__file__).resolve().parents[1]
@@ -74,11 +76,15 @@ def asset_inputs(game: Any) -> dict[str, str]:
                 if key not in clips or not path.is_file():
                     raise DraftError(f"Missing app audio: {key}")
                 assets[f"audio/{key}.mp3"] = sha(path)
-                assets["audio/manifest.json"] = sha(APP.assets / "audio/manifest.json")
             for item in value.values():
                 visit(item)
 
     visit(game)
+    if "app" in game:
+        payload = capture(game, context_for(game["app"]))["snapshot"]
+        for name, value in payload["assets"].items():
+            if value is not None:
+                assets[name] = hashlib.sha256(base64.b64decode(value)).hexdigest()
     return dict(sorted(assets.items()))
 
 
@@ -178,6 +184,8 @@ def main() -> int:
     )
     parser.add_argument("--review", type=Path, required=True)
     parser.add_argument("--apk", type=Path, help="also verify assets in the installed APK")
+    parser.add_argument("--freeze", type=Path, help="write the verified preview snapshot")
+    parser.add_argument("--game-output", type=Path, help="write the game to load on the device")
     parser.add_argument("draft", type=Path)
     args = parser.parse_args()
     try:
@@ -187,6 +195,26 @@ def main() -> int:
             prepare(args.draft, args.review)
         else:
             check(args.draft, args.review, args.app, args.apk)
+            if args.freeze:
+                if args.apk is None or args.game_output is None:
+                    raise DraftError("Freezing requires the installed APK and a game output path")
+                context = context_for(args.app)
+                evidence = read_json(args.review)
+                draft_bytes = args.draft.read_bytes()
+                if hashlib.sha256(draft_bytes).hexdigest() != evidence["draftSha256"]:
+                    raise DraftError("Draft changed during preview preparation")
+                snapshot = capture(json.loads(draft_bytes), context)
+                payload = opened(snapshot, context)
+                hashes = {
+                    name: hashlib.sha256(base64.b64decode(value)).hexdigest()
+                    for name, value in payload["assets"].items()
+                    if value is not None
+                }
+                if hashes != evidence["assets"]:
+                    raise DraftError("Referenced assets changed during preview preparation")
+                verify_preview_apk(snapshot, context, args.apk)
+                args.game_output.write_bytes(encoded(payload["game"]))
+                args.freeze.write_bytes(encoded(snapshot))
     except (DraftError, ReleaseError, OSError, ValueError, KeyError, TypeError) as error:
         print(f"Preview review: {error}", file=sys.stderr)
         return 1

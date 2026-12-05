@@ -19,6 +19,16 @@ MATCHING_FIXTURE = FIXTURE.with_name("les-mots-de-meme-sens-corrige.json")
 
 
 class ReleaseTest(unittest.TestCase):
+    def test_petit_pas_vocabulary_digests_are_unchanged(self) -> None:
+        digests = json.loads((REPO / "app/src/petitsPas/vocabulary-digests.json").read_text())
+        expected = {
+            "1": "c4e6e36b10b81ae08d309ef1383aed936f243cbc28a461a484225d275d741e4d",
+            "2": "a1af09ae933e33b3eeb2e6ae2a2132f0cecb0b0d3c46f57d7cc949da6b0cbbca",
+            "3": "358437882dc125b790d54a2402f479f3ba75895c36e211da19408a4e0f214fed",
+            "4": "e9e43d13bf39e183e638876fd90564352621ea76b822551bb76d138fbbc854ee",
+        }
+        self.assertEqual({key: digests.get(key) for key in expected}, expected)
+
     def setUp(self) -> None:
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
@@ -42,7 +52,18 @@ class ReleaseTest(unittest.TestCase):
 
     def approve(self) -> subprocess.CompletedProcess[str]:
         self.draft.write_text(json.dumps(self.game), encoding="utf-8")
-        return self.release("approve", self.draft)
+        return subprocess.run(
+            [
+                sys.executable,
+                REPO / "tests/seed_legacy_receipt.py",
+                "--store",
+                self.store,
+                self.draft,
+            ],
+            capture_output=True,
+            text=True,
+            cwd=REPO,
+        )
 
     def build(
         self, *games: str, env: dict[str, str] | None = None
@@ -596,9 +617,17 @@ class ReleaseTest(unittest.TestCase):
         for vocabulary in (REPO / "app/src/petitsPas/assets").glob("classification-v*.json"):
             shutil.copyfile(vocabulary, games.parent / vocabulary.name)
         shutil.copyfile(
+            REPO / "app/src/petitsPas/vocabulary-digests.json",
+            self.workspace / "app/src/petitsPas/vocabulary-digests.json",
+        )
+        shutil.copyfile(
             REPO / "app/src/petitsPas/starter-approvals.json",
             self.workspace / "app/src/petitsPas/starter-approvals.json",
         )
+        strings = REPO / "app/src/petitsPas/res/values/strings.xml"
+        target = self.workspace / strings.relative_to(REPO)
+        target.parent.mkdir(parents=True)
+        shutil.copyfile(strings, target)
         return games / "compter-les-etoiles.json"
 
     def test_receipt_errors_identify_unsupported_fields(self) -> None:
