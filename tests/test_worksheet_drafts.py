@@ -11,7 +11,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 from worksheet_drafts import answer_key, digest, json_bytes  # noqa: E402
 
 SCRIPT = REPO / "scripts/worksheet_drafts.py"
-GAME = REPO / "app/src/main/assets/games/compter-les-etoiles.json"
+GAME = REPO / "app/src/petitsPas/assets/games/compter-les-etoiles.json"
 REVIEW = (
     "Worksheet page 1.\n\n"
     "## Grade guidance\n\nFWB mathematics référentiel, P1 counting to 10.\n\n"

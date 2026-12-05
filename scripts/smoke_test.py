@@ -14,15 +14,16 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import app_coverage
+from app_registry import PETITS_PAS, registry
 
 # The coverage build type installs as be.hershalpandya.appforkids.coverage.
-PACKAGE = os.environ.get("APPFORKIDS_PACKAGE", "be.hershalpandya.appforkids")
+PACKAGE = os.environ.get("APPFORKIDS_PACKAGE", registry().app(PETITS_PAS).application_id)
 ACTIVITY = f"{PACKAGE}/be.hershalpandya.appforkids.MainActivity"
 # Startup profile that AGP packages from the AndroidX libraries' baseline profiles (ADR 0002).
 # The only release assets allowed besides the approved catalogue.
 ART_PROFILE_ASSETS = ("assets/dexopt/baseline.prof", "assets/dexopt/baseline.profm")
 # The approved read-aloud clips and their manifest (#70), as the build stages them.
-_AUDIO_MANIFEST = Path(__file__).resolve().parents[1] / "app/src/main/assets/audio/manifest.json"
+_AUDIO_MANIFEST = registry().app(PETITS_PAS).assets / "audio/manifest.json"
 READ_ALOUD_ASSETS = (
     "assets/audio/manifest.json",
     *(f"assets/audio/{key}.mp3" for key in json.loads(_AUDIO_MANIFEST.read_text())["clips"]),

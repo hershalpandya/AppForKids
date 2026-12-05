@@ -21,6 +21,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import gemini_batch
+from app_registry import PETITS_PAS, registry
 from gemini_limits import (
     LimitError,
     default_rpm,
@@ -32,7 +33,8 @@ from gemini_limits import (
 from release import ReleaseError, fields, nonempty, read_json
 
 REPO = Path(__file__).resolve().parents[1]
-AUDIO = REPO / "app/src/main/assets/audio"
+# Petits Pas's clips. Each app keeps its own under app/src/<flavor>/assets/audio.
+AUDIO = registry().app(PETITS_PAS).assets / "audio"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
 # The macOS Keychain item holding the API key; the key itself never enters the repo.
 KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")

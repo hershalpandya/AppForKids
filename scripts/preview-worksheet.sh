@@ -36,12 +36,16 @@ repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 python3 "$repo/scripts/worksheet_drafts.py" check-preview "$1"
 python3 "$repo/scripts/release.py" validate "$1"
 
+# Worksheet previews are Petits Pas's until the other apps' preview paths exist (#145, #148).
+app=petits-pas
+flavor=$(python3 "$repo/scripts/app_registry.py" get "$app" flavor)
+package=$(python3 "$repo/scripts/app_registry.py" get "$app" previewApplicationId)
 if "$build_preview"; then
-    "$repo/gradlew" -p "$repo" :app:assembleDebug
-    adb install -r "$repo/app/build/outputs/apk/petitsPas/debug/app-petitsPas-debug.apk"
+    variant=$(awk '{ print toupper(substr($0, 1, 1)) substr($0, 2) }' <<< "$flavor")
+    "$repo/gradlew" -p "$repo" ":app:assemble${variant}Debug"
+    adb install -r "$repo/app/build/outputs/apk/$flavor/debug/app-$flavor-debug.apk"
 fi
 
-package=be.hershalpandya.appforkids.preview
 # Move the complete definition into place inside the preview app's private storage.
 install_draft='
     mkdir -p files || exit 1
