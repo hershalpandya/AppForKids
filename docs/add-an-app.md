@@ -50,9 +50,9 @@ These tools read the Petits Pas profile today and refuse or ignore other apps. E
 
 | Tool                           | Limitation                                                                     | Issues                 |
 | ------------------------------ | ------------------------------------------------------------------------------ | ---------------------- |
-| `scripts/preview-worksheet.sh` | Builds and opens the Petits Pas preview only                                   | #145, #148, #152       |
+| `scripts/preview-worksheet.sh` | `--app` builds and opens the app's preview; draft validation is Petits Pas's   | #145, #148, #152       |
 | `scripts/release.py`           | Grades, typography, vocabularies and approvals; builds only `petitsPasRelease` | #144, #147, #150       |
-| `scripts/read_aloud.py`        | Generates and checks clips in Petits Pas's `assets/audio`                      | #145, #148             |
+| `scripts/read_aloud.py`        | `check --app` works for any app; voice and transcription prompts are French    | #145, #148             |
 | Language review skill          | Belgian French only                                                            | #145, #146, #148, #149 |
 | Coverage gate                  | Measured on Petits Pas                                                         | —                      |
 

@@ -33,8 +33,18 @@ from gemini_limits import (
 from release import ReleaseError, fields, nonempty, read_json
 
 REPO = Path(__file__).resolve().parents[1]
-# Petits Pas's clips. Each app keeps its own under app/src/<flavor>/assets/audio.
-AUDIO = registry().app(PETITS_PAS).assets / "audio"
+
+
+def audio_dir(app_id: str = PETITS_PAS) -> Path:
+    """An app's approved clips: app/src/<flavor>/assets/audio."""
+    return registry().app(app_id).assets / "audio"
+
+
+def in_app_audio(path: Path) -> bool:
+    """Whether path is inside any app's approved clips, which only review may change."""
+    return any(path.resolve().is_relative_to(audio_dir(app.id)) for app in registry().apps)
+
+
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
 # The macOS Keychain item holding the API key; the key itself never enters the repo.
 KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")
@@ -494,7 +504,7 @@ def validate_request(texts: dict[str, str], output: Path) -> None:
                 f"{key}: the text holds an instruction to the voice, which TTS would read aloud."
                 " Send only the words the child hears."
             )
-    if output.resolve().is_relative_to(AUDIO):
+    if in_app_audio(output):
         raise ReleaseError("Write the review clips outside the app's audio assets")
 
 
@@ -636,7 +646,7 @@ def batch_wav(row: dict[str, Any]) -> bytes:
 def batch_collect(output: Path, job: str | None = None) -> None:
     state_path = output / "batch.json"
     state = read_json(state_path)
-    if output.resolve().is_relative_to(AUDIO):
+    if in_app_audio(output):
         raise ReleaseError("Write the review clips outside the app's audio assets")
     name = state.get("job") or job
     if not name or (job and job != name):
@@ -875,7 +885,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     validation = commands.add_parser("check")
-    validation.add_argument("--audio-dir", type=Path, default=AUDIO)
+    validation.add_argument("--app", default=PETITS_PAS, help="registered app ID")
+    validation.add_argument("--audio-dir", type=Path, help="default: the app's own clips")
     generation = commands.add_parser(
         "generate", help="read a JSON object of clip key to exact text; write a review folder"
     )
@@ -914,7 +925,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "check":
-            check(args.audio_dir)
+            check(args.audio_dir or audio_dir(args.app))
         elif args.command == "batch-collect":
             batch_collect(args.output, args.job)
         elif args.command == "batch-submit":

@@ -49,7 +49,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
-import java.util.regex.Pattern;
 import org.json.JSONException;
 
 public final class MainActivity extends Activity {
@@ -1050,30 +1049,16 @@ public final class MainActivity extends Activity {
         .show();
   }
 
-  private Pattern verbCue;
+  private LanguageText language;
 
-  /** A worksheet row naming the verb to conjugate, such as « Verbe : aller ». */
-  private Pattern verbCue() {
-    if (verbCue == null) {
-      verbCue =
-          Pattern.compile("^" + Pattern.quote(getString(R.string.verb_cue)) + "[ \u00A0\u202F]*:");
-    }
-    return verbCue;
+  /** The app language's rules for names and worksheet rows, read once from its strings. */
+  private LanguageText language() {
+    if (language == null) language = new LanguageText(getResources());
+    return language;
   }
 
-  /** The child's name after « of », in the app's language: « de Bob » but « d’Alice ». */
   private String of(String name) {
-    return of(
-        name,
-        getString(R.string.of_name),
-        getString(R.string.of_name_elided),
-        getString(R.string.elision_letters));
-  }
-
-  /** {@code elided} when the name starts with one of {@code letters}, otherwise {@code plain}. */
-  static String of(String name, String plain, String elided, String letters) {
-    boolean elide = !name.isEmpty() && letters.indexOf(Character.toLowerCase(name.charAt(0))) >= 0;
-    return String.format(Locale.ROOT, elide ? elided : plain, name);
+    return language().of(name);
   }
 
   private boolean matchesFilters(GameDefinition entry) {
@@ -1176,7 +1161,7 @@ public final class MainActivity extends Activity {
             subjects.keySet(),
             value ->
                 new FilterChoice(
-                    subjects.get(value), "subject-" + clipPart(value), subjectPicture(value)),
+                    subjects.get(value), "subject-" + clipPart(value), Symbols.forSubject(value)),
             value -> subject = value);
         break;
       case FILTER_TOPIC:
@@ -1607,19 +1592,7 @@ public final class MainActivity extends Activity {
    */
   private static int gamePicture(GameDefinition entry) {
     if (entry.classifications.isEmpty()) return R.drawable.symbol_game;
-    return subjectPicture(entry.classifications.get(0).subject);
-  }
-
-  /** A subject's own picture, or the puzzle piece for a subject without one. */
-  private static int subjectPicture(String subject) {
-    switch (subject) {
-      case "mathematics":
-        return R.drawable.symbol_mathematics;
-      case "french":
-        return R.drawable.symbol_french;
-      default:
-        return R.drawable.symbol_game;
-    }
+    return Symbols.forSubject(entry.classifications.get(0).subject);
   }
 
   /**
@@ -1868,7 +1841,7 @@ public final class MainActivity extends Activity {
     LinearLayout visual = null;
     for (String row : question.visualRows) {
       // Text cues belong with the prompt. Consecutive rows of counting symbols share a card.
-      if (verbCue().matcher(row).find()) {
+      if (language().isVerbCue(row)) {
         body(task, row);
         visual = null;
       } else {

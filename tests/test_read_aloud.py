@@ -126,13 +126,21 @@ class ReadAloudApprovalTest(unittest.TestCase):
         texts = self.audio / "texts.json"
         texts.write_text(json.dumps({"welcome": self.text}), encoding="utf-8")
         result = subprocess.run(
-            [sys.executable, COMMAND, "generate", "--rpm", "6", texts, read_aloud.AUDIO / "review"],
+            [
+                sys.executable,
+                COMMAND,
+                "generate",
+                "--rpm",
+                "6",
+                texts,
+                read_aloud.audio_dir() / "review",
+            ],
             capture_output=True,
             text=True,
         )
         self.assertEqual(1, result.returncode)
         self.assertIn("outside the app's audio assets", result.stderr)
-        self.assertFalse((read_aloud.AUDIO / "review").exists())
+        self.assertFalse((read_aloud.audio_dir() / "review").exists())
 
 
 class RequestPacingTest(unittest.TestCase):

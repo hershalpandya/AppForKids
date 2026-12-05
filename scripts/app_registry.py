@@ -81,6 +81,25 @@ class AppProfile:
         return first + "".join(part.capitalize() for part in rest)
 
     @property
+    def gradle_name(self) -> str:
+        """The flavor as Gradle task and variant names spell it (PetitsPas)."""
+        return self.flavor[0].upper() + self.flavor[1:]
+
+    def gradle_variant(self, build_type: str) -> str:
+        """The variant name for a build type, as in :app:assemble<variant> (PetitsPasRelease)."""
+        return self.gradle_name + build_type.capitalize()
+
+    def apk(self, build_dir: Path, build_type: str) -> Path:
+        """Where Gradle writes this app's APK for a build type under build_dir."""
+        return (
+            build_dir
+            / "outputs/apk"
+            / self.flavor
+            / build_type
+            / (f"app-{self.flavor}-{build_type}.apk")
+        )
+
+    @property
     def folder(self) -> Path:
         """The app's own source folder: strings, games, read-aloud clips and vocabulary."""
         return APP_SOURCES / self.flavor
@@ -283,6 +302,7 @@ FIELDS: dict[str, Callable[[AppProfile], str]] = {
     "applicationId": lambda app: app.application_id,
     "previewApplicationId": lambda app: app.preview_application_id,
     "flavor": lambda app: app.flavor,
+    "gradleName": lambda app: app.gradle_name,
     "folder": lambda app: str(app.folder),
     "locale": lambda app: app.locale,
     "name": lambda app: app.name,

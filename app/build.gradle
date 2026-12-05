@@ -278,11 +278,12 @@ tasks.named('preBuild').configure {
 
 // Execution data pulled from the installed coverage APK by scripts/app_coverage.py. Line
 // coverage is measured on Petits Pas, whose variant exercises all the shared code.
+def coverageFlavor = 'petitsPas'
 def appCoverageData = providers.gradleProperty('appforkidsCoverageData')
         .map { rootProject.file(it) }
         .orElse(layout.buildDirectory.dir('outputs/app-coverage').map { it.asFile })
 def coverageClasses = layout.buildDirectory.dir(
-        'intermediates/javac/petitsPasCoverage/compilePetitsPasCoverageJavaWithJavac/classes').map {
+        "intermediates/javac/${coverageFlavor}Coverage/compile${coverageFlavor.capitalize()}CoverageJavaWithJavac/classes").map {
     fileTree(it) {
         include 'be/hershalpandya/appforkids/**'
         exclude '**/BuildConfig.class', '**/AppProfile.class', '**/R.class', '**/R$*.class', '**/CoverageDumpReceiver*.class'
@@ -290,7 +291,7 @@ def coverageClasses = layout.buildDirectory.dir(
 }
 
 def configureAppCoverage = { task ->
-    task.dependsOn 'compilePetitsPasCoverageJavaWithJavac'
+    task.dependsOn "compile${coverageFlavor.capitalize()}CoverageJavaWithJavac".toString()
     task.classDirectories.from(coverageClasses)
     task.sourceDirectories.from(file('src/main/java'))
     task.executionData.from(appCoverageData.map { fileTree(it) { include '*.ec' } })

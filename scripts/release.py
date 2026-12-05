@@ -141,7 +141,7 @@ def classification_labels(game: dict[str, Any], source: object) -> str:
     return "; ".join(labels) if labels else "À classer"
 
 
-def french_grades() -> tuple[str, ...]:
+def app_grades() -> tuple[str, ...]:
     return APP.grades
 
 
@@ -174,7 +174,7 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
     if type(game["revision"]) is not int or not 1 <= game["revision"] <= 2147483647:
         raise ReleaseError(f"{source}: revision must be a positive 32-bit integer")
     # Games and receipts without an app identity are French, so the year is a Petits Pas grade.
-    grades = french_grades()
+    grades = app_grades()
     if game["year"] not in grades:
         raise ReleaseError(
             f"{source}: unsupported year {game['year']!r}; expected one of {', '.join(grades)}"
@@ -608,7 +608,7 @@ def build_apk(args: argparse.Namespace) -> None:
         subprocess.run(
             [
                 REPO / "gradlew",
-                ":app:assemblePetitsPasRelease",
+                f":app:assemble{APP.gradle_variant('release')}",
                 f"-PappforkidsReleaseSelection={manifest}",
                 f"-PappforkidsReleaseBuildDir={build}",
                 f"-PappforkidsVersionCode={args.version_code}",
@@ -616,7 +616,7 @@ def build_apk(args: argparse.Namespace) -> None:
             cwd=REPO,
             check=True,
         )
-        apk = build / "outputs/apk/petitsPas/release/app-petitsPas-release.apk"
+        apk = APP.apk(build, "release")
         package, version, certificates = inspect_apk(apk, sdk_tools)
         if package != PACKAGE or version != args.version_code:
             raise ReleaseError(f"{apk}: unexpected APK identity {package!r} or version {version}")

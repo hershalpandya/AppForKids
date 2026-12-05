@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-usage='Usage: bash scripts/preview-worksheet.sh [--build] [--look bonbon|papier|cosmos|argile] /path/to/game-draft.json'
+usage='Usage: bash scripts/preview-worksheet.sh [--app ID] [--build] [--look bonbon|papier|cosmos|argile] /path/to/game-draft.json'
+app=petits-pas
 build_preview=false
 look=
 while [[ ${1:-} == --* ]]; do
     case $1 in
+        --app)
+            if [[ -z ${2:-} ]]; then
+                echo "$usage" >&2
+                exit 2
+            fi
+            app=$2
+            shift 2
+            ;;
         --build)
             build_preview=true
             shift
@@ -36,13 +45,12 @@ repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 python3 "$repo/scripts/worksheet_drafts.py" check-preview "$1"
 python3 "$repo/scripts/release.py" validate "$1"
 
-# Worksheet previews are Petits Pas's until the other apps' preview paths exist (#145, #148).
-app=petits-pas
+# Draft validation is still Petits Pas's (#145, #148); the build and package follow --app.
 flavor=$(python3 "$repo/scripts/app_registry.py" get "$app" flavor)
 package=$(python3 "$repo/scripts/app_registry.py" get "$app" previewApplicationId)
 if "$build_preview"; then
-    variant=$(awk '{ print toupper(substr($0, 1, 1)) substr($0, 2) }' <<< "$flavor")
-    "$repo/gradlew" -p "$repo" ":app:assemble${variant}Debug"
+    gradle_name=$(python3 "$repo/scripts/app_registry.py" get "$app" gradleName)
+    "$repo/gradlew" -p "$repo" ":app:assemble${gradle_name}Debug"
     adb install -r "$repo/app/build/outputs/apk/$flavor/debug/app-$flavor-debug.apk"
 fi
 
