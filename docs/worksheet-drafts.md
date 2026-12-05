@@ -3,13 +3,17 @@
 A draft folder belongs to one app and one game. Keep it outside the checkout. The folder contains
 `intake.json` and a `revisions/<number>/` directory for each saved revision. Each revision has the
 game definition, source review, answer key and a manifest. Earlier revisions remain available.
-The answer key is generated from the complete game definition, including alternatives and
-feedback; the language review is copied from the source review. The source review is the place to
+The answer key is generated from the complete game definition. It lists the instructions, each
+question and variation with its prompt, what it shows, its choices with the answer marked, and
+its feedback, or each pair set for a matching game. The language review is copied from the source
+review, and the full definition follows as an appendix. Revisions saved before the readable key
+keep their JSON-only key and still pass the preview check. The source review is the place to
 record source references, judgment, findings and presentation decisions.
 
 ## Save the first revision
 
 Resolve intake with `scripts/worksheet_intake.py`, author the game and write a source review with
+a `## Grade guidance` section (the curriculum source and grade guidance used for the year) and
 an `## Language review` section for that revision. Run the required reviews before saving. Supply
 the original intake request, the reviewed game JSON and source review to the draft command:
 
@@ -45,7 +49,8 @@ python3 scripts/worksheet_drafts.py revise --folder /path/to/private-worksheets/
   --game /path/to/corrected-game.json --review /path/to/corrected-review.md
 ```
 
-If the parent named a target app, add `--target-app "Petits Pas"`. A different target requires a
+If the parent named a target app, add `--target-app "Petits Pas"`; it accepts the same app names
+as intake. A different target requires a
 new intake and an independent draft; its current authoring route must be available. The command
 prints the corrected game path. Preview that exact path and play the changed material against its
 answer key. Changes to saved revision files cause the preview check to fail; correct working

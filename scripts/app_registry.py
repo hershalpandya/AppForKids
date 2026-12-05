@@ -1,148 +1,258 @@
 #!/usr/bin/env python3
-"""Validate the shared app registry and generate an Android app profile."""
+"""Validate the shared app registry and generate an Android app profile.
+
+`load_registry` is the only reader of `config/apps.json`. It returns a `Registry` whose
+`AppProfile` and `Route` values are already validated, so callers ask it questions (which app
+is this, which grades does it accept, which route serves this language) instead of walking the
+JSON themselves.
+"""
 
 import argparse
+import functools
 import json
 import re
+from collections.abc import Iterable
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 REGISTRY = Path(__file__).resolve().parents[1] / "config/apps.json"
 
+# The shipped app. Its identity is fixed: changing it would break in-place family updates.
+PETITS_PAS = "petits-pas"
+PETITS_PAS_IDENTITY = {
+    "applicationId": "be.hershalpandya.appforkids",
+    "locale": "fr-BE",
+    "schoolSystem": "fwb",
+}
 
-def load_registry(path: Path = REGISTRY) -> dict[str, Any]:
+APP_FIELDS = (
+    "id",
+    "name",
+    "applicationId",
+    "locale",
+    "schoolSystem",
+    "grades",
+    "draftGrades",
+)
+ROUTE_FIELDS = ("sourceLanguage", "app", "enabled", "requiresAdaptation", "reviewRequirements")
+
+
+def strict_json(text: str, what: str = "registry") -> Any:
+    """Parse JSON, refusing a repeated field rather than silently keeping the last one."""
+
     def unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
         result: dict[str, Any] = {}
         for key, value in pairs:
             if key in result:
-                raise ValueError(f"Duplicate registry field: {key}")
+                raise ValueError(f"Duplicate {what} field: {key}")
             result[key] = value
         return result
 
-    data: Any = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
-    if not isinstance(data, dict) or set(data) != {"apps", "routes"}:
-        raise ValueError("Registry must contain apps and routes")
-    apps, routes = data["apps"], data["routes"]
-    if not isinstance(apps, list) or not apps or not isinstance(routes, list):
-        raise ValueError("Registry needs apps and routes lists")
-    ids: set[str] = set()
-    packages: set[str] = set()
-    locales: dict[str, str] = {}
-    for app in apps:
-        if not isinstance(app, dict) or set(app) != {
-            "id",
-            "name",
-            "applicationId",
-            "locale",
-            "schoolSystem",
-            "grades",
-            "draftGrades",
-        }:
-            raise ValueError("Invalid app profile fields")
-        for key in ("id", "name", "applicationId", "locale", "schoolSystem"):
-            if not isinstance(app[key], str) or not app[key].strip():
-                raise ValueError(f"Invalid app {key}")
-        app_id, package, locale = app["id"], app["applicationId"], app["locale"]
-        if not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", app_id):
-            raise ValueError(f"Invalid app id: {app_id}")
-        if not re.fullmatch(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+", package):
-            raise ValueError(f"Invalid application ID: {package}")
-        if not re.fullmatch(r"[a-z]{2}-[A-Z]{2}", locale):
-            raise ValueError(f"Invalid locale: {locale}")
-        grades = app["grades"]
-        if (
-            not isinstance(grades, list)
-            or not grades
-            or any(not isinstance(grade, str) or not grade.strip() for grade in grades)
-            or len(set(grades)) != len(grades)
-        ):
-            raise ValueError(f"Invalid grades for {app_id}")
-        draft_grades = app["draftGrades"]
-        if (
-            not isinstance(draft_grades, list)
-            or any(not isinstance(grade, str) or grade not in grades for grade in draft_grades)
-            or len(set(draft_grades)) != len(draft_grades)
-        ):
-            raise ValueError(f"Invalid draft grades for {app_id}")
-        if app_id in ids or package in packages:
-            raise ValueError("Duplicate app id or application ID")
-        ids.add(app_id)
-        packages.add(package)
-        locales[app_id] = locale
-    route_apps: set[str] = set()
-    route_pairs: set[tuple[str, str]] = set()
-    for route in routes:
-        if not isinstance(route, dict) or set(route) != {
-            "sourceLanguage",
-            "app",
-            "enabled",
-            "requiresAdaptation",
-            "reviewRequirements",
-        }:
-            raise ValueError("Invalid route fields")
-        app_id, language = route["app"], route["sourceLanguage"]
-        if not isinstance(app_id, str) or app_id not in locales:
-            raise ValueError("Unknown route app")
-        if not isinstance(language, str) or not re.fullmatch(r"[a-z]{2}", language):
-            raise ValueError("Invalid route language")
-        if (app_id, language) in route_pairs:
-            raise ValueError("Duplicate route")
-        route_pairs.add((app_id, language))
-        if not isinstance(route["enabled"], bool) or not isinstance(
-            route["requiresAdaptation"], bool
-        ):
-            raise ValueError("Routes must explicitly set enabled and requiresAdaptation")
-        requirements = route["reviewRequirements"]
-        if (
-            not isinstance(requirements, list)
-            or not requirements
-            or any(not isinstance(item, str) or not item.strip() for item in requirements)
-            or len(set(requirements)) != len(requirements)
-        ):
-            raise ValueError("Invalid route review requirements")
-        if language != locales[app_id][:2] and not route["requiresAdaptation"]:
-            raise ValueError("Cross-language routes must require explicit adaptation")
-        if language == locales[app_id][:2] and route["enabled"]:
-            route_apps.add(app_id)
-    if route_apps != ids:
-        raise ValueError("Every app needs a route")
-    french = next((app for app in apps if app["id"] == "petits-pas"), None)
-    if french is None or any(
-        french[key] != value
-        for key, value in {
-            "applicationId": "be.hershalpandya.appforkids",
-            "locale": "fr-BE",
-            "schoolSystem": "fwb",
-        }.items()
-    ):
-        raise ValueError("Petits Pas must retain its application ID, locale and school system")
-    return data
+    return json.loads(text, object_pairs_hook=unique_fields)
 
 
-def generate(app_id: str, output: Path, registry: Path = REGISTRY) -> None:
-    data = load_registry(registry)
-    app = next((item for item in data["apps"] if item["id"] == app_id), None)
-    if app is None:
+def name_key(text: str) -> str:
+    """Compare app names ignoring case, spaces, hyphens and underscores."""
+    return re.sub(r"[\s_-]+", "", text.casefold())
+
+
+@dataclass(frozen=True)
+class AppProfile:
+    id: str
+    name: str
+    application_id: str
+    locale: str
+    school_system: str
+    grades: tuple[str, ...]
+    draft_grades: tuple[str, ...]
+
+    @property
+    def language(self) -> str:
+        return self.locale[:2]
+
+    def is_named(self, text: str) -> bool:
+        return name_key(text) in (name_key(self.id), name_key(self.name))
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "applicationId": self.application_id,
+            "locale": self.locale,
+            "schoolSystem": self.school_system,
+            "grades": list(self.grades),
+            "draftGrades": list(self.draft_grades),
+        }
+
+
+@dataclass(frozen=True)
+class Route:
+    source_language: str
+    app: str
+    enabled: bool
+    requires_adaptation: bool
+    review_requirements: tuple[str, ...]
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "sourceLanguage": self.source_language,
+            "app": self.app,
+            "enabled": self.enabled,
+            "requiresAdaptation": self.requires_adaptation,
+            "reviewRequirements": list(self.review_requirements),
+        }
+
+
+@dataclass(frozen=True)
+class Registry:
+    apps: tuple[AppProfile, ...]
+    routes: tuple[Route, ...]
+
+    def app(self, app_id: str) -> AppProfile:
+        for app in self.apps:
+            if app.id == app_id:
+                return app
         raise ValueError(f"Unknown app: {app_id}")
 
+    def find_apps(self, text: str) -> list[AppProfile]:
+        return [app for app in self.apps if app.is_named(text)]
+
+    def drafting_apps(self) -> list[AppProfile]:
+        return [app for app in self.apps if app.draft_grades]
+
+    def route(self, app_id: str, source_language: str) -> Route | None:
+        for route in self.routes:
+            if route.app == app_id and route.source_language == source_language:
+                return route
+        return None
+
+    def enabled_routes(self, app_id: str | None = None) -> list[Route]:
+        return [r for r in self.routes if r.enabled and app_id in (None, r.app)]
+
+
+def _unique_texts(value: object, what: str, *, nonempty: bool) -> tuple[str, ...]:
+    if (
+        not isinstance(value, list)
+        or (nonempty and not value)
+        or any(not isinstance(item, str) or not item.strip() for item in value)
+        or len(set(value)) != len(value)
+    ):
+        raise ValueError(f"Invalid {what}")
+    return tuple(value)
+
+
+def _exact_fields(value: object, names: Iterable[str], what: str) -> dict[str, Any]:
+    if not isinstance(value, dict) or set(value) != set(names):
+        raise ValueError(f"Invalid {what} fields")
+    return value
+
+
+def _parse_app(value: object) -> AppProfile:
+    raw = _exact_fields(value, APP_FIELDS, "app profile")
+    for key in ("id", "name", "applicationId", "locale", "schoolSystem"):
+        if not isinstance(raw[key], str) or not raw[key].strip():
+            raise ValueError(f"Invalid app {key}")
+    app_id, package, locale = raw["id"], raw["applicationId"], raw["locale"]
+    if not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", app_id):
+        raise ValueError(f"Invalid app id: {app_id}")
+    if not re.fullmatch(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+", package):
+        raise ValueError(f"Invalid application ID: {package}")
+    if not re.fullmatch(r"[a-z]{2}-[A-Z]{2}", locale):
+        raise ValueError(f"Invalid locale: {locale}")
+    grades = _unique_texts(raw["grades"], f"grades for {app_id}", nonempty=True)
+    draft_grades = _unique_texts(raw["draftGrades"], f"draft grades for {app_id}", nonempty=False)
+    if not set(draft_grades) <= set(grades):
+        raise ValueError(f"Invalid draft grades for {app_id}")
+    return AppProfile(
+        app_id, raw["name"], package, locale, raw["schoolSystem"], grades, draft_grades
+    )
+
+
+def _parse_route(value: object, apps: dict[str, AppProfile]) -> Route:
+    raw = _exact_fields(value, ROUTE_FIELDS, "route")
+    app_id, language = raw["app"], raw["sourceLanguage"]
+    if not isinstance(app_id, str) or app_id not in apps:
+        raise ValueError("Unknown route app")
+    if not isinstance(language, str) or not re.fullmatch(r"[a-z]{2}", language):
+        raise ValueError("Invalid route language")
+    if not isinstance(raw["enabled"], bool) or not isinstance(raw["requiresAdaptation"], bool):
+        raise ValueError("Routes must explicitly set enabled and requiresAdaptation")
+    requirements = _unique_texts(
+        raw["reviewRequirements"], "route review requirements", nonempty=True
+    )
+    route = Route(language, app_id, raw["enabled"], raw["requiresAdaptation"], requirements)
+    if language != apps[app_id].language and not route.requires_adaptation:
+        raise ValueError("Cross-language routes must require explicit adaptation")
+    return route
+
+
+def load_registry(path: Path = REGISTRY) -> Registry:
+    data = strict_json(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or set(data) != {"apps", "routes"}:
+        raise ValueError("Registry must contain apps and routes")
+    if (
+        not isinstance(data["apps"], list)
+        or not data["apps"]
+        or not isinstance(data["routes"], list)
+    ):
+        raise ValueError("Registry needs apps and routes lists")
+    apps: dict[str, AppProfile] = {}
+    for app in map(_parse_app, data["apps"]):
+        if app.id in apps or any(a.application_id == app.application_id for a in apps.values()):
+            raise ValueError("Duplicate app id or application ID")
+        apps[app.id] = app
+    routes: list[Route] = []
+    for route in (_parse_route(item, apps) for item in data["routes"]):
+        if any((r.app, r.source_language) == (route.app, route.source_language) for r in routes):
+            raise ValueError("Duplicate route")
+        routes.append(route)
+    native = {r.app for r in routes if r.enabled and r.source_language == apps[r.app].language}
+    if native != set(apps):
+        raise ValueError("Every app needs a route")
+    petits_pas = apps.get(PETITS_PAS)
+    if petits_pas is None or any(
+        petits_pas.to_json()[key] != value for key, value in PETITS_PAS_IDENTITY.items()
+    ):
+        raise ValueError("Petits Pas must retain its application ID, locale and school system")
+    return Registry(tuple(apps.values()), tuple(routes))
+
+
+@functools.cache
+def registry() -> Registry:
+    """The checked-in registry, read once per process."""
+    return load_registry()
+
+
+def java_profile(app: AppProfile) -> str:
     # JSON string quoting is valid for Java string literals for these Unicode values.
     def quoted(value: str) -> str:
         return json.dumps(value, ensure_ascii=True)
 
-    grades = ", ".join(quoted(grade) for grade in app["grades"])
-    source = f"""package be.hershalpandya.appforkids;
+    grades = ", ".join(quoted(grade) for grade in app.grades)
+    return f"""package be.hershalpandya.appforkids;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 /** Generated from the validated app registry. */
 final class AppProfile {{
-  static final String ID = {quoted(app["id"])};
-  static final String APPLICATION_ID = {quoted(app["applicationId"])};
-  static final String LOCALE = {quoted(app["locale"])};
-  static final String SCHOOL_SYSTEM = {quoted(app["schoolSystem"])};
-  static final String[] GRADES = {{{grades}}};
+  static final String ID = {quoted(app.id)};
+  static final String APPLICATION_ID = {quoted(app.application_id)};
+  static final String LOCALE = {quoted(app.locale)};
+  static final String SCHOOL_SYSTEM = {quoted(app.school_system)};
+
+  /** The school system's grades, in catalogue order. */
+  static final List<String> GRADES = Collections.unmodifiableList(Arrays.asList({grades}));
 
   private AppProfile() {{}}
 }}
 """
+
+
+def generate(app_id: str, output: Path, registry_path: Path = REGISTRY) -> None:
+    source = java_profile(load_registry(registry_path).app(app_id))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(source, encoding="utf-8")
 

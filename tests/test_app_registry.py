@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from app_registry import REGISTRY, generate, load_registry  # noqa: E402
+from app_registry import REGISTRY, generate, load_registry, registry  # noqa: E402
 
 
 class AppRegistryTest(unittest.TestCase):
@@ -16,7 +16,25 @@ class AppRegistryTest(unittest.TestCase):
             source = output.read_text(encoding="utf-8")
             self.assertIn('LOCALE = "fr-BE"', source)
             self.assertIn('APPLICATION_ID = "be.hershalpandya.appforkids"', source)
-            self.assertIn('"P1", "P2", "P3", "P4", "P5", "P6"', source)
+            self.assertIn(
+                'GRADES = Collections.unmodifiableList(Arrays.asList("P1", "P2", "P3", "P4", '
+                '"P5", "P6"))',
+                source,
+            )
+
+    def test_registry_answers_app_and_route_questions(self) -> None:
+        apps = registry()
+        self.assertEqual(apps.app("petits-pas").grades, ("P1", "P2", "P3", "P4", "P5", "P6"))
+        for spelling in ("Petits Pas", "petits-pas", "PETITS PAS", "petits_pas"):
+            with self.subTest(spelling=spelling):
+                self.assertEqual([app.id for app in apps.find_apps(spelling)], ["petits-pas"])
+        self.assertEqual(apps.find_apps("Petit"), [])
+        self.assertEqual([app.id for app in apps.drafting_apps()], ["petits-pas"])
+        route = apps.route("petits-pas", "fr")
+        self.assertIsNotNone(route)
+        self.assertIsNone(apps.route("petits-pas", "nl"))
+        with self.assertRaisesRegex(ValueError, "Unknown app"):
+            apps.app("missing")
 
     def test_invalid_profiles_and_routes_fail_before_generation(self) -> None:
         original = json.loads(REGISTRY.read_text(encoding="utf-8"))
