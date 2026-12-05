@@ -1,0 +1,256 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+REPO = Path(__file__).resolve().parents[1]
+SCRIPT = REPO / "scripts/worksheet_drafts.py"
+GAME = REPO / "app/src/main/assets/games/compter-les-etoiles.json"
+
+
+class WorksheetDraftTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "private"
+        self.intake = self.base / "intake.json"
+        self.intake.write_text(
+            json.dumps(
+                {
+                    "sourceLanguage": "fr",
+                    "targetApp": "Petits Pas",
+                    "grade": "P1",
+                    "learningGoal": "Count stars",
+                }
+            ),
+            encoding="utf-8",
+        )
+        self.game: dict[str, Any] = json.loads(GAME.read_text(encoding="utf-8"))
+        self.game["id"] = "test-stars"
+        self.game["revision"] = 1
+        # Presentation keys in the bundled starter refer to its original ID.
+        self.game.pop("presentation", None)
+        for question in self.game["questions"]:
+            question.pop("presentation", None)
+            question.pop("variations", None)
+        self.game_file = self.base / "game.json"
+        self.review = self.base / "review.md"
+        self.review.write_text(
+            "Worksheet page 1.\n\n## Language review\n\nNo findings.\n", encoding="utf-8"
+        )
+        self.write_game()
+
+    def write_game(self) -> None:
+        self.game_file.write_text(json.dumps(self.game, ensure_ascii=False), encoding="utf-8")
+
+    def run_cli(self, *args: object, ok: bool = True) -> subprocess.CompletedProcess[str]:
+        process = subprocess.run(
+            [sys.executable, str(SCRIPT), *map(str, args)],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(process.returncode == 0, ok, process.stderr)
+        return process
+
+    def create(self) -> Path:
+        result = self.run_cli(
+            "create",
+            "--root",
+            self.root,
+            "--intake",
+            self.intake,
+            "--game",
+            self.game_file,
+            "--review",
+            self.review,
+        )
+        return Path(result.stdout.strip())
+
+    def test_create_reopen_correct_and_check_preview(self) -> None:
+        first = self.create()
+        folder = first.parent.parent.parent
+        old_game = first.read_bytes()
+        located = self.run_cli(
+            "locate", "--root", self.root, "--app", "petits-pas", "--game", "test-stars"
+        )
+        self.assertEqual(Path(located.stdout.strip()), folder)
+        self.game["revision"] = 2
+        self.game["questions"][0]["prompt"] = "Compte les étoiles."
+        self.write_game()
+        previous_review = (first.parent / "source-review.md").read_text()
+        self.review.write_text(
+            previous_review.replace("Worksheet page 1.", "Page 1 corrected."), encoding="utf-8"
+        )
+        result = self.run_cli(
+            "revise",
+            "--folder",
+            folder,
+            "--game",
+            self.game_file,
+            "--review",
+            self.review,
+            "--target-app",
+            "Petits Pas",
+        )
+        second = Path(result.stdout.strip())
+        self.assertEqual(first.read_bytes(), old_game)
+        self.assertEqual(json.loads(second.read_text())["revision"], 2)
+        revised_review = (second.parent / "source-review.md").read_text()
+        self.assertIn("Page 1 corrected", revised_review)
+        self.assertNotIn("Revision: 1", revised_review)
+        key = (second.parent / "answer-key.md").read_text()
+        self.assertIn("Compte les étoiles.", key)
+        self.assertIn("## Language review", key)
+        self.run_cli("check-preview", second)
+        self.run_cli("check-preview", first)
+
+    def test_lookup_missing_and_ambiguous_requests_folder(self) -> None:
+        first = self.create()
+        missing = self.run_cli(
+            "locate", "--root", self.root, "--app", "petits-pas", "--game", "missing", ok=False
+        )
+        self.assertIn("Ask the parent for the draft folder", missing.stderr)
+        import shutil
+
+        shutil.copytree(first.parent.parent.parent, self.root / "duplicate")
+        duplicate = self.run_cli(
+            "locate", "--root", self.root, "--app", "petits-pas", "--game", "test-stars", ok=False
+        )
+        self.assertIn("Found 2", duplicate.stderr)
+
+    def test_revision_requires_same_id_next_revision_and_same_target(self) -> None:
+        first = self.create()
+        folder = first.parent.parent.parent
+        self.game["revision"] = 2
+        self.write_game()
+        wrong_app = self.run_cli(
+            "revise",
+            "--folder",
+            folder,
+            "--game",
+            self.game_file,
+            "--review",
+            self.review,
+            "--target-app",
+            "Little Steps",
+            ok=False,
+        )
+        self.assertIn("independent draft and new intake", wrong_app.stderr)
+        self.game["id"] = "another-game"
+        self.write_game()
+        self.assertIn(
+            "game ID",
+            self.run_cli(
+                "revise",
+                "--folder",
+                folder,
+                "--game",
+                self.game_file,
+                "--review",
+                self.review,
+                ok=False,
+            ).stderr,
+        )
+        self.game["id"] = "test-stars"
+        self.game["revision"] = 3
+        self.write_game()
+        self.assertIn(
+            "increment",
+            self.run_cli(
+                "revise",
+                "--folder",
+                folder,
+                "--game",
+                self.game_file,
+                "--review",
+                self.review,
+                ok=False,
+            ).stderr,
+        )
+        self.assertEqual(len(list((folder / "revisions").iterdir())), 1)
+
+    def test_invalid_or_tampered_material_blocks_preview_and_revision(self) -> None:
+        first = self.create()
+        folder = first.parent.parent.parent
+        (first.parent / "answer-key.md").write_text("old key", encoding="utf-8")
+        self.assertIn("changed", self.run_cli("check-preview", first, ok=False).stderr)
+        self.game["revision"] = 2
+        self.write_game()
+        self.assertIn(
+            "changed",
+            self.run_cli(
+                "revise",
+                "--folder",
+                folder,
+                "--game",
+                self.game_file,
+                "--review",
+                self.review,
+                ok=False,
+            ).stderr,
+        )
+
+    def test_invalid_intake_review_and_typography_do_not_create_drafts(self) -> None:
+        self.intake.write_text("{}", encoding="utf-8")
+        self.run_cli(
+            "create",
+            "--root",
+            self.root,
+            "--intake",
+            self.intake,
+            "--game",
+            self.game_file,
+            "--review",
+            self.review,
+            ok=False,
+        )
+        self.assertFalse(self.root.exists())
+        self.intake.write_text(
+            json.dumps(
+                {
+                    "sourceLanguage": "fr",
+                    "targetApp": "Petits Pas",
+                    "grade": "P1",
+                    "learningGoal": "Count",
+                }
+            )
+        )
+        self.review.write_text("Source review without language review", encoding="utf-8")
+        self.run_cli(
+            "create",
+            "--root",
+            self.root,
+            "--intake",
+            self.intake,
+            "--game",
+            self.game_file,
+            "--review",
+            self.review,
+            ok=False,
+        )
+        self.assertFalse((self.root / "petits-pas/test-stars").exists())
+        self.review.write_text("## Language review\n\nNo findings.\n", encoding="utf-8")
+        self.game["title"] = "Question ?"
+        self.write_game()
+        self.run_cli(
+            "create",
+            "--root",
+            self.root,
+            "--intake",
+            self.intake,
+            "--game",
+            self.game_file,
+            "--review",
+            self.review,
+            ok=False,
+        )
+        self.assertFalse((self.root / "petits-pas/test-stars").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

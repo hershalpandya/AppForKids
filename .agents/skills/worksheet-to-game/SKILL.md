@@ -8,8 +8,9 @@ description: Turn worksheet images, a scanned PDF, a transcription or a research
 Before creating a new draft, collect the source language, target app, school level and learning
 goal. Reuse choices the parent supplied. Identify the source language from the material when
 clear. Mark a choice unresolved when it is missing, uncertain or has more than one material
-interpretation. Do not infer the target app from the worksheet language. A correction follows
-the existing draft instead of starting a new intake.
+interpretation. Do not infer the target app from the worksheet language. For a correction, locate the existing app/game folder and reuse its saved intake. If lookup
+has no unique match, ask the parent for the folder. A different target app starts an independent
+draft and must pass intake for that app.
 
 Write these choices as UTF-8 JSON in the private working folder, using `sourceLanguage`,
 `targetApp`, `grade`, and `learningGoal`; use `null` for an unresolved value. Set
@@ -38,13 +39,22 @@ Read the [visual source](../../../docs/proposed-visual-direction.md) and [classi
 
 Vary where the answer sits among the choices; release validation refuses a game whose answer is always the same choice. Set `questionOrder: "shuffled"` when each question stands alone. For pictures, draw approved clay art with `scripts/game_art.py` and use a `picture` whose description never names the answer ([game mechanics](../../../docs/game-mechanics.md)).
 
-For a correction, reopen the existing draft and source review. Apply the parent's correction under the same game ID with an increased revision. Keep the previous files and update the source review and answer key to match the revised game.
+For a correction, reopen the latest saved game and source review. Apply the parent’s correction
+under the same app and game ID, increment the revision by one, and update the source review.
+Keep working copies until the revision has passed review. Save the new or corrected revision
+using the [private draft workflow](../../../docs/worksheet-drafts.md), which preserves the intake
+and revision history and generates the matching answer key. For an older unmanaged draft,
+resolve its intake and save it into a private folder first.
 
 ## Review the draft
 
 Dispatch one reviewer per lens the content needs, in parallel, on a cheaper model: subject accuracy with sources (science, mathematics), and phonetics and reading pedagogy when the game teaches syllables or sounds. Give each the draft paths and ask for numbered findings marked must-fix, optional or uncertain. The language lens is `french-language-review`, below. The step is done when every must-fix is applied, each optional one is applied or declined in the source review, and the uncertain ones are listed for the parent.
 
-Before every preview, for a new draft and after each correction, call the Skill tool with `french-language-review` on that revision. The step is done when its language review section is in both the source review and the answer key and `scripts/check_french_typography.py` exits 0 on the draft.
+Before every preview, for a new draft and after each correction, call the Skill tool with
+`french-language-review` on that revision. Record its language review section in the source
+review; the private draft command copies it into the generated answer key and checks French
+typography. The step is done when both files contain the review for that revision and
+`scripts/check_french_typography.py` exits 0 on the draft.
 
 After the French language review, follow [worksheet presentation guidance](../../../docs/parent-handoff.md#symbols-and-read-aloud-for-worksheet-drafts) to decide which prompts, choices and feedback need symbols or audio for this worksheet and year. Record the rationale, exact texts, keys and approval status in the private source review and answer key. Add the symbols and approved clip keys to the draft, then check them in the preview.
 
@@ -54,7 +64,8 @@ Every new game gets its own card picture, so it looks as lively as the starters 
 
 ## Open the preview
 
-Select an Android emulator using `adb devices` and `ANDROID_SERIAL` when needed. Start a tablet AVD with its window visible. If no AVD exists, use the [CI tablet setup](../../../.github/workflows/android-apk.yml) as a reference and select a system image that matches the host architecture. From the checkout, run `bash scripts/preview-worksheet.sh --build "$draft_path"` to build, install and launch the preview app. For a correction using the installed preview, run the same command without `--build` to reload the new definition.
+Select an Android emulator using `adb devices` and `ANDROID_SERIAL` when needed. Start a tablet AVD with its window visible. If no AVD exists, use the [CI tablet setup](../../../.github/workflows/android-apk.yml) as a reference and select a system image that matches the host architecture. Save the reviewed revision with the private draft command and use the printed game path as
+`draft_path`. From the checkout, run `bash scripts/preview-worksheet.sh --build "$draft_path"` to build, install and launch the preview app. For a correction using the installed preview, run the same command without `--build` to reload the new definition.
 
 Inspect **Petits Pas · Aperçu** for **Aperçu du brouillon** and resolve any **Impossible d’ouvrir le brouillon.** error. In the all-games catalogue, check the draft’s year and resolved labels, exercise applicable year, subject and topic filters, clear filters and check no-match recovery. A same-ID draft replaces the bundled game and uses its own classification. Open the draft by title and play it against the answer key, including wrong answers, retry hints, correct feedback, completion, replay and return. Check legibility, countable objects, tile states and touch targets against the visual source. Relaunch the preview with `--look papier`, `--look cosmos` and `--look argile` (the default is `bonbon`) and check the card picture, the counting stars and the feedback cards in each look. For a correction, navigate to each changed part and verify the revised content is visible, even when the title is the same. Reopen the verified draft at its instructions screen before reporting it ready.
 
