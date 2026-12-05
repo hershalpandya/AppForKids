@@ -7,25 +7,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import languages
 from app_registry import REGISTRY, AppProfile, Route, load_registry, strict_json
 
-# Source language, rather than the regional locale used by the target app.
-LANGUAGE_NAMES = {
-    "fr": "fr",
-    "french": "fr",
-    "français": "fr",
-    "francais": "fr",
-    "nl": "nl",
-    "dutch": "nl",
-    "nederlands": "nl",
-    "néerlandais": "nl",
-    "neerlandais": "nl",
-    "vlaams": "nl",
-    "flemish": "nl",
-    "en": "en",
-    "english": "en",
-    "anglais": "en",
-}
 FIELDS = {"sourceLanguage", "targetApp", "grade", "learningGoal", "adaptationRequested"}
 CROSS_LANGUAGE_MESSAGE = (
     "This source language cannot be used for this app. A worksheet or lesson brief in "
@@ -157,8 +141,9 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
 def source_language(text: str) -> str | None:
     """A two-letter source language from a name, code or regional locale, if unambiguous."""
     key = text.casefold().replace("_", "-")
-    if key in LANGUAGE_NAMES:
-        return LANGUAGE_NAMES[key]
+    code = languages.named(key)
+    if code is not None:
+        return code
     if re.fullmatch(r"[a-z]{2}(?:-[a-z]{2})?", key):
         return key[:2]
     return None

@@ -3,15 +3,13 @@
 A `SpeechLanguage` holds everything `read_aloud.py` needs to voice and check clips in a language:
 the style line sent beside the text, the pattern of an instruction to the voice (which TTS would
 read aloud, #137), the transcription prompt and its words, and how to compare a transcript with
-its text. French is the first adapter, Flemish Dutch the second. An app's language comes from its
-registered locale through `for_app`.
+its text. French is the first adapter, Flemish Dutch the second. `languages.speech_for_app` finds an
+app's adapter from its registered locale.
 """
 
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
-
-from app_registry import registry
 
 
 @dataclass(frozen=True)
@@ -186,15 +184,3 @@ DUTCH = SpeechLanguage(
     problem_marker="PROBLEEM",
     comparable=dutch_comparable,
 )
-
-
-LANGUAGES = {language.locale: language for language in (FRENCH, DUTCH)}
-
-
-def for_app(app_id: str) -> SpeechLanguage:
-    """The speech language of a registered app, from its locale."""
-    app = registry().app(app_id)
-    try:
-        return LANGUAGES[app.locale]
-    except KeyError:
-        raise ValueError(f"Read-aloud has no speech language for {app.locale} yet") from None

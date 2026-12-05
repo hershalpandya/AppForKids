@@ -41,6 +41,8 @@ depends on.
 - **Read-aloud clip** — a verified recording of one piece of on-screen text, bundled in the APK.
 - **Speech language** — what read-aloud knows about one language: its style line, voice-instruction
   guard and transcription rules (`scripts/speech_language.py`).
+- **Language** — what the tools know about one language (`scripts/languages.py`): the names a
+  parent may give it, its typography check and its speech languages by regional locale.
 - **Look** — a selectable colour palette and button shape. All looks share the clay art.
 
 ## Drafting and release

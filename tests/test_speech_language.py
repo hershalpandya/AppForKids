@@ -8,9 +8,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 import read_aloud  # noqa: E402
-import speech_language  # noqa: E402
+from languages import speech_for_app as for_app  # noqa: E402
 from release import ReleaseError  # noqa: E402
-from speech_language import DUTCH, FRENCH, for_app  # noqa: E402
+from speech_language import DUTCH, FRENCH  # noqa: E402
 
 MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
 
@@ -82,7 +82,6 @@ class SpeechLanguageTest(unittest.TestCase):
             (read_aloud.audio_dir("kleine-stapjes") / "manifest.json").read_text(encoding="utf-8")
         )
         self.assertEqual(manifest, {"required": {}, "clips": {}})
-        self.assertEqual(speech_language.LANGUAGES["nl-BE"], DUTCH)
 
 
 if __name__ == "__main__":

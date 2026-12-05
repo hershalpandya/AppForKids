@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 from zipfile import ZipFile
 
-from app_registry import PETITS_PAS, registry
+from app_registry import app_of, default_app_id, registry
 from game_format import AppVocabulary
 from jsonio import DataError, encoded, fields, nonempty, read_json
 from release_snapshot import capture, opened, verify_preview_apk
@@ -22,11 +22,6 @@ REPO = Path(__file__).resolve().parents[1]
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def app_of(game: Any) -> str:
-    """The app a draft belongs to; a draft without app identity is a Petits Pas game."""
-    return game.get("app", PETITS_PAS) if isinstance(game, dict) else PETITS_PAS
 
 
 def asset_inputs(game: Any) -> dict[str, str]:
@@ -94,7 +89,8 @@ def asset_inputs(game: Any) -> dict[str, str]:
     return dict(sorted(assets.items()))
 
 
-def prepare(draft: Path, evidence: Path, app: str = PETITS_PAS) -> None:
+def prepare(draft: Path, evidence: Path, app: str | None = None) -> None:
+    app = app or default_app_id()
     private(evidence)
     game = checked_draft(read_json(draft), draft, app)
     assets = asset_inputs(game)
@@ -178,7 +174,7 @@ def check(draft: Path, evidence: Path, app: str, apk: Path | None = None) -> Non
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--app", default=PETITS_PAS)
+    parser.add_argument("--app", default=default_app_id())
     parser.add_argument(
         "--prepare", action="store_true", help="write an uncompleted private review template"
     )

@@ -14,10 +14,10 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import app_coverage
-from app_registry import PETITS_PAS, registry
+from app_registry import default_app_id, registry
 
 # The app under test; its screens are checked in Petits Pas's French until #147 and #150.
-APP = registry().app(os.environ.get("APPFORKIDS_APP", PETITS_PAS))
+APP = registry().app(default_app_id())
 # The coverage build type installs as be.hershalpandya.appforkids.coverage.
 PACKAGE = os.environ.get("APPFORKIDS_PACKAGE", APP.application_id)
 ACTIVITY = f"{PACKAGE}/be.hershalpandya.appforkids.MainActivity"

@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, cast
 from xml.etree import ElementTree
 
-from app_registry import PETITS_PAS, AppProfile, registry
+from app_registry import AppProfile, app_of, registry
 from jsonio import DataError, fields, nonempty, read_json, text_array
 
 REPO = Path(__file__).resolve().parents[1]
@@ -90,10 +90,7 @@ class AppVocabulary:
         return result
 
 
-def classification_labels(
-    game: dict[str, Any], source: object, vocabulary: AppVocabulary | None = None
-) -> str:
-    vocabulary = vocabulary or AppVocabulary.for_app(PETITS_PAS)
+def classification_labels(game: dict[str, Any], source: object, vocabulary: AppVocabulary) -> str:
     version = 1 if game["schemaVersion"] == 1 else game.get("vocabularyVersion")
     if type(version) is not int or version not in vocabulary.digests:
         known = ", ".join(str(number) for number in sorted(vocabulary.digests))
@@ -133,11 +130,10 @@ def classification_labels(
 def validate_game(
     game: Any,
     source: object,
-    vocabulary: AppVocabulary | None = None,
+    vocabulary: AppVocabulary,
     *,
     approved_art: set[str] | None = None,
 ) -> dict[str, Any]:
-    vocabulary = vocabulary or AppVocabulary.for_app(PETITS_PAS)
     visual_hint = "use visualRows for text or symbols"
     text_fields = {"title", "objective", "instructions", "workedExample"}
     version = game.get("schemaVersion") if isinstance(game, dict) else None
@@ -156,7 +152,7 @@ def validate_game(
         source,
         unsupported_hint=visual_hint,
     )
-    if game.get("app", PETITS_PAS) != vocabulary.app.id:
+    if app_of(game) != vocabulary.app.id:
         raise GameError(f"{source}: game belongs to a different app or lacks app identity")
     classification_labels(game, source, vocabulary)
     if not isinstance(game["id"], str) or not re.fullmatch(GAME_ID, game["id"]):

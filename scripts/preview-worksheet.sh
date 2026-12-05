@@ -58,7 +58,7 @@ repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 # agree with it, which preview_review.py checks before anything is built or installed.
 if [[ -z $app ]]; then
     app=$(PYTHONPATH="$repo/scripts" python3 -c 'import json, sys
-from preview_review import app_of
+from app_registry import app_of
 print(app_of(json.load(open(sys.argv[1], encoding="utf-8"))))' "$1")
 fi
 python3 "$repo/scripts/preview_review.py" --app "$app" --review "$review" "$1"

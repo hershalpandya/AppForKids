@@ -10,6 +10,7 @@ JSON themselves.
 import argparse
 import functools
 import json
+import os
 import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
@@ -111,6 +112,12 @@ class AppProfile:
     @property
     def preview_application_id(self) -> str:
         return self.application_id + ".preview"
+
+    @property
+    def legacy_approvals(self) -> bool:
+        """Petits Pas approved games before apps had identity: its untagged receipts sit at the
+        root of the approval store, and its tests may swap in the starter fixtures."""
+        return self.id == PETITS_PAS
 
     def is_named(self, text: str) -> bool:
         return name_key(text) in (name_key(self.id), name_key(self.name))
@@ -263,6 +270,17 @@ def load_registry(path: Path = REGISTRY) -> Registry:
 def registry() -> Registry:
     """The checked-in registry, read once per process."""
     return load_registry()
+
+
+def app_of(data: Any) -> str:
+    """The app that games, receipts and selections belong to. Data written before apps had
+    identity, with no "app" field, belongs to Petits Pas."""
+    return data.get("app", PETITS_PAS) if isinstance(data, dict) else PETITS_PAS
+
+
+def default_app_id() -> str:
+    """The app a tool works on when no --app is given: APPFORKIDS_APP, else Petits Pas."""
+    return os.environ.get("APPFORKIDS_APP", PETITS_PAS)
 
 
 def java_profile(app: AppProfile) -> str:

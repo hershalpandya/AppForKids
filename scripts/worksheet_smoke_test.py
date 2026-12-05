@@ -10,7 +10,7 @@ from functools import partial
 from pathlib import Path
 from zipfile import ZipFile
 
-from app_registry import PETITS_PAS, registry
+from app_registry import default_app_id, registry
 from preview_review import prepare
 from smoke_test import (
     ART_PROFILE_ASSETS,
@@ -27,7 +27,7 @@ from smoke_test import (
 )
 from smoke_test import PACKAGE as RELEASE_PACKAGE
 
-PACKAGE = registry().app(PETITS_PAS).preview_application_id
+PACKAGE = registry().app(default_app_id()).preview_application_id
 FIXTURES = Path(__file__).resolve().parents[1] / "tests/fixtures"
 P1_FIXTURE = FIXTURES / "les-jetons-a-reunir-preview.json"
 P3_FIXTURE = FIXTURES / "les-mots-classifies-preview.json"

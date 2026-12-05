@@ -18,7 +18,7 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-import typography
+import languages
 from app_registry import AppProfile, registry
 from game_format import AppVocabulary, validate_game
 from jsonio import DataError, read_json
@@ -196,7 +196,7 @@ def checked_draft(
         raise DraftError("Draft year does not match the saved intake.")
     if checked["year"] not in app.draft_grades:
         raise DraftError("Draft grade is not enabled for this app.")
-    problem = typography.failure(app, checked)
+    problem = languages.typography_failure(app, checked)
     if problem:
         raise DraftError(problem)
     return checked

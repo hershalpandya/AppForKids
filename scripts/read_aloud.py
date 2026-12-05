@@ -21,8 +21,8 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import gemini_batch
-import speech_language
-from app_registry import PETITS_PAS, registry
+import languages
+from app_registry import default_app_id, registry
 from gemini_limits import (
     LimitError,
     default_rpm,
@@ -37,9 +37,9 @@ from speech_language import FRENCH, SpeechLanguage
 REPO = Path(__file__).resolve().parents[1]
 
 
-def audio_dir(app_id: str = PETITS_PAS) -> Path:
+def audio_dir(app_id: str | None = None) -> Path:
     """An app's approved clips: app/src/<flavor>/assets/audio."""
-    return registry().app(app_id).assets / "audio"
+    return registry().app(app_id or default_app_id()).assets / "audio"
 
 
 def in_app_audio(path: Path) -> bool:
@@ -840,7 +840,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     validation = commands.add_parser("check")
-    validation.add_argument("--app", default=PETITS_PAS, help="registered app ID")
+    validation.add_argument("--app", default=default_app_id(), help="registered app ID")
     validation.add_argument("--audio-dir", type=Path, help="default: the app's own clips")
     generation = commands.add_parser(
         "generate", help="read a JSON object of clip key to exact text; write a review folder"
@@ -879,11 +879,11 @@ def main() -> int:
     collection.add_argument("--job", help="batches/… name, if batch-submit lost the response")
     for command in (generation, planning, transcription, submission, collection):
         command.add_argument(
-            "--app", default=PETITS_PAS, help="registered app ID; sets the speech language"
+            "--app", default=default_app_id(), help="registered app ID; sets the speech language"
         )
     args = parser.parse_args()
     try:
-        use_language(speech_language.for_app(args.app))
+        use_language(languages.speech_for_app(args.app))
         if args.command == "check":
             check(args.audio_dir or audio_dir(args.app))
         elif args.command == "batch-collect":

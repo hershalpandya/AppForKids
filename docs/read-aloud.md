@@ -7,10 +7,11 @@ Pass `--model gemini-3.8-flash-tts` to generate with Flash TTS for comparison.
 Good French pronunciation matters, not a Belgian accent. `scripts/read_aloud.py` runs on the
 maintainer's Mac and sends only the child-facing text, never names or profiles.
 
-Every command takes `--app` (default `petits-pas`) and works in that app's language and audio
+Every command takes `--app` (default `APPFORKIDS_APP`, else `petits-pas`) and works in that app's language and audio
 folder. What the script knows about a language (the style line, the voice-instruction guard, the
 transcription prompt and how a transcript is compared with its text) is one `SpeechLanguage` in
 `scripts/speech_language.py`: French, and Flemish Dutch for Kleine Stapjes, which has no clips yet.
+`scripts/languages.py` picks it from the app's locale.
 A clip's approved settings carry its language's style line, so a clip recorded for one app does
 not pass another app's check. The app
 itself never calls Gemini: it plays the approved MP3s bundled in the APK, offline. The maintainer

@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from app_registry import PETITS_PAS, AppProfile, registry
+from app_registry import AppProfile, app_of, default_app_id, registry
 from game_format import GAME_ID, AppVocabulary, classification_labels, validate_game
 from jsonio import DataError, encoded, fields, nonempty, read_json, text_array, unique_fields
 from release_snapshot import fingerprint, opened, stage_media, verified_approval, verify_preview_apk
@@ -149,7 +149,7 @@ def release_games(
         if store is None:
             raise ReleaseError("--store is required when choosing approved games")
         path = store / context.app.id / f"{identifier}.json"
-        if not path.is_file() and context.app.id == PETITS_PAS:
+        if not path.is_file() and context.app.legacy_approvals:
             path = store / f"{identifier}.json"
         if not path.is_file():
             raise ReleaseError(f"{identifier} is not approved; missing approval asset {path}")
@@ -159,7 +159,7 @@ def release_games(
             frozen = verified_approval(data, context.vocabulary)
             game = frozen["game"]
         else:
-            if context.app.id != PETITS_PAS:
+            if not context.app.legacy_approvals:
                 raise ReleaseError(f"{path}: legacy approvals are only valid for Petits Pas")
             fields(data, {"sha256", "game"}, set(), path)
             game = validate_game(data["game"], path, context.vocabulary)
@@ -192,7 +192,7 @@ def package_catalogue(
     if selection:
         manifest = read_json(selection)
         fields(manifest, {"store", "games"}, {"app"}, selection)
-        if manifest.get("app", PETITS_PAS) != context.app.id:
+        if app_of(manifest) != context.app.id:
             raise ReleaseError(f"{selection}: release selection belongs to a different app")
         identifiers = manifest["games"]
         text_array(identifiers, f"{selection}: games", 0)
@@ -323,15 +323,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     validation = commands.add_parser("validate", help="check a draft before preview")
-    validation.add_argument("--app", default=PETITS_PAS, help="registered app ID")
+    validation.add_argument("--app", default=default_app_id(), help="registered app ID")
     validation.add_argument("draft", type=Path)
     approval = commands.add_parser("approve", help="approve the reviewed draft")
-    approval.add_argument("--app", default=PETITS_PAS, help="registered app ID")
+    approval.add_argument("--app", default=default_app_id(), help="registered app ID")
     approval.add_argument("--store", required=True, type=Path)
     approval.add_argument("--fingerprint", help="fingerprint printed when the preview opened")
     approval.add_argument("draft", type=Path, help="opened preview receipt")
     release = commands.add_parser("build", help="build a signed APK from selected approvals")
-    release.add_argument("--app", default=PETITS_PAS, help="registered app ID")
+    release.add_argument("--app", default=default_app_id(), help="registered app ID")
     release.add_argument("--store", type=Path)
     release.add_argument("--game", action="append", default=[], metavar="ID@REVISION")
     release.add_argument("--version-code", required=True, type=int)
@@ -343,7 +343,7 @@ def main() -> int:
     package.add_argument("output", type=Path)
     package.add_argument("--selection", type=Path)
     package.add_argument("--with-media", action="store_true")
-    package.add_argument("--app", default=PETITS_PAS, help="registered app ID")
+    package.add_argument("--app", default=default_app_id(), help="registered app ID")
     args = parser.parse_args()
     try:
         starter = (
@@ -352,7 +352,7 @@ def main() -> int:
             else None
         )
         app = registry().app(args.app)
-        context = context_for(app.id, starter if app.id == PETITS_PAS else None)
+        context = context_for(app.id, starter if app.legacy_approvals else None)
 
         if args.command == "validate":
             game = validate_game(read_json(args.draft), args.draft, context.vocabulary)

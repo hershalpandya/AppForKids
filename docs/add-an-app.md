@@ -55,9 +55,9 @@ what drafting and review need ([Kleine Stapjes](../app/src/kleineStapjes/) is th
 - `vocabulary-digests.json` in the flavor folder, with the SHA-256 of each
   `classification-v<n>.json`. Name the app's own language subject `language`, with the language's
   name as its label.
-- A typography check for the language in `scripts/typography.py`, if the language has rules a
-  reader cannot see.
-- A `SpeechLanguage` adapter in `scripts/speech_language.py` before recording read-aloud clips.
+- The language's entry in `scripts/languages.py`: the names a parent may give it, its typography
+  check if it has rules a reader cannot see, and, before recording read-aloud clips, a
+  `SpeechLanguage` adapter from `scripts/speech_language.py` for the app's locale.
 - A language review skill and level guidance, and a row for the app in the
   [worksheet skill](../.agents/skills/worksheet-to-game/SKILL.md)'s table.
 
