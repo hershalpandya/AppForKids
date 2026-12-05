@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 
-from release import encoded, read_json, unique_fields
+from jsonio import encoded, read_json, unique_fields
 from smoke_test import (
     ART_PROFILE_ASSETS,
     LOOK_ART_ASSETS,

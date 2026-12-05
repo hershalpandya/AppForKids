@@ -107,11 +107,11 @@ class AppRegistryTest(unittest.TestCase):
                 self.assertEqual(each.flavor, groovy)
 
     def test_release_accepts_exactly_the_symbols_the_app_draws(self) -> None:
-        import release
+        import game_format
 
         java = APP_SOURCES / "main/java/be/hershalpandya/appforkids/Symbols.java"
         drawn = re.findall(r'case "([a-z]+)" ->', java.read_text(encoding="utf-8"))
-        self.assertEqual(sorted(drawn), sorted(release.WORKSHEET_SYMBOLS))
+        self.assertEqual(sorted(drawn), sorted(game_format.WORKSHEET_SYMBOLS))
 
     def test_duplicate_json_fields_are_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

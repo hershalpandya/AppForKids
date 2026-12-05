@@ -8,21 +8,20 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/release.py"
 sys.path.insert(0, str(SCRIPT.parent))
 from app_registry import PETITS_PAS  # noqa: E402
+from game_format import classification_labels, validate_game  # noqa: E402
 from release import (  # noqa: E402
     ReleaseContext,
     ReleaseError,
-    classification_labels,
     context_for,
     publish_receipt,
     read_json,
     receipt,
     starter_games,
-    validate_game,
 )
 
 
 def seed(store: Path, draft: Path, context: ReleaseContext) -> None:
-    game = validate_game(read_json(draft), draft, context)
+    game = validate_game(read_json(draft), draft, context.vocabulary)
     if context.app.id != PETITS_PAS or "app" in game:
         raise ReleaseError("Legacy approval only accepts untagged Petits Pas fixtures")
     starter = starter_games(context).get(game["id"])
@@ -30,7 +29,7 @@ def seed(store: Path, draft: Path, context: ReleaseContext) -> None:
         raise ReleaseError(f"{draft}: increase the revision beyond the bundled starter revision")
     identifier = f"{game['id']}@{game['revision']}"
     publish_receipt(store, identifier, receipt(game))
-    print(f"Approved {identifier} — {classification_labels(game, draft, context)}")
+    print(f"Approved {identifier} — {classification_labels(game, draft, context.vocabulary)}")
 
 
 def main() -> int:

@@ -13,7 +13,8 @@ from zipfile import ZipFile
 
 import typography
 from app_registry import PETITS_PAS, AppProfile, registry
-from release import ReleaseError, context_for, encoded, fields, nonempty, read_json, validate_game
+from game_format import AppVocabulary, validate_game
+from jsonio import DataError, encoded, fields, nonempty, read_json
 from release_snapshot import capture, opened, verify_preview_apk
 from worksheet_drafts import DraftError, check_preview, private
 
@@ -95,7 +96,7 @@ def asset_inputs(game: Any) -> dict[str, str]:
 
     visit(game)
     if "app" in game:
-        payload = capture(game, context_for(game["app"]))["snapshot"]
+        payload = capture(game, AppVocabulary.for_app(game["app"]))["snapshot"]
         for name, value in payload["assets"].items():
             if value is not None:
                 assets[name] = hashlib.sha256(base64.b64decode(value)).hexdigest()
@@ -105,7 +106,7 @@ def asset_inputs(game: Any) -> dict[str, str]:
 def prepare(draft: Path, evidence: Path, app: str = PETITS_PAS) -> None:
     drafting_app(app)
     private(evidence)
-    game = validate_game(read_json(draft), draft, context_for(app))
+    game = validate_game(read_json(draft), draft, AppVocabulary.for_app(app))
     assets = asset_inputs(game)
     lenses = ["answers", "gradeFit", "regionalWording", "language"]
     if any(key.startswith("audio/") for key in assets):
@@ -128,7 +129,7 @@ def prepare(draft: Path, evidence: Path, app: str = PETITS_PAS) -> None:
 def check(draft: Path, evidence: Path, app: str, apk: Path | None = None) -> None:
     profile = drafting_app(app)
     check_preview(draft)
-    game = validate_game(read_json(draft), draft, context_for(app))
+    game = validate_game(read_json(draft), draft, AppVocabulary.for_app(app))
     if game["year"] not in profile.draft_grades:
         raise DraftError("Draft grade is not enabled for this app.")
     problem = typography.failure(profile, game)
@@ -213,13 +214,13 @@ def main() -> int:
                     raise DraftError(
                         "Freezing requires the installed APK, aapt2 and a game output path"
                     )
-                context = context_for(args.app)
+                vocabulary = AppVocabulary.for_app(args.app)
                 evidence = read_json(args.review)
                 draft_bytes = args.draft.read_bytes()
                 if hashlib.sha256(draft_bytes).hexdigest() != evidence["draftSha256"]:
                     raise DraftError("Draft changed during preview preparation")
-                snapshot = capture(json.loads(draft_bytes), context)
-                payload = opened(snapshot, context)
+                snapshot = capture(json.loads(draft_bytes), vocabulary)
+                payload = opened(snapshot, vocabulary)
                 hashes = {
                     name: hashlib.sha256(base64.b64decode(value)).hexdigest()
                     for name, value in payload["assets"].items()
@@ -227,12 +228,12 @@ def main() -> int:
                 }
                 if hashes != evidence["assets"]:
                     raise DraftError("Referenced assets changed during preview preparation")
-                verify_preview_apk(snapshot, context, args.apk, aapt2=args.aapt2)
+                verify_preview_apk(snapshot, vocabulary, args.apk, aapt2=args.aapt2)
                 args.game_output.write_bytes(encoded(payload["game"]))
                 args.freeze.write_bytes(encoded(snapshot))
     except (
         DraftError,
-        ReleaseError,
+        DataError,
         OSError,
         ValueError,
         KeyError,

@@ -9,12 +9,12 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from release import ReleaseError
+from jsonio import DataError
 
 HOST = "https://generativelanguage.googleapis.com"
 
 
-class BatchRequestError(ReleaseError):
+class BatchRequestError(DataError):
     def __init__(self, status: int, message: str) -> None:
         super().__init__(f"Gemini Batch HTTP {status}: {message}")
         self.status = status
@@ -26,7 +26,7 @@ def request(
 ) -> Iterator[HTTPResponse]:
     origin = urlsplit(url)
     if f"{origin.scheme}://{origin.netloc}" != HOST:
-        raise ReleaseError("Unexpected Gemini Batch URL origin")
+        raise DataError("Unexpected Gemini Batch URL origin")
     req = Request(url, data=data, headers={"x-goog-api-key": key, **(headers or {})})
     try:
         with urlopen(req, timeout=120) as response:
@@ -40,7 +40,7 @@ def request(
                 message = error.reason
         raise BatchRequestError(error.code, message) from error
     except (TimeoutError, URLError) as error:
-        raise ReleaseError(
+        raise DataError(
             "Gemini Batch connection failed. Check the saved job before retrying."
         ) from error
 
@@ -62,7 +62,7 @@ def upload(key: str, display: str, rows: Iterator[dict[str, Any]]) -> str:
     with request(address, key, json_body({"file": {"display_name": display}}), headers) as response:
         upload_url = response.headers.get("x-goog-upload-url")
     if not upload_url:
-        raise ReleaseError("Gemini omitted the Batch upload URL")
+        raise DataError("Gemini omitted the Batch upload URL")
     with request(
         upload_url,
         key,
@@ -76,7 +76,7 @@ def upload(key: str, display: str, rows: Iterator[dict[str, Any]]) -> str:
         result = json.load(response)
     filename = result.get("file", {}).get("name")
     if not isinstance(filename, str) or not filename.startswith("files/"):
-        raise ReleaseError("Gemini omitted the uploaded Batch file name")
+        raise DataError("Gemini omitted the uploaded Batch file name")
     return filename
 
 
@@ -87,13 +87,13 @@ def submit(key: str, model: str, display: str, source: str) -> str:
         result = json.load(response)
     name = result.get("name")
     if not isinstance(name, str) or not name.startswith("batches/"):
-        raise ReleaseError("Gemini omitted the Batch job name. Find the job by its display name.")
+        raise DataError("Gemini omitted the Batch job name. Find the job by its display name.")
     return name
 
 
 def status(key: str, name: str) -> dict[str, Any]:
     if not name.startswith("batches/"):
-        raise ReleaseError("Expected a Gemini Batch job name beginning with batches/")
+        raise DataError("Expected a Gemini Batch job name beginning with batches/")
     with request(f"{HOST}/v1beta/{name}", key) as response:
         return cast(dict[str, Any], json.load(response))
 
@@ -104,7 +104,7 @@ def results(key: str, job: dict[str, Any]) -> Iterator[dict[str, Any]]:
         "responsesFile"
     )
     if not isinstance(source, str) or not source.startswith("files/"):
-        raise ReleaseError("Gemini omitted the Batch results file name")
+        raise DataError("Gemini omitted the Batch results file name")
     with request(f"{HOST}/download/v1beta/{source}:download?alt=media", key) as download:
         for line in download:
             if line.strip():

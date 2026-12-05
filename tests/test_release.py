@@ -609,7 +609,8 @@ class ReleaseTest(unittest.TestCase):
         self.command = self.workspace / "scripts/release.py"
         self.command.parent.mkdir()
         shutil.copyfile(COMMAND, self.command)
-        shutil.copyfile(REPO / "scripts/app_registry.py", self.command.parent / "app_registry.py")
+        for module in ("app_registry", "game_format", "jsonio", "release_snapshot"):
+            shutil.copyfile(REPO / f"scripts/{module}.py", self.command.parent / f"{module}.py")
         (self.workspace / "config").mkdir()
         shutil.copyfile(REPO / "config/apps.json", self.workspace / "config/apps.json")
         games = self.workspace / "app/src/petitsPas/assets/games"

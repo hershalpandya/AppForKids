@@ -31,7 +31,7 @@ from gemini_limits import (
     remaining_today,
     wait_for_slot,
 )
-from release import ReleaseError, fields, nonempty, read_json
+from jsonio import DataError, fields, nonempty, read_json
 from speech_language import FRENCH, SpeechLanguage
 
 REPO = Path(__file__).resolve().parents[1]
@@ -113,7 +113,7 @@ def set_rpm(rpm: float) -> None:
     """Pace every request at rpm a minute instead of the stored default, retries counted."""
     global rpm_override
     if rpm <= 0:
-        raise ReleaseError("--rpm must be a positive number of requests per minute")
+        raise DataError("--rpm must be a positive number of requests per minute")
     rpm_override = rpm
 
 
@@ -148,7 +148,7 @@ def mp3_frame(audio: bytes, offset: int, location: Path) -> tuple[int, float]:
         or bitrate_index in (0, 15)
         or sample_rate_index == 3
     ):
-        raise ReleaseError(f"{location}: expected an MP3 with an audio frame")
+        raise DataError(f"{location}: expected an MP3 with an audio frame")
     bitrates = (32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320)
     if version != 3:
         bitrates = (8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160)
@@ -156,7 +156,7 @@ def mp3_frame(audio: bytes, offset: int, location: Path) -> tuple[int, float]:
     frame_size = (144000 if version == 3 else 72000) * bitrates[bitrate_index - 1] // sample_rate
     frame_size += (header >> 9) & 1
     if offset + frame_size > len(audio):
-        raise ReleaseError(f"{location}: truncated MP3 audio")
+        raise DataError(f"{location}: truncated MP3 audio")
     return frame_size, (1152 if version == 3 else 576) / sample_rate
 
 
@@ -182,7 +182,7 @@ def mp3_seconds(audio: bytes, location: Path) -> float:
     while offset + 4 <= len(audio):
         try:
             size, length = mp3_frame(audio, offset, location)
-        except ReleaseError:
+        except DataError:
             if seconds:
                 break  # trailing bytes after the last frame
             raise
@@ -219,18 +219,18 @@ def check(audio_dir: Path, language: SpeechLanguage | None = None) -> None:
     fields(manifest, {"required", "clips"}, set(), "audio manifest")
     required, clips = manifest["required"], manifest["clips"]
     if not isinstance(required, dict) or not isinstance(clips, dict):
-        raise ReleaseError("audio manifest: required and clips must be objects")
+        raise DataError("audio manifest: required and clips must be objects")
 
     expected = {"manifest.json"}
     for key, clip in clips.items():
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
-            raise ReleaseError(f"{key!r}: invalid clip key")
+            raise DataError(f"{key!r}: invalid clip key")
         filename = f"{key}.mp3"
         expected.add(filename)
         fields(clip, {"text", "settings", "approval"}, set(), key)
         nonempty(clip["text"], key)
         if clip["settings"] not in voice_settings(language or LANGUAGE):
-            raise ReleaseError(f"{key}: unsupported voice settings")
+            raise DataError(f"{key}: unsupported voice settings")
         approval = clip["approval"]
         fields(approval, {"text", "settings", "by", "date", "sha256"}, set(), key)
         nonempty(approval["by"], key)
@@ -238,19 +238,19 @@ def check(audio_dir: Path, language: SpeechLanguage | None = None) -> None:
         try:
             date = datetime.date.fromisoformat(approval["date"])
         except ValueError as error:
-            raise ReleaseError(f"{key}: expected an approval date in YYYY-MM-DD form") from error
+            raise DataError(f"{key}: expected an approval date in YYYY-MM-DD form") from error
         if date.isoformat() != approval["date"]:
-            raise ReleaseError(f"{key}: expected an approval date in YYYY-MM-DD form")
+            raise DataError(f"{key}: expected an approval date in YYYY-MM-DD form")
         path = audio_dir / filename
         if (
             approval["text"] != clip["text"]
             or approval["settings"] != clip["settings"]
             or approval["sha256"] != audio_digest(path.read_bytes(), path)
         ):
-            raise ReleaseError(f"{key}: approval does not match the text, settings and audio")
+            raise DataError(f"{key}: approval does not match the text, settings and audio")
         seconds = mp3_seconds(path.read_bytes(), path)
         if too_long(clip["text"], seconds):
-            raise ReleaseError(
+            raise DataError(
                 f"{key}: {seconds:.1f} s is too long for its text; it may speak a style line or"
                 " another clip's words. Listen to it, then regenerate it."
             )
@@ -258,11 +258,11 @@ def check(audio_dir: Path, language: SpeechLanguage | None = None) -> None:
     for key, text in required.items():
         nonempty(text, key)
         if key not in clips or clips[key]["text"] != text:
-            raise ReleaseError(f"{key}: required text has no approved clip")
+            raise DataError(f"{key}: required text has no approved clip")
 
     unexpected = {path.name for path in audio_dir.iterdir()} - expected
     if unexpected:
-        raise ReleaseError(f"Unapproved files in {audio_dir}: {', '.join(sorted(unexpected))}")
+        raise DataError(f"Unapproved files in {audio_dir}: {', '.join(sorted(unexpected))}")
 
 
 def api_key() -> str:
@@ -274,7 +274,7 @@ def api_key() -> str:
             check=True,
         )
     except (OSError, subprocess.CalledProcessError) as error:
-        raise ReleaseError(
+        raise DataError(
             f"No Keychain item {KEYCHAIN_ITEM!r}; set GEMINI_KEYCHAIN_ITEM to its name"
         ) from error
     return found.stdout.strip()
@@ -288,7 +288,7 @@ def wait_to_retry(delay: float, model: str | None = None) -> None:
     if delay > MAX_RETRY_WAIT_SECONDS:
         if model:
             mark_spent(model)
-        raise ReleaseError(
+        raise DataError(
             f"Gemini asks for a {delay / 3600:.1f} h wait: the daily request limit is spent."
             " Resume after the reset or use another model (see the gemini-calls skill)."
         )
@@ -361,11 +361,11 @@ def synthesize(text: str, key: str, model: str = DEFAULT_MODEL) -> bytes:
         )
         return base64.b64decode(audio)
     except HTTPError as error:
-        raise ReleaseError(f"Gemini returned HTTP {error.code}") from error
+        raise DataError(f"Gemini returned HTTP {error.code}") from error
     except URLError as error:
-        raise ReleaseError("Could not reach Gemini") from error
+        raise DataError("Could not reach Gemini") from error
     except (StopIteration, KeyError, TypeError, ValueError) as error:
-        raise ReleaseError("Gemini did not return audio; try again later") from error
+        raise DataError("Gemini did not return audio; try again later") from error
 
 
 def has_inner_pause(text: str) -> bool:
@@ -403,17 +403,17 @@ def synthesize_group(group: list[str], key: str, chain: tuple[str, ...]) -> list
                 return [(audio, model)]
             print(f"Too long for its text, once more: {group[0]!r}", file=sys.stderr, flush=True)
             model = pick_model(chain)
-        raise ReleaseError(f"Gemini read more than the text twice: {group[0]!r}")
+        raise DataError(f"Gemini read more than the text twice: {group[0]!r}")
     heard = synthesize(PAUSE.join(group), key, model)
     try:
         pieces = split_speech(heard, group)
         if any(
             too_long(text, wav_seconds(piece)) for text, piece in zip(group, pieces, strict=True)
         ):
-            raise ReleaseError("A cut piece is too long for its text")
+            raise DataError("A cut piece is too long for its text")
         print(f"One call for {len(group)} texts", file=sys.stderr, flush=True)
         return [(piece, model) for piece in pieces]
-    except ReleaseError as error:
+    except DataError as error:
         print(f"{error}: splitting {len(group)} texts", file=sys.stderr, flush=True)
         middle = 1 if len(group) == 2 else len(group) // 2
         return synthesize_group(group[:middle], key, chain) + synthesize_group(
@@ -431,12 +431,12 @@ def split_speech(audio: bytes, texts: list[str]) -> list[bytes]:
         params = source.getparams()
         frames = source.readframes(source.getnframes())
     if params.sampwidth != 2 or params.nchannels != 1:
-        raise ReleaseError("Expected 16-bit mono WAV audio")
+        raise DataError("Expected 16-bit mono WAV audio")
     samples = memoryview(frames).cast("h")
     rate = params.framerate
     loud = [index for index, value in enumerate(samples) if abs(value) >= SILENCE]
     if not loud:
-        raise ReleaseError("Gemini returned silence")
+        raise DataError("Gemini returned silence")
     gaps = [
         (after - before, before, after)
         for before, after in itertools.pairwise(loud)
@@ -444,7 +444,7 @@ def split_speech(audio: bytes, texts: list[str]) -> list[bytes]:
     ]
     cuts = sorted(gaps, reverse=True)[: len(texts) - 1]
     if len(cuts) != len(texts) - 1:
-        raise ReleaseError("Could not find a pause between every text")
+        raise DataError("Could not find a pause between every text")
     bounds = (
         [loud[0]]
         + [i for _, before, after in sorted(cuts, key=lambda gap: gap[1]) for i in (before, after)]
@@ -466,7 +466,7 @@ def split_speech(audio: bytes, texts: list[str]) -> list[bytes]:
     )
     median = per_character[len(per_character) // 2]
     if any(not median / 3 <= value <= median * 3 for value in per_character):
-        raise ReleaseError("A cut piece does not match the length of its text")
+        raise DataError("A cut piece does not match the length of its text")
     return [piece for _, piece in pieces]
 
 
@@ -475,7 +475,7 @@ def mp3_encoder() -> Any:
     try:
         import lameenc  # type: ignore[import-not-found]  # Only generation needs the encoder.
     except ImportError as error:
-        raise ReleaseError("Run generation with `uv run --with lameenc`") from error
+        raise DataError("Run generation with `uv run --with lameenc`") from error
     return lameenc.Encoder
 
 
@@ -489,9 +489,9 @@ def encode_mp3(encoder: Any, audio: bytes) -> bytes:
             )
             frames = source.readframes(source.getnframes())
     except (EOFError, wave.Error) as error:
-        raise ReleaseError("Gemini did not return WAV audio") from error
+        raise DataError("Gemini did not return WAV audio") from error
     if width != 2:
-        raise ReleaseError("Expected 16-bit WAV audio from Gemini")
+        raise DataError("Expected 16-bit WAV audio from Gemini")
     encoder.set_bit_rate(int(SETTINGS["audiobitrate"]))
     encoder.set_in_sample_rate(rate)
     encoder.set_channels(channels)
@@ -510,7 +510,7 @@ def chain_for(model: str) -> tuple[str, ...]:
     if model == "auto":
         return TTS_CHAIN
     if model not in TTS_CHAIN:
-        raise ReleaseError(f"Unsupported speech model: {model}")
+        raise DataError(f"Unsupported speech model: {model}")
     return (model,)
 
 
@@ -518,14 +518,14 @@ def validate_request(texts: dict[str, str], output: Path) -> None:
     for key, text in texts.items():
         nonempty(text, key)
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
-            raise ReleaseError(f"{key!r}: invalid clip key")
+            raise DataError(f"{key!r}: invalid clip key")
         if LANGUAGE.voice_instruction.search(text):
-            raise ReleaseError(
+            raise DataError(
                 f"{key}: the text holds an instruction to the voice, which TTS would read aloud."
                 " Send only the words the child hears."
             )
     if in_app_audio(output):
-        raise ReleaseError("Write the review clips outside the app's audio assets")
+        raise DataError("Write the review clips outside the app's audio assets")
 
 
 def generate(
@@ -546,7 +546,7 @@ def generate(
     review_path = output / "review.json"
     if output.exists():
         if not review_path.exists():
-            raise ReleaseError(f"{output}: choose a new review folder")
+            raise DataError(f"{output}: choose a new review folder")
         earlier = read_json(review_path)
         review = {
             k: v
@@ -604,16 +604,16 @@ def speech_request(text: str) -> dict[str, Any]:
 def batch_submit(texts: dict[str, str], output: Path, model: str) -> None:
     validate_request(texts, output)
     if not texts:
-        raise ReleaseError("Provide at least one clip to generate")
+        raise DataError("Provide at least one clip to generate")
     output.mkdir(parents=True, exist_ok=True)
     state_path = output / "batch.json"
     if state_path.exists():
         saved = read_json(state_path)
-        raise ReleaseError(
+        raise DataError(
             f"{output}: existing batch {saved.get('job') or saved['display']}; use batch-collect"
         )
     if (output / "review.json").exists():
-        raise ReleaseError(f"{output}: choose a new folder for the batch review")
+        raise DataError(f"{output}: choose a new folder for the batch review")
 
     lead_by_text: dict[str, str] = {}
     aliases = {key: lead_by_text.setdefault(text, key) for key, text in texts.items()}
@@ -634,7 +634,7 @@ def batch_submit(texts: dict[str, str], output: Path, model: str) -> None:
             display,
             ({"key": key, "request": speech_request(text)} for text, key in lead_by_text.items()),
         )
-    except (OSError, ReleaseError) as error:
+    except (OSError, DataError) as error:
         del error
         state_path.unlink()
         raise
@@ -654,7 +654,7 @@ def batch_wav(row: dict[str, Any]) -> bytes:
     if data.startswith(b"RIFF"):
         return data
     if not inline["mimeType"].lower().startswith(("audio/l16", "audio/pcm")) or len(data) % 2:
-        raise ReleaseError("Unexpected Gemini Batch audio format")
+        raise DataError("Unexpected Gemini Batch audio format")
     rate = re.search(r"rate=(\d+)", inline["mimeType"])
     output = io.BytesIO()
     with wave.open(output, "wb") as target:
@@ -667,14 +667,14 @@ def batch_collect(output: Path, job: str | None = None) -> None:
     state_path = output / "batch.json"
     state = read_json(state_path)
     if in_app_audio(output):
-        raise ReleaseError("Write the review clips outside the app's audio assets")
+        raise DataError("Write the review clips outside the app's audio assets")
     name = state.get("job") or job
     if not name or (job and job != name):
-        raise ReleaseError(f"Find the job named {state['display']} and pass its name with --job")
+        raise DataError(f"Find the job named {state['display']} and pass its name with --job")
     api = api_key()
     status = gemini_batch.status(api, name)
     if status.get("metadata", {}).get("displayName") != state["display"]:
-        raise ReleaseError(f"{name} does not match the saved Batch display name")
+        raise DataError(f"{name} does not match the saved Batch display name")
     if "job" not in state:
         state["job"] = name
         save_review(state_path, state)
@@ -682,7 +682,7 @@ def batch_collect(output: Path, job: str | None = None) -> None:
     if not status.get("done"):
         return
     if status.get("error"):
-        raise ReleaseError(f"{name}: {status['error'].get('message', 'batch failed')}")
+        raise DataError(f"{name}: {status['error'].get('message', 'batch failed')}")
 
     review_path = output / "review.json"
     review = read_json(review_path) if review_path.exists() else {}
@@ -703,8 +703,8 @@ def batch_collect(output: Path, job: str | None = None) -> None:
             sha = audio_digest(mp3, output / f"{source}.mp3")
             seconds = mp3_seconds(mp3, output / f"{source}.mp3")
             if too_long(state["texts"][source], seconds):
-                raise ReleaseError(f"{seconds:.1f} s is too long for its text; resubmit it")
-        except (KeyError, StopIteration, ValueError, ReleaseError) as error:
+                raise DataError(f"{seconds:.1f} s is too long for its text; resubmit it")
+        except (KeyError, StopIteration, ValueError, DataError) as error:
             print(f"{source}: {error or 'no audio returned'}", file=sys.stderr)
             continue
         for clip in remaining.pop(source):
@@ -718,7 +718,7 @@ def batch_collect(output: Path, job: str | None = None) -> None:
     print(f"{len(review)} clips are ready for review.")
     if remaining:
         failed = (clip for clips in remaining.values() for clip in clips)
-        raise ReleaseError(f"No usable Batch audio for: {', '.join(failed)}")
+        raise DataError(f"No usable Batch audio for: {', '.join(failed)}")
 
 
 def plan(texts: dict[str, str], model: str, characters: int) -> None:
@@ -781,11 +781,11 @@ def transcribe_group(review: Path, keys: list[str], model: str, api: str) -> lis
             return [str(item).strip() for item in heard]
         except HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt == RETRIES - 1:
-                raise ReleaseError(f"{keys[0]}…: transcription failed ({error.code})") from error
+                raise DataError(f"{keys[0]}…: transcription failed ({error.code})") from error
             wait_to_retry(retry_delay(error), model)
         except (URLError, TimeoutError, ValueError, KeyError, IndexError) as error:
             if attempt == RETRIES - 1:
-                raise ReleaseError(f"{keys[0]}…: transcription failed ({error})") from error
+                raise DataError(f"{keys[0]}…: transcription failed ({error})") from error
             print(f"Transcription retry: {type(error).__name__}", file=sys.stderr, flush=True)
     raise AssertionError("unreachable")
 
@@ -832,7 +832,7 @@ RPM_HELP = (
 def read_texts(path: Path) -> dict[str, str]:
     texts = read_json(path)
     if not isinstance(texts, dict) or not all(isinstance(text, str) for text in texts.values()):
-        raise ReleaseError(f"{path}: expected an object of clip key to text")
+        raise DataError(f"{path}: expected an object of clip key to text")
     return texts
 
 
@@ -905,7 +905,7 @@ def main() -> int:
                 if args.rpm is not None:
                     set_rpm(args.rpm)
                 generate(texts, args.output, args.model, args.batch_characters)
-    except (OSError, ReleaseError, LimitError, ValueError) as error:
+    except (OSError, DataError, LimitError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1
     return 0

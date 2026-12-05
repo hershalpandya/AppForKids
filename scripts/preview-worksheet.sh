@@ -100,7 +100,7 @@ if [[ -n $snapshot ]]; then
     PYTHONPATH="$repo/scripts" python3 - "$scratch/opened.json" "$snapshot" <<'PYTHON'
 import sys
 from pathlib import Path
-from release import encoded, read_json
+from jsonio import encoded, read_json
 from worksheet_drafts import private
 
 source, output = Path(sys.argv[1]), private(Path(sys.argv[2]))
@@ -155,7 +155,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
-from release import encoded, read_json
+from jsonio import encoded, read_json
 from worksheet_drafts import private
 
 source, output = Path(sys.argv[1]), private(Path(sys.argv[2]))

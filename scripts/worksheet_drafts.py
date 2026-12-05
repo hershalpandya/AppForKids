@@ -20,7 +20,8 @@ from typing import Any
 
 import typography
 from app_registry import registry
-from release import ReleaseError, context_for, read_json, validate_game
+from game_format import AppVocabulary, validate_game
+from jsonio import DataError, read_json
 from worksheet_intake import resolve_intake
 
 REPO = Path(__file__).resolve().parents[1]
@@ -176,7 +177,7 @@ def app_game(raw: Any, source: object, app_id: str) -> dict[str, Any]:
     """A game validated against its own app: that app's grades, vocabulary and strings."""
     if isinstance(raw, dict):
         raw = {"app": app_id, **raw}
-    return validate_game(raw, source, context_for(app_id))
+    return validate_game(raw, source, AppVocabulary.for_app(app_id))
 
 
 def check_game(game: dict[str, Any], intake: dict[str, Any]) -> None:
@@ -271,7 +272,7 @@ def initialize(root: Path, intake_path: Path, game_path: Path, review_path: Path
     try:
         (folder / "intake.json").write_bytes(json_bytes(resolved))
         return save_revision(folder, game_path, review_path, first=True)
-    except DraftError, ReleaseError, OSError, ValueError:
+    except DraftError, DataError, OSError, ValueError:
         # Do not leave an incomplete folder that could be mistaken for a draft.
         shutil.rmtree(folder)
         raise
@@ -289,7 +290,7 @@ def locate(root: Path, app: str, game_id: str) -> Path:
                 game = checked_revision(revisions[-1], intake)
                 if game["id"] == game_id:
                     matches.append(folder)
-        except DraftError, ReleaseError, OSError, ValueError, KeyError:
+        except DraftError, DataError, OSError, ValueError, KeyError:
             continue
     if len(matches) != 1:
         raise DraftError(
@@ -339,7 +340,7 @@ def main() -> int:
             print(locate(args.root, args.app, args.game))
         else:
             check_preview(args.draft)
-    except (DraftError, ReleaseError, OSError, ValueError, KeyError) as error:
+    except (DraftError, DataError, OSError, ValueError, KeyError) as error:
         print(f"Worksheet draft: {error}", file=sys.stderr)
         return 1
     return 0

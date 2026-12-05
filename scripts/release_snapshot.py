@@ -13,17 +13,9 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from release import (
-    CLASSIFICATION_STRINGS,
-    ReleaseContext,
-    ReleaseError,
-    classification_labels,
-    encoded,
-    game_strings,
-    read_json,
-    validate_game,
-    verified_vocabulary,
-)
+from app_registry import AppProfile
+from game_format import CLASSIFICATION_STRINGS, AppVocabulary, classification_labels, validate_game
+from jsonio import DataError, encoded, read_json
 
 ART = Path(__file__).resolve().parents[1] / "app/src/main/assets/art"
 ASSET_PATH = re.compile(
@@ -52,12 +44,12 @@ def fingerprint(payload: dict[str, Any]) -> str:
     return hashlib.sha256(encoded(payload)).hexdigest()
 
 
-def capture(game: dict[str, Any], context: ReleaseContext) -> dict[str, Any]:
+def capture(game: dict[str, Any], vocabulary: AppVocabulary) -> dict[str, Any]:
     """Produce canonical, self-contained bytes for a validated game and its assets."""
-    game = validate_game(json.loads(encoded(game)), "preview snapshot", context)
+    game = validate_game(json.loads(encoded(game)), "preview snapshot", vocabulary)
     if "completionMessage" not in game:
         key = "completion_pairs" if game["type"] == "matching" else "completion_questions"
-        game["completionMessage"] = game_strings(context, {key})[key]
+        game["completionMessage"] = vocabulary.strings({key})[key]
     game_id = game["id"]
     clips = {f"game-{game_id}-{part}" for part in ("title", "instructions")}
     if "clip" not in game.get("presentation", {}).get("workedExample", {}):
@@ -67,15 +59,15 @@ def capture(game: dict[str, Any], context: ReleaseContext) -> dict[str, Any]:
     clips.update(f"game-{game_id}-retry-{index}" for index in range(1, count + 1))
     art = {f"games/{game_id}.webp"}
     _named_references(game, clips, art)
-    audio_dir = context.app.assets / "audio"
+    audio_dir = vocabulary.app.assets / "audio"
     manifest = read_json(audio_dir / "manifest.json")
     audio = manifest.get("clips", {})
     art_manifest = read_json(ART / "manifest.json")
     assets: dict[str, str | None] = {}
     entries: dict[str, Any] = {}
     version = 1 if game["schemaVersion"] == 1 else game["vocabularyVersion"]
-    vocabulary = verified_vocabulary(version, context)
-    assets[vocabulary.name] = base64.b64encode(vocabulary.read_bytes()).decode("ascii")
+    vocabulary_file = vocabulary.verified(version)
+    assets[vocabulary_file.name] = base64.b64encode(vocabulary_file.read_bytes()).decode("ascii")
     for key in sorted(clips):
         path = audio_dir / f"{key}.mp3"
         name = f"audio/{key}.mp3"
@@ -84,11 +76,11 @@ def capture(game: dict[str, Any], context: ReleaseContext) -> dict[str, Any]:
             assets[name] = None
             continue
         if not isinstance(entry, dict) or not path.is_file():
-            raise ReleaseError(f"Incomplete referenced audio: {key}")
+            raise DataError(f"Incomplete referenced audio: {key}")
         data = path.read_bytes()
         approval = entry.get("approval", {})
         if approval.get("sha256") != hashlib.sha256(data).hexdigest():
-            raise ReleaseError(f"Unapproved referenced audio: {key}")
+            raise DataError(f"Unapproved referenced audio: {key}")
         entries[key] = entry
         assets[name] = base64.b64encode(data).decode("ascii")
     for key in sorted(art):
@@ -99,15 +91,15 @@ def capture(game: dict[str, Any], context: ReleaseContext) -> dict[str, Any]:
             assets[name] = None
             continue
         if not isinstance(entry, dict) or not path.is_file():
-            raise ReleaseError(f"Missing approved art: {key}")
+            raise DataError(f"Missing approved art: {key}")
         data = path.read_bytes()
         if entry.get("sha256") != hashlib.sha256(data).hexdigest():
-            raise ReleaseError(f"Unapproved referenced art: {key}")
+            raise DataError(f"Unapproved referenced art: {key}")
         assets[name] = base64.b64encode(data).decode("ascii")
     payload = {
-        "app": context.app.id,
+        "app": vocabulary.app.id,
         "game": game,
-        "classification": classification_labels(game, game_id, context),
+        "classification": classification_labels(game, game_id, vocabulary),
         "assets": assets,
         "audioEntries": entries,
     }
@@ -117,7 +109,7 @@ def capture(game: dict[str, Any], context: ReleaseContext) -> dict[str, Any]:
 def verify(snapshot: Any, app: str) -> dict[str, Any]:
     """Reject wrong-app, malformed or changed snapshots before they are used."""
     if not isinstance(snapshot, dict) or set(snapshot) != {"sha256", "snapshot"}:
-        raise ReleaseError("Invalid preview snapshot")
+        raise DataError("Invalid preview snapshot")
     payload = snapshot["snapshot"]
     if not isinstance(payload, dict) or set(payload) != {
         "app",
@@ -126,24 +118,24 @@ def verify(snapshot: Any, app: str) -> dict[str, Any]:
         "assets",
         "audioEntries",
     }:
-        raise ReleaseError("Invalid preview snapshot content")
+        raise DataError("Invalid preview snapshot content")
     if payload["app"] != app:
-        raise ReleaseError("Preview snapshot belongs to a different app")
+        raise DataError("Preview snapshot belongs to a different app")
     if snapshot["sha256"] != fingerprint(payload):
-        raise ReleaseError("Preview snapshot fingerprint does not match")
+        raise DataError("Preview snapshot fingerprint does not match")
     assets, audio = payload["assets"], payload["audioEntries"]
     if not isinstance(payload["game"], dict) or not isinstance(payload["classification"], str):
-        raise ReleaseError("Invalid snapshot game or classification")
+        raise DataError("Invalid snapshot game or classification")
     if not isinstance(assets, dict) or not isinstance(audio, dict):
-        raise ReleaseError("Invalid snapshot asset inventory")
+        raise DataError("Invalid snapshot asset inventory")
     for name, value in assets.items():
         if not isinstance(name, str) or not ASSET_PATH.fullmatch(name):
-            raise ReleaseError(f"Invalid approved asset path {name!r}")
+            raise DataError(f"Invalid approved asset path {name!r}")
         if value is not None:
             try:
                 base64.b64decode(value, validate=True)
             except (TypeError, ValueError, binascii.Error) as error:
-                raise ReleaseError(f"Invalid captured bytes for {name}") from error
+                raise DataError(f"Invalid captured bytes for {name}") from error
     clip_keys = {
         Path(name).stem
         for name, value in assets.items()
@@ -153,17 +145,17 @@ def verify(snapshot: Any, app: str) -> dict[str, Any]:
         not isinstance(entry, dict) or not isinstance(entry.get("text"), str)
         for entry in audio.values()
     ):
-        raise ReleaseError("Invalid snapshot audio metadata")
+        raise DataError("Invalid snapshot audio metadata")
     return payload
 
 
 def verify_preview_apk(
-    snapshot: Any, context: ReleaseContext, apk: Path, *, aapt2: Path | None = None
+    snapshot: Any, vocabulary: AppVocabulary, apk: Path, *, aapt2: Path | None = None
 ) -> None:
     """Check that the installed preview contains the exact captured game assets."""
     from zipfile import BadZipFile, ZipFile
 
-    payload = verify(snapshot, context.app.id)
+    payload = verify(snapshot, vocabulary.app.id)
     if aapt2 is not None:
         dump = subprocess.run(
             [aapt2, "dump", "resources", apk], check=True, capture_output=True, text=True
@@ -175,80 +167,53 @@ def verify_preview_apk(
                 re.MULTILINE,
             )
         )
-        expected = game_strings(context, CLASSIFICATION_STRINGS)
+        expected = vocabulary.strings(CLASSIFICATION_STRINGS)
         if any(strings.get(name) != value for name, value in expected.items()):
-            raise ReleaseError("APK classification strings differ from the current app; rebuild it")
+            raise DataError("APK classification strings differ from the current app; rebuild it")
     try:
         with ZipFile(apk) as archive:
             manifest = json.loads(archive.read("assets/audio/manifest.json"))
             clips = manifest.get("clips", {})
             for key, entry in payload["audioEntries"].items():
                 if clips.get(key, {}).get("text") != entry["text"]:
-                    raise ReleaseError(f"Preview APK has different audio metadata: {key}")
+                    raise DataError(f"Preview APK has different audio metadata: {key}")
             for name, value in payload["assets"].items():
                 path = f"assets/{name}"
                 if value is None:
                     if path in archive.namelist():
-                        raise ReleaseError(f"Preview APK has an unexpected asset: {name}")
+                        raise DataError(f"Preview APK has an unexpected asset: {name}")
                 elif archive.read(path) != base64.b64decode(value, validate=True):
-                    raise ReleaseError(f"Preview APK has different asset bytes: {name}")
+                    raise DataError(f"Preview APK has different asset bytes: {name}")
     except (AttributeError, BadZipFile, KeyError, ValueError, TypeError) as error:
-        raise ReleaseError(f"Preview APK is missing or has invalid assets: {error}") from error
+        raise DataError(f"Preview APK is missing or has invalid assets: {error}") from error
 
 
-def opened(snapshot: Any, context: ReleaseContext) -> dict[str, Any]:
-    payload = verify(snapshot, context.app.id)
+def opened(snapshot: Any, vocabulary: AppVocabulary) -> dict[str, Any]:
+    payload = verify(snapshot, vocabulary.app.id)
     art = {
         name.removeprefix("art/")
         for name, value in payload["assets"].items()
         if name.startswith("art/") and value is not None
     }
-    game = validate_game(payload["game"], "opened preview", context, approved_art=art)
-    if game.get("app") != context.app.id:
-        raise ReleaseError("Opened preview requires explicit game app identity")
+    game = validate_game(payload["game"], "opened preview", vocabulary, approved_art=art)
+    if game.get("app") != vocabulary.app.id:
+        raise DataError("Opened preview requires explicit game app identity")
     return payload
 
 
-def approve_opened(
-    store: Path, preview: Path, fingerprint: str | None, context: ReleaseContext
-) -> None:
-    from release import publish_receipt, starter_games
-    from worksheet_drafts import private
-
-    store = private(store)
-    record = read_json(private(preview))
-    if not isinstance(record, dict) or set(record) != {"openedPreview"}:
-        raise ReleaseError("Open a frozen preview before recording its approval")
-    snapshot = record["openedPreview"]
-    payload = opened(snapshot, context)
-    if fingerprint is None or fingerprint != snapshot["sha256"]:
-        raise ReleaseError("Supply the exact fingerprint printed when the preview opened")
+def verified_approval(snapshot: Any, vocabulary: AppVocabulary) -> dict[str, Any]:
+    payload = opened(snapshot, vocabulary)
     game = payload["game"]
-    starter = starter_games(context).get(game["id"])
-    if (
-        starter
-        and game["revision"] <= starter["revision"]
-        and game != {**starter, "app": context.app.id}
-    ):
-        raise ReleaseError("Increase the revision beyond the bundled starter revision")
-    identifier = f"{game['id']}@{game['revision']}"
-    publish_receipt(store / context.app.id, identifier, snapshot)
-    print(f"Approved {context.app.id} {identifier} {fingerprint} — {payload['classification']}")
-
-
-def verified_approval(snapshot: Any, context: ReleaseContext) -> dict[str, Any]:
-    payload = opened(snapshot, context)
-    game = payload["game"]
-    if classification_labels(game, "approval", context) != payload["classification"]:
-        raise ReleaseError("Approved classification no longer matches the app vocabulary")
+    if classification_labels(game, "approval", vocabulary) != payload["classification"]:
+        raise DataError("Approved classification no longer matches the app vocabulary")
     return payload
 
 
-def stage_media(output: Path, context: ReleaseContext, snapshots: list[dict[str, Any]]) -> None:
+def stage_media(output: Path, app: AppProfile, snapshots: list[dict[str, Any]]) -> None:
     """Stage app media, substituting only the exact assets from selected approvals."""
     import shutil
 
-    for folder, source in (("art", ART), ("audio", context.app.assets / "audio")):
+    for folder, source in (("art", ART), ("audio", app.assets / "audio")):
         target = output / folder
         if target.exists():
             shutil.rmtree(target)
@@ -260,11 +225,11 @@ def stage_media(output: Path, context: ReleaseContext, snapshots: list[dict[str,
     for snapshot in snapshots:
         for name, value in snapshot["assets"].items():
             if name in assets and assets[name] != value:
-                raise ReleaseError(f"Selected approvals disagree on asset {name}")
+                raise DataError(f"Selected approvals disagree on asset {name}")
             assets[name] = value
         for key, entry in snapshot["audioEntries"].items():
             if key in audio_entries and audio_entries[key] != entry:
-                raise ReleaseError(f"Selected approvals disagree on audio metadata {key}")
+                raise DataError(f"Selected approvals disagree on audio metadata {key}")
             audio_entries[key] = entry
     art_manifest_path = output / "art/manifest.json"
     art_manifest = read_json(art_manifest_path)
@@ -305,5 +270,5 @@ def stage_media(output: Path, context: ReleaseContext, snapshots: list[dict[str,
         check_art(output / "art")
         check_audio(output / "audio")
     except ArtError as error:
-        raise ReleaseError(str(error)) from error
+        raise DataError(str(error)) from error
     art_manifest_path.unlink()
