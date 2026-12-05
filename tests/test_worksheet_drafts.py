@@ -7,8 +7,16 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts"))
+from worksheet_drafts import answer_key, digest, json_bytes  # noqa: E402
+
 SCRIPT = REPO / "scripts/worksheet_drafts.py"
 GAME = REPO / "app/src/main/assets/games/compter-les-etoiles.json"
+REVIEW = (
+    "Worksheet page 1.\n\n"
+    "## Grade guidance\n\nFWB mathematics référentiel, P1 counting to 10.\n\n"
+    "## Language review\n\nNo findings.\n"
+)
 
 
 class WorksheetDraftTest(unittest.TestCase):
@@ -39,9 +47,7 @@ class WorksheetDraftTest(unittest.TestCase):
             question.pop("variations", None)
         self.game_file = self.base / "game.json"
         self.review = self.base / "review.md"
-        self.review.write_text(
-            "Worksheet page 1.\n\n## Language review\n\nNo findings.\n", encoding="utf-8"
-        )
+        self.review.write_text(REVIEW, encoding="utf-8")
         self.write_game()
 
     def write_game(self) -> None:
@@ -95,7 +101,7 @@ class WorksheetDraftTest(unittest.TestCase):
             "--review",
             self.review,
             "--target-app",
-            "Petits Pas",
+            "petits pas",
         )
         second = Path(result.stdout.strip())
         self.assertEqual(first.read_bytes(), old_game)
@@ -104,10 +110,59 @@ class WorksheetDraftTest(unittest.TestCase):
         self.assertIn("Page 1 corrected", revised_review)
         self.assertNotIn("Revision: 1", revised_review)
         key = (second.parent / "answer-key.md").read_text()
-        self.assertIn("Compte les étoiles.", key)
+        self.assertIn("- Prompt: Compte les étoiles.", key)
+        self.assertIn("- Choices: 3 · **4** ✓ · 5", key)
+        self.assertIn("- Retry hint: Compte chaque étoile une fois, puis réessaie.", key)
         self.assertIn("## Language review", key)
+        self.assertIn("## Full definition", key)
         self.run_cli("check-preview", second)
         self.run_cli("check-preview", first)
+
+    def test_revisions_saved_with_the_json_only_answer_key_still_check_and_revise(self) -> None:
+        first = self.create()
+        revision = first.parent
+        manifest = json.loads((revision / "manifest.json").read_text(encoding="utf-8"))
+        game = json.loads(first.read_text(encoding="utf-8"))
+        language = "## Language review\n\nNo findings."
+        legacy = answer_key(game, language, "petits-pas", 1).encode("utf-8")
+        (revision / "answer-key.md").write_bytes(legacy)
+        del manifest["answerKeyFormat"]
+        manifest["sha256"]["answer-key.md"] = digest(legacy)
+        (revision / "manifest.json").write_bytes(json_bytes(manifest))
+        self.run_cli("check-preview", first)
+        self.game["revision"] = 2
+        self.write_game()
+        second = Path(
+            self.run_cli(
+                "revise",
+                "--folder",
+                revision.parent.parent,
+                "--game",
+                self.game_file,
+                "--review",
+                self.review,
+            ).stdout.strip()
+        )
+        self.assertIn("## Question 1", (second.parent / "answer-key.md").read_text())
+
+    def test_a_review_without_grade_guidance_is_not_saved(self) -> None:
+        self.review.write_text(
+            "Worksheet page 1.\n\n## Language review\n\nNo findings.\n", encoding="utf-8"
+        )
+        rejected = self.run_cli(
+            "create",
+            "--root",
+            self.root,
+            "--intake",
+            self.intake,
+            "--game",
+            self.game_file,
+            "--review",
+            self.review,
+            ok=False,
+        )
+        self.assertIn("Grade guidance", rejected.stderr)
+        self.assertFalse((self.root / "petits-pas/test-stars").exists())
 
     def test_lookup_missing_and_ambiguous_requests_folder(self) -> None:
         first = self.create()
@@ -234,7 +289,7 @@ class WorksheetDraftTest(unittest.TestCase):
             ok=False,
         )
         self.assertFalse((self.root / "petits-pas/test-stars").exists())
-        self.review.write_text("## Language review\n\nNo findings.\n", encoding="utf-8")
+        self.review.write_text(REVIEW, encoding="utf-8")
         self.game["title"] = "Question ?"
         self.write_game()
         self.run_cli(
