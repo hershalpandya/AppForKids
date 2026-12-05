@@ -179,6 +179,8 @@ After the update, turn on airplane mode and make sure Wi-Fi is off. Close and re
 
 On 2026-11-27, a Samsung SM-T500 running Android 12 installed the original family APK at version code 1 and opened **Les étoiles à compter**. The family-signed version 2 installed over it, and Android reported the same first installation time. In airplane mode with Wi-Fi off, **Les rangées à comparer** and **Les étoiles à compter** completed under **P1**, and **Les mots de même sens** completed under **P3**. The check exercised wrong answers and retry feedback in all three games.
 
+On 2026-12-05, the parent approved the frozen preview of **Les mots de même sens** revision 2 in chat by its fingerprint. The family-signed version 5, built from that approval with version 4 as the previous APK, installed over version 4 with a streamed `adb install -r`, and the existing profiles remained. In airplane mode with media volume 0, the card appeared once under **P3** › Français → Mots de même sens, a wrong match showed the approved hint, and the round finished with the approved feedback.
+
 On this Samsung tablet, **File transfer** let the Mac see the device. ADB also needed **USB debugging** in Developer options and approval of the USB prompt. The streamed ADB install timed out. Copying the APK to the tablet before invoking the package installer worked for the first install and update. With the tablet authorized over USB, the update command was:
 
 ```bash
