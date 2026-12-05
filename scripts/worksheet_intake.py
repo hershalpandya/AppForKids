@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from app_registry import REGISTRY, load_registry
+from app_registry import REGISTRY, AppProfile, Route, load_registry, strict_json
 
 # Source language, rather than the regional locale used by the target app.
 LANGUAGE_NAMES = {
@@ -35,7 +35,7 @@ CROSS_LANGUAGE_MESSAGE = (
 
 def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]:
     """Return a resolved route or field-level issues; no draft is created here."""
-    data = load_registry(registry)
+    apps = load_registry(registry)
     issues: list[dict[str, Any]] = []
 
     def issue(field: str, code: str, message: str, options: list[str] | None = None) -> None:
@@ -60,21 +60,16 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
             return None
         return value.strip()
 
-    apps = data["apps"]
-    available_apps = [app["name"] for app in apps if app["draftGrades"]]
+    available_apps = [app.name for app in apps.drafting_apps()]
     target_text = field("targetApp", available_apps)
-    app = None
+    app: AppProfile | None = None
     if target_text is not None:
-        matches = [
-            item
-            for item in apps
-            if target_text.casefold() in (item["id"].casefold(), item["name"].casefold())
-        ]
+        matches = apps.find_apps(target_text)
         if len(matches) != 1:
             issue("targetApp", "invalid_or_ambiguous", "Select one registered app.", available_apps)
         else:
             app = matches[0]
-            if not app["draftGrades"]:
+            if not app.draft_grades:
                 issue(
                     "targetApp",
                     "unavailable",
@@ -82,36 +77,27 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
                     available_apps,
                 )
 
-    source_options = sorted(
-        {route["sourceLanguage"] for route in data["routes"] if route["enabled"]}
-    )
+    source_options = sorted({route.source_language for route in apps.enabled_routes()})
     source_text = field("sourceLanguage", source_options)
-    source = None
-    if source_text is not None:
-        source_key = source_text.casefold().replace("_", "-")
-        source = LANGUAGE_NAMES.get(source_key)
-        if source is None and re.fullmatch(r"[a-z]{2}-[a-z]{2}", source_key):
-            source = source_key[:2]
-        if source is None and re.fullmatch(r"[a-z]{2}", source_key):
-            source = source_key
-        if source is None:
-            issue(
-                "sourceLanguage",
-                "invalid_or_ambiguous",
-                "Select one source language.",
-                source_options,
-            )
+    source = None if source_text is None else source_language(source_text)
+    if source_text is not None and source is None:
+        issue(
+            "sourceLanguage",
+            "invalid_or_ambiguous",
+            "Select one source language.",
+            source_options,
+        )
 
     grade_options = (
-        app["draftGrades"]
+        list(app.draft_grades)
         if app is not None
-        else sorted({grade for item in apps for grade in item["draftGrades"]})
+        else sorted({grade for item in apps.apps for grade in item.draft_grades})
     )
     grade_text = field("grade", grade_options)
     grade = None
-    if grade_text is not None and (app is None or app["draftGrades"]):
-        matches = [value for value in grade_options if value.casefold() == grade_text.casefold()]
-        if len(matches) != 1:
+    if grade_text is not None and (app is None or app.draft_grades):
+        same = [value for value in grade_options if value.casefold() == grade_text.casefold()]
+        if len(same) != 1:
             issue(
                 "grade",
                 "invalid_or_ambiguous",
@@ -119,7 +105,7 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
                 grade_options,
             )
         else:
-            grade = matches[0]
+            grade = same[0]
 
     goal = field("learningGoal", [])
     adaptation = request.get("adaptationRequested", False)
@@ -131,24 +117,17 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
         )
         adaptation = False
 
-    route = None
+    route: Route | None = None
     if app is not None and source is not None:
-        route = next(
-            (r for r in data["routes"] if r["app"] == app["id"] and r["sourceLanguage"] == source),
-            None,
-        )
-        if route is None or not route["enabled"]:
+        route = apps.route(app.id, source)
+        if route is None or not route.enabled:
             issue(
                 "sourceLanguage",
                 "unsupported_route",
                 CROSS_LANGUAGE_MESSAGE,
-                [
-                    r["sourceLanguage"]
-                    for r in data["routes"]
-                    if r["app"] == app["id"] and r["enabled"]
-                ],
+                [r.source_language for r in apps.enabled_routes(app.id)],
             )
-        elif route["requiresAdaptation"] and not adaptation:
+        elif route.requires_adaptation and not adaptation:
             issue(
                 "adaptationRequested",
                 "required",
@@ -163,30 +142,31 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
         "ok": True,
         "intake": {
             "sourceLanguage": source,
-            "targetApp": app["id"],
+            "targetApp": app.id,
             "grade": grade,
             "learningGoal": goal,
             "adaptationRequested": adaptation,
         },
-        "profile": app,
+        "profile": app.to_json(),
         "grade": grade,
-        "route": route,
-        "reviewRequirements": route["reviewRequirements"],
+        "route": route.to_json(),
+        "reviewRequirements": list(route.review_requirements),
     }
+
+
+def source_language(text: str) -> str | None:
+    """A two-letter source language from a name, code or regional locale, if unambiguous."""
+    key = text.casefold().replace("_", "-")
+    if key in LANGUAGE_NAMES:
+        return LANGUAGE_NAMES[key]
+    if re.fullmatch(r"[a-z]{2}(?:-[a-z]{2})?", key):
+        return key[:2]
+    return None
 
 
 def main() -> int:
     try:
-
-        def unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-            result: dict[str, Any] = {}
-            for key, value in pairs:
-                if key in result:
-                    raise ValueError(f"Duplicate intake field: {key}")
-                result[key] = value
-            return result
-
-        request = json.load(sys.stdin, object_pairs_hook=unique_fields)
+        request = strict_json(sys.stdin.read(), "intake")
         result = resolve_intake(request)
     except (ValueError, OSError) as error:
         result = {

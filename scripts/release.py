@@ -15,7 +15,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, cast
 
-from app_registry import load_registry
+from app_registry import PETITS_PAS, registry
 
 REPO = Path(__file__).resolve().parents[1]
 STARTER = REPO / "app/src/main/assets/games"
@@ -138,9 +138,8 @@ def classification_labels(game: dict[str, Any], source: object) -> str:
     return "; ".join(labels) if labels else "À classer"
 
 
-def french_grades() -> list[str]:
-    app = next(item for item in load_registry()["apps"] if item["id"] == "petits-pas")
-    return list(app["grades"])
+def french_grades() -> tuple[str, ...]:
+    return registry().app(PETITS_PAS).grades
 
 
 def validate_game(game: Any, source: object) -> dict[str, Any]:
