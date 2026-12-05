@@ -379,7 +379,8 @@ public final class MainActivity extends Activity {
   }
 
   private void startSpeakerScreen() {
-    speakers.startScreen(screen.isGame() && GameDefinition.gradeIndex(game.year) >= GameDefinition.gradeIndex("P3"));
+    speakers.startScreen(
+        screen.isGame() && GameDefinition.gradeIndex(game.year) >= GameDefinition.gradeIndex("P3"));
   }
 
   private void show(Screen next) {
