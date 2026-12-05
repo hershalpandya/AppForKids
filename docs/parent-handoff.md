@@ -24,7 +24,7 @@ Photograph the pages in order or scan them to a PDF. Make working copies and cro
 
 Try this request with the sample [page 1](samples/parent-handoff/worksheet-page-1.png) and [page 2](samples/parent-handoff/worksheet-page-2.png). For your own material, replace P1, the skill and the teaching constraints. For a P3 example with pairs, see the [matching request](p3-worksheet-preview.md#sample-parent-request).
 
-> Use `$worksheet-to-game` to make a short French P1 game from the attached pages. Practise choosing which of two rows has more counters, or whether there are as many in both. Use two questions, a worked example and a helpful retry hint. Use the choices « En haut », « En bas » and « Autant ». Skip exercises that ask the child to draw and give the child time to think.
+> Use `$worksheet-to-game` to make a short French P1 game for Petits Pas from the attached pages. Practise choosing which of two rows has more counters, or whether there are as many in both. Use two questions, a worked example and a helpful retry hint. Use the choices « En haut », « En bas » and « Autant ». Skip exercises that ask the child to draw and give the child time to think.
 >
 > Tell me what you read with page and item references. Flag missing or conflicting information. Ask me about uncertain items and use the clear ones for the first draft. Give me a playable preview and an answer key for this revision with the diagrams, choices, correct answers and feedback. Save the draft and review in my private worksheet folder. Wait for my approval before including a draft in a release.
 
