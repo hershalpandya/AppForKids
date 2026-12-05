@@ -5,11 +5,13 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from functools import partial
 from pathlib import Path
 from zipfile import ZipFile
 
 from app_registry import PETITS_PAS, registry
+from preview_review import prepare
 from smoke_test import (
     ART_PROFILE_ASSETS,
     LOOK_ART_ASSETS,
@@ -27,22 +29,43 @@ from smoke_test import PACKAGE as RELEASE_PACKAGE
 
 PACKAGE = registry().app(PETITS_PAS).preview_application_id
 FIXTURES = Path(__file__).resolve().parents[1] / "tests/fixtures"
-P1_FIXTURE = FIXTURES / "les-jetons-a-reunir.json"
-P3_FIXTURE = FIXTURES / "les-mots-classifies.json"
+P1_FIXTURE = FIXTURES / "les-jetons-a-reunir-preview.json"
+P3_FIXTURE = FIXTURES / "les-mots-classifies-preview.json"
+
+
+def open_fixture(fixture: Path) -> None:
+    # The synthetic fixture reviews are recorded here; real worksheet reviews stay private.
+    notes = {
+        "answers": "Synthetic counting totals 5 and 7, or the three documented synonym pairs.",
+        "gradeFit": "P1 counting to 10 or P3 synonym matching, as described in the preview guides.",
+        "regionalWording": "French wording uses the Belgian terms in the fixture.",
+        "language": "Synthetic fixture text checked for French typography and reading level.",
+    }
+    with tempfile.TemporaryDirectory() as directory:
+        evidence = Path(directory) / "review.json"
+        prepare(fixture, evidence)
+        review = json.loads(evidence.read_text(encoding="utf-8"))
+        for lens, entry in review["reviews"].items():
+            entry.update(reviewer="Synthetic fixture review", notes=notes[lens])
+        evidence.write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
+        subprocess.run(
+            ["bash", "scripts/preview-worksheet.sh", "--review", str(evidence), str(fixture)],
+            check=True,
+        )
 
 
 def play_p1_worksheet() -> None:
     airplane_mode_is_on()
-    subprocess.run(["bash", "scripts/preview-worksheet.sh", str(P1_FIXTURE)], check=True)
+    open_fixture(P1_FIXTURE)
     see = partial(visible, package=PACKAGE)
     touch = partial(tap, package=PACKAGE)
     see("Petits Pas · Aperçu")
     see("Aperçu du brouillon")
     see("Les étoiles à compter")
     see("Mathématiques → Compter")
-    see("À classer")
     choose_filter("Année\u00a0: Toutes", "P1", PACKAGE)
     see("Les jetons à réunir")
+    see("À classer")
     choose_filter("Matière\u00a0: Toutes", "Mathématiques", PACKAGE)
     see("Les étoiles à compter", absent=("Les jetons à réunir",))
     touch("Filtres", scroll_up_first=True)
@@ -50,6 +73,7 @@ def play_p1_worksheet() -> None:
     choose_filter("Sujet\u00a0: Tous", "Compter", PACKAGE)
     see("Les étoiles à compter", absent=("Les jetons à réunir", "À classer"))
     choose_filter("Sujet\u00a0: Compter", "Tous les sujets", PACKAGE)
+    choose_filter("Année\u00a0: Toutes", "P1", PACKAGE)
     see("À classer")
     # The compact catalogue needs a shorter viewport to move the title under the taskbar.
     with emulator_viewport(80):
@@ -78,22 +102,22 @@ def play_p1_worksheet() -> None:
         else:
             raise AssertionError("Could not position the worksheet button under the taskbar")
         touch("Les jetons à réunir")
-    see("Exemple : ● ● et ● font 3 jetons.")
+    see("Exemple\u00a0: ● ● et ● font 3 jetons.")
     touch("Jouer")
-    see("Combien de jetons en tout ?")
+    see("Combien de jetons en tout\u202f?")
     see("● ● ●")
     see("● ●")
     touch("4")
     see("Compte chaque jeton des deux lignes.")
     touch("5")
-    see("Bravo, 3 et 2 font 5 jetons !")
+    see("Bravo, 3 et 2 font 5 jetons\u202f!")
     touch("Suivant")
     see("● ● ● ●")
     see("● ● ●")
     touch("8")
     see("Commence à 4 et compte encore 3 jetons.")
     touch("7")
-    see("Bravo, 4 et 3 font 7 jetons !")
+    see("Bravo, 4 et 3 font 7 jetons\u202f!")
     touch("Terminer")
     see("Partie terminée\u202f!")
     see("Bravo, tu as répondu à toutes les questions.")
@@ -104,7 +128,7 @@ def play_p1_worksheet() -> None:
 
 def play_p3_worksheet() -> None:
     airplane_mode_is_on()
-    subprocess.run(["bash", "scripts/preview-worksheet.sh", str(P3_FIXTURE)], check=True)
+    open_fixture(P3_FIXTURE)
     see = partial(visible, package=PACKAGE)
     touch = partial(tap, package=PACKAGE)
     see("Petits Pas · Aperçu")
@@ -128,7 +152,7 @@ def play_p3_worksheet() -> None:
     touch("heureux")
     touch("commencer")
     touch("beau")
-    hint = "Les acteurs entrent en scène. Quel mot peut remplacer « commencer » ?"
+    hint = "Les acteurs entrent en scène. Quel mot peut remplacer «\u00a0commencer\u00a0»\u202f?"
     see(hint)
 
     original_rotation = adb("shell", "wm", "user-rotation").stdout.split()
@@ -148,7 +172,7 @@ def play_p3_worksheet() -> None:
     touch("joli")
     touch("beau")
     touch("Terminer")
-    see("Bravo, tu as retrouvé toutes les paires de synonymes !")
+    see("Bravo, tu as retrouvé toutes les paires de synonymes\u202f!")
     airplane_mode_is_on()
 
 

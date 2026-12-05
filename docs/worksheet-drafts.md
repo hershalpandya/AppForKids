@@ -27,6 +27,31 @@ resolved intake and prints the saved game path. Give this path to `preview-works
 preview helper checks the managed revision and its review and answer key before opening it.
 Existing standalone draft files remain supported by the preview helper.
 
+## Review before each preview
+
+Create a private evidence template for the exact saved game and complete it after the reviews:
+
+```sh
+python3 scripts/preview_review.py --prepare --review /path/to/private-worksheets/review.json \
+  /path/to/private-worksheets/game.json
+bash scripts/preview-worksheet.sh --review /path/to/private-worksheets/review.json \
+  --build /path/to/private-worksheets/game.json
+```
+
+For `answers`, `gradeFit`, `regionalWording` and `language`, record the reviewer and specific
+review notes. If clips are selected, also review their pronunciation. Keep the substantive
+findings in this private evidence and the source review. Each finding has a `description`,
+`severity` (`blocking` for anything that could misteach or break play, otherwise `preference`),
+and `disposition` (`fixed`, `declined` or `unresolved`). Blocking findings must be fixed in a new
+revision and reviewed again. Preferences may remain unresolved or be declined. Do not mark a
+review complete until the reviewer has checked that exact revision. An empty template cannot pass.
+
+The template records hashes of the definition and referenced assets. Any change requires a new
+template and review. The helper validates the definition and classification, French typography,
+app, grade and asset references, then checks the expected package and the installed APK's assets.
+It refuses an old installed APK; rebuild it with `--build`. After opening the corrected revision,
+play the changed exercise against the answer key, including its wrong answer and retry path.
+
 ## Reopen and correct
 
 Find the app/game folder, using the registered app ID and game ID:
