@@ -6,6 +6,12 @@ AppForKids propose deux jeux hors ligne. En **P1**, [Les étoiles à compter](ap
 
 Start with the [parent guide](docs/parent-handoff.md) to set up your computer, preview and approve a game, and build and install a signed APK. It includes a practice run with a [two-page synthetic worksheet](docs/samples/parent-handoff/review.md).
 
+The app registry in `config/apps.json` defines the planned app identities, locales, school systems,
+grades and worksheet routes. Android builds validate it and generate the Petits Pas profile; the
+other registered apps are not built yet. Petits Pas uses its Belgian French locale regardless of
+the device language. The `petitsPas` flavor retains the existing family, preview and coverage
+application IDs, with preview and coverage selected by build type.
+
 ## Authoring and testing reference
 
 - [P1 counting workflow](docs/p1-worksheet-preview.md) and [P3 matching workflow](docs/p3-worksheet-preview.md) for game definitions and sample prompts.
@@ -39,7 +45,7 @@ The Python coverage gate covers the production release tool; the other Python fi
 
 ```bash
 APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:assembleCoverage
-adb install -r app/build/outputs/apk/coverage/app-coverage.apk
+adb install -r app/build/outputs/apk/petitsPas/coverage/app-petitsPas-coverage.apk
 APPFORKIDS_PACKAGE=be.hershalpandya.appforkids.coverage APPFORKIDS_COVERAGE_DIR=build/app-coverage python3 scripts/installed_suites.py --seed 11 build/app-coverage-reports
 ./gradlew :app:appCoverageReport :app:appCoverageVerification -PappforkidsCoverageData=build/app-coverage
 ```

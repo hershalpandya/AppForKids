@@ -159,7 +159,7 @@ jobs:
             -storepass:env APPFORKIDS_STORE_PASSWORD -alias "$APPFORKIDS_KEY_ALIAS" \
             -keyalg RSA -keysize 2048 -validity 365 -dname 'CN=AppForKids CI'
           ./gradlew --no-daemon :app:assembleRelease :app:lintRelease :app:assembleDebug :app:lintDebug 2>&1 | tee build/ci/gradle.log
-          baseline=app/build/outputs/apk/release/app-release.apk
+          baseline=app/build/outputs/apk/petitsPas/release/app-petitsPas-release.apk
           approvals="$RUNNER_TEMP/appforkids-approvals"
           python3 scripts/release.py approve --store "$approvals" tests/fixtures/les-jetons-a-reunir.json
           python3 scripts/release.py approve --store "$approvals" tests/fixtures/compter-les-etoiles-corrige.json
@@ -187,15 +187,15 @@ jobs:
       - name: Verify signed install, worksheet preview and in-place update on an offline tablet
         run: |
           bash scripts/test-apk-on-emulator.sh \
-            app/build/outputs/apk/release/app-release.apk \
-            app/build/outputs/apk/debug/app-debug.apk \
+            app/build/outputs/apk/petitsPas/release/app-petitsPas-release.apk \
+            app/build/outputs/apk/petitsPas/debug/app-petitsPas-debug.apk \
             build/ci/app-release-update.apk
 
       - name: Upload tested starter APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: appforkids-ci-tested-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          path: app/build/outputs/apk/petitsPas/release/app-petitsPas-release.apk
           if-no-files-found: error
 
       - name: Upload tested update APK
@@ -212,7 +212,7 @@ jobs:
           name: android-failure-diagnostics
           path: |
             build/ci/
-            app/build/reports/lint-results-release.xml
+            app/build/reports/lint-results-petitsPasRelease.xml
           if-no-files-found: warn
 
   app-coverage:
@@ -259,7 +259,7 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -accel-check
 
       - name: Run installed-app suites in shuffled order
-        run: bash scripts/test-apk-on-emulator.sh app/build/outputs/apk/coverage/app-coverage.apk
+        run: bash scripts/test-apk-on-emulator.sh app/build/outputs/apk/petitsPas/coverage/app-petitsPas-coverage.apk
 
       - name: Require 70% line coverage
         run: |

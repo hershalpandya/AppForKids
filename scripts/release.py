@@ -603,7 +603,7 @@ def build_apk(args: argparse.Namespace) -> None:
             cwd=REPO,
             check=True,
         )
-        apk = build / "outputs/apk/release/app-release.apk"
+        apk = build / "outputs/apk/petitsPas/release/app-petitsPas-release.apk"
         package, version, certificates = inspect_apk(apk, sdk_tools)
         if package != PACKAGE or version != args.version_code:
             raise ReleaseError(f"{apk}: unexpected APK identity {package!r} or version {version}")

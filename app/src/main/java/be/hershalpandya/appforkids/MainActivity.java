@@ -1,8 +1,11 @@
 package be.hershalpandya.appforkids;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -106,6 +109,16 @@ public final class MainActivity extends Activity {
   static Random parentQuestions = new Random();
 
   private ParentQuestion parentQuestion;
+
+  @Override
+  // Language splitting is disabled in the bundle: the profile's locale is always installed.
+  @SuppressLint("AppBundleLocaleChanges")
+  protected void attachBaseContext(Context base) {
+    Locale locale = Locale.forLanguageTag(AppProfile.LOCALE);
+    Configuration configuration = new Configuration(base.getResources().getConfiguration());
+    configuration.setLocale(locale);
+    super.attachBaseContext(base.createConfigurationContext(configuration));
+  }
 
   @Override
   protected void onCreate(Bundle savedState) {

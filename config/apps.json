@@ -1,0 +1,40 @@
+{
+  "apps": [
+    {
+      "id": "petits-pas",
+      "name": "Petits Pas",
+      "applicationId": "be.hershalpandya.appforkids",
+      "locale": "fr-BE",
+      "schoolSystem": "fwb",
+      "grades": ["P1", "P2", "P3", "P4", "P5", "P6"]
+    },
+    {
+      "id": "kleine-stapjes",
+      "name": "Kleine Stapjes",
+      "applicationId": "be.hershalpandya.appforkids.kleinestapjes",
+      "locale": "nl-BE",
+      "schoolSystem": "flanders",
+      "grades": [
+        "Leerjaar 1",
+        "Leerjaar 2",
+        "Leerjaar 3",
+        "Leerjaar 4",
+        "Leerjaar 5",
+        "Leerjaar 6"
+      ]
+    },
+    {
+      "id": "little-steps",
+      "name": "Little Steps",
+      "applicationId": "be.hershalpandya.appforkids.littlesteps",
+      "locale": "en-IN",
+      "schoolSystem": "cbse",
+      "grades": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"]
+    }
+  ],
+  "routes": [
+    { "sourceLanguage": "fr", "app": "petits-pas" },
+    { "sourceLanguage": "nl", "app": "kleine-stapjes" },
+    { "sourceLanguage": "en", "app": "little-steps" }
+  ]
+}

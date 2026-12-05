@@ -37,7 +37,7 @@ python3 "$repo/scripts/release.py" validate "$1"
 
 if "$build_preview"; then
     "$repo/gradlew" -p "$repo" :app:assembleDebug
-    adb install -r "$repo/app/build/outputs/apk/debug/app-debug.apk"
+    adb install -r "$repo/app/build/outputs/apk/petitsPas/debug/app-petitsPas-debug.apk"
 fi
 
 package=be.hershalpandya.appforkids.preview
