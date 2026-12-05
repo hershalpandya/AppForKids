@@ -9,14 +9,17 @@ import binascii
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
 from release import (
+    CLASSIFICATION_STRINGS,
     ReleaseContext,
     ReleaseError,
     classification_labels,
     encoded,
+    game_strings,
     read_json,
     validate_game,
     verified_vocabulary,
@@ -52,6 +55,9 @@ def fingerprint(payload: dict[str, Any]) -> str:
 def capture(game: dict[str, Any], context: ReleaseContext) -> dict[str, Any]:
     """Produce canonical, self-contained bytes for a validated game and its assets."""
     game = validate_game(json.loads(encoded(game)), "preview snapshot", context)
+    if "completionMessage" not in game:
+        key = "completion_pairs" if game["type"] == "matching" else "completion_questions"
+        game["completionMessage"] = game_strings(context, {key})[key]
     game_id = game["id"]
     clips = {f"game-{game_id}-{part}" for part in ("title", "instructions")}
     if "clip" not in game.get("presentation", {}).get("workedExample", {}):
@@ -151,11 +157,27 @@ def verify(snapshot: Any, app: str) -> dict[str, Any]:
     return payload
 
 
-def verify_preview_apk(snapshot: Any, context: ReleaseContext, apk: Path) -> None:
+def verify_preview_apk(
+    snapshot: Any, context: ReleaseContext, apk: Path, *, aapt2: Path | None = None
+) -> None:
     """Check that the installed preview contains the exact captured game assets."""
     from zipfile import BadZipFile, ZipFile
 
     payload = verify(snapshot, context.app.id)
+    if aapt2 is not None:
+        dump = subprocess.run(
+            [aapt2, "dump", "resources", apk], check=True, capture_output=True, text=True
+        ).stdout
+        strings = dict(
+            re.findall(
+                r'^ +resource +[0-9a-fx]+ +string/([a-z_]+)\s*\n +\(\) "(.*)"$',
+                dump,
+                re.MULTILINE,
+            )
+        )
+        expected = game_strings(context, CLASSIFICATION_STRINGS)
+        if any(strings.get(name) != value for name, value in expected.items()):
+            raise ReleaseError("APK classification strings differ from the current app; rebuild it")
     try:
         with ZipFile(apk) as archive:
             manifest = json.loads(archive.read("assets/audio/manifest.json"))

@@ -5,6 +5,7 @@ import argparse
 import base64
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -184,6 +185,7 @@ def main() -> int:
     )
     parser.add_argument("--review", type=Path, required=True)
     parser.add_argument("--apk", type=Path, help="also verify assets in the installed APK")
+    parser.add_argument("--aapt2", type=Path, help="check the installed APK classification strings")
     parser.add_argument("--freeze", type=Path, help="write the verified preview snapshot")
     parser.add_argument("--game-output", type=Path, help="write the game to load on the device")
     parser.add_argument("draft", type=Path)
@@ -196,8 +198,10 @@ def main() -> int:
         else:
             check(args.draft, args.review, args.app, args.apk)
             if args.freeze:
-                if args.apk is None or args.game_output is None:
-                    raise DraftError("Freezing requires the installed APK and a game output path")
+                if args.apk is None or args.game_output is None or args.aapt2 is None:
+                    raise DraftError(
+                        "Freezing requires the installed APK, aapt2 and a game output path"
+                    )
                 context = context_for(args.app)
                 evidence = read_json(args.review)
                 draft_bytes = args.draft.read_bytes()
@@ -212,10 +216,18 @@ def main() -> int:
                 }
                 if hashes != evidence["assets"]:
                     raise DraftError("Referenced assets changed during preview preparation")
-                verify_preview_apk(snapshot, context, args.apk)
+                verify_preview_apk(snapshot, context, args.apk, aapt2=args.aapt2)
                 args.game_output.write_bytes(encoded(payload["game"]))
                 args.freeze.write_bytes(encoded(snapshot))
-    except (DraftError, ReleaseError, OSError, ValueError, KeyError, TypeError) as error:
+    except (
+        DraftError,
+        ReleaseError,
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        subprocess.CalledProcessError,
+    ) as error:
         print(f"Preview review: {error}", file=sys.stderr)
         return 1
     return 0

@@ -338,13 +338,25 @@ public final class MainActivity extends Activity {
     }
 
     previewMessage = getString(R.string.preview_draft);
-    File draft = getFileStreamPath("worksheet-draft.json");
+    String token = getIntent().getStringExtra("worksheetPreviewToken");
+    if (token != null && !token.matches("[a-zA-Z0-9]{6,32}")) {
+      previewMessage = getString(R.string.preview_draft_failed);
+      return;
+    }
+    String filename = token == null ? "worksheet-draft.json" : "worksheet-draft-" + token + ".json";
+    File draft = getFileStreamPath(filename);
     if (!draft.exists()) {
       return;
     }
 
     try (InputStream input = openFileInput(draft.getName())) {
       GameDefinition candidate = GameDefinition.load(input, this);
+      if (token != null) {
+        try (java.io.FileOutputStream acknowledgment =
+            openFileOutput("worksheet-loaded-" + token, MODE_PRIVATE)) {
+          acknowledgment.write(1);
+        }
+      }
       for (int index = 0; index < games.size(); index++) {
         if (games.get(index).id.equals(candidate.id)) {
           games.set(index, candidate);

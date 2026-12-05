@@ -126,13 +126,15 @@ def verified_vocabulary(version: int, context: ReleaseContext) -> Path:
     return path
 
 
-def classification_strings(context: ReleaseContext) -> dict[str, str]:
+CLASSIFICATION_STRINGS = {"subject_topics", "topic_separator", "subject_separator", "unclassified"}
+
+
+def game_strings(context: ReleaseContext, names: set[str]) -> dict[str, str]:
     path = context.app.folder / "res/values/strings.xml"
     try:
         root = ElementTree.parse(path).getroot()
     except ElementTree.ParseError as error:
         raise ReleaseError(f"{path}: invalid Android strings") from error
-    names = {"subject_topics", "topic_separator", "subject_separator", "unclassified"}
     result = {}
     for item in root.findall("string"):
         name = item.get("name")
@@ -161,7 +163,7 @@ def classification_labels(
         if not isinstance(classification, list) or not classification:
             raise ReleaseError(f"{source}: classification must contain at least one subject")
     labels, seen = [], set()
-    strings = classification_strings(context)
+    strings = game_strings(context, CLASSIFICATION_STRINGS)
     for entry in classification:
         fields(entry, {"subject", "topics"}, set(), f"{source}: classification")
         subject = entry["subject"]
@@ -720,7 +722,7 @@ def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
         with ZipFile(apk) as archive:
             for payload in snapshots:
                 snapshot = {"sha256": fingerprint(payload), "snapshot": payload}
-                verify_preview_apk(snapshot, context, apk)
+                verify_preview_apk(snapshot, context, apk, aapt2=sdk_tools / "aapt2")
                 game = payload["game"]
                 if archive.read(f"assets/games/{game['id']}.json") != encoded(game):
                     raise ReleaseError(f"{apk}: packaged game differs from approved snapshot")

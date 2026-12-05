@@ -85,7 +85,7 @@ identity=$("$aapt" dump badging "$temporary_apk")
 draft=$1
 freeze_args=()
 if [[ -n $snapshot ]]; then
-    freeze_args=(--freeze "$scratch/opened.json" --game-output "$scratch/game.json")
+    freeze_args=(--aapt2 "$sdk/build-tools/35.0.0/aapt2" --freeze "$scratch/opened.json" --game-output "$scratch/game.json")
     draft="$scratch/game.json"
 fi
 python3 "$repo/scripts/preview_review.py" --app "$app" --review "$review" --apk "$temporary_apk" ${freeze_args[@]+"${freeze_args[@]}"} "$1"
@@ -104,22 +104,31 @@ PYTHON
 fi
 
 # Move the complete definition into place inside the preview app's private storage.
+draft_name=worksheet-draft.json
+token=
+if [[ -n $snapshot ]]; then
+    token=${scratch##*.}
+    draft_name="worksheet-draft-$token.json"
+fi
 install_draft='
     mkdir -p files || exit 1
     temporary=$(mktemp files/worksheet-draft.XXXXXX) || exit 1
-    if ! cat > "$temporary" || ! mv "$temporary" files/worksheet-draft.json; then
+    if ! cat > "$temporary" || ! mv "$temporary" "files/$1"; then
         rm -f "$temporary"
         exit 1
     fi
 '
-if ! adb shell -T "run-as $package sh -c '$install_draft'" < "$draft"; then
+if ! adb shell -T "run-as $package sh -c '$install_draft' sh $draft_name" < "$draft"; then
     echo 'Could not load the draft. Check the adb device and install the debug APK first.' >&2
     exit 1
 fi
 # The chosen look stays until another --look.
 look_extra=()
 if [[ -n $look ]]; then
-    look_extra=(--es look "$look")
+    look_extra+=(--es look "$look")
+fi
+if [[ -n $token ]]; then
+    look_extra+=(--es worksheetPreviewToken "$token")
 fi
 if ! launch_output=$(adb shell am start -W -S -f 0x10008000 \
     -n "$package/be.hershalpandya.appforkids.MainActivity" ${look_extra[@]+"${look_extra[@]}"} 2>&1) ||
@@ -130,6 +139,11 @@ if ! launch_output=$(adb shell am start -W -S -f 0x10008000 \
 fi
 printf '%s\n' "$launch_output"
 if [[ -n $snapshot ]]; then
+    if ! adb shell "run-as $package test -s files/worksheet-loaded-$token"; then
+        echo 'The preview app did not confirm loading this draft. Rebuild the preview APK.' >&2
+        exit 1
+    fi
+    adb shell "run-as $package rm -f files/worksheet-loaded-$token"
     PYTHONPATH="$repo/scripts" python3 - "$scratch/opened.json" "$snapshot" <<'PYTHON'
 import os
 import sys
