@@ -22,51 +22,28 @@ plugins {
 
 def jacocoVersion = '0.8.16'
 
-def appRegistryFile = rootProject.file('config/apps.json')
-def appRegistry = new groovy.json.JsonSlurper().parse(appRegistryFile)
-def petitsPasProfile = appRegistry.apps.find { it.id == 'petits-pas' }
-if (petitsPasProfile == null) throw new GradleException('Petits Pas is missing from the app registry')
-def generatedProfile = layout.buildDirectory.dir('generated/app-profile')
-def generateAppProfile = tasks.register('generateAppProfile', Exec) {
-    inputs.files(appRegistryFile, rootProject.file('scripts/app_registry.py'))
-    outputs.dir(generatedProfile)
-    commandLine 'python3', rootProject.file('scripts/app_registry.py'), 'petits-pas',
-            generatedProfile.get().file('be/hershalpandya/appforkids/AppProfile.java').asFile
-}
-
 def customBuildDirectory = providers.gradleProperty('appforkidsReleaseBuildDir')
 if (customBuildDirectory.present) {
     layout.buildDirectory = file(customBuildDirectory.get())
 }
 
-def releaseAssets = layout.buildDirectory.dir('generated/approved-release-assets')
+// Every app is a product flavor of this one project. config/apps.json registers the apps; an
+// app is built once its own folder, src/<flavor>/, exists with its strings and content. The
+// flavor name is the app ID in camelCase, as scripts/app_registry.py computes it.
+def appRegistryFile = rootProject.file('config/apps.json')
+def flavorOf = { String id -> id.replaceAll(/-([a-z])/) { all, letter -> letter.toUpperCase() } }
+def builtApps = new groovy.json.JsonSlurper().parse(appRegistryFile).apps.findAll {
+    file("src/${flavorOf(it.id)}").isDirectory()
+}
+if (!builtApps.any { it.id == 'petits-pas' }) {
+    throw new GradleException('Petits Pas must be registered in config/apps.json and have src/petitsPas')
+}
+def buildTypeNames = ['debug', 'release', 'coverage']
 def releaseSelection = providers.gradleProperty('appforkidsReleaseSelection')
-
-def prepareReleaseCatalogue = tasks.register('prepareReleaseCatalogue', Exec) {
-    outputs.dir(releaseAssets)
-    // The local approvals directory is outside the checkout and may change between builds.
-    outputs.upToDateWhen { false }
-    commandLine 'python3', rootProject.file('scripts/release.py'), 'package-catalogue',
-            releaseAssets.get().asFile
-    if (releaseSelection.present) {
-        args '--selection', releaseSelection.get()
-    }
-}
-
-def audioAssets = file('src/main/assets/audio')
-def stagedAudioAssets = layout.buildDirectory.dir('generated/approved-audio-assets')
-def checkReadAloud = tasks.register('checkReadAloud', Exec) {
-    inputs.dir(audioAssets)
-    workingDir rootProject.projectDir
-    commandLine "python3", rootProject.file("scripts/read_aloud.py"), "check"
-}
-def stageReadAloud = tasks.register('stageReadAloud', Sync) {
-    dependsOn checkReadAloud
-    into stagedAudioAssets
-    from(audioAssets) { into 'audio' }
-}
+def releasePackagedApps = ['petits-pas']
 
 // The looks' and games' pictures, drawn with scripts/game_art.py and approved by the parent.
+// The clay art is shared by every app (docs/adr/0006-shared-clay-art.md).
 def artAssets = file('src/main/assets/art')
 def stagedArtAssets = layout.buildDirectory.dir('generated/approved-art-assets')
 def checkArt = tasks.register('checkArt', Exec) {
@@ -81,6 +58,56 @@ def stageArt = tasks.register('stageArt', Sync) {
         into 'art'
         exclude 'manifest.json'
     }
+}
+
+// Per app: its generated profile, its approved catalogue and its checked read-aloud clips.
+def appStaging = [:]
+builtApps.each { app ->
+    def flavor = flavorOf(app.id)
+    def name = flavor.capitalize()
+    def profile = layout.buildDirectory.dir("generated/app-profile/${flavor}")
+    def catalogue = layout.buildDirectory.dir("generated/approved-release-assets/${flavor}")
+    def audio = file("src/${flavor}/assets/audio")
+    def stagedAudio = layout.buildDirectory.dir("generated/approved-audio-assets/${flavor}")
+    def generateProfile = tasks.register("generate${name}AppProfile", Exec) {
+        inputs.files(appRegistryFile, rootProject.file('scripts/app_registry.py'))
+        outputs.dir(profile)
+        commandLine 'python3', rootProject.file('scripts/app_registry.py'), 'generate', app.id,
+                profile.get().file('be/hershalpandya/appforkids/AppProfile.java').asFile
+    }
+    // scripts/release.py packages only the apps it supports (Petits Pas so far; #147, #150).
+    // Any other app bundles its own games and vocabularies as checked in.
+    def prepareCatalogue = app.id in releasePackagedApps
+        ? tasks.register("prepare${name}ReleaseCatalogue", Exec) {
+            outputs.dir(catalogue)
+            // The local approvals directory is outside the checkout and may change between builds.
+            outputs.upToDateWhen { false }
+            commandLine 'python3', rootProject.file('scripts/release.py'), 'package-catalogue',
+                    catalogue.get().asFile, '--app', app.id
+            if (releaseSelection.present) {
+                args '--selection', releaseSelection.get()
+            }
+        }
+        : tasks.register("prepare${name}ReleaseCatalogue", Sync) {
+            into catalogue
+            from("src/${flavor}/assets") {
+                include 'games/**', 'classification-v*.json'
+            }
+        }
+    def checkReadAloud = tasks.register("check${name}ReadAloud", Exec) {
+        inputs.dir(audio)
+        workingDir rootProject.projectDir
+        commandLine "python3", rootProject.file("scripts/read_aloud.py"), "check", "--audio-dir", audio
+    }
+    def stageReadAloud = tasks.register("stage${name}ReadAloud", Sync) {
+        dependsOn checkReadAloud
+        into stagedAudio
+        from(audio) { into 'audio' }
+    }
+    appStaging[flavor] = [
+        app: app, profile: profile, catalogue: catalogue, stagedAudio: stagedAudio,
+        tasks: [generateProfile, prepareCatalogue, stageReadAloud, stageArt],
+    ]
 }
 
 android {
@@ -102,7 +129,6 @@ android {
     }
 
     defaultConfig {
-        applicationId petitsPasProfile.applicationId
         // The draft worksheet preview. Not BuildConfig.DEBUG: AGP 9 makes the
         // coverage build type debuggable, and it must behave like a release.
         buildConfigField 'boolean', 'PREVIEW', 'false'
@@ -113,23 +139,31 @@ android {
         versionName "${appVersion}.0"
     }
 
-    sourceSets {
-        main.java.srcDir generatedProfile.get().asFile
-        main.assets.srcDirs = []
-        debug.assets.srcDir releaseAssets.get().asFile
-        debug.assets.srcDir stagedAudioAssets.get().asFile
-        debug.assets.srcDir stagedArtAssets.get().asFile
-        release.assets.srcDir releaseAssets.get().asFile
-        coverage.assets.srcDir releaseAssets.get().asFile
-        release.assets.srcDir stagedAudioAssets.get().asFile
-        coverage.assets.srcDir stagedAudioAssets.get().asFile
-        release.assets.srcDir stagedArtAssets.get().asFile
-        coverage.assets.srcDir stagedArtAssets.get().asFile
-    }
-
     flavorDimensions 'app'
     productFlavors {
-        petitsPas { dimension 'app' }
+        appStaging.each { flavor, staged ->
+            create(flavor) {
+                dimension 'app'
+                applicationId staged.app.applicationId
+            }
+        }
+    }
+
+    sourceSets {
+        // Assets are staged by the tasks above, never taken straight from a source folder.
+        main.assets.srcDirs = []
+        appStaging.each { flavor, staged ->
+            getByName(flavor) {
+                java.srcDir staged.profile.get().asFile
+                assets.srcDirs = []
+            }
+            buildTypeNames.each { buildType ->
+                maybeCreate("${flavor}${buildType.capitalize()}").assets.srcDirs(
+                        staged.catalogue.get().asFile,
+                        staged.stagedAudio.get().asFile,
+                        stagedArtAssets.get().asFile)
+            }
+        }
     }
 
     signingConfigs {
@@ -214,17 +248,17 @@ androidComponents {
     }
 }
 
-// Keep the existing single-app development commands working after introducing the flavor.
+// Whole-project commands run every built app's variant.
 ['Debug', 'Coverage'].each { buildType ->
     ['verifyRoborazzi', 'recordRoborazzi'].each { action ->
         tasks.register("${action}${buildType}") {
-            dependsOn "${action}PetitsPas${buildType}"
+            dependsOn appStaging.keySet().collect { "${action}${it.capitalize()}${buildType}" }
         }
     }
 }
 ['Debug', 'Release'].each { buildType ->
     tasks.register("lint${buildType}") {
-        dependsOn "lintPetitsPas${buildType}"
+        dependsOn appStaging.keySet().collect { "lint${it.capitalize()}${buildType}" }
     }
 }
 
@@ -232,19 +266,24 @@ jacoco {
     toolVersion = jacocoVersion
 }
 
-tasks.matching { it.name in ['prePetitsPasDebugBuild', 'prePetitsPasReleaseBuild', 'prePetitsPasCoverageBuild'] }.configureEach {
-    dependsOn prepareReleaseCatalogue, stageReadAloud, stageArt
+appStaging.each { flavor, staged ->
+    def names = buildTypeNames.collect { "pre${flavor.capitalize()}${it.capitalize()}Build".toString() }
+    tasks.matching { it.name in names }.configureEach {
+        dependsOn staged.tasks
+    }
 }
 tasks.named('preBuild').configure {
-    dependsOn checkReadAloud, checkArt, generateAppProfile
+    dependsOn checkArt
 }
 
-// Execution data pulled from the installed coverage APK by scripts/app_coverage.py.
+// Execution data pulled from the installed coverage APK by scripts/app_coverage.py. Line
+// coverage is measured on Petits Pas, whose variant exercises all the shared code.
+def coverageFlavor = 'petitsPas'
 def appCoverageData = providers.gradleProperty('appforkidsCoverageData')
         .map { rootProject.file(it) }
         .orElse(layout.buildDirectory.dir('outputs/app-coverage').map { it.asFile })
 def coverageClasses = layout.buildDirectory.dir(
-        'intermediates/javac/petitsPasCoverage/compilePetitsPasCoverageJavaWithJavac/classes').map {
+        "intermediates/javac/${coverageFlavor}Coverage/compile${coverageFlavor.capitalize()}CoverageJavaWithJavac/classes").map {
     fileTree(it) {
         include 'be/hershalpandya/appforkids/**'
         exclude '**/BuildConfig.class', '**/AppProfile.class', '**/R.class', '**/R$*.class', '**/CoverageDumpReceiver*.class'
@@ -252,7 +291,7 @@ def coverageClasses = layout.buildDirectory.dir(
 }
 
 def configureAppCoverage = { task ->
-    task.dependsOn 'compilePetitsPasCoverageJavaWithJavac'
+    task.dependsOn "compile${coverageFlavor.capitalize()}CoverageJavaWithJavac".toString()
     task.classDirectories.from(coverageClasses)
     task.sourceDirectories.from(file('src/main/java'))
     task.executionData.from(appCoverageData.map { fileTree(it) { include '*.ec' } })

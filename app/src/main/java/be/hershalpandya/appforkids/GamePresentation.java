@@ -42,13 +42,8 @@ record GamePresentation(int symbol, String clip) {
   }
 
   private static int drawable(String name) throws JSONException {
-    return switch (name) {
-      case "game" -> R.drawable.symbol_game;
-      case "mathematics" -> R.drawable.symbol_mathematics;
-      case "french" -> R.drawable.symbol_french;
-      case "finish" -> R.drawable.symbol_finish;
-      case "replay" -> R.drawable.symbol_replay;
-      default -> throw new JSONException("Unknown worksheet symbol: " + name);
-    };
+    int symbol = Symbols.named(name);
+    if (symbol == 0) throw new JSONException("Unknown worksheet symbol: " + name);
+    return symbol;
   }
 }

@@ -107,7 +107,7 @@ jobs:
             | tee build/ci/gradle-screenshots.log
 
       - name: Build the coverage APK with the bundled catalogue
-        run: ./gradlew --no-daemon :app:assembleCoverage
+        run: ./gradlew --no-daemon :app:assemblePetitsPasCoverage
 
       - name: Upload image diffs and test reports
         if: failure()
@@ -158,7 +158,7 @@ jobs:
           keytool -genkeypair -keystore "$APPFORKIDS_KEYSTORE" -storetype PKCS12 \
             -storepass:env APPFORKIDS_STORE_PASSWORD -alias "$APPFORKIDS_KEY_ALIAS" \
             -keyalg RSA -keysize 2048 -validity 365 -dname 'CN=AppForKids CI'
-          ./gradlew --no-daemon :app:assembleRelease :app:lintRelease :app:assembleDebug :app:lintDebug 2>&1 | tee build/ci/gradle.log
+          ./gradlew --no-daemon :app:assemblePetitsPasRelease :app:lintPetitsPasRelease :app:assemblePetitsPasDebug :app:lintPetitsPasDebug 2>&1 | tee build/ci/gradle.log
           baseline=app/build/outputs/apk/petitsPas/release/app-petitsPas-release.apk
           approvals="$RUNNER_TEMP/appforkids-approvals"
           python3 scripts/release.py approve --store "$approvals" tests/fixtures/les-jetons-a-reunir.json
@@ -250,7 +250,7 @@ jobs:
         run: python3 --version
 
       - name: Build the instrumented coverage APK
-        run: ./gradlew --no-daemon :app:assembleCoverage 2>&1 | tee build/ci/gradle-coverage.log
+        run: ./gradlew --no-daemon :app:assemblePetitsPasCoverage 2>&1 | tee build/ci/gradle-coverage.log
 
       - name: Enable KVM for the hosted runner
         run: |

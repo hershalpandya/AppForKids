@@ -18,8 +18,11 @@ from typing import Any, cast
 from app_registry import PETITS_PAS, registry
 
 REPO = Path(__file__).resolve().parents[1]
-STARTER = REPO / "app/src/main/assets/games"
-STARTER_APPROVALS = REPO / "app/starter-approvals.json"
+# Release packaging, grades, vocabulary and typography are Petits Pas's. Other registered apps
+# get their own when their catalogues are built (#147, #150).
+APP = registry().app(PETITS_PAS)
+STARTER = APP.assets / "games"
+STARTER_APPROVALS = APP.folder / "starter-approvals.json"
 if os.environ.get("APPFORKIDS_TEST_STARTERS") == "1":
     STARTER = REPO / "tests/fixtures/starter-catalogue"
     STARTER_APPROVALS = STARTER / "approvals.json"
@@ -32,7 +35,7 @@ VOCABULARY_DIGESTS = {
 ART_MANIFEST = REPO / "app/src/main/assets/art/manifest.json"
 GAME_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SELECTOR = re.compile(rf"({GAME_ID})@([1-9][0-9]*)")
-PACKAGE = "be.hershalpandya.appforkids"
+PACKAGE = APP.application_id
 WORKSHEET_SYMBOLS = ("game", "mathematics", "french", "finish", "replay")
 FEEDBACK_ROLES = {"correctFeedback", "retryFeedback"}
 
@@ -97,7 +100,7 @@ def text_array(value: Any, location: object, minimum: int) -> None:
 
 
 def verified_vocabulary(version: int) -> Path:
-    path = REPO / f"app/src/main/assets/classification-v{version}.json"
+    path = APP.assets / f"classification-v{version}.json"
     if hashlib.sha256(path.read_bytes()).hexdigest() != VOCABULARY_DIGESTS[version]:
         raise ReleaseError(
             f"{path.name} changed; retain version {version} and add a reviewed vocabulary version"
@@ -138,8 +141,8 @@ def classification_labels(game: dict[str, Any], source: object) -> str:
     return "; ".join(labels) if labels else "À classer"
 
 
-def french_grades() -> tuple[str, ...]:
-    return registry().app(PETITS_PAS).grades
+def app_grades() -> tuple[str, ...]:
+    return APP.grades
 
 
 def validate_game(game: Any, source: object) -> dict[str, Any]:
@@ -171,7 +174,7 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
     if type(game["revision"]) is not int or not 1 <= game["revision"] <= 2147483647:
         raise ReleaseError(f"{source}: revision must be a positive 32-bit integer")
     # Games and receipts without an app identity are French, so the year is a Petits Pas grade.
-    grades = french_grades()
+    grades = app_grades()
     if game["year"] not in grades:
         raise ReleaseError(
             f"{source}: unsupported year {game['year']!r}; expected one of {', '.join(grades)}"
@@ -605,7 +608,7 @@ def build_apk(args: argparse.Namespace) -> None:
         subprocess.run(
             [
                 REPO / "gradlew",
-                ":app:assembleRelease",
+                f":app:assemble{APP.gradle_variant('release')}",
                 f"-PappforkidsReleaseSelection={manifest}",
                 f"-PappforkidsReleaseBuildDir={build}",
                 f"-PappforkidsVersionCode={args.version_code}",
@@ -613,7 +616,7 @@ def build_apk(args: argparse.Namespace) -> None:
             cwd=REPO,
             check=True,
         )
-        apk = build / "outputs/apk/petitsPas/release/app-petitsPas-release.apk"
+        apk = APP.apk(build, "release")
         package, version, certificates = inspect_apk(apk, sdk_tools)
         if package != PACKAGE or version != args.version_code:
             raise ReleaseError(f"{apk}: unexpected APK identity {package!r} or version {version}")
@@ -646,6 +649,7 @@ def main() -> int:
     package = commands.add_parser("package-catalogue", help="stage the game assets for Gradle")
     package.add_argument("output", type=Path)
     package.add_argument("--selection", type=Path)
+    package.add_argument("--app", default=PETITS_PAS, help="registered app ID")
     args = parser.parse_args()
     try:
         if args.command == "validate":
@@ -658,6 +662,11 @@ def main() -> int:
         elif args.command == "build":
             build_apk(args)
         else:
+            if args.app != APP.id:
+                raise ReleaseError(
+                    f"{args.app}: release packaging supports only {APP.id} so far "
+                    "(see issues #147 and #150)"
+                )
             package_catalogue(args.output, args.selection)
     except (OSError, ReleaseError, subprocess.CalledProcessError) as error:
         print(f"Release stopped: {error}", file=sys.stderr)

@@ -1,5 +1,6 @@
 package be.hershalpandya.appforkids;
 
+import java.util.Locale;
 import java.util.Random;
 
 /**
@@ -36,9 +37,12 @@ final class ParentQuestion {
     return product ? left * right : left + right;
   }
 
-  /** The question as the dialog asks it, for example « Combien font 7 × 8 ? ». */
-  String text() {
-    return "Combien font " + left + (product ? " × " : " + ") + right + " ?";
+  /**
+   * The question as the dialog asks it, from the app's {@code parent_question} template: for
+   * example « Combien font 7 × 8 ? ». The template takes the left number, × or +, and the right.
+   */
+  String text(String template) {
+    return String.format(Locale.ROOT, template, left, product ? "×" : "+", right);
   }
 
   private boolean sameAs(ParentQuestion other) {

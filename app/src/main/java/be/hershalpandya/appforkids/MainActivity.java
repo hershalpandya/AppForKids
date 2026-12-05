@@ -49,11 +49,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
-import java.util.regex.Pattern;
 import org.json.JSONException;
 
 public final class MainActivity extends Activity {
-  private static final Pattern VERB_CUE = Pattern.compile("^Verbe[ \u00A0\u202F]*:");
 
   /** The look the parent chose, and its colours ({@link Look}). */
   private Look look;
@@ -134,10 +132,10 @@ public final class MainActivity extends Activity {
     loadDesign();
     configureSystemBars();
     try {
-      games = GameDefinition.loadCatalogue(getAssets());
+      games = GameDefinition.loadCatalogue(this);
     } catch (IOException | JSONException error) {
       Log.e("AppForKids", "Could not open the bundled catalogue", error);
-      heading(page(Width.READING), "Les jeux ne sont pas disponibles.", 28);
+      heading(page(Width.READING), getString(R.string.games_unavailable), 28);
       return;
     }
 
@@ -339,14 +337,14 @@ public final class MainActivity extends Activity {
       return;
     }
 
-    previewMessage = "Aperçu du brouillon";
+    previewMessage = getString(R.string.preview_draft);
     File draft = getFileStreamPath("worksheet-draft.json");
     if (!draft.exists()) {
       return;
     }
 
     try (InputStream input = openFileInput(draft.getName())) {
-      GameDefinition candidate = GameDefinition.load(input, getAssets());
+      GameDefinition candidate = GameDefinition.load(input, this);
       for (int index = 0; index < games.size(); index++) {
         if (games.get(index).id.equals(candidate.id)) {
           games.set(index, candidate);
@@ -355,7 +353,7 @@ public final class MainActivity extends Activity {
       }
       games.add(candidate);
     } catch (IOException | JSONException error) {
-      previewMessage = "Impossible d’ouvrir le brouillon.";
+      previewMessage = getString(R.string.preview_draft_failed);
     }
   }
 
@@ -432,11 +430,11 @@ public final class MainActivity extends Activity {
     if (!BuildConfig.PREVIEW
         && selectedChild != null
         && (screen == Screen.HOME || screen == Screen.CATALOGUE)) {
-      body(content, "Pour " + selectedChild.name);
+      body(content, getString(R.string.playing_for, selectedChild.name));
       speakers.add(
           button(
               content,
-              "Changer d’enfant",
+              getString(R.string.change_child),
               20,
               false,
               R.drawable.symbol_change_child,
@@ -445,33 +443,24 @@ public final class MainActivity extends Activity {
     }
     switch (screen) {
       case CHOOSER:
-        speakers.add(heading(content, "Qui va jouer\u202F?", 42), "who-plays");
-        body(
-            content,
-            "Les profils restent sur cet appareil. Effacer les données ou désinstaller"
-                + " l’application les supprime. Les sauvegardes et transferts dépendent de"
-                + " l’appareil.");
+        speakers.add(heading(content, getString(R.string.who_plays), 42), "who-plays");
+        body(content, getString(R.string.profiles_on_device));
         if (localData.profilesDamaged()) {
-          body(
-              content,
-              "Impossible de lire les profils. Ferme et rouvre l’application. Les données n’ont pas"
-                  + " été remplacées.");
+          body(content, getString(R.string.profiles_unreadable));
           button(
               content,
-              "Effacer les profils endommagés",
+              getString(R.string.erase_damaged_profiles),
               20,
               false,
               () ->
                   parentCheck(
                       () ->
                           new AlertDialog.Builder(this)
-                              .setTitle("Effacer tous les profils\u202F?")
-                              .setMessage(
-                                  "Tous les profils, résultats et progressions locales seront"
-                                      + " perdus.")
-                              .setNegativeButton("Annuler", null)
+                              .setTitle(getString(R.string.erase_all_profiles_title))
+                              .setMessage(getString(R.string.erase_all_profiles_message))
+                              .setNegativeButton(R.string.cancel, null)
                               .setPositiveButton(
-                                  "Effacer",
+                                  R.string.erase,
                                   (d, w) -> {
                                     if (localData.eraseDamagedProfiles()) render();
                                   })
@@ -481,7 +470,8 @@ public final class MainActivity extends Activity {
         if (!localData.resultsReadable() || !localData.progressReadable()) recoveryButton(content);
         if (localData.children().isEmpty())
           speakers.add(
-              body(content, "Demande à un parent d’ajouter un enfant."), "ask-parent-to-add-child");
+              body(content, getString(R.string.ask_parent_to_add_child)),
+              "ask-parent-to-add-child");
         for (LocalData.Child child : localData.children()) {
           button(
               content,
@@ -495,12 +485,17 @@ public final class MainActivity extends Activity {
               });
         }
         speakers.add(
-            button(content, "Ajouter un enfant", 24, false, () -> parentCheck(this::addChild)),
+            button(
+                content,
+                getString(R.string.add_child),
+                24,
+                false,
+                () -> parentCheck(this::addChild)),
             "add-child");
         speakers.add(parentsButton(content), "parents-area");
         break;
       case PARENTS:
-        heading(content, "Espace parents", 38);
+        heading(content, getString(R.string.parents_area), 38);
         Switch automaticAudio = new Switch(this);
         automaticAudio.setText(R.string.automatic_audio);
         automaticAudio.setTextSize(20);
@@ -510,13 +505,13 @@ public final class MainActivity extends Activity {
         automaticAudio.setOnCheckedChangeListener(
             (button, enabled) -> localData.setAutomaticAudioEnabled(enabled));
         add(content, automaticAudio, 12);
-        heading(content, "Apparence", 28);
+        heading(content, getString(R.string.appearance), 28);
         for (Look choice : Look.values()) {
           boolean chosen = choice == look;
           Button lookButton =
               button(
                   content,
-                  chosen ? "● " + choice.label : choice.label,
+                  chosen ? "● " + getString(choice.label) : getString(choice.label),
                   22,
                   chosen,
                   () -> {
@@ -526,28 +521,35 @@ public final class MainActivity extends Activity {
                     render();
                   });
           lookButton.setSelected(chosen);
-          if (chosen) lookButton.setContentDescription(choice.label + ", choisi");
+          if (chosen)
+            lookButton.setContentDescription(
+                getString(R.string.look_chosen, getString(choice.label)));
         }
-        if (localData.children().isEmpty()) body(content, "Aucun profil enfant.");
+        if (localData.children().isEmpty()) body(content, getString(R.string.no_child_profiles));
         for (LocalData.Child child : localData.children()) {
           LinearLayout card = card(content, c.surface());
           heading(card, child.name, 28);
           addProgressSummary(card, child);
-          button(card, "Supprimer " + child.name, 20, false, () -> confirmDeletion(child));
           button(
               card,
-              "Réinitialiser les résultats et la progression " + of(child.name),
+              getString(R.string.delete_child, child.name),
+              20,
+              false,
+              () -> confirmDeletion(child));
+          button(
+              card,
+              getString(R.string.reset_child, of(child.name)),
               20,
               false,
               () -> confirmReset(child));
         }
         body(content, getString(R.string.symbols_credit));
-        button(content, "Retour", 20, false, () -> show(Screen.CHOOSER));
+        button(content, getString(R.string.back), 20, false, () -> show(Screen.CHOOSER));
         break;
       case HOME:
 
       case CATALOGUE:
-        speakers.add(heading(content, "Les jeux", 38), "games");
+        speakers.add(heading(content, getString(R.string.games), 38), "games");
         if (selectedChild != null) {
           if (!localData.resultsReadable() || !localData.progressReadable())
             recoveryButton(content);
@@ -555,7 +557,7 @@ public final class MainActivity extends Activity {
         speakers.add(
             button(
                 content,
-                "Filtres",
+                getString(R.string.filters),
                 20,
                 false,
                 R.drawable.symbol_filters,
@@ -576,11 +578,11 @@ public final class MainActivity extends Activity {
           }
         }
         if (count == 0) {
-          speakers.add(body(content, "Aucun jeu pour ce choix."), "no-games");
+          speakers.add(body(content, getString(R.string.no_games_for_filter)), "no-games");
           speakers.add(
               button(
                   content,
-                  "Effacer les filtres",
+                  getString(R.string.clear_filters),
                   20,
                   false,
                   R.drawable.symbol_clear_filters,
@@ -607,7 +609,13 @@ public final class MainActivity extends Activity {
         if (game.picture != null) picture(example, game.picture, 220);
         mascot(instructions.start, false, 150);
         speakers.add(
-            button(instructions.end, "Jouer", 26, true, R.drawable.symbol_play, this::startRound),
+            button(
+                instructions.end,
+                getString(R.string.play),
+                26,
+                true,
+                R.drawable.symbol_play,
+                this::startRound),
             "play");
         catalogueButton(instructions.end);
         break;
@@ -620,11 +628,17 @@ public final class MainActivity extends Activity {
         break;
       case COMPLETE:
         Panes complete = panes(content, 3, 2);
-        speakers.add(heading(complete.start, "Partie terminée\u202F!", 42), "game-over");
+        speakers.add(heading(complete.start, getString(R.string.game_over), 42), "game-over");
         present(body(complete.start, game.completionMessage), game.completionPresentation);
         mascot(complete.start, true, 230);
         speakers.add(
-            button(complete.end, "Rejouer", 26, true, R.drawable.symbol_replay, this::startRound),
+            button(
+                complete.end,
+                getString(R.string.replay),
+                26,
+                true,
+                R.drawable.symbol_replay,
+                this::startRound),
             "replay");
         catalogueButton(complete.end);
         break;
@@ -645,7 +659,9 @@ public final class MainActivity extends Activity {
    * not open it by mistake.
    */
   private Button parentsButton(LinearLayout content) {
-    Button parents = makeButton("Espace parents", 18, false, () -> parentCheck(this::openParents));
+    Button parents =
+        makeButton(
+            getString(R.string.parents_area), 18, false, () -> parentCheck(this::openParents));
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
     params.topMargin = dp(56);
     params.gravity = Gravity.END;
@@ -709,11 +725,11 @@ public final class MainActivity extends Activity {
     TextView error = text("", 18, c.ink());
     AlertDialog dialog =
         new AlertDialog.Builder(this)
-            .setTitle("Vérification pour les parents")
-            .setMessage(question.text())
+            .setTitle(R.string.parent_check_title)
+            .setMessage(question.text(getString(R.string.parent_question)))
             .setView(dialogInput(answer, error))
-            .setNegativeButton("Annuler", null)
-            .setPositiveButton("Vérifier", null)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.check, null)
             .create();
     dialog.setOnShowListener(
         ignored ->
@@ -724,7 +740,7 @@ public final class MainActivity extends Activity {
                       if (!answer.getText().toString().equals(String.valueOf(question.answer()))) {
                         // Clear first: editing the field hides the error message.
                         answer.setText("");
-                        showDialogError(error, "Essaie encore.");
+                        showDialogError(error, getString(R.string.try_again));
                         return;
                       }
                       dialog.dismiss();
@@ -736,15 +752,15 @@ public final class MainActivity extends Activity {
   private void addChild() {
     EditText name = new EditText(this);
     name.setSingleLine(true);
-    name.setHint("Prénom ou surnom");
+    name.setHint(R.string.child_name_hint);
     TextView error = text("", 18, c.ink());
     AlertDialog dialog =
         new AlertDialog.Builder(this)
-            .setTitle("Ajouter un enfant")
-            .setMessage("Un prénom ou surnom suffit.")
+            .setTitle(R.string.add_child)
+            .setMessage(R.string.add_child_message)
             .setView(dialogInput(name, error))
-            .setNegativeButton("Annuler", null)
-            .setPositiveButton("Ajouter", null)
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.add, null)
             .create();
     dialog.setOnShowListener(
         ignored ->
@@ -754,16 +770,15 @@ public final class MainActivity extends Activity {
                     v -> {
                       LocalData.AddResult result = localData.addChild(name.getText().toString());
                       if (result == LocalData.AddResult.INVALID) {
-                        showDialogError(error, "Saisis un nom de 1 à 40 caractères.");
+                        showDialogError(error, getString(R.string.child_name_invalid));
                         return;
                       }
                       if (result == LocalData.AddResult.DUPLICATE) {
-                        showDialogError(
-                            error, "Ce nom existe déjà. Choisis un autre prénom ou surnom.");
+                        showDialogError(error, getString(R.string.child_name_duplicate));
                         return;
                       }
                       if (result == LocalData.AddResult.FAILED) {
-                        showDialogError(error, "Enregistrement impossible. Réessaie.");
+                        showDialogError(error, getString(R.string.save_failed));
                         return;
                       }
                       dialog.dismiss();
@@ -774,26 +789,24 @@ public final class MainActivity extends Activity {
 
   private void confirmDeletion(LocalData.Child child) {
     new AlertDialog.Builder(this)
-        .setTitle("Supprimer " + child.name + "\u202F?")
-        .setMessage(
-            "Son profil, ses résultats et sa progression locale seront supprimés de cet appareil."
-                + " Les autres enfants et les jeux restent disponibles.")
-        .setNegativeButton("Annuler", null)
+        .setTitle(getString(R.string.delete_child_title, child.name))
+        .setMessage(R.string.delete_child_message)
+        .setNegativeButton(R.string.cancel, null)
         .setPositiveButton(
-            "Supprimer",
+            R.string.delete,
             (dialog, which) -> {
               LocalData.DeleteResult result = localData.deleteChild(child);
               if (result == LocalData.DeleteResult.UNREADABLE) {
                 new AlertDialog.Builder(this)
-                    .setMessage("Impossible de lire les résultats ou la progression. Réessaie.")
-                    .setPositiveButton("OK", null)
+                    .setMessage(R.string.results_progress_unreadable)
+                    .setPositiveButton(R.string.ok, null)
                     .show();
                 return;
               }
               if (result == LocalData.DeleteResult.FAILED) {
                 new AlertDialog.Builder(this)
-                    .setMessage("Suppression impossible. Réessaie.")
-                    .setPositiveButton("OK", null)
+                    .setMessage(R.string.delete_failed)
+                    .setPositiveButton(R.string.ok, null)
                     .show();
                 return;
               }
@@ -805,7 +818,7 @@ public final class MainActivity extends Activity {
   private void recoveryButton(LinearLayout content) {
     button(
         content,
-        "Réparer les données endommagées",
+        getString(R.string.repair_damaged_data),
         20,
         false,
         () -> parentCheck(this::confirmResultsRecovery));
@@ -815,22 +828,21 @@ public final class MainActivity extends Activity {
     LocalData.Recovery recovery = localData.prepareRecovery();
     String message =
         recovery.unreadable || recovery.progressUnreadable
-            ? "Les données illisibles seront perdues. Les données lisibles seront conservées."
-            : "Les données endommagées seront réparées. Les résultats et progressions lisibles"
-                + " seront conservés.";
+            ? getString(R.string.repair_loses_unreadable)
+            : getString(R.string.repair_keeps_readable);
     new AlertDialog.Builder(this)
-        .setTitle("Réparer les données\u202F?")
+        .setTitle(R.string.repair_title)
         .setMessage(message)
-        .setNegativeButton("Annuler", null)
+        .setNegativeButton(R.string.cancel, null)
         .setPositiveButton(
-            "Réparer",
+            R.string.repair,
             (dialog, which) -> {
               if (localData.recoverResults(recovery)) {
                 render();
               } else {
                 new AlertDialog.Builder(this)
-                    .setMessage("Réparation impossible. Réessaie.")
-                    .setPositiveButton("OK", null)
+                    .setMessage(R.string.repair_failed)
+                    .setPositiveButton(R.string.ok, null)
                     .show();
               }
             })
@@ -841,17 +853,16 @@ public final class MainActivity extends Activity {
     if (selectedChild == null) return; // Worksheet preview has no profile or progress.
     LocalData.ResultStatus status = localData.resultStatus(selectedChild, entry.id, entry.revision);
     if (status == LocalData.ResultStatus.UNREADABLE)
-      speakers.add(
-          body(card, "Impossible de lire les résultats enregistrés."), "results-unreadable");
+      speakers.add(body(card, getString(R.string.results_unreadable)), "results-unreadable");
     else if (status == LocalData.ResultStatus.CURRENT) {
-      speakers.add(body(card, "★ Jeu terminé"), "game-done");
+      speakers.add(body(card, getString(R.string.game_done)), "game-done");
       LocalData.Result result = localData.result(selectedChild, entry.id, entry.revision);
       if (result != null && result.scored)
         speakers.addSequence(
-            body(card, "Meilleur score : " + result.score + "/" + result.maximum),
+            body(card, getString(R.string.best_score, result.score, result.maximum)),
             outOf("best-score", result.score, result.maximum));
     } else if (status == LocalData.ResultStatus.PREVIOUS)
-      speakers.add(body(card, "★ Ancienne version terminée"), "game-previous-done");
+      speakers.add(body(card, getString(R.string.previous_version_done)), "game-previous-done");
 
     ExerciseProgress saved = localData.progress(selectedChild, entry.id);
     if (saved != null && saved.revision == entry.revision) {
@@ -894,27 +905,25 @@ public final class MainActivity extends Activity {
     if (entry.type == GameDefinition.Type.MATCHING) {
       MatchingRound restored = MatchingRound.restore(entry.pairsFor(saved), saved);
       if (restored == null) return null;
-      return "En cours : "
-          + restored.score()
-          + "/"
-          + (entry.pairs.size() * 2)
-          + " · "
-          + restored.matchedCount()
-          + "/"
-          + entry.pairs.size()
-          + " éléments";
+      return getResources()
+          .getQuantityString(
+              R.plurals.in_progress,
+              entry.pairs.size(),
+              restored.score(),
+              entry.pairs.size() * 2,
+              restored.matchedCount(),
+              entry.pairs.size());
     }
     GameRound restored = GameRound.restore(entry, saved);
     if (restored == null) return null;
-    return "En cours : "
-        + restored.score()
-        + "/"
-        + (entry.questions.size() * 2)
-        + " · "
-        + restored.answeredCount()
-        + "/"
-        + entry.questions.size()
-        + " éléments";
+    return getResources()
+        .getQuantityString(
+            R.plurals.in_progress,
+            entry.questions.size(),
+            restored.score(),
+            entry.questions.size() * 2,
+            restored.answeredCount(),
+            entry.questions.size());
   }
 
   private void addProgressSummary(LinearLayout card, LocalData.Child child) {
@@ -923,27 +932,29 @@ public final class MainActivity extends Activity {
       LocalData.Result result = localData.result(child, entry.id, entry.revision);
       if (result != null && result.scored) {
         summaries.add(
-            entry.title
-                + " — Meilleur score : "
-                + result.score
-                + "/"
-                + result.maximum
-                + timeSuffix(result));
+            getString(
+                R.string.summary_best_score,
+                entry.title,
+                result.score,
+                result.maximum,
+                timeSuffix(result)));
       } else if (result != null) {
-        summaries.add(entry.title + " — Partie terminée, score non enregistré.");
+        summaries.add(getString(R.string.summary_unscored, entry.title));
       }
       ExerciseProgress saved = localData.progress(child, entry.id);
       if (saved != null && saved.revision == entry.revision) {
         String partial = progressLabel(entry, saved);
         if (partial != null) {
-          summaries.add(entry.title + " — " + partial + timeSuffix(saved.seconds));
+          summaries.add(
+              getString(
+                  R.string.summary_in_progress, entry.title, partial, timeSuffix(saved.seconds)));
         }
       }
     }
     if (summaries.isEmpty()) {
-      body(card, "Aucune partie commencée.");
+      body(card, getString(R.string.no_games_started));
     } else {
-      heading(card, "Résultats et progression", 22);
+      heading(card, getString(R.string.results_and_progress), 22);
       for (String summary : summaries) body(card, summary);
     }
   }
@@ -991,8 +1002,8 @@ public final class MainActivity extends Activity {
     saved = saved.withSeconds(timer.seconds(SystemClock.elapsedRealtime()));
     if (!localData.saveProgress(selectedChild, game.id, saved)) {
       new AlertDialog.Builder(this)
-          .setMessage("Impossible d’enregistrer la progression.")
-          .setPositiveButton("OK", null)
+          .setMessage(R.string.progress_save_failed)
+          .setPositiveButton(R.string.ok, null)
           .show();
     }
   }
@@ -1013,41 +1024,41 @@ public final class MainActivity extends Activity {
       return;
     }
     new AlertDialog.Builder(this)
-        .setMessage(
-            "Impossible d’enregistrer le résultat. Retourne au catalogue pour réparer les résultats"
-                + " avec un parent.")
-        .setPositiveButton("OK", null)
+        .setMessage(R.string.result_save_failed)
+        .setPositiveButton(R.string.ok, null)
         .show();
   }
 
   private void confirmReset(LocalData.Child child) {
     new AlertDialog.Builder(this)
-        .setTitle("Réinitialiser les résultats et la progression " + of(child.name) + "\u202F?")
-        .setMessage(
-            "Tous ses résultats et ses progressions en cours seront effacés. Les autres enfants et"
-                + " les jeux restent disponibles.")
-        .setNegativeButton("Annuler", null)
+        .setTitle(getString(R.string.reset_child_title, of(child.name)))
+        .setMessage(R.string.reset_child_message)
+        .setNegativeButton(R.string.cancel, null)
         .setPositiveButton(
-            "Réinitialiser",
+            R.string.reset,
             (dialog, which) -> {
               if (localData.resetResults(child)) {
                 render();
                 return;
               }
               new AlertDialog.Builder(this)
-                  .setMessage("Réinitialisation impossible. Réessaie.")
-                  .setPositiveButton("OK", null)
+                  .setMessage(R.string.reset_failed)
+                  .setPositiveButton(R.string.ok, null)
                   .show();
             })
         .show();
   }
 
-  /** « de Bob » but « d’Alice »: French elides « de » before a vowel. */
-  static String of(String name) {
-    boolean vowel =
-        !name.isEmpty()
-            && "aàâäeéèêëiîïoôöuùûüyÿœæ".indexOf(Character.toLowerCase(name.charAt(0))) >= 0;
-    return (vowel ? "d’" : "de ") + name;
+  private LanguageText language;
+
+  /** The app language's rules for names and worksheet rows, read once from its strings. */
+  private LanguageText language() {
+    if (language == null) language = new LanguageText(getResources());
+    return language;
+  }
+
+  private String of(String name) {
+    return language().of(name);
   }
 
   private boolean matchesFilters(GameDefinition entry) {
@@ -1077,11 +1088,13 @@ public final class MainActivity extends Activity {
 
     switch (screen) {
       case FILTERS:
-        speakers.add(heading(content, "Filtres", 38), "filters");
+        speakers.add(heading(content, getString(R.string.filters), 38), "filters");
         speakers.add(
             button(
                 content,
-                "Année\u00A0: " + (year == null ? "Toutes" : year),
+                getString(
+                    R.string.year_filter,
+                    year == null ? getString(R.string.all_years_short) : year),
                 22,
                 false,
                 R.drawable.symbol_year,
@@ -1090,7 +1103,11 @@ public final class MainActivity extends Activity {
         speakers.add(
             button(
                 content,
-                "Matière\u00A0: " + (subject == null ? "Toutes" : subjects.get(subject)),
+                getString(
+                    R.string.subject_filter,
+                    subject == null
+                        ? getString(R.string.all_subjects_short)
+                        : subjects.get(subject)),
                 22,
                 false,
                 R.drawable.symbol_subject,
@@ -1099,8 +1116,11 @@ public final class MainActivity extends Activity {
         speakers.add(
             button(
                 content,
-                "Sujet\u00A0: "
-                    + (topic == null ? "Tous" : topics.get(topicSubject + "\n" + topic)),
+                getString(
+                    R.string.topic_filter,
+                    topic == null
+                        ? getString(R.string.all_topics_short)
+                        : topics.get(topicSubject + "\n" + topic)),
                 22,
                 false,
                 R.drawable.symbol_topic,
@@ -1110,7 +1130,7 @@ public final class MainActivity extends Activity {
           speakers.add(
               button(
                   content,
-                  "Effacer les filtres",
+                  getString(R.string.clear_filters),
                   20,
                   false,
                   R.drawable.symbol_clear_filters,
@@ -1120,12 +1140,12 @@ public final class MainActivity extends Activity {
         catalogueButton(content);
         break;
       case FILTER_YEAR:
-        speakers.add(heading(content, "Année", 38), "year");
+        speakers.add(heading(content, getString(R.string.year), 38), "year");
         Map<String, String> years = new LinkedHashMap<>();
         for (String grade : AppProfile.GRADES) years.put(grade, grade);
         filterChoices(
             content,
-            new FilterChoice("Toutes les années", "all-years", R.drawable.symbol_year),
+            new FilterChoice(getString(R.string.all_years), "all-years", R.drawable.symbol_year),
             years.keySet(),
             value ->
                 new FilterChoice(
@@ -1133,21 +1153,22 @@ public final class MainActivity extends Activity {
             value -> year = value);
         break;
       case FILTER_SUBJECT:
-        speakers.add(heading(content, "Matière", 38), "subject");
+        speakers.add(heading(content, getString(R.string.subject), 38), "subject");
         filterChoices(
             content,
-            new FilterChoice("Toutes les matières", "all-subjects", R.drawable.symbol_subject),
+            new FilterChoice(
+                getString(R.string.all_subjects), "all-subjects", R.drawable.symbol_subject),
             subjects.keySet(),
             value ->
                 new FilterChoice(
-                    subjects.get(value), "subject-" + clipPart(value), subjectPicture(value)),
+                    subjects.get(value), "subject-" + clipPart(value), Symbols.forSubject(value)),
             value -> subject = value);
         break;
       case FILTER_TOPIC:
-        speakers.add(heading(content, "Sujet", 38), "topic");
+        speakers.add(heading(content, getString(R.string.topic), 38), "topic");
         filterChoices(
             content,
-            new FilterChoice("Tous les sujets", "all-topics", R.drawable.symbol_topic),
+            new FilterChoice(getString(R.string.all_topics), "all-topics", R.drawable.symbol_topic),
             topics.keySet(),
             value ->
                 new FilterChoice(
@@ -1189,7 +1210,7 @@ public final class MainActivity extends Activity {
     speakers.add(
         button(
             content,
-            "Retour aux filtres",
+            getString(R.string.back_to_filters),
             20,
             false,
             R.drawable.symbol_back,
@@ -1298,7 +1319,7 @@ public final class MainActivity extends Activity {
       speakers.add(
           button(
               answers,
-              last ? "Terminer" : "Suivant",
+              getString(last ? R.string.finish : R.string.next),
               26,
               true,
               last ? R.drawable.symbol_finish : R.drawable.symbol_next,
@@ -1340,8 +1361,8 @@ public final class MainActivity extends Activity {
       // The French instructions refer to the physical left and right columns.
       board.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
       add(panes.end, board, 6);
-      LinearLayout left = column(board, "À gauche", 8);
-      LinearLayout right = column(board, "À droite", 0);
+      LinearLayout left = column(board, getString(R.string.left_column), 8);
+      LinearLayout right = column(board, getString(R.string.right_column), 0);
       for (int i = 0; i < leftTiles.length; i++) {
         int leftIndex = i;
         GameDefinition.Pair leftPair = matchingRound.pairs().get(leftIndex);
@@ -1369,7 +1390,7 @@ public final class MainActivity extends Activity {
           });
       finish =
           withSymbol(
-              makeButton("Terminer", 26, true, MainActivity.this::finishRound),
+              makeButton(getString(R.string.finish), 26, true, MainActivity.this::finishRound),
               R.drawable.symbol_finish);
       add(status, finish, 12);
       speakers.add(finish, "finish");
@@ -1453,7 +1474,7 @@ public final class MainActivity extends Activity {
           getString(R.string.pair_progress, matchingRound.matchedCount(), leftTiles.length));
       selection.setText(
           selected == MatchingRound.NO_SELECTION
-              ? "Touche un mot à gauche."
+              ? getString(R.string.pick_left_word)
               : getString(R.string.chosen_word, matchingRound.pairs().get(selected).left));
       selection.setVisibility(complete ? View.GONE : View.VISIBLE);
       for (int i = 0; i < leftTiles.length; i++) {
@@ -1559,7 +1580,8 @@ public final class MainActivity extends Activity {
 
   /** The way out of a game, set well apart from the answers above it (R5). */
   private void catalogueButton(LinearLayout content) {
-    Button back = makeButton("Retour au catalogue", 20, false, () -> show(Screen.CATALOGUE));
+    Button back =
+        makeButton(getString(R.string.back_to_catalogue), 20, false, () -> show(Screen.CATALOGUE));
     add(content, withSymbol(back, R.drawable.symbol_back), 40);
     speakers.add(back, "back-to-catalogue");
   }
@@ -1570,19 +1592,7 @@ public final class MainActivity extends Activity {
    */
   private static int gamePicture(GameDefinition entry) {
     if (entry.classifications.isEmpty()) return R.drawable.symbol_game;
-    return subjectPicture(entry.classifications.get(0).subject);
-  }
-
-  /** A subject's own picture, or the puzzle piece for a subject without one. */
-  private static int subjectPicture(String subject) {
-    switch (subject) {
-      case "mathematics":
-        return R.drawable.symbol_mathematics;
-      case "french":
-        return R.drawable.symbol_french;
-      default:
-        return R.drawable.symbol_game;
-    }
+    return Symbols.forSubject(entry.classifications.get(0).subject);
   }
 
   /**
@@ -1831,7 +1841,7 @@ public final class MainActivity extends Activity {
     LinearLayout visual = null;
     for (String row : question.visualRows) {
       // Text cues belong with the prompt. Consecutive rows of counting symbols share a card.
-      if (VERB_CUE.matcher(row).find()) {
+      if (language().isVerbCue(row)) {
         body(task, row);
         visual = null;
       } else {

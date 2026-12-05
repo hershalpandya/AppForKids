@@ -1,6 +1,8 @@
 package be.hershalpandya.appforkids;
 
+import android.content.Context;
 import android.content.res.AssetManager;
+import android.content.res.Resources;
 import android.text.TextUtils;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -69,18 +71,21 @@ final class GameDefinition {
   /** The pairs followed by each alternative set of pairs; a round plays exactly one of them. */
   final List<List<Pair>> pairForms;
 
-  static List<GameDefinition> loadCatalogue(AssetManager assets) throws IOException, JSONException {
+  /** The bundled catalogue, with defaults and labels in the app's language. */
+  static List<GameDefinition> loadCatalogue(Context context) throws IOException, JSONException {
+    AssetManager assets = context.getAssets();
     JSONArray entries = readJson(assets, "catalogue.json").getJSONArray("games");
     List<GameDefinition> games = new ArrayList<>();
     for (int i = 0; i < entries.length(); i++) {
       try (InputStream input = assets.open("games/" + entries.getString(i))) {
-        games.add(load(input, assets));
+        games.add(load(input, context));
       }
     }
     return games;
   }
 
-  private GameDefinition(JSONObject data, JSONObject vocabulary) throws JSONException {
+  private GameDefinition(JSONObject data, JSONObject vocabulary, Resources texts)
+      throws JSONException {
     id = data.getString("id");
     revision = data.getInt("revision");
     int schemaVersion = data.getInt("schemaVersion");
@@ -93,7 +98,8 @@ final class GameDefinition {
     completionPresentation = GamePresentation.forRole(gamePresentation, "completionMessage");
     workedExamplePresentation = GamePresentation.forRole(gamePresentation, "workedExample");
     List<Classification> resolved = new ArrayList<>();
-    classificationLabel = classification(data, vocabulary, schemaVersion, id, revision, resolved);
+    classificationLabel =
+        classification(data, vocabulary, schemaVersion, id, revision, resolved, texts);
     classifications = Collections.unmodifiableList(resolved);
     year = data.getString("year");
     if (gradeIndex(year) < 0) {
@@ -116,7 +122,7 @@ final class GameDefinition {
       case "tap-to-choose":
         type = Type.TAP_TO_CHOOSE;
         completionMessage =
-            data.optString("completionMessage", "Bravo, tu as répondu à toutes les questions.");
+            data.optString("completionMessage", texts.getString(R.string.completion_questions));
         questions = loadQuestions(data.getJSONArray("questions"), presentationId);
         pairs = Collections.emptyList();
         pairForms = Collections.emptyList();
@@ -124,7 +130,7 @@ final class GameDefinition {
       case "matching":
         type = Type.MATCHING;
         completionMessage =
-            data.optString("completionMessage", "Bravo, tu as associé toutes les paires\u202F!");
+            data.optString("completionMessage", texts.getString(R.string.completion_pairs));
         questions = Collections.emptyList();
         pairs = loadPairs(data.getJSONArray("pairs"), presentationId);
         pairForms = loadPairForms(data, pairs, presentationId);
@@ -312,8 +318,8 @@ final class GameDefinition {
     return values;
   }
 
-  static GameDefinition load(InputStream input, AssetManager assets)
-      throws IOException, JSONException {
+  static GameDefinition load(InputStream input, Context context) throws IOException, JSONException {
+    AssetManager assets = context.getAssets();
     JSONObject data = readJson(input);
     Object version = data.getInt("schemaVersion") == 2 ? data.get("vocabularyVersion") : 1;
     if (!Integer.valueOf(1).equals(version)
@@ -323,7 +329,7 @@ final class GameDefinition {
       throw new JSONException("Unsupported vocabularyVersion");
     }
     try (InputStream vocabulary = assets.open("classification-v" + version + ".json")) {
-      return new GameDefinition(data, readJson(vocabulary));
+      return new GameDefinition(data, readJson(vocabulary), context.getResources());
     }
   }
 
@@ -333,12 +339,13 @@ final class GameDefinition {
       int schema,
       String id,
       int revision,
-      List<Classification> resolved)
+      List<Classification> resolved,
+      Resources texts)
       throws JSONException {
     JSONArray entries;
     if (schema == 1) {
       entries = vocabulary.getJSONObject("legacy").optJSONArray(id + "@" + revision);
-      if (entries == null) return "À classer";
+      if (entries == null) return texts.getString(R.string.unclassified);
     } else {
       entries = data.getJSONArray("classification");
       if (entries.length() == 0) throw new JSONException("Classification needs a subject");
@@ -369,9 +376,13 @@ final class GameDefinition {
       }
       resolved.add(
           new Classification(subject, topicIds, definition.getString("label"), topicLabels));
-      labels.add(definition.getString("label") + " → " + TextUtils.join(", ", topicLabels));
+      labels.add(
+          texts.getString(
+              R.string.subject_topics,
+              definition.getString("label"),
+              TextUtils.join(texts.getString(R.string.topic_separator), topicLabels)));
     }
-    return TextUtils.join("\u202F; ", labels);
+    return TextUtils.join(texts.getString(R.string.subject_separator), labels);
   }
 
   private static JSONObject readJson(AssetManager assets, String file)

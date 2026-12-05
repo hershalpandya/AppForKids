@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything Petits Pas says to a child or a parent. Each app keeps its own copy of this file in
+  app/src/<flavor>/res/values/strings.xml with every name below. The shared code in app/src/main
+  has no text of its own, so an app never falls back to another app's language.
+  Read-aloud clips (assets/audio) are matched to these exact texts: change both together.
+-->
+<resources>
+    <string name="app_name">Petits Pas</string>
+
+    <!-- Child chooser -->
+    <string name="who_plays">Qui va jouer\u202F?</string>
+    <string name="playing_for">Pour %1$s</string>
+    <string name="change_child">Changer d’enfant</string>
+    <string name="profiles_on_device">Les profils restent sur cet appareil. Effacer les données ou désinstaller l’application les supprime. Les sauvegardes et transferts dépendent de l’appareil.</string>
+    <string name="profiles_unreadable">Impossible de lire les profils. Ferme et rouvre l’application. Les données n’ont pas été remplacées.</string>
+    <string name="erase_damaged_profiles">Effacer les profils endommagés</string>
+    <string name="erase_all_profiles_title">Effacer tous les profils\u202F?</string>
+    <string name="erase_all_profiles_message">Tous les profils, résultats et progressions locales seront perdus.</string>
+    <string name="ask_parent_to_add_child">Demande à un parent d’ajouter un enfant.</string>
+    <string name="add_child">Ajouter un enfant</string>
+    <string name="add_child_message">Un prénom ou surnom suffit.</string>
+    <string name="child_name_hint">Prénom ou surnom</string>
+    <string name="child_name_invalid">Saisis un nom de 1 à 40 caractères.</string>
+    <string name="child_name_duplicate">Ce nom existe déjà. Choisis un autre prénom ou surnom.</string>
+
+    <!-- Parents' area -->
+    <string name="parents_area">Espace parents</string>
+    <string name="parent_check_title">Vérification pour les parents</string>
+    <!-- %2$s is × or +. -->
+    <string name="parent_question">Combien font %1$d\u00A0%2$s %3$d\u202F?</string>
+    <string name="automatic_audio">Lecture audio automatique</string>
+    <string name="appearance">Apparence</string>
+    <string name="look_chosen">%1$s, choisi</string>
+    <string name="look_bonbon">Bonbon</string>
+    <string name="look_papier">Papier découpé</string>
+    <string name="look_cosmos">Cosmos</string>
+    <string name="look_argile">Pâte à modeler</string>
+    <string name="no_child_profiles">Aucun profil enfant.</string>
+    <string name="delete_child">Supprimer %1$s</string>
+    <string name="delete_child_title">Supprimer %1$s\u202F?</string>
+    <string name="delete_child_message">Son profil, ses résultats et sa progression locale seront supprimés de cet appareil. Les autres enfants et les jeux restent disponibles.</string>
+    <!-- %1$s is the child's name after of_name or of_name_elided. -->
+    <string name="reset_child">Réinitialiser les résultats et la progression %1$s</string>
+    <string name="reset_child_title">Réinitialiser les résultats et la progression %1$s\u202F?</string>
+    <string name="reset_child_message">Tous ses résultats et ses progressions en cours seront effacés. Les autres enfants et les jeux restent disponibles.</string>
+    <!-- « de Bob » but « d’Alice »: French elides « de » before a name starting with one of
+         elision_letters. A language without elision uses one form and no letters. -->
+    <string name="of_name">de %1$s</string>
+    <string name="of_name_elided">d’%1$s</string>
+    <string name="elision_letters">aàâäeéèêëiîïoôöuùûüyÿœæ</string>
+    <string name="no_games_started">Aucune partie commencée.</string>
+    <string name="results_and_progress">Résultats et progression</string>
+    <!-- %4$s is the play time, such as « · 2 min 05 s », or nothing. -->
+    <string name="summary_best_score">%1$s — Meilleur score\u00A0: %2$d/%3$d%4$s</string>
+    <string name="summary_unscored">%1$s — Partie terminée, score non enregistré.</string>
+    <string name="summary_in_progress">%1$s — %2$s%3$s</string>
+    <!-- OpenMoji asks for this credit; CC BY-SA 4.0 asks to say the colours were changed. -->
+    <string name="symbols_credit">Symboles d’OpenMoji (openmoji.org), couleurs modifiées. Licence\u00A0: CC BY-SA 4.0.</string>
+
+    <!-- Damaged data -->
+    <string name="repair_damaged_data">Réparer les données endommagées</string>
+    <string name="repair_title">Réparer les données\u202F?</string>
+    <string name="repair_loses_unreadable">Les données illisibles seront perdues. Les données lisibles seront conservées.</string>
+    <string name="repair_keeps_readable">Les données endommagées seront réparées. Les résultats et progressions lisibles seront conservés.</string>
+    <string name="repair_failed">Réparation impossible. Réessaie.</string>
+    <string name="save_failed">Enregistrement impossible. Réessaie.</string>
+    <string name="delete_failed">Suppression impossible. Réessaie.</string>
+    <string name="reset_failed">Réinitialisation impossible. Réessaie.</string>
+    <string name="results_progress_unreadable">Impossible de lire les résultats ou la progression. Réessaie.</string>
+    <string name="results_unreadable">Impossible de lire les résultats enregistrés.</string>
+    <string name="progress_save_failed">Impossible d’enregistrer la progression.</string>
+    <string name="result_save_failed">Impossible d’enregistrer le résultat. Retourne au catalogue pour réparer les résultats avec un parent.</string>
+
+    <!-- Dialog buttons -->
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="add">Ajouter</string>
+    <string name="check">Vérifier</string>
+    <string name="erase">Effacer</string>
+    <string name="delete">Supprimer</string>
+    <string name="repair">Réparer</string>
+    <string name="reset">Réinitialiser</string>
+    <string name="back">Retour</string>
+    <string name="try_again">Essaie encore.</string>
+
+    <!-- Catalogue and filters -->
+    <string name="games">Les jeux</string>
+    <string name="games_unavailable">Les jeux ne sont pas disponibles.</string>
+    <string name="preview_draft">Aperçu du brouillon</string>
+    <string name="preview_draft_failed">Impossible d’ouvrir le brouillon.</string>
+    <string name="filters">Filtres</string>
+    <string name="no_games_for_filter">Aucun jeu pour ce choix.</string>
+    <string name="clear_filters">Effacer les filtres</string>
+    <string name="back_to_filters">Retour aux filtres</string>
+    <string name="year">Année</string>
+    <string name="year_filter">Année\u00A0: %1$s</string>
+    <string name="all_years">Toutes les années</string>
+    <string name="all_years_short">Toutes</string>
+    <string name="subject">Matière</string>
+    <string name="subject_filter">Matière\u00A0: %1$s</string>
+    <string name="all_subjects">Toutes les matières</string>
+    <string name="all_subjects_short">Toutes</string>
+    <string name="topic">Sujet</string>
+    <string name="topic_filter">Sujet\u00A0: %1$s</string>
+    <string name="all_topics">Tous les sujets</string>
+    <string name="all_topics_short">Tous</string>
+    <string name="game_done">★ Jeu terminé</string>
+    <string name="previous_version_done">★ Ancienne version terminée</string>
+    <string name="best_score">Meilleur score\u00A0: %1$d/%2$d</string>
+    <!-- Points, then answered items, by the number of items: « En cours\u00A0: 3/8 · 2/4 éléments ». -->
+    <plurals name="in_progress">
+        <item quantity="one">En cours\u00A0: %1$d/%2$d · %3$d/%4$d élément</item>
+        <item quantity="many">En cours\u00A0: %1$d/%2$d · %3$d/%4$d éléments</item>
+        <item quantity="other">En cours\u00A0: %1$d/%2$d · %3$d/%4$d éléments</item>
+    </plurals>
+    <!-- A game whose classification predates the vocabulary. -->
+    <string name="unclassified">À classer</string>
+    <string name="subject_topics">%1$s → %2$s</string>
+    <string name="topic_separator">", "</string>
+    <string name="subject_separator">"\u202F; "</string>
+
+    <!-- Playing -->
+    <string name="play">Jouer</string>
+    <string name="next">Suivant</string>
+    <string name="finish">Terminer</string>
+    <string name="replay">Rejouer</string>
+    <string name="back_to_catalogue">Retour au catalogue</string>
+    <string name="game_over">Partie terminée\u202F!</string>
+    <string name="question_progress">Question %1$d sur %2$d</string>
+    <string name="pair_progress">Paires associées\u00A0: %1$d sur %2$d</string>
+    <string name="pick_left_word">Touche un mot à gauche.</string>
+    <string name="chosen_word">Mot choisi\u00A0: %1$s</string>
+    <string name="matched_word">%1$s, associé</string>
+    <string name="left_column">À gauche</string>
+    <string name="right_column">À droite</string>
+    <string name="completion_questions">Bravo, tu as répondu à toutes les questions.</string>
+    <string name="completion_pairs">Bravo, tu as associé toutes les paires\u202F!</string>
+    <!-- A worksheet row starting with this word and a colon names the verb to conjugate. -->
+    <string name="verb_cue">Verbe</string>
+    <string name="listen_to">Écouter\u00A0: %1$s</string>
+</resources>

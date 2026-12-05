@@ -70,8 +70,8 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
    too-long clip and names it for resubmission. When the parent has delegated listening (30 November 2026), a
    clean transcript is the approval: put `Claude (transcript check delegated by the parent)` in `by`.
    Otherwise have the parent listen to the entire file and confirm the text, pronunciation and absence of
-   noise or music. Put the approved bytes in `app/src/main/assets/audio/<key>.mp3` and add the
-   entry under `clips` in `app/src/main/assets/audio/manifest.json`. Use a lowercase,
+   noise or music. Put the approved bytes in `app/src/petitsPas/assets/audio/<key>.mp3` and add the
+   entry under `clips` in `app/src/petitsPas/assets/audio/manifest.json`. Use a lowercase,
    hyphen-separated key. Set the entry's `text` and `settings` from the tool's output, and add
    `approval` with the same `text` and `settings`, the output's `sha256`, the approving parent's
    name in `by` and the approval `date` in YYYY-MM-DD form.

@@ -390,7 +390,7 @@ class ReleaseTest(unittest.TestCase):
         legacy = self.store / "les-jetons-a-reunir@2.json"
         original = legacy.read_bytes()
         self.game = json.loads(MATCHING_FIXTURE.read_text(encoding="utf-8"))
-        bundled = REPO / "app/src/main/assets/games/les-mots-de-meme-sens.json"
+        bundled = REPO / "app/src/petitsPas/assets/games/les-mots-de-meme-sens.json"
         self.game["revision"] = json.loads(bundled.read_text(encoding="utf-8"))["revision"] + 1
         selector = f"les-mots-de-meme-sens@{self.game['revision']}"
         self.game.update(
@@ -432,7 +432,7 @@ class ReleaseTest(unittest.TestCase):
         )
         self.assertEqual(0, unknown.returncode, unknown.stderr)
         self.assertIn("À classer", unknown.stdout)
-        starter = REPO / "app/src/main/assets/games/compter-les-etoiles.json"
+        starter = REPO / "app/src/petitsPas/assets/games/compter-les-etoiles.json"
         known = subprocess.run(
             [sys.executable, COMMAND, "validate", starter], capture_output=True, text=True
         )
@@ -457,7 +457,7 @@ class ReleaseTest(unittest.TestCase):
 
     def test_p3_matching_draft_is_approved_and_packaged_with_p1(self) -> None:
         self.game = json.loads(MATCHING_FIXTURE.read_text(encoding="utf-8"))
-        bundled = REPO / "app/src/main/assets/games/les-mots-de-meme-sens.json"
+        bundled = REPO / "app/src/petitsPas/assets/games/les-mots-de-meme-sens.json"
         self.game["revision"] = json.loads(bundled.read_text(encoding="utf-8"))["revision"] + 1
         selector = f"les-mots-de-meme-sens@{self.game['revision']}"
         approved = self.approve()
@@ -508,7 +508,7 @@ class ReleaseTest(unittest.TestCase):
         self.assertFalse(self.output.exists())
 
     def test_saved_selection_keeps_the_promoted_bundled_revision(self) -> None:
-        bundled = REPO / "app/src/main/assets/games/les-mots-de-meme-sens.json"
+        bundled = REPO / "app/src/petitsPas/assets/games/les-mots-de-meme-sens.json"
         promoted = json.loads(bundled.read_text(encoding="utf-8"))
         for revision in (promoted["revision"] - 1, promoted["revision"]):
             with self.subTest(revision=revision):
@@ -591,12 +591,13 @@ class ReleaseTest(unittest.TestCase):
         shutil.copyfile(REPO / "scripts/app_registry.py", self.command.parent / "app_registry.py")
         (self.workspace / "config").mkdir()
         shutil.copyfile(REPO / "config/apps.json", self.workspace / "config/apps.json")
-        games = self.workspace / "app/src/main/assets/games"
-        shutil.copytree(REPO / "app/src/main/assets/games", games)
-        for vocabulary in (REPO / "app/src/main/assets").glob("classification-v*.json"):
+        games = self.workspace / "app/src/petitsPas/assets/games"
+        shutil.copytree(REPO / "app/src/petitsPas/assets/games", games)
+        for vocabulary in (REPO / "app/src/petitsPas/assets").glob("classification-v*.json"):
             shutil.copyfile(vocabulary, games.parent / vocabulary.name)
         shutil.copyfile(
-            REPO / "app/starter-approvals.json", self.workspace / "app/starter-approvals.json"
+            REPO / "app/src/petitsPas/starter-approvals.json",
+            self.workspace / "app/src/petitsPas/starter-approvals.json",
         )
         return games / "compter-les-etoiles.json"
 
@@ -634,7 +635,7 @@ class ReleaseTest(unittest.TestCase):
 
     def test_editing_vocabulary_v1_stops_packaging(self) -> None:
         self.isolated_starter()
-        vocabulary = self.workspace / "app/src/main/assets/classification-v1.json"
+        vocabulary = self.workspace / "app/src/petitsPas/assets/classification-v1.json"
         data = json.loads(vocabulary.read_text(encoding="utf-8"))
         data["subjects"]["french"]["label"] = "Modifié"
         vocabulary.write_text(json.dumps(data), encoding="utf-8")
@@ -689,7 +690,7 @@ class ReleaseCatalogueTest(unittest.TestCase):
             ),
             FIXTURE.name: json.loads(FIXTURE.read_text(encoding="utf-8")),
             "les-mots-de-meme-sens.json": json.loads(
-                (REPO / "app/src/main/assets/games/les-mots-de-meme-sens.json").read_text(
+                (REPO / "app/src/petitsPas/assets/games/les-mots-de-meme-sens.json").read_text(
                     encoding="utf-8"
                 )
             ),
@@ -698,7 +699,9 @@ class ReleaseCatalogueTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             apk = Path(directory) / "candidate.apk"
             with ZipFile(apk, "w") as archive:
-                for vocabulary in (REPO / "app/src/main/assets").glob("classification-v*.json"):
+                for vocabulary in (REPO / "app/src/petitsPas/assets").glob(
+                    "classification-v*.json"
+                ):
                     archive.writestr(f"assets/{vocabulary.name}", vocabulary.read_bytes())
                 archive.writestr("assets/games/catalogue.json", json.dumps({"games": list(games)}))
                 for name, game in games.items():
@@ -707,7 +710,7 @@ class ReleaseCatalogueTest(unittest.TestCase):
                 archive.writestr("assets/dexopt/baseline.prof", b"")
                 archive.writestr("assets/dexopt/baseline.profm", b"")
                 # The build stages the approved read-aloud clips into every release APK.
-                audio = REPO / "app/src/main/assets/audio"
+                audio = REPO / "app/src/petitsPas/assets/audio"
                 for clip in audio.iterdir():
                     archive.writestr(f"assets/audio/{clip.name}", clip.read_bytes())
                 # ...and the approved pictures, without their manifest.

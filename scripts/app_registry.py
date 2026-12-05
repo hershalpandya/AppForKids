@@ -11,12 +11,15 @@ import argparse
 import functools
 import json
 import re
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-REGISTRY = Path(__file__).resolve().parents[1] / "config/apps.json"
+REPO = Path(__file__).resolve().parents[1]
+REGISTRY = REPO / "config/apps.json"
+# Each app's own text and content live in its Android flavor folder, app/src/<flavor>/.
+APP_SOURCES = REPO / "app/src"
 
 # The shipped app. Its identity is fixed: changing it would break in-place family updates.
 PETITS_PAS = "petits-pas"
@@ -70,6 +73,44 @@ class AppProfile:
     @property
     def language(self) -> str:
         return self.locale[:2]
+
+    @property
+    def flavor(self) -> str:
+        """The Android product flavor: the app ID in camelCase (petits-pas -> petitsPas)."""
+        first, *rest = self.id.split("-")
+        return first + "".join(part.capitalize() for part in rest)
+
+    @property
+    def gradle_name(self) -> str:
+        """The flavor as Gradle task and variant names spell it (PetitsPas)."""
+        return self.flavor[0].upper() + self.flavor[1:]
+
+    def gradle_variant(self, build_type: str) -> str:
+        """The variant name for a build type, as in :app:assemble<variant> (PetitsPasRelease)."""
+        return self.gradle_name + build_type.capitalize()
+
+    def apk(self, build_dir: Path, build_type: str) -> Path:
+        """Where Gradle writes this app's APK for a build type under build_dir."""
+        return (
+            build_dir
+            / "outputs/apk"
+            / self.flavor
+            / build_type
+            / (f"app-{self.flavor}-{build_type}.apk")
+        )
+
+    @property
+    def folder(self) -> Path:
+        """The app's own source folder: strings, games, read-aloud clips and vocabulary."""
+        return APP_SOURCES / self.flavor
+
+    @property
+    def assets(self) -> Path:
+        return self.folder / "assets"
+
+    @property
+    def preview_application_id(self) -> str:
+        return self.application_id + ".preview"
 
     def is_named(self, text: str) -> bool:
         return name_key(text) in (name_key(self.id), name_key(self.name))
@@ -257,12 +298,31 @@ def generate(app_id: str, output: Path, registry_path: Path = REGISTRY) -> None:
     output.write_text(source, encoding="utf-8")
 
 
+FIELDS: dict[str, Callable[[AppProfile], str]] = {
+    "applicationId": lambda app: app.application_id,
+    "previewApplicationId": lambda app: app.preview_application_id,
+    "flavor": lambda app: app.flavor,
+    "gradleName": lambda app: app.gradle_name,
+    "folder": lambda app: str(app.folder),
+    "locale": lambda app: app.locale,
+    "name": lambda app: app.name,
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("app")
-    parser.add_argument("output", type=Path)
+    commands = parser.add_subparsers(dest="command", required=True)
+    generate_command = commands.add_parser("generate", help="write the app's AppProfile.java")
+    generate_command.add_argument("app")
+    generate_command.add_argument("output", type=Path)
+    get = commands.add_parser("get", help="print one field of an app's profile")
+    get.add_argument("app")
+    get.add_argument("field", choices=sorted(FIELDS))
     args = parser.parse_args()
-    generate(args.app, args.output)
+    if args.command == "generate":
+        generate(args.app, args.output)
+    else:
+        print(FIELDS[args.field](registry().app(args.app)))
 
 
 if __name__ == "__main__":

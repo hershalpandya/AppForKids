@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Petits Pas</string>
-    <string name="question_progress">Question %1$d sur %2$d</string>
-    <string name="automatic_audio">Lecture audio automatique</string>
-    <string name="pair_progress">Paires associées\u00A0: %1$d sur %2$d</string>
-    <string name="chosen_word">Mot choisi\u00A0: %1$s</string>
-    <string name="matched_word">%1$s, associé</string>
-    <!-- OpenMoji asks for this credit; CC BY-SA 4.0 asks to say the colours were changed. -->
-    <string name="symbols_credit">Symboles d’OpenMoji (openmoji.org), couleurs modifiées. Licence\u00A0: CC BY-SA 4.0.</string>
     <style name="AppThemeBase" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowLightStatusBar">true</item>

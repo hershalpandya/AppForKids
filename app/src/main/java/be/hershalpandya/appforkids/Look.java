@@ -9,7 +9,7 @@ package be.hershalpandya.appforkids;
  */
 enum Look {
   BONBON(
-      "Bonbon",
+      R.string.look_bonbon,
       "bonbon",
       new Palette(
           0xffddf3ff,
@@ -33,7 +33,7 @@ enum Look {
       22,
       6),
   PAPIER(
-      "Papier découpé",
+      R.string.look_papier,
       "papier",
       new Palette(
           0xfffff1d6,
@@ -58,7 +58,7 @@ enum Look {
       14,
       5),
   COSMOS(
-      "Cosmos",
+      R.string.look_cosmos,
       "cosmos",
       new Palette(
           0xff191c4a,
@@ -82,7 +82,7 @@ enum Look {
       30,
       6),
   ARGILE(
-      "Pâte à modeler",
+      R.string.look_argile,
       "argile",
       new Palette(
           0xffffe9d9,
@@ -117,8 +117,8 @@ enum Look {
 
   static final int ATTENTION_EDGE = 0xffa35a00;
 
-  /** Its name in the parents' area. */
-  final String label;
+  /** Its name in the parents' area, from the app's strings. */
+  final int label;
 
   /** Stable key saved in local preferences. */
   final String id;
@@ -131,7 +131,7 @@ enum Look {
   /** How far a button stands up from the page, in dp: the darker edge under its face. */
   final int depth;
 
-  Look(String label, String id, Palette colors, int radius, int depth) {
+  Look(int label, String id, Palette colors, int radius, int depth) {
     this.label = label;
     this.id = id;
     this.colors = colors;
