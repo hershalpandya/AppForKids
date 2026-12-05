@@ -18,9 +18,6 @@ class AppStringsTest(unittest.TestCase):
         self.assertEqual("Changer d’enfant", self.petits_pas.text("change_child"))
         self.assertEqual("Année : P1", self.petits_pas.text("year_filter", "P1"))
         self.assertEqual("Question 2 sur 3", self.petits_pas.text("question_progress", 2, 3))
-        self.assertEqual(
-            "En cours : 1/3 · 1/2 élément", self.petits_pas.plural("in_progress", 1, 1, 3, 1, 2)
-        )
 
     def test_android_escapes_and_quotes_resolve(self) -> None:
         self.assertEqual("l'école", unescaped("l\\'école"))

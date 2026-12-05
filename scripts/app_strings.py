@@ -46,7 +46,6 @@ def formatted(template: str, args: tuple[object, ...]) -> str:
 class AppStrings:
     app: AppProfile
     strings: dict[str, str]
-    plurals: dict[str, dict[str, str]]
 
     @staticmethod
     def load(app: AppProfile, build_type: str | None = None) -> AppStrings:
@@ -55,7 +54,6 @@ class AppStrings:
         if build_type is not None:
             folders.append(app.folder.with_name(app.flavor + build_type.capitalize()))
         strings: dict[str, str] = {}
-        plurals: dict[str, dict[str, str]] = {}
         for folder in folders:
             path = folder / "res/values/strings.xml"
             if folder != app.folder and not path.is_file():
@@ -66,12 +64,7 @@ class AppStrings:
                 raise DataError(f"{path}: invalid Android strings") from error
             for item in root.findall("string"):
                 strings[item.get("name", "")] = unescaped(item.text or "")
-            for item in root.findall("plurals"):
-                plurals[item.get("name", "")] = {
-                    quantity.get("quantity", ""): unescaped(quantity.text or "")
-                    for quantity in item.findall("item")
-                }
-        return AppStrings(app, strings, plurals)
+        return AppStrings(app, strings)
 
     def has(self, name: str) -> bool:
         return name in self.strings
@@ -94,10 +87,3 @@ class AppStrings:
         for index, literal in zip(parts[1::2], parts[2::2], strict=True):
             pattern += groups[int(index) - 1] + re.escape(literal)
         return re.compile(pattern)
-
-    def plural(self, name: str, count: int, *args: object) -> str:
-        """The plural form for `count` (one or other), as shown with these arguments."""
-        forms = self.plurals.get(name)
-        if not forms:
-            raise DataError(f"{self.app.name} has no plural {name!r}")
-        return formatted(forms["one"] if count == 1 and "one" in forms else forms["other"], args)

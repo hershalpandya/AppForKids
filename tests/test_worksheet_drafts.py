@@ -8,6 +8,7 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
+from game_format import GameError  # noqa: E402
 from worksheet_drafts import DraftError, answer_key, checked_draft, digest, json_bytes  # noqa: E402
 
 SCRIPT = REPO / "scripts/worksheet_drafts.py"
@@ -345,6 +346,8 @@ class KleineStapjesDraftTest(unittest.TestCase):
         self.assertEqual(game["year"], "Leerjaar 1")
         with self.assertRaisesRegex(DraftError, "does not match the saved intake"):
             checked_draft(self.game, "draft", "kleine-stapjes", "Leerjaar 2")
+        with self.assertRaisesRegex(GameError, "unsupported year 'P1'"):
+            checked_draft({**self.game, "year": "P1"}, "draft", "kleine-stapjes")
         with self.assertRaisesRegex(DraftError, "not yet available for Little Steps"):
             checked_draft(self.game, "draft", "little-steps")
         with self.assertRaisesRegex(DraftError, "nl-BE typography check failed"):

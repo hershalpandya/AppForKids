@@ -21,15 +21,10 @@ from urllib.request import Request, urlopen
 import gemini_batch
 import languages
 from app_registry import default_app_id, registry
-from audio_clip import (
-    audio_digest,
-    mp3_seconds,
-    too_long,
-    wav_seconds,
-)
-from audio_clip import (
-    split_speech as split_speech,
-)
+from audio_clip import audio_digest, mp3_seconds, too_long, wav_seconds
+
+# Named here as well so test_read_aloud can call and patch it on read_aloud.
+from audio_clip import split_speech as split_speech
 from gemini_limits import (
     LimitError,
     default_rpm,
