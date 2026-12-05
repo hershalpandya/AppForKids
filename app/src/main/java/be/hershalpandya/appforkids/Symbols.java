@@ -5,6 +5,14 @@ package be.hershalpandya.appforkids;
  * game definitions; subject cards show a subject's own symbol.
  */
 final class Symbols {
+  /**
+   * Subject IDs that frozen vocabularies spell differently, by the shared kind they stand for.
+   * Petits Pas's approved vocabularies (v1 to v4) name its language subject {@code french}; they
+   * are frozen, so that ID stays an alias instead of being rewritten.
+   */
+  private static final java.util.Map<String, String> SUBJECT_ALIASES =
+      java.util.Collections.singletonMap("french", "language");
+
   private Symbols() {}
 
   /** The drawable for a symbol name, or 0 when no symbol has that name. */
@@ -27,11 +35,11 @@ final class Symbols {
   }
 
   /**
-   * The shared kind of a subject ID: {@code language} is the app's own language, whatever the app.
-   * Petits Pas's approved vocabularies (v1 to v4) name it {@code french}; they are frozen, so that
-   * ID stays an alias instead of being rewritten.
+   * The shared kind of a subject ID: {@code language} is the app's own language, whatever the app,
+   * and an alias from {@link #SUBJECT_ALIASES} becomes the kind it stands for.
    */
   static String kind(String subject) {
-    return subject.equals("french") ? "language" : subject;
+    String alias = SUBJECT_ALIASES.get(subject);
+    return alias == null ? subject : alias;
   }
 }
