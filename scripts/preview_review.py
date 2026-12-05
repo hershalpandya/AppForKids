@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Check private, revision-bound review evidence before a Petits Pas preview."""
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+from typing import Any
+from zipfile import ZipFile
+
+from app_registry import PETITS_PAS, registry
+from check_french_typography import findings
+from release import ReleaseError, fields, nonempty, read_json, validate_game
+from worksheet_drafts import DraftError, check_preview, private
+
+REPO = Path(__file__).resolve().parents[1]
+APP = registry().app(PETITS_PAS)
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def asset_inputs(game: Any) -> dict[str, str]:
+    """Resolve referenced art and audio against assets packaged for this app."""
+    assets: dict[str, str] = {}
+    audio_manifest = read_json(APP.assets / "audio/manifest.json")
+    art_manifest = read_json(REPO / "app/src/main/assets/art/manifest.json")
+    version = 1 if game["schemaVersion"] == 1 else game["vocabularyVersion"]
+    vocabulary = APP.assets / f"classification-v{version}.json"
+    assets[vocabulary.name] = sha(vocabulary)
+
+    def visit(value: Any) -> None:
+        if isinstance(value, list):
+            for item in value:
+                visit(item)
+        elif isinstance(value, dict):
+            for role, entry in value.get("presentation", {}).items():
+                if "clip" not in entry:
+                    continue
+                clip = audio_manifest.get("clips", {}).get(entry["clip"], {})
+                text = (
+                    value["choices"][int(role[7:]) - 1]
+                    if role.startswith("choice-")
+                    else value.get(role)
+                )
+                approval = clip.get("approval", {})
+                path = APP.assets / "audio" / f"{entry['clip']}.mp3"
+                if (
+                    clip.get("text") != text
+                    or approval.get("text") != text
+                    or approval.get("settings") != clip.get("settings")
+                    or not path.is_file()
+                    or approval.get("sha256") != sha(path)
+                ):
+                    raise DraftError(
+                        f"Audio does not match approved text and recording: {entry['clip']}"
+                    )
+            if "art" in value:
+                key = value["art"] + ".webp"
+                path = REPO / "app/src/main/assets/art" / key
+                if (
+                    key not in art_manifest
+                    or not path.is_file()
+                    or art_manifest[key].get("sha256") != sha(path)
+                ):
+                    raise DraftError(f"Missing approved shared art: {key}")
+                assets[f"art/{key}"] = sha(path)
+            if "clip" in value:
+                key = value["clip"]
+                path = APP.assets / "audio" / f"{key}.mp3"
+                clips = audio_manifest.get("clips", {})
+                if key not in clips or not path.is_file():
+                    raise DraftError(f"Missing app audio: {key}")
+                assets[f"audio/{key}.mp3"] = sha(path)
+                assets["audio/manifest.json"] = sha(APP.assets / "audio/manifest.json")
+            for item in value.values():
+                visit(item)
+
+    visit(game)
+    return dict(sorted(assets.items()))
+
+
+def prepare(draft: Path, evidence: Path) -> None:
+    private(evidence)
+    game = validate_game(read_json(draft), draft)
+    assets = asset_inputs(game)
+    lenses = ["answers", "gradeFit", "regionalWording", "language"]
+    if any(key.startswith("audio/") for key in assets):
+        lenses.append("pronunciation")
+    template = {
+        "app": PETITS_PAS,
+        "game": game["id"],
+        "revision": game["revision"],
+        "grade": game["year"],
+        "draftSha256": sha(draft),
+        "assets": assets,
+        "reviews": {lens: {"reviewer": "", "notes": ""} for lens in lenses},
+        "findings": [],
+    }
+    with evidence.open("x", encoding="utf-8") as output:
+        json.dump(template, output, ensure_ascii=False, indent=2)
+        output.write("\n")
+
+
+def check(draft: Path, evidence: Path, app: str, apk: Path | None = None) -> None:
+    if app != PETITS_PAS:
+        raise DraftError("Review and validation are available only for Petits Pas.")
+    check_preview(draft)
+    game = validate_game(read_json(draft), draft)
+    if game["year"] not in APP.draft_grades:
+        raise DraftError("Draft grade is not enabled for this app.")
+    problems = list(findings(game))
+    if problems:
+        raise DraftError("French typography check failed: " + problems[0])
+    private(evidence)
+    review = read_json(evidence)
+    fields(
+        review,
+        {"app", "game", "revision", "grade", "draftSha256", "assets", "reviews", "findings"},
+        set(),
+        evidence,
+    )
+    if (
+        review["app"],
+        review["game"],
+        review["revision"],
+        review["grade"],
+        review["draftSha256"],
+    ) != (app, game["id"], game["revision"], game["year"], sha(draft)):
+        raise DraftError("Review evidence does not match this app and exact draft revision.")
+    assets = asset_inputs(game)
+    if review["assets"] != assets:
+        raise DraftError("Review evidence does not match the current referenced assets.")
+    if apk is not None:
+        with ZipFile(apk) as archive:
+            for name, expected in assets.items():
+                try:
+                    actual = hashlib.sha256(archive.read(f"assets/{name}")).hexdigest()
+                except KeyError as error:
+                    raise DraftError(f"Installed preview is missing {name}; rebuild it.") from error
+                if actual != expected:
+                    raise DraftError(f"Installed preview has outdated {name}; rebuild it.")
+    required = {"answers", "gradeFit", "regionalWording", "language"}
+    if any(key.startswith("audio/") for key in assets):
+        required.add("pronunciation")
+    reviews = review["reviews"]
+    if not isinstance(reviews, dict) or set(reviews) != required:
+        raise DraftError("Review evidence must cover: " + ", ".join(sorted(required)))
+    for lens, entry in reviews.items():
+        fields(entry, {"reviewer", "notes"}, set(), lens)
+        nonempty(entry["reviewer"], f"{lens}.reviewer")
+        nonempty(entry["notes"], f"{lens}.notes")
+    if not isinstance(review["findings"], list):
+        raise DraftError("Review findings must be an array.")
+    for finding in review["findings"]:
+        fields(finding, {"description", "severity", "disposition"}, set(), "finding")
+        nonempty(finding["description"], "finding.description")
+        if finding["severity"] not in ("blocking", "preference") or finding["disposition"] not in (
+            "fixed",
+            "declined",
+            "unresolved",
+        ):
+            raise DraftError("Invalid finding severity or disposition.")
+        if finding["severity"] == "blocking" and finding["disposition"] != "fixed":
+            raise DraftError(
+                "Resolve every finding that could misteach or break play before preview."
+            )
+    print(f"Reviewed {game['id']}@{game['revision']} for {APP.name}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--app", default=PETITS_PAS)
+    parser.add_argument(
+        "--prepare", action="store_true", help="write an uncompleted private review template"
+    )
+    parser.add_argument("--review", type=Path, required=True)
+    parser.add_argument("--apk", type=Path, help="also verify assets in the installed APK")
+    parser.add_argument("draft", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.prepare:
+            if args.app != PETITS_PAS:
+                raise DraftError("Review and validation are available only for Petits Pas.")
+            prepare(args.draft, args.review)
+        else:
+            check(args.draft, args.review, args.app, args.apk)
+    except (DraftError, ReleaseError, OSError, ValueError, KeyError, TypeError) as error:
+        print(f"Preview review: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

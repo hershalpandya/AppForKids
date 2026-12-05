@@ -58,24 +58,25 @@ parent picks the app's look in « Espace parents » › « Apparence ». See
 
 Ask the agent to open **Petits Pas · Aperçu** on the emulator and leave the draft at its instructions screen. From the app’s home screen, check for **Aperçu du brouillon** and find the draft by title in the all-games catalogue. Check the year and displayed subject and topics with the [classification contract](classification-contract.md); try the applicable year, subject and topic filters, clear them and check no-match recovery. Raise uncertain labels with the agent. Review legibility and touch targets against the [visual source](proposed-visual-direction.md). Read the example, tap **Jouer** and play every question. Try a wrong answer and retry. Check the feedback against the key. Finish the round, replay and return to the catalogue.
 
-For your own worksheet, set `family_draft` to the path of the private JSON the agent saved. The agent can build and open the preview with these commands. After a correction, set `family_draft` to the revised file and rerun the preview command without `--build`.
+For your own worksheet, set `family_draft` to the path of the private JSON the agent saved. Complete the [review evidence](worksheet-drafts.md#review-before-each-preview), and set `family_review` to its path. After a correction, review the new revision and update both paths before previewing it.
 
 ```bash
 family_draft="/absolute/path/to/your-reviewed-draft.json"
-bash scripts/preview-worksheet.sh --build "$family_draft"
+family_review="/absolute/path/to/your-review.json"
+bash scripts/preview-worksheet.sh --review "$family_review" --build "$family_draft"
 ```
 
-For the sample, build and open revision 1 on the emulator.
+For the historical sample, make a private copy, correct its French typography and review it before opening it on the emulator. Prepare a separate evidence file for each revision.
 
 ```bash
-sample_dir=docs/samples/parent-handoff
-bash scripts/preview-worksheet.sh --build "$sample_dir/les-rangees-a-comparer-v1.json"
+sample_dir="/absolute/path/to/private-sample"
+bash scripts/preview-worksheet.sh --review "$sample_dir/review-v1.json" --build "$sample_dir/les-rangees-a-comparer-v1.json"
 ```
 
 For the sample, play **Les rangées à comparer** under **P1**. The first answers are **En haut** and **Autant**. Then use the correction in the [sample review](samples/parent-handoff/review.md#source-review-and-clarification). The agent keeps the game ID and increases the revision. Open the new preview and compare the updated answer key against the confirmed source. With the preview app installed, reload without `--build`.
 
 ```bash
-bash scripts/preview-worksheet.sh "$sample_dir/les-rangees-a-comparer-v2.json"
+bash scripts/preview-worksheet.sh --review "$sample_dir/review-v2.json" "$sample_dir/les-rangees-a-comparer-v2.json"
 ```
 
 In revised question 2, try **Autant**, check the hint « Compte en bas, puis compare avec les 3 d’en haut. » and retry with **En bas**. Play question 1 again and make sure the two questions still form a complete round.

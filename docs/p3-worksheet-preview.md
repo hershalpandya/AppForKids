@@ -23,10 +23,10 @@ The trial correction asks for a clue that puts item B back in the context of a s
 
 ## Preview and approve the reviewed revision
 
-Use the [preview prerequisites](p1-worksheet-preview.md#agent-setup), with an Android tablet or emulator selected for `adb`. From the repository root, preview the synthetic revision.
+Use the [preview prerequisites](p1-worksheet-preview.md#agent-setup), with an Android tablet or emulator selected for `adb`. The historical fixture predates the typography rules: make a private corrected copy, review it and prepare [review evidence](worksheet-drafts.md#review-before-each-preview), then preview that copy.
 
 ```sh
-bash scripts/preview-worksheet.sh --build tests/fixtures/les-mots-de-meme-sens-corrige.json
+bash scripts/preview-worksheet.sh --review /path/to/private-review.json --build /path/to/private-corrected-game.json
 ```
 
 In **Petits Pas · Aperçu**, check **Aperçu du brouillon**, then find **Les mots de même sens** in the all-games catalogue. This schema 1 correction shows **À classer** because only the exact original starter revision has a legacy mapping. Check year and labels, filter by year, clear filters and check no-match recovery. A same-ID draft appears once in place of the bundled game. Open the draft and tap **Jouer**. Tap **commencer**, then **beau** to check the changed hint. Tap **débuter** to retry, match the other pairs against the answer key, finish, replay and return to the catalogue. Check the shared [visual source](proposed-visual-direction.md), including readable tiles and selection and feedback states. Run the same preview command without `--build` after updating the draft. The preview helper validates the draft before loading it. For new classified drafts use schema 2 and the [classification contract](classification-contract.md), review the year and resolved labels with the parent, and try each applicable subject and topic filter. The [classified synthetic revision](../tests/fixtures/les-mots-classifies.json) demonstrates multiple subjects; its classification is a test fixture, not a curriculum recommendation.
