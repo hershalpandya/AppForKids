@@ -1,6 +1,6 @@
 # P3 worksheet to matching game
 
-[Les mots de même sens](../app/src/main/assets/games/les-mots-de-meme-sens.json) is the original French starter for P3. It comes from the [synthetic worksheet transcription](p3-synonyms-worksheet.md). Find the game in the all-games catalogue (optionally filter by **P3**), open it, and tap **Jouer**. Tap a word at the left and its synonym at the right. A hint lets you retry with the same word. After all pairs are matched, tap **Terminer** to finish, then **Rejouer** or **Retour au catalogue**.
+[Les mots de même sens](../app/src/petitsPas/assets/games/les-mots-de-meme-sens.json) is the original French starter for P3. It comes from the [synthetic worksheet transcription](p3-synonyms-worksheet.md). Find the game in the all-games catalogue (optionally filter by **P3**), open it, and tap **Jouer**. Tap a word at the left and its synonym at the right. A hint lets you retry with the same word. After all pairs are matched, tap **Terminer** to finish, then **Rejouer** or **Retour au catalogue**.
 
 ## Sample parent request
 

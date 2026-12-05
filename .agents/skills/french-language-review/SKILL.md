@@ -8,7 +8,7 @@ Language accuracy matters as much as answer correctness: an error in a prompt, c
 ## 1. List the strings
 
 - **Game draft:** every displayed string in the JSON: `title`, `objective`, `instructions`, `workedExample`, `completionMessage`, each `prompt`, `visualRows` entry and choice, or each `left` and `right` tile, and every `correctFeedback` and `retryFeedback`. Review the answer key's copies too: they must match the JSON exactly.
-- **App strings:** every user-visible literal in `app/src/main/java/be/hershalpandya/appforkids/*.java` and `app/src/main/res/values/*.xml`: headings, buttons, dialog titles and messages, input hints, filter labels, content descriptions and built-in default messages. Exception messages that never reach the screen are out of scope. Classification labels in `app/src/main/assets/classification-v1.json` are reviewed vocabulary: flag errors there instead of renaming them.
+- **App strings:** every user-visible literal in `app/src/main/java/be/hershalpandya/appforkids/*.java` and `app/src/petitsPas/res/values/strings.xml`: headings, buttons, dialog titles and messages, input hints, filter labels, content descriptions and built-in default messages. Exception messages that never reach the screen are out of scope. Classification labels in `app/src/petitsPas/assets/classification-v1.json` are reviewed vocabulary: flag errors there instead of renaming them.
 
 Done when each string has its field path (or file and line) next to it.
 

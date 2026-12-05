@@ -1,16 +1,52 @@
 # AppForKids
 
-AppForKids propose deux jeux hors ligne. En **P1**, [Les étoiles à compter](app/src/main/assets/games/compter-les-etoiles.json) fait pratiquer le dénombrement. En **P3**, [Les mots de même sens](app/src/main/assets/games/les-mots-de-meme-sens.json) fait associer des synonymes. Utilise **Changer d’année** pour passer d’un catalogue à l’autre.
+AppForKids is a framework for making small, offline learning apps for young children from their
+school worksheets. One Android project holds the shared game engine (mechanics, looks, clay art,
+symbols, scoring and parent screens) and builds one app per entry in the
+[app registry](config/apps.json). Each app brings its own language, school grades, text, games and
+read-aloud clips.
 
-## Add a game or install the app
+| App            | Language                 | School system                        | Status                    |
+| -------------- | ------------------------ | ------------------------------------ | ------------------------- |
+| **Petits Pas** | Belgian French (`fr-BE`) | Fédération Wallonie-Bruxelles, P1–P6 | Shipped: 14 games         |
+| Kleine Stapjes | Flemish Dutch (`nl-BE`)  | Flanders, Leerjaar 1–6               | Registered, not built yet |
+| Little Steps   | Indian English (`en-IN`) | CBSE, Class 1–5                      | Registered, not built yet |
 
-Start with the [parent guide](docs/parent-handoff.md) to set up your computer, preview and approve a game, and build and install a signed APK. It includes a practice run with a [two-page synthetic worksheet](docs/samples/parent-handoff/review.md).
+Terms such as _app_, _flavor_, _draft_, _revision_ and _catalogue_ are defined in the
+[glossary](GLOSSARY.md).
 
-The app registry in `config/apps.json` defines the planned app identities, locales, school systems,
-grades and worksheet routes. Android builds validate it and generate the Petits Pas profile; the
-other registered apps are not built yet. Petits Pas uses its Belgian French locale regardless of
-the device language. The `petitsPas` flavor retains the existing family, preview and coverage
-application IDs, with preview and coverage selected by build type.
+## Where things live
+
+```text
+config/apps.json          # registry: every app's identity, grades and worksheet routes
+app/src/main/             # shared engine: Java code, layouts, clay art, symbols (no text)
+app/src/petitsPas/        # Petits Pas: everything that is specific to one app
+├── res/values/strings.xml    # all of its on-screen text
+├── assets/games/             # its games and catalogue.json
+├── assets/audio/             # its read-aloud clips
+├── assets/classification-v*.json  # its approved subject/topic vocabularies
+└── starter-approvals.json    # approvals for the games bundled with a fresh install
+app/src/petitsPasDebug/   # the preview's name, "Petits Pas · Aperçu"
+scripts/                  # drafting, preview, release and read-aloud tools
+```
+
+Gradle builds an app for every registry entry whose `app/src/<flavor>/` folder exists; the flavor
+is the app ID in camelCase (`petits-pas` → `petitsPas`). Each app is installed under its own
+application ID, and the `debug` (preview) and `coverage` build types add a suffix to it. Petits Pas
+keeps its original application ID, so family tablets update in place. See
+[ADR 0008](docs/adr/0008-one-flavor-per-app.md).
+
+## Make your own app
+
+Follow [Add an app](docs/add-an-app.md): add a registry entry, create the flavor folder with a full
+`strings.xml` and a catalogue, and build. The guide lists which tools already work for any app and
+which are still Petits Pas-only.
+
+## Add a game or install Petits Pas
+
+Start with the [parent guide](docs/parent-handoff.md) to set up your computer, preview and approve a
+game, and build and install a signed APK. It includes a practice run with a
+[two-page synthetic worksheet](docs/samples/parent-handoff/review.md).
 
 ## Authoring and testing reference
 

@@ -66,7 +66,9 @@ class AppRegistryTest(unittest.TestCase):
                 found |= {e.get("name", "") for e in root if e.tag in ("string", "plurals")}
             return found
 
-        self.assertEqual(names(APP_SOURCES / "main"), set())
+        # Shared and build-type folders apply to every app, so they must not hold text.
+        for shared in ("main", "debug", "release", "coverage"):
+            self.assertEqual(names(APP_SOURCES / shared), set(), shared)
         expected = names(registry().app("petits-pas").folder)
         self.assertIn("app_name", expected)
         built = [app for app in registry().apps if app.folder.is_dir()]
@@ -75,6 +77,8 @@ class AppRegistryTest(unittest.TestCase):
             with self.subTest(app=app.id):
                 self.assertEqual(names(app.folder), expected)
                 self.assertTrue((app.assets / "games/catalogue.json").is_file())
+                preview = APP_SOURCES / f"{app.flavor}Debug"
+                self.assertEqual(names(preview), {"app_name"}, "preview needs its own name")
 
     def test_flavor_and_folder_follow_the_app_id(self) -> None:
         app = registry().app("kleine-stapjes")

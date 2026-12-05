@@ -25,7 +25,7 @@ Explore a cheerful, colorful workspace using multiple distinct accents, clear li
 
 ## Shared design source and candidate tokens
 
-This document is the human-readable source of intent. Both builds consume the same `app/src/main/res/values/colors.xml`, theme, illustration and activity components; only the preview app name is overridden in debug resources. Game definitions remain content, not an additional theme. Review changes here and in executable resources together.
+This document is the human-readable source of intent. Both builds consume the same `app/src/main/res/values/colors.xml`, theme, illustration and activity components; each app's text lives in its flavor (`app/src/petitsPas/res/values/strings.xml`), and only the preview app name is overridden in `app/src/petitsPasDebug`. Game definitions remain content, not an additional theme. Review changes here and in executable resources together.
 
 | Role                          | Example direction to explore                           | Intended use                                           |
 | ----------------------------- | ------------------------------------------------------ | ------------------------------------------------------ |
