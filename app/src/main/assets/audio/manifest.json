@@ -67,7 +67,15 @@
     "topic-french-syllables": "Syllabes",
     "filter-topic-french-syllables": "Sujet : Syllabes",
     "topic-french-conjugation": "Conjugaison",
-    "filter-topic-french-conjugation": "Sujet : Conjugaison"
+    "filter-topic-french-conjugation": "Sujet : Conjugaison",
+    "filter-year-p2": "Année : P2",
+    "filter-year-p4": "Année : P4",
+    "filter-year-p5": "Année : P5",
+    "filter-year-p6": "Année : P6",
+    "year-p2": "P2",
+    "year-p4": "P4",
+    "year-p5": "P5",
+    "year-p6": "P6"
   },
   "clips": {
     "add-child": {
@@ -33533,6 +33541,190 @@
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-04",
         "sha256": "799eb6e953ed0a663e10d696d485b76bb9a7dd6de825dc9e4a103d7dcf60f609"
+      }
+    },
+    "filter-year-p2": {
+      "text": "Année : P2",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Année : P2",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-05",
+        "sha256": "433448294212949ae8fff3908e967f913485a4b572cf020e1c563e76263e3156"
+      }
+    },
+    "filter-year-p4": {
+      "text": "Année : P4",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Année : P4",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-05",
+        "sha256": "ba847daa8132b902ae874055185aaf42674e97a98cb401a36361a803d6a7321a"
+      }
+    },
+    "filter-year-p5": {
+      "text": "Année : P5",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Année : P5",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-05",
+        "sha256": "fb2d688a4c1035abc657aa2ac8c6457c014d0be157c64b5d78136bea0e3ccc27"
+      }
+    },
+    "filter-year-p6": {
+      "text": "Année : P6",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Année : P6",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-05",
+        "sha256": "dbe7c4727b668a1ad852b60c684a795e945afa76cb2212ef259418f0fd0b694e"
+      }
+    },
+    "year-p2": {
+      "text": "P2",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "P2",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-05",
+        "sha256": "07ace84579a9cf10919c41a4e36b9369550b5a076ea2ee8ab3a271a4d45f6d99"
+      }
+    },
+    "year-p4": {
+      "text": "P4",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "P4",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-05",
+        "sha256": "35f07b6f065fabf6f6b21fb7b82df8cbdfe76fd32faed13c8b2e2dc785e1cfaf"
+      }
+    },
+    "year-p5": {
+      "text": "P5",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "P5",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-05",
+        "sha256": "e51a6c8b6a8375ad2a484c0b36b749e6be612fd36939d9b2d1e3aa62a259ecf7"
+      }
+    },
+    "year-p6": {
+      "text": "P6",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "P6",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-05",
+        "sha256": "58747208f65a8a7e79191fb2471b5458b9957d9ff3c83fd8ec9692107eebfbc4"
       }
     }
   }

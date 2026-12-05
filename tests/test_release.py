@@ -540,9 +540,26 @@ class ReleaseTest(unittest.TestCase):
                 packaged_game = assets / "games" / bundled.name
                 self.assertEqual(promoted, json.loads(packaged_game.read_text(encoding="utf-8")))
 
+    def test_every_fwb_grade_validates_and_other_grades_are_rejected(self) -> None:
+        for grade in ("P1", "P2", "P3", "P4", "P5", "P6"):
+            with self.subTest(grade=grade):
+                self.game["year"] = grade
+                self.draft.write_text(json.dumps(self.game), encoding="utf-8")
+                checked = subprocess.run(
+                    [sys.executable, COMMAND, "validate", self.draft],
+                    capture_output=True,
+                    text=True,
+                    cwd=REPO,
+                )
+                self.assertEqual(0, checked.returncode, checked.stderr)
+        for grade in ("P0", "P7", "Class 1", "Leerjaar 1", "p1", ""):
+            with self.subTest(grade=grade):
+                self.game["year"] = grade
+                self.assertIn("unsupported year", self.approve().stderr)
+
     def test_invalid_drafts_report_what_to_fix(self) -> None:
         for field, value, diagnostic in (
-            ("year", "P2", "unsupported year"),
+            ("year", "P7", "unsupported year"),
             ("type", "drag", "unsupported game type"),
             ("title", None, "missing field 'title'"),
         ):
@@ -571,6 +588,9 @@ class ReleaseTest(unittest.TestCase):
         self.command = self.workspace / "scripts/release.py"
         self.command.parent.mkdir()
         shutil.copyfile(COMMAND, self.command)
+        shutil.copyfile(REPO / "scripts/app_registry.py", self.command.parent / "app_registry.py")
+        (self.workspace / "config").mkdir()
+        shutil.copyfile(REPO / "config/apps.json", self.workspace / "config/apps.json")
         games = self.workspace / "app/src/main/assets/games"
         shutil.copytree(REPO / "app/src/main/assets/games", games)
         for vocabulary in (REPO / "app/src/main/assets").glob("classification-v*.json"):

@@ -1,6 +1,6 @@
 ---
 name: worksheet-to-game
-description: Turn worksheet images, a scanned PDF, a transcription or a researched topic into a playable AppForKids P1 or P3 draft. Use for a new worksheet game, a game with no worksheet, or a parent's correction to an existing draft.
+description: Turn worksheet images, a scanned PDF, a transcription or a researched topic into a playable AppForKids draft for Petits Pas P1–P6. Use for a new worksheet game, a game with no worksheet, or a parent's correction to an existing draft.
 ---
 
 ## Resolve a new request
@@ -23,9 +23,9 @@ the intake is not resolved.
 Ask the parent only about unresolved choices, preserving the other values, then run the command
 again. Explain an unsupported cross-language route using its returned message; never start a draft
 for it. Once `ok` is true, use the resolved profile, grade and route for the draft, apply every
-returned review requirement, and save the complete result in the private source review. The
-current Petits Pas draft grades are P1 and P3; other registered apps and grades become available
-when their authoring workflows are implemented.
+returned review requirement, and save the complete result in the private source review. Petits
+Pas accepts P1 to P6 (the registry's `draftGrades`); other registered apps and grades become
+available when their authoring workflows are implemented.
 
 ## Read the source
 
@@ -35,7 +35,7 @@ With no worksheet, research the topic instead: dispatch a subagent on a cheaper 
 
 ## Create or revise the draft
 
-Read the [visual source](../../../docs/proposed-visual-direction.md) and [classification contract](../../../docs/classification-contract.md). Choose the year and every applicable reviewed subject and topic; surface uncertain or missing vocabulary to the parent instead of guessing. Author new classified drafts with schema 2 and show the resolved labels to the parent. Use the [P1 tap-to-choose format](../../../docs/p1-worksheet-preview.md) when the pupil picks one answer and the [P3 matching workflow](../../../docs/p3-worksheet-preview.md) when the pupil pairs items. Check the level and terminology against the worksheet and the appropriate Fédération Wallonie-Bruxelles reference. For conjugation, follow [conjugation games](../../../docs/conjugation-games.md). Keep the game JSON, source review and answer key in the parent's private folder outside the checkout. Use a temporary private folder if the parent has provided attachments without an output path. Keep only game content in the JSON. Write every success feedback, retry hint and completion message to the [feedback wording rules](../../../docs/feedback-wording.md). Write an answer key for that exact revision with the displayed prompts and choices or matchable tiles, each solution, success feedback and retry hint.
+Read the [visual source](../../../docs/proposed-visual-direction.md) and [classification contract](../../../docs/classification-contract.md). Choose the year and every applicable reviewed subject and topic; surface uncertain or missing vocabulary to the parent instead of guessing. Author new classified drafts with schema 2 and show the resolved labels to the parent. Use the [P1 tap-to-choose format](../../../docs/p1-worksheet-preview.md) when the pupil picks one answer and the [P3 matching workflow](../../../docs/p3-worksheet-preview.md) when the pupil pairs items. Check the level and terminology against the worksheet and the appropriate Fédération Wallonie-Bruxelles reference. For any year P1–P6, take the French reading load from the [level guidance](../../../docs/french-level-guidance.md) and the subject content from the FWB référentiel for that subject (for example [mathematics](https://ifpc.cfwb.be/v5/documents/tc/refMATH.pdf)); record the source page and the grade guidance used in the source review. For conjugation, follow [conjugation games](../../../docs/conjugation-games.md). Keep the game JSON, source review and answer key in the parent's private folder outside the checkout. Use a temporary private folder if the parent has provided attachments without an output path. Keep only game content in the JSON. Write every success feedback, retry hint and completion message to the [feedback wording rules](../../../docs/feedback-wording.md). Write an answer key for that exact revision with the displayed prompts and choices or matchable tiles, each solution, success feedback and retry hint.
 
 Vary where the answer sits among the choices; release validation refuses a game whose answer is always the same choice. Set `questionOrder: "shuffled"` when each question stands alone. For pictures, draw approved clay art with `scripts/game_art.py` and use a `picture` whose description never names the answer ([game mechanics](../../../docs/game-mechanics.md)).
 

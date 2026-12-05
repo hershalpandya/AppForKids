@@ -379,7 +379,8 @@ public final class MainActivity extends Activity {
   }
 
   private void startSpeakerScreen() {
-    speakers.startScreen(screen.isGame() && game.year.compareTo("P3") >= 0);
+    speakers.startScreen(
+        screen.isGame() && GameDefinition.gradeIndex(game.year) >= GameDefinition.gradeIndex("P3"));
   }
 
   private void show(Screen next) {
@@ -1121,8 +1122,7 @@ public final class MainActivity extends Activity {
       case FILTER_YEAR:
         speakers.add(heading(content, "Année", 38), "year");
         Map<String, String> years = new LinkedHashMap<>();
-        years.put("P1", "P1");
-        years.put("P3", "P3");
+        for (String grade : AppProfile.GRADES) years.put(grade, grade);
         filterChoices(
             content,
             new FilterChoice("Toutes les années", "all-years", R.drawable.symbol_year),

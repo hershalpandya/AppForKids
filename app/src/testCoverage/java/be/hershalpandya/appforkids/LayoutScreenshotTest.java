@@ -3,6 +3,7 @@ package be.hershalpandya.appforkids;
 import static be.hershalpandya.appforkids.AppScreens.P1_GAME;
 import static be.hershalpandya.appforkids.AppScreens.P3_GAME;
 import static be.hershalpandya.appforkids.AppScreens.P3_TILES;
+import static org.junit.Assert.assertEquals;
 
 import java.util.Arrays;
 import java.util.List;
@@ -106,6 +107,16 @@ public final class LayoutScreenshotTest {
         .tapStartingWith("Année")
         .tap("P1")
         .capture("catalogue-filter-year");
+  }
+
+  @Test
+  public void everyGradeCanBeFilteredIncludingEmptyOnes() {
+    AppScreens catalogue = openCatalogue();
+    for (String grade : AppProfile.GRADES) {
+      catalogue.tap("Filtres").tapStartingWith("Année").tap(grade);
+      boolean hasGames = grade.equals("P1") || grade.equals("P3");
+      assertEquals(!hasGames, catalogue.hasText("Aucun jeu pour ce choix."));
+    }
   }
 
   @Test

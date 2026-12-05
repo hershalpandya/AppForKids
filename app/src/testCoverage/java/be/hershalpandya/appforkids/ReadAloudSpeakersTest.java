@@ -143,9 +143,14 @@ public final class ReadAloudSpeakersTest {
         app.speakers());
     app.tapStartingWith("Année");
     assertEquals(
-        List.of("Année", "Toutes les années", "P1", "P3", "Retour aux filtres"), app.speakers());
+        List.of(
+            "Année", "Toutes les années", "P1", "P2", "P3", "P4", "P5", "P6", "Retour aux filtres"),
+        app.speakers());
     app.tap("P1").tap("Filtres").speakerBeside("Année\u00A0: P1");
     app.tapStartingWith("Année").tap("P3").tap("Filtres").speakerBeside("Année\u00A0: P3");
+    for (String grade : List.of("P2", "P4", "P5", "P6")) {
+      app.tapStartingWith("Année").tap(grade).tap("Filtres").speakerBeside("Année\u00A0: " + grade);
+    }
     app.tapStartingWith("Matière");
     assertEquals(
         List.of(
