@@ -15,9 +15,9 @@ from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
 from typing import Any, cast
-from xml.etree import ElementTree
 
 from app_registry import AppProfile, app_of, registry
+from app_strings import AppStrings, formatted
 from jsonio import DataError, fields, nonempty, read_json, text_array
 
 REPO = Path(__file__).resolve().parents[1]
@@ -71,23 +71,12 @@ class AppVocabulary:
 
     def strings(self, names: set[str]) -> dict[str, str]:
         """These Android strings of the app, as the app shows them."""
-        path = self.app.folder / "res/values/strings.xml"
-        try:
-            root = ElementTree.parse(path).getroot()
-        except ElementTree.ParseError as error:
-            raise GameError(f"{path}: invalid Android strings") from error
-        result = {}
-        for item in root.findall("string"):
-            name = item.get("name")
-            if name is not None and name in names and item.text is not None:
-                result[name] = re.sub(
-                    r"\\u([0-9a-fA-F]{4})",
-                    lambda match: chr(int(match[1], 16)),
-                    item.text.strip('"'),
-                )
-        if set(result) != names:
-            raise GameError(f"{path}: missing classification strings")
-        return result
+        shown = AppStrings.load(self.app)
+        if not all(shown.has(name) for name in names):
+            raise GameError(
+                f"{self.app.folder / 'res/values/strings.xml'}: missing classification strings"
+            )
+        return {name: shown.strings[name] for name in names}
 
 
 def classification_labels(game: dict[str, Any], source: object, vocabulary: AppVocabulary) -> str:
@@ -121,9 +110,7 @@ def classification_labels(game: dict[str, Any], source: object, vocabulary: AppV
             if topic not in item["topics"]:
                 raise GameError(f"{source}: unknown or mismatched topic {topic!r} for {subject}")
         topic_labels = strings["topic_separator"].join(item["topics"][topic] for topic in topics)
-        labels.append(
-            strings["subject_topics"].replace("%1$s", item["label"]).replace("%2$s", topic_labels)
-        )
+        labels.append(formatted(strings["subject_topics"], (item["label"], topic_labels)))
     return strings["subject_separator"].join(labels) if labels else strings["unclassified"]
 
 

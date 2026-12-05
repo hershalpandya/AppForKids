@@ -13,6 +13,7 @@ from smoke_test import (
     LOOK_ART_ASSETS,
     PACKAGE,
     READ_ALOUD_ASSETS,
+    UI,
     adb,
     airplane_mode_is_on,
     choose_filter,
@@ -81,19 +82,19 @@ def installed_version() -> tuple[int, str]:
 def complete_starter_game() -> None:
     """Create progress through the signed starter's UI before updating it."""
     restart_app()
-    tap("Ajouter un enfant")
+    tap(UI.text("add_child"))
     pass_parent_check()
     enter_text("Alice")
-    tap("Ajouter")
+    tap(UI.text("add"))
     tap("Alice")
     tap("Les étoiles à compter")
-    tap("Jouer")
+    tap(UI.text("play"))
     for answer in ("4", "6", "8"):
         tap(answer)
-        tap("Terminer" if answer == "8" else "Suivant")
-    tap("Retour au catalogue")
-    visible("★ Jeu terminé")
-    visible("Meilleur score\u00a0: 6/6")
+        tap(UI.text("finish") if answer == "8" else UI.text("next"))
+    tap(UI.text("back_to_catalogue"))
+    visible(UI.text("game_done"))
+    visible(UI.text("best_score", 6, 6))
 
 
 def verify_installed_update(apk: Path) -> None:
@@ -110,41 +111,41 @@ def verify_installed_update(apk: Path) -> None:
     restart_app()
 
     tap("Alice")
-    choose_filter("Année\u00a0: Toutes", "P1")
+    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
     if len(visible_matches("Les étoiles à compter (corrigé)")) != 1:
         raise AssertionError("The corrected stars game must appear once in the P1 catalogue")
-    visible("★ Ancienne version terminée")
+    visible(UI.text("previous_version_done"))
     tap("Les étoiles à compter (corrigé)")
     visible("Exemple corrigé : ★ ★ = 2")
-    tap("Jouer")
+    tap(UI.text("play"))
     tap("4")
     visible("Bravo, il y a 4 étoiles !")
-    tap("Retour au catalogue")
-    visible("★ Ancienne version terminée")
+    tap(UI.text("back_to_catalogue"))
+    visible(UI.text("previous_version_done"))
     tap("Les étoiles à compter (corrigé)")
-    visible("Question 1 sur 3")
+    visible(UI.text("question_progress", 1, 3))
     visible("Bravo, il y a 4 étoiles !")
-    tap("Suivant")
-    visible("Question 2 sur 3")
+    tap(UI.text("next"))
+    visible(UI.text("question_progress", 2, 3))
     tap("6")
-    tap("Suivant")
+    tap(UI.text("next"))
     tap("8")
-    tap("Terminer")
-    tap("Retour au catalogue")
-    visible("★ Jeu terminé", absent=("★ Ancienne version terminée",))
-    visible("Meilleur score\u00a0: 6/6")
+    tap(UI.text("finish"))
+    tap(UI.text("back_to_catalogue"))
+    visible(UI.text("game_done"), absent=(UI.text("previous_version_done"),))
+    visible(UI.text("best_score", 6, 6))
 
     tap("Les jetons à réunir")
-    tap("Jouer")
+    tap(UI.text("play"))
     visible("Combien de jetons en tout ?")
     tap("5")
     visible("Bravo, 3 et 2 font 5 jetons !")
-    tap("Retour au catalogue")
+    tap(UI.text("back_to_catalogue"))
     visible("Les étoiles à compter (corrigé)")
     # Use a shorter viewport so the compact catalogue can scroll the filter under the bar.
     with emulator_viewport(50):
         for _ in range(5):
-            target = visible("Filtres")
+            target = visible(UI.text("filters"))
             left, top, right, bottom = map(int, re.findall(r"\d+", target.attrib["bounds"]))
             x, y = (left + right) // 2, (top + bottom) // 2
             hierarchy = read_hierarchy()
@@ -163,13 +164,13 @@ def verify_installed_update(apk: Path) -> None:
             raise AssertionError(
                 f"Could not position the filter button under the status bar: {target.attrib['bounds']}"
             )
-        tap("Filtres")
-    tap("Année\u00a0: P1")
+        tap(UI.text("filters"))
+    tap(UI.text("year_filter", "P1"))
     tap("P3")
     if len(visible_matches("Les mots de même sens")) != 1:
         raise AssertionError("The corrected synonyms game must appear once in the P3 catalogue")
     tap("Les mots de même sens")
-    tap("Jouer")
+    tap(UI.text("play"))
     tap("commencer")
     tap("beau")
     visible("Les acteurs entrent en scène. Quel mot peut remplacer « commencer » ?")

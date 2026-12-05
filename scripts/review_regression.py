@@ -13,6 +13,7 @@ from smoke_test import (
     ACTIVITY,
     PACKAGE,
     SWITCH_CHILD,
+    UI,
     adb,
     airplane_mode_is_on,
     choose_filter,
@@ -65,23 +66,21 @@ def main() -> None:
     visible("I")
     visible(
         "ı",
-        absent=(
-            "Impossible de lire les profils. Ferme et rouvre l’application. Les données n’ont pas été remplacées.",
-        ),
+        absent=(UI.text("profiles_unreadable"),),
     )
     tap("I")
-    choose_filter("Année\u00a0: Toutes", "P1")
-    choose_filter("Matière\u00a0: Toutes", "Mathématiques")
-    choose_filter("Sujet\u00a0: Tous", "Compter")
+    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
+    choose_filter(UI.text("subject_filter", UI.text("all_subjects_short")), "Mathématiques")
+    choose_filter(UI.text("topic_filter", UI.text("all_topics_short")), "Compter")
     tap(SWITCH_CHILD, scroll_up_first=True)
     try:
         adb("shell", "wm", "user-rotation", "lock", "1")
-        visible("Qui va jouer\u202f?", rotation=1)
+        visible(UI.text("who_plays"), rotation=1)
         tap("ı")
-        tap("Filtres")
-        visible("Année\u00a0: P1")
-        visible("Matière\u00a0: Mathématiques")
-        visible("Sujet\u00a0: Compter")
+        tap(UI.text("filters"))
+        visible(UI.text("year_filter", "P1"))
+        visible(UI.text("subject_filter", "Mathématiques"))
+        visible(UI.text("topic_filter", "Compter"))
     finally:
         adb("shell", "wm", "user-rotation", *original)
 
@@ -97,44 +96,42 @@ def main() -> None:
     )
     seed(profiles, results)
     tap("Alice")
-    tap("Réparer les données endommagées")
+    tap(UI.text("repair_damaged_data"))
     parent()
-    visible(
-        "Les données endommagées seront réparées. Les résultats et progressions lisibles seront conservés."
-    )
-    tap("Annuler")
-    visible("Réparer les données endommagées")
-    tap("Réparer les données endommagées")
+    visible(UI.text("repair_keeps_readable"))
+    tap(UI.text("cancel"))
+    visible(UI.text("repair_damaged_data"))
+    tap(UI.text("repair_damaged_data"))
     parent()
-    tap("Réparer")
-    visible("★ Jeu terminé", absent=("Réparer les données endommagées",))
+    tap(UI.text("repair"))
+    visible(UI.text("game_done"), absent=(UI.text("repair_damaged_data"),))
     tap(SWITCH_CHILD, scroll_up_first=True)
-    tap("Espace parents")
+    tap(UI.text("parents_area"))
     parent()
-    tap("Supprimer Bob")
-    tap("Supprimer")
-    tap("Retour")
+    tap(UI.text("delete_child", "Bob"))
+    tap(UI.text("delete"))
+    tap(UI.text("back"))
     visible("Alice", absent=("Bob",))
     tap("Alice")
-    visible("★ Jeu terminé")
+    visible(UI.text("game_done"))
 
     seed([{"id": "a", "name": "Alice"}], "{broken")
-    tap("Réparer les données endommagées")
+    tap(UI.text("repair_damaged_data"))
     parent()
-    visible("Les données illisibles seront perdues. Les données lisibles seront conservées.")
-    tap("Réparer")
-    tap("Espace parents")
+    visible(UI.text("repair_loses_unreadable"))
+    tap(UI.text("repair"))
+    tap(UI.text("parents_area"))
     parent()
-    tap("Réinitialiser les résultats et la progression d’Alice")
-    tap("Réinitialiser")
-    tap("Retour")
+    tap(UI.text("reset_child", UI.text("of_name_elided", "Alice")))
+    tap(UI.text("reset"))
+    tap(UI.text("back"))
     tap("Alice")
     tap("Les étoiles à compter")
-    tap("Jouer")
+    tap(UI.text("play"))
     for answer in ("4", "6", "8"):
         tap(answer)
-        tap("Terminer" if answer == "8" else "Suivant")
-    visible("Partie terminée\u202f!")
+        tap(UI.text("finish") if answer == "8" else UI.text("next"))
+    visible(UI.text("game_over"))
     airplane_mode_is_on()
     print("Installed APK recovery and session regressions passed.")
 

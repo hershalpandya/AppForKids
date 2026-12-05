@@ -11,7 +11,15 @@ from read_aloud_suite import (
     tap_speaker,
     wait_for,
 )
-from smoke_test import airplane_mode_is_on, enter_text, pass_parent_check, restart_app, tap, visible
+from smoke_test import (
+    UI,
+    airplane_mode_is_on,
+    enter_text,
+    pass_parent_check,
+    restart_app,
+    tap,
+    visible,
+)
 
 CHILD = "Camille"
 COUNTING = "Les étoiles à compter"
@@ -37,10 +45,10 @@ def expect_silence() -> None:
 
 
 def add_child(name: str = CHILD) -> None:
-    tap("Ajouter un enfant")
+    tap(UI.text("add_child"))
     pass_parent_check()
     enter_text(name)
-    tap("Ajouter")
+    tap(UI.text("add"))
 
 
 def counting_game() -> None:
@@ -54,7 +62,7 @@ def counting_game() -> None:
         raise AssertionError(f"Instructions played more than once: {named()}")
 
     clear_log()
-    tap("Jouer")
+    tap(UI.text("play"))
     expect_silence()
     tap("3")
     expect_clip("game-compter-les-etoiles-retry-1")
@@ -64,9 +72,9 @@ def counting_game() -> None:
     visible("Bravo, il y a 4 étoiles !")
     expect_silence()
     clear_log()
-    tap("Suivant")
+    tap(UI.text("next"))
     expect_silence()
-    tap("Retour au catalogue")
+    tap(UI.text("back_to_catalogue"))
 
 
 def matching_game() -> None:
@@ -74,7 +82,7 @@ def matching_game() -> None:
     tap(SYNONYMS)
     expect_clip("game-les-mots-de-meme-sens-instructions")
     clear_log()
-    tap("Jouer")
+    tap(UI.text("play"))
     expect_silence()
     tap("content")
     expect_silence()
@@ -87,7 +95,7 @@ def matching_game() -> None:
 
 
 def set_automatic_audio(enabled: bool) -> None:
-    tap("Espace parents")
+    tap(UI.text("parents_area"))
     pass_parent_check()
     current = visible(AUTOMATIC_AUDIO).get("checked")
     if current != str(not enabled).lower():
@@ -95,7 +103,7 @@ def set_automatic_audio(enabled: bool) -> None:
     tap(AUTOMATIC_AUDIO)
     if visible(AUTOMATIC_AUDIO).get("checked") != str(enabled).lower():
         raise AssertionError(f"Expected switch to become {enabled}")
-    tap("Retour")
+    tap(UI.text("back"))
 
 
 def parent_switch() -> None:
@@ -112,7 +120,7 @@ def parent_switch() -> None:
     expect_silence()
     tap_speaker(COUNTING)
     expect_clip("game-compter-les-etoiles-title")
-    tap("Jouer")
+    tap(UI.text("play"))
     clear_log()
     expect_silence()
     tap("3")

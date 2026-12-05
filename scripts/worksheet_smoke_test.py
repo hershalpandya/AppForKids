@@ -11,11 +11,13 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from app_registry import default_app_id, registry
+from app_strings import AppStrings
 from preview_review import prepare
 from smoke_test import (
     ART_PROFILE_ASSETS,
     LOOK_ART_ASSETS,
     READ_ALOUD_ASSETS,
+    UI,
     adb,
     airplane_mode_is_on,
     choose_filter,
@@ -28,6 +30,8 @@ from smoke_test import (
 from smoke_test import PACKAGE as RELEASE_PACKAGE
 
 PACKAGE = registry().app(default_app_id()).preview_application_id
+# The preview is a debug build: its name comes from the debug strings.
+PREVIEW = AppStrings.load(registry().app(default_app_id()), "debug")
 FIXTURES = Path(__file__).resolve().parents[1] / "tests/fixtures"
 P1_FIXTURE = FIXTURES / "les-jetons-a-reunir-preview.json"
 P3_FIXTURE = FIXTURES / "les-mots-classifies-preview.json"
@@ -59,22 +63,24 @@ def play_p1_worksheet() -> None:
     open_fixture(P1_FIXTURE)
     see = partial(visible, package=PACKAGE)
     touch = partial(tap, package=PACKAGE)
-    see("Petits Pas · Aperçu")
-    see("Aperçu du brouillon")
+    see(PREVIEW.text("app_name"))
+    see(UI.text("preview_draft"))
     see("Les étoiles à compter")
     see("Mathématiques → Compter")
-    choose_filter("Année\u00a0: Toutes", "P1", PACKAGE)
+    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1", PACKAGE)
     see("Les jetons à réunir")
-    see("À classer")
-    choose_filter("Matière\u00a0: Toutes", "Mathématiques", PACKAGE)
+    see(UI.text("unclassified"))
+    choose_filter(
+        UI.text("subject_filter", UI.text("all_subjects_short")), "Mathématiques", PACKAGE
+    )
     see("Les étoiles à compter", absent=("Les jetons à réunir",))
-    touch("Filtres", scroll_up_first=True)
-    touch("Effacer les filtres")
-    choose_filter("Sujet\u00a0: Tous", "Compter", PACKAGE)
-    see("Les étoiles à compter", absent=("Les jetons à réunir", "À classer"))
-    choose_filter("Sujet\u00a0: Compter", "Tous les sujets", PACKAGE)
-    choose_filter("Année\u00a0: Toutes", "P1", PACKAGE)
-    see("À classer")
+    touch(UI.text("filters"), scroll_up_first=True)
+    touch(UI.text("clear_filters"))
+    choose_filter(UI.text("topic_filter", UI.text("all_topics_short")), "Compter", PACKAGE)
+    see("Les étoiles à compter", absent=("Les jetons à réunir", UI.text("unclassified")))
+    choose_filter(UI.text("topic_filter", "Compter"), UI.text("all_topics"), PACKAGE)
+    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1", PACKAGE)
+    see(UI.text("unclassified"))
     # The compact catalogue needs a shorter viewport to move the title under the taskbar.
     with emulator_viewport(80):
         for _ in range(5):
@@ -103,7 +109,7 @@ def play_p1_worksheet() -> None:
         # In that case tap() still checks that the visible control is reachable.
         touch("Les jetons à réunir")
     see("Exemple\u00a0: ● ● et ● font 3 jetons.")
-    touch("Jouer")
+    touch(UI.text("play"))
     see("Combien de jetons en tout\u202f?")
     see("● ● ●")
     see("● ●")
@@ -111,17 +117,17 @@ def play_p1_worksheet() -> None:
     see("Compte chaque jeton des deux lignes.")
     touch("5")
     see("Bravo, 3 et 2 font 5 jetons\u202f!")
-    touch("Suivant")
+    touch(UI.text("next"))
     see("● ● ● ●")
     see("● ● ●")
     touch("8")
     see("Commence à 4 et compte encore 3 jetons.")
     touch("7")
     see("Bravo, 4 et 3 font 7 jetons\u202f!")
-    touch("Terminer")
-    see("Partie terminée\u202f!")
-    see("Bravo, tu as répondu à toutes les questions.")
-    touch("Retour au catalogue")
+    touch(UI.text("finish"))
+    see(UI.text("game_over"))
+    see(UI.text("completion_questions"))
+    touch(UI.text("back_to_catalogue"))
     see("Les jetons à réunir")
     airplane_mode_is_on()
 
@@ -131,20 +137,22 @@ def play_p3_worksheet() -> None:
     open_fixture(P3_FIXTURE)
     see = partial(visible, package=PACKAGE)
     touch = partial(tap, package=PACKAGE)
-    see("Petits Pas · Aperçu")
-    see("Aperçu du brouillon")
-    choose_filter("Année\u00a0: Toutes", "P3", PACKAGE)
-    choose_filter("Sujet\u00a0: Tous", "Mots de même sens", PACKAGE)
+    see(PREVIEW.text("app_name"))
+    see(UI.text("preview_draft"))
+    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P3", PACKAGE)
+    choose_filter(
+        UI.text("topic_filter", UI.text("all_topics_short")), "Mots de même sens", PACKAGE
+    )
     if len(visible_matches("Les mots de même sens", PACKAGE)) != 1:
         raise AssertionError("The matching draft must replace the bundled game in the preview")
     see("Mathématiques → Compter\u202f; Français → Mots de même sens")
-    choose_filter("Sujet\u00a0: Mots de même sens", "Compter", PACKAGE)
+    choose_filter(UI.text("topic_filter", "Mots de même sens"), "Compter", PACKAGE)
     if len(visible_matches("Les mots de même sens", PACKAGE)) != 1:
         raise AssertionError("The draft must appear once under its counting topic")
-    choose_filter("Sujet\u00a0: Compter", "Mots de même sens", PACKAGE)
+    choose_filter(UI.text("topic_filter", "Compter"), "Mots de même sens", PACKAGE)
     see("Les mots de même sens", absent=("Les étoiles à compter",))
     touch("Les mots de même sens")
-    touch("Jouer")
+    touch(UI.text("play"))
     touch("content")
     # A chosen word shows « ● » before it as well as its colour.
     source_x = int(see("● content").attrib["bounds"].split(",", 1)[0][1:])
@@ -163,17 +171,17 @@ def play_p3_worksheet() -> None:
         see(hint, rotation=0)
         adb("shell", "wm", "user-rotation", "lock", "1")
         see(hint, rotation=1)
-        see("Paires associées\u00a0: 1 sur 3")
+        see(UI.text("pair_progress", 1, 3))
         if see("● commencer").get("selected") != "true":
             raise AssertionError("Recreating the matching round must restore the selected tile")
-        see("Mot choisi\u00a0: commencer")
+        see(UI.text("chosen_word", "commencer"))
     finally:
         adb("shell", "wm", "user-rotation", *original_rotation)
 
     touch("débuter")
     touch("joli")
     touch("beau")
-    touch("Terminer")
+    touch(UI.text("finish"))
     see("Bravo, tu as retrouvé toutes les paires de synonymes\u202f!")
     airplane_mode_is_on()
 
