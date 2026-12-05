@@ -201,7 +201,6 @@ EXTRA_SECONDS = 6.0
 
 # TTS reads every word it is sent, instructions included (#137): a text must be only what the
 # child hears. Each SpeechLanguage has its own pattern; this is French's.
-VOICE_INSTRUCTION = FRENCH.voice_instruction
 
 
 def wav_seconds(audio: bytes) -> float:
@@ -737,7 +736,6 @@ def plan(texts: dict[str, str], model: str, characters: int) -> None:
 
 TRANSCRIBE_MODEL = "gemini-3.8-flash"
 TRANSCRIBE_GROUP = 8
-TRANSCRIBE_PROMPT = FRENCH.transcribe_prompt
 
 
 def transcribe_group(review: Path, keys: list[str], model: str, api: str) -> list[str]:

@@ -57,9 +57,9 @@ repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 # The draft names its app; one without app identity is a Petits Pas game. An explicit --app must
 # agree with it, which preview_review.py checks before anything is built or installed.
 if [[ -z $app ]]; then
-    app=$(python3 -c 'import json, sys
-game = json.load(open(sys.argv[1], encoding="utf-8"))
-print(game.get("app", "petits-pas") if isinstance(game, dict) else "petits-pas")' "$1")
+    app=$(PYTHONPATH="$repo/scripts" python3 -c 'import json, sys
+from preview_review import app_of
+print(app_of(json.load(open(sys.argv[1], encoding="utf-8"))))' "$1")
 fi
 python3 "$repo/scripts/preview_review.py" --app "$app" --review "$review" "$1"
 

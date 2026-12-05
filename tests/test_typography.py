@@ -49,7 +49,6 @@ class AppTypographyTest(unittest.TestCase):
 
     def test_a_language_without_a_check_reports_nothing(self) -> None:
         little_steps = registry().app("little-steps")
-        self.assertFalse(typography.covered(little_steps))
         self.assertEqual(typography.findings(little_steps, {"prompt": "Anything !"}), [])
 
 

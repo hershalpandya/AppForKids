@@ -173,7 +173,7 @@ def dutch_comparable(text: str) -> str:
     words = (DUTCH_NUMBER_WORDS.get(word, word) for word in re.findall(r"[\w]+", text))
     joined = "".join(words)
     # Accents only mark stress or a vowel break (« één », « geïnteresseerd »).
-    return joined.translate(str.maketrans("áéíóúëïöü", "aeiouëiou")).replace("ë", "e")
+    return joined.translate(str.maketrans("áéíóúëïöü", "aeioueiou"))
 
 
 DUTCH = SpeechLanguage(

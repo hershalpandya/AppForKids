@@ -252,40 +252,34 @@ final class AppScreens {
   }
 
   /**
-   * Fails unless every child picture of the view described {@code description}, such as each star
-   * of a counting row, is drawn whole: none is clipped by the card around it or the screen.
+   * Fails unless the counting row described {@code description} is whole on screen and every one of
+   * its stars lies inside it, so none is cut off by its card or the screen.
    */
-  AppScreens picturesWhole(String description) {
+  AppScreens starsWhole(String description) {
     idle();
     View described =
         find(
             activity.getWindow().getDecorView(),
             view ->
-                view.getContentDescription() != null
+                view instanceof StarFrame
+                    && view.getContentDescription() != null
                     && description.equals(view.getContentDescription().toString()));
-    if (described == null) throw new AssertionError("Nothing described « " + description + " »");
-    List<View> pictures = new ArrayList<>();
-    collectPictures(described, pictures);
-    if (pictures.isEmpty()) throw new AssertionError("No pictures in « " + description + " »");
-    for (View picture : pictures) {
-      Rect visible = new Rect();
-      if (!picture.getGlobalVisibleRect(visible)
-          || visible.width() != picture.getWidth()
-          || visible.height() != picture.getHeight()) {
+    if (described == null) throw new AssertionError("No stars described « " + description + " »");
+    StarFrame stars = (StarFrame) described;
+    Rect visible = new Rect();
+    if (!stars.getGlobalVisibleRect(visible)
+        || visible.width() != stars.getWidth()
+        || visible.height() != stars.getHeight()) {
+      throw new AssertionError("« " + description + " » is cut off on " + device + ": " + visible);
+    }
+    Rect frame = new Rect(0, 0, stars.getWidth(), stars.getHeight());
+    for (Rect star : stars.starBounds()) {
+      if (!frame.contains(star)) {
         throw new AssertionError(
-            "A picture of « " + description + " » is cut off on " + device + ": " + visible);
+            "A star of « " + description + " » is outside its row on " + device + ": " + star);
       }
     }
     return this;
-  }
-
-  private static void collectPictures(View view, List<View> pictures) {
-    if (view instanceof android.widget.ImageView) pictures.add(view);
-    if (view instanceof ViewGroup) {
-      ViewGroup group = (ViewGroup) view;
-      for (int i = 0; i < group.getChildCount(); i++)
-        collectPictures(group.getChildAt(i), pictures);
-    }
   }
 
   AppScreens fullyVisible(String label) {

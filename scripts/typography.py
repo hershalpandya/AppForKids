@@ -17,10 +17,6 @@ CHECKS: dict[str, Callable[[Any], Iterator[str]]] = {
 }
 
 
-def covered(app: AppProfile) -> bool:
-    return app.language in CHECKS
-
-
 def findings(app: AppProfile, game: Any) -> list[str]:
     """Typography findings for a game in this app's language; none where no check exists yet."""
     check = CHECKS.get(app.language)

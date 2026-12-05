@@ -236,7 +236,7 @@ public final class WorksheetPresentationTest {
       for (int i = 0; forms != null && i < forms.length(); i++) {
         forms.getJSONObject(i).put("visualRows", new JSONArray().put(nine));
       }
-      preview(draft, AppScreens.P1_GAME, device).picturesWhole(nine);
+      preview(draft, AppScreens.P1_GAME, device).starsWhole(nine);
     }
   }
 
