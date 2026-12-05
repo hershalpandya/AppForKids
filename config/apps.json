@@ -6,7 +6,8 @@
       "applicationId": "be.hershalpandya.appforkids",
       "locale": "fr-BE",
       "schoolSystem": "fwb",
-      "grades": ["P1", "P2", "P3", "P4", "P5", "P6"]
+      "grades": ["P1", "P2", "P3", "P4", "P5", "P6"],
+      "draftGrades": ["P1", "P3"]
     },
     {
       "id": "kleine-stapjes",
@@ -21,7 +22,8 @@
         "Leerjaar 4",
         "Leerjaar 5",
         "Leerjaar 6"
-      ]
+      ],
+      "draftGrades": []
     },
     {
       "id": "little-steps",
@@ -29,12 +31,46 @@
       "applicationId": "be.hershalpandya.appforkids.littlesteps",
       "locale": "en-IN",
       "schoolSystem": "cbse",
-      "grades": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"]
+      "grades": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"],
+      "draftGrades": []
     }
   ],
   "routes": [
-    { "sourceLanguage": "fr", "app": "petits-pas" },
-    { "sourceLanguage": "nl", "app": "kleine-stapjes" },
-    { "sourceLanguage": "en", "app": "little-steps" }
+    {
+      "sourceLanguage": "fr",
+      "app": "petits-pas",
+      "enabled": true,
+      "requiresAdaptation": false,
+      "reviewRequirements": [
+        "french-language-review",
+        "fwb-grade-fit",
+        "subject-accuracy",
+        "answer-key"
+      ]
+    },
+    {
+      "sourceLanguage": "nl",
+      "app": "kleine-stapjes",
+      "enabled": true,
+      "requiresAdaptation": false,
+      "reviewRequirements": [
+        "flemish-dutch-language-review",
+        "flanders-grade-fit",
+        "subject-accuracy",
+        "answer-key"
+      ]
+    },
+    {
+      "sourceLanguage": "en",
+      "app": "little-steps",
+      "enabled": true,
+      "requiresAdaptation": false,
+      "reviewRequirements": [
+        "indian-english-language-review",
+        "cbse-grade-fit",
+        "subject-accuracy",
+        "answer-key"
+      ]
+    }
   ]
 }

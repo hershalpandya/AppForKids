@@ -3,6 +3,29 @@ name: worksheet-to-game
 description: Turn worksheet images, a scanned PDF, a transcription or a researched topic into a playable AppForKids P1 or P3 draft. Use for a new worksheet game, a game with no worksheet, or a parent's correction to an existing draft.
 ---
 
+## Resolve a new request
+
+Before creating a new draft, collect the source language, target app, school level and learning
+goal. Reuse choices the parent supplied. Identify the source language from the material when
+clear. Mark a choice unresolved when it is missing, uncertain or has more than one material
+interpretation. Do not infer the target app from the worksheet language. A correction follows
+the existing draft instead of starting a new intake.
+
+Write these choices as UTF-8 JSON in the private working folder, using `sourceLanguage`,
+`targetApp`, `grade`, and `learningGoal`; use `null` for an unresolved value. Set
+`adaptationRequested` to `true` only for an explicit adaptation request. Run
+`python3 scripts/worksheet_intake.py < /path/to/intake.json`. The command returns JSON on stdout:
+`ok: false` contains field-level `issues` and their valid `options`; `ok: true` contains the
+resolved `intake`, `profile`, `grade`, `route`, and `reviewRequirements`. A nonzero exit means
+the intake is not resolved.
+
+Ask the parent only about unresolved choices, preserving the other values, then run the command
+again. Explain an unsupported cross-language route using its returned message; never start a draft
+for it. Once `ok` is true, use the resolved profile, grade and route for the draft, apply every
+returned review requirement, and save the complete result in the private source review. The
+current Petits Pas draft grades are P1 and P3; other registered apps and grades become available
+when their authoring workflows are implemented.
+
 ## Read the source
 
 For a new draft, take the worksheet batch, intended year, learning goal and teaching constraints. Read each supplied JPG, PNG or PDF page with the available image or document tools. If a page is unreadable, ask for a page-labelled transcription, including the relevant diagram. Use the parent's prompt to select exercises. Record page and item references, what each item says or shows, and conflicts or missing information. Set uncertain exercises aside and use the readable ones. Ask specific questions for decisions that need the parent.

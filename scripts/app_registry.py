@@ -36,6 +36,7 @@ def load_registry(path: Path = REGISTRY) -> dict[str, Any]:
             "locale",
             "schoolSystem",
             "grades",
+            "draftGrades",
         }:
             raise ValueError("Invalid app profile fields")
         for key in ("id", "name", "applicationId", "locale", "schoolSystem"):
@@ -56,21 +57,53 @@ def load_registry(path: Path = REGISTRY) -> dict[str, Any]:
             or len(set(grades)) != len(grades)
         ):
             raise ValueError(f"Invalid grades for {app_id}")
+        draft_grades = app["draftGrades"]
+        if (
+            not isinstance(draft_grades, list)
+            or any(not isinstance(grade, str) or grade not in grades for grade in draft_grades)
+            or len(set(draft_grades)) != len(draft_grades)
+        ):
+            raise ValueError(f"Invalid draft grades for {app_id}")
         if app_id in ids or package in packages:
             raise ValueError("Duplicate app id or application ID")
         ids.add(app_id)
         packages.add(package)
         locales[app_id] = locale
     route_apps: set[str] = set()
+    route_pairs: set[tuple[str, str]] = set()
     for route in routes:
-        if not isinstance(route, dict) or set(route) != {"sourceLanguage", "app"}:
+        if not isinstance(route, dict) or set(route) != {
+            "sourceLanguage",
+            "app",
+            "enabled",
+            "requiresAdaptation",
+            "reviewRequirements",
+        }:
             raise ValueError("Invalid route fields")
         app_id, language = route["app"], route["sourceLanguage"]
-        if not isinstance(app_id, str) or app_id not in locales or app_id in route_apps:
-            raise ValueError("Unknown or duplicate route app")
-        if language != locales[app_id][:2]:
-            raise ValueError("Only same-language routes are supported")
-        route_apps.add(app_id)
+        if not isinstance(app_id, str) or app_id not in locales:
+            raise ValueError("Unknown route app")
+        if not isinstance(language, str) or not re.fullmatch(r"[a-z]{2}", language):
+            raise ValueError("Invalid route language")
+        if (app_id, language) in route_pairs:
+            raise ValueError("Duplicate route")
+        route_pairs.add((app_id, language))
+        if not isinstance(route["enabled"], bool) or not isinstance(
+            route["requiresAdaptation"], bool
+        ):
+            raise ValueError("Routes must explicitly set enabled and requiresAdaptation")
+        requirements = route["reviewRequirements"]
+        if (
+            not isinstance(requirements, list)
+            or not requirements
+            or any(not isinstance(item, str) or not item.strip() for item in requirements)
+            or len(set(requirements)) != len(requirements)
+        ):
+            raise ValueError("Invalid route review requirements")
+        if language != locales[app_id][:2] and not route["requiresAdaptation"]:
+            raise ValueError("Cross-language routes must require explicit adaptation")
+        if language == locales[app_id][:2] and route["enabled"]:
+            route_apps.add(app_id)
     if route_apps != ids:
         raise ValueError("Every app needs a route")
     french = next((app for app in apps if app["id"] == "petits-pas"), None)
