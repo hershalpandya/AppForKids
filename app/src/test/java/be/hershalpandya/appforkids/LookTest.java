@@ -49,7 +49,7 @@ public final class LookTest {
       List<String> faults, Look look, String what, int foreground, int background, double ratio) {
     double actual = Look.contrast(foreground, background);
     if (actual < ratio) {
-      faults.add(String.format("%s: %s at %.2f:1, needs %.1f:1", look.label, what, actual, ratio));
+      faults.add(String.format("%s: %s at %.2f:1, needs %.1f:1", look.id, what, actual, ratio));
     }
   }
 }

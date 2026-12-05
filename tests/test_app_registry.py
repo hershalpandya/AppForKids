@@ -2,10 +2,11 @@ import json
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ElementTree
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from app_registry import REGISTRY, generate, load_registry, registry  # noqa: E402
+from app_registry import APP_SOURCES, REGISTRY, generate, load_registry, registry  # noqa: E402
 
 
 class AppRegistryTest(unittest.TestCase):
@@ -56,6 +57,30 @@ class AppRegistryTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     generate("petits-pas", Path(directory) / "AppProfile.java", path)
                 self.assertFalse((Path(directory) / "AppProfile.java").exists())
+
+    def test_apps_own_all_their_text_and_shared_code_has_none(self) -> None:
+        def names(folder: Path) -> set[str]:
+            found: set[str] = set()
+            for path in (folder / "res").glob("values*/*.xml"):
+                root = ElementTree.parse(path).getroot()
+                found |= {e.get("name", "") for e in root if e.tag in ("string", "plurals")}
+            return found
+
+        self.assertEqual(names(APP_SOURCES / "main"), set())
+        expected = names(registry().app("petits-pas").folder)
+        self.assertIn("app_name", expected)
+        built = [app for app in registry().apps if app.folder.is_dir()]
+        self.assertIn("petits-pas", [app.id for app in built])
+        for app in built:
+            with self.subTest(app=app.id):
+                self.assertEqual(names(app.folder), expected)
+                self.assertTrue((app.assets / "games/catalogue.json").is_file())
+
+    def test_flavor_and_folder_follow_the_app_id(self) -> None:
+        app = registry().app("kleine-stapjes")
+        self.assertEqual(app.flavor, "kleineStapjes")
+        self.assertEqual(app.folder, APP_SOURCES / "kleineStapjes")
+        self.assertEqual(app.preview_application_id, app.application_id + ".preview")
 
     def test_duplicate_json_fields_are_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

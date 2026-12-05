@@ -254,7 +254,7 @@ public final class WorksheetPresentationTest {
   private static GameDefinition load(JSONObject draft) throws Exception {
     return GameDefinition.load(
         new ByteArrayInputStream(draft.toString().getBytes(StandardCharsets.UTF_8)),
-        RuntimeEnvironment.getApplication().getAssets());
+        RuntimeEnvironment.getApplication());
   }
 
   private static JSONObject starter(String id, String subject, String topic) throws Exception {

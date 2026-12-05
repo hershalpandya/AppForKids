@@ -10,6 +10,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.ParameterizedRobolectricTestRunner;
 import org.robolectric.ParameterizedRobolectricTestRunner.Parameters;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 
@@ -46,7 +47,7 @@ public final class LookScreenshotTest {
   public void open() {
     app.launch().addChild("Zoe").tap("Espace parents").passParentCheck();
     // The chosen look reads « ● Pâte à modeler »; a new installation starts with the default.
-    if (look != Look.DEFAULT) app.tap(look.label);
+    if (look != Look.DEFAULT) app.tap(RuntimeEnvironment.getApplication().getString(look.label));
     app.tap("Retour").tap("Zoe");
   }
 
