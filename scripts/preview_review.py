@@ -11,26 +11,17 @@ from pathlib import Path
 from typing import Any
 from zipfile import ZipFile
 
-import typography
-from app_registry import PETITS_PAS, AppProfile, registry
-from game_format import AppVocabulary, validate_game
+from app_registry import PETITS_PAS, registry
+from game_format import AppVocabulary
 from jsonio import DataError, encoded, fields, nonempty, read_json
 from release_snapshot import capture, opened, verify_preview_apk
-from worksheet_drafts import DraftError, check_preview, private
+from worksheet_drafts import DraftError, check_preview, checked_draft, drafting_app, private
 
 REPO = Path(__file__).resolve().parents[1]
 
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def drafting_app(app_id: str) -> AppProfile:
-    """An app whose worksheet drafts can be reviewed and previewed."""
-    app = registry().app(app_id)
-    if not app.draft_grades:
-        raise DraftError(f"Worksheet drafts are not yet available for {app.name}.")
-    return app
 
 
 def app_of(game: Any) -> str:
@@ -104,9 +95,8 @@ def asset_inputs(game: Any) -> dict[str, str]:
 
 
 def prepare(draft: Path, evidence: Path, app: str = PETITS_PAS) -> None:
-    drafting_app(app)
     private(evidence)
-    game = validate_game(read_json(draft), draft, AppVocabulary.for_app(app))
+    game = checked_draft(read_json(draft), draft, app)
     assets = asset_inputs(game)
     lenses = ["answers", "gradeFit", "regionalWording", "language"]
     if any(key.startswith("audio/") for key in assets):
@@ -129,12 +119,7 @@ def prepare(draft: Path, evidence: Path, app: str = PETITS_PAS) -> None:
 def check(draft: Path, evidence: Path, app: str, apk: Path | None = None) -> None:
     profile = drafting_app(app)
     check_preview(draft)
-    game = validate_game(read_json(draft), draft, AppVocabulary.for_app(app))
-    if game["year"] not in profile.draft_grades:
-        raise DraftError("Draft grade is not enabled for this app.")
-    problem = typography.failure(profile, game)
-    if problem:
-        raise DraftError(problem)
+    game = checked_draft(read_json(draft), draft, app)
     private(evidence)
     review = read_json(evidence)
     fields(

@@ -8,7 +8,7 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
-from worksheet_drafts import answer_key, digest, json_bytes  # noqa: E402
+from worksheet_drafts import DraftError, answer_key, checked_draft, digest, json_bytes  # noqa: E402
 
 SCRIPT = REPO / "scripts/worksheet_drafts.py"
 GAME = REPO / "app/src/petitsPas/assets/games/compter-les-etoiles.json"
@@ -339,6 +339,16 @@ class KleineStapjesDraftTest(unittest.TestCase):
         self.game_file = self.base / "game.json"
         self.review = self.base / "review.md"
         self.review.write_text(DUTCH_REVIEW, encoding="utf-8")
+
+    def test_the_draft_gate_checks_app_grade_and_typography(self) -> None:
+        game = checked_draft(self.game, "draft", "kleine-stapjes", "Leerjaar 1")
+        self.assertEqual(game["year"], "Leerjaar 1")
+        with self.assertRaisesRegex(DraftError, "does not match the saved intake"):
+            checked_draft(self.game, "draft", "kleine-stapjes", "Leerjaar 2")
+        with self.assertRaisesRegex(DraftError, "not yet available for Little Steps"):
+            checked_draft(self.game, "draft", "little-steps")
+        with self.assertRaisesRegex(DraftError, "nl-BE typography check failed"):
+            checked_draft({**self.game, "title": "Samen tot tien !"}, "draft", "kleine-stapjes")
 
     def create(self, ok: bool = True) -> subprocess.CompletedProcess[str]:
         self.game_file.write_text(json.dumps(self.game, ensure_ascii=False), encoding="utf-8")
