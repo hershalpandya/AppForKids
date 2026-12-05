@@ -133,10 +133,12 @@ def play_p3_worksheet() -> None:
     touch = partial(tap, package=PACKAGE)
     see("Petits Pas · Aperçu")
     see("Aperçu du brouillon")
+    choose_filter("Année\u00a0: Toutes", "P3", PACKAGE)
+    choose_filter("Sujet\u00a0: Tous", "Mots de même sens", PACKAGE)
     if len(visible_matches("Les mots de même sens", PACKAGE)) != 1:
         raise AssertionError("The matching draft must replace the bundled game in the preview")
     see("Mathématiques → Compter\u202f; Français → Mots de même sens")
-    choose_filter("Sujet\u00a0: Tous", "Compter", PACKAGE)
+    choose_filter("Sujet\u00a0: Mots de même sens", "Compter", PACKAGE)
     if len(visible_matches("Les mots de même sens", PACKAGE)) != 1:
         raise AssertionError("The draft must appear once under its counting topic")
     choose_filter("Sujet\u00a0: Compter", "Mots de même sens", PACKAGE)
