@@ -83,24 +83,21 @@ In revised question 2, try **Autant**, check the hint « Compte en bas, puis com
 
 ## Validate and approve the exact revision
 
-Use the private JSON you just played as `family_draft`. Set `family_private_dir` to the private folder where you keep family release records and approvals. Use the same approval store for later updates.
+Use an app-tagged draft (for Petits Pas, `"app": "petits-pas"`) and its private review evidence. Open the reviewed draft with a private snapshot path.
 
 ```bash
-family_private_dir="$HOME/AppForKids-private"
-mkdir -p -m 700 "$family_private_dir"
 family_store="$family_private_dir/approved"
-python3 scripts/release.py validate "$family_draft"
+family_preview="$family_private_dir/opened-preview.json"
+bash scripts/preview-worksheet.sh --review "$family_review" --snapshot "$family_preview" --build "$family_draft"
 ```
 
-If validation fails, give the agent the file, question number and message. Ask it to correct the draft and key, run validation again and reopen the preview before you approve.
-
-Once you approve the answers, feedback, year, resolved classification and playable preview for that revision, run the approval command.
+The agent identifies the opened preview in chat by app, game ID, revision, classification and fingerprint. Play that preview and check its answer key. Approve it once in chat by naming the fingerprint. The agent records that approval with the fingerprint printed by the preview command.
 
 ```bash
-python3 scripts/release.py approve --store "$family_store" "$family_draft"
+python3 scripts/release.py approve --app petits-pas --store "$family_store"   --fingerprint "$family_fingerprint" "$family_preview"
 ```
 
-Confirm the selector printed by the command matches the revision you reviewed and record it with the private answer key. If the agent is running the command for you, name that revision in your approval. Approval saves a snapshot of the exact content. If you change a game after approval, preview it again under a higher revision and approve that revision.
+Keep the approval store in the private workspace. It contains the frozen game and its referenced assets, so later edits to the working draft do not affect a release. Keep approved snapshots until the lead developer chooses to remove them. If playable content, displayed classification or referenced assets change, open and approve a new preview. Retrying the same approval reuses the saved receipt.
 
 ## Set up the signing command
 
@@ -150,7 +147,7 @@ build_signed "$family_keystore" "$family_alias" \
   --version-code 1 --output "$family_apk_dir/appforkids-v1.apk"
 ```
 
-For an update, set `family_previous_apk` to the saved APK currently installed on the tablet and choose a higher Android version code. The bundled catalogue is included automatically. Use `--game ID@REVISION` for each additional privately approved game or newer approved revision. Replace `family_selector` with the selector printed at approval. If a saved selector lists an approval at or below the bundled revision, the build uses the bundled revision. Existing schema 1 approvals remain usable without changing their snapshots. The original starter revisions have mapped labels. Other schema 1 games show **À classer**. See the [classification contract](classification-contract.md).
+For an update, set `family_previous_apk` to the saved APK currently installed on the tablet and choose a higher Android version code. The bundled catalogue is included automatically. Use `--game ID@REVISION` for each additional privately approved game or newer approved revision. Replace `family_selector` with the selector printed at approval. A frozen selection packages its approved bytes. Legacy selections at or below the bundled revision use the bundled revision. Existing schema 1 approvals remain usable without changing their snapshots. The original starter revisions have mapped labels. Other schema 1 games show **À classer**. See the [classification contract](classification-contract.md).
 
 ```bash
 family_previous_apk="/absolute/path/to/the-installed-family-release.apk"
@@ -181,6 +178,8 @@ After the update, turn on airplane mode and make sure Wi-Fi is off. Close and re
 ### Physical tablet verification record
 
 On 2026-11-27, a Samsung SM-T500 running Android 12 installed the original family APK at version code 1 and opened **Les étoiles à compter**. The family-signed version 2 installed over it, and Android reported the same first installation time. In airplane mode with Wi-Fi off, **Les rangées à comparer** and **Les étoiles à compter** completed under **P1**, and **Les mots de même sens** completed under **P3**. The check exercised wrong answers and retry feedback in all three games.
+
+On 2026-12-05, the parent approved the frozen preview of **Les mots de même sens** revision 2 in chat by its fingerprint. The family-signed version 5, built from that approval with version 4 as the previous APK, installed over version 4 with a streamed `adb install -r`, and the existing profiles remained. In airplane mode with media volume 0, the card appeared once under **P3** › Français → Mots de même sens, a wrong match showed the approved hint, and the round finished with the approved feedback.
 
 On this Samsung tablet, **File transfer** let the Mac see the device. ADB also needed **USB debugging** in Developer options and approval of the USB prompt. The streamed ADB install timed out. Copying the APK to the tablet before invoking the package installer worked for the first install and update. With the tablet authorized over USB, the update command was:
 
@@ -222,11 +221,10 @@ PYTHON
 python3 scripts/release.py validate "$broken_draft"
 ```
 
-Validate the reviewed sample, approve `les-rangees-a-comparer@2` and build both APKs with the rehearsal key.
+Add `"app": "petits-pas"` to the private rehearsal draft, prepare its review evidence, then open and approve the frozen preview using the [approval steps above](#validate-and-approve-the-exact-revision). Use `rehearsal_store` as the approval store and build both APKs with the rehearsal key.
 
 ```bash
 python3 scripts/release.py validate "$rehearsal_draft"
-python3 scripts/release.py approve --store "$rehearsal_store" "$rehearsal_draft"
 keytool -genkeypair -storetype PKCS12 \
   -keystore "$rehearsal_keystore" -alias "$rehearsal_alias" \
   -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=AppForKids Rehearsal'

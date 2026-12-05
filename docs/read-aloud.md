@@ -184,3 +184,8 @@ Recordings are optional for a worksheet. After parent approval, bundle the MP3 a
 using [Generate and approve](#generate-and-approve), then rebuild the preview. Approved worksheet
 feedback clips take precedence when automatic audio is enabled. Prompts, choices and completion audio
 play on tap. On narrow matching boards the 🔊 sits below its tile to leave room for the word.
+
+Game approval happens after the reviewed clips are in the preview APK. The [frozen preview
+workflow](parent-handoff.md#validate-and-approve-the-exact-revision) binds the game to those exact
+recordings. A replacement recording requires a fresh game preview and approval. Release packaging
+uses the recordings saved with the selected approval.

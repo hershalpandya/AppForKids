@@ -211,6 +211,7 @@ def save_revision(
     if requested is not None and requested != [intake["intake"]["targetApp"]]:
         raise DraftError("A different target app needs an independent draft and new intake.")
     game = validate_game(read_json(game_path), game_path)
+    game = {"app": intake["intake"]["targetApp"], **game}
     check_game(game, intake)
     revisions = revision_paths(folder)
     if first and revisions:

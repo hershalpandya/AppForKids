@@ -48,16 +48,16 @@ APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:verifyRoborazziDebug
 
 These tools read the Petits Pas profile today and refuse or ignore other apps. Each has an issue:
 
-| Tool                           | Limitation                                                                     | Issues                 |
-| ------------------------------ | ------------------------------------------------------------------------------ | ---------------------- |
-| `scripts/preview-worksheet.sh` | `--app` builds and opens the app's preview; draft validation is Petits Pas's   | #145, #148, #152       |
-| `scripts/release.py`           | Grades, typography, vocabularies and approvals; builds only `petitsPasRelease` | #144, #147, #150       |
-| `scripts/read_aloud.py`        | `check --app` works for any app; voice and transcription prompts are French    | #145, #148             |
-| Language review skill          | Belgian French only                                                            | #145, #146, #148, #149 |
-| Coverage gate                  | Measured on Petits Pas                                                         | —                      |
+| Tool                           | Limitation                                                                   | Issues                 |
+| ------------------------------ | ---------------------------------------------------------------------------- | ---------------------- |
+| `scripts/preview-worksheet.sh` | `--app` builds and opens the app's preview; draft validation is Petits Pas's | #145, #148, #152       |
+| `scripts/release.py`           | Only Petits Pas ships release configuration and approved starters so far     | #147, #150             |
+| `scripts/read_aloud.py`        | `check --app` works for any app; voice and transcription prompts are French  | #145, #148             |
+| Language review skill          | Belgian French only                                                          | #145, #146, #148, #149 |
+| Coverage gate                  | Measured on Petits Pas                                                       | —                      |
 
 Until those land, a new app can be built, tested and installed as a preview, but not released
 through `release.py`. Its build bundles its games and vocabularies as checked in, without the
-approval checks; once `release.py` supports the app, add its ID to `releasePackagedApps` in
+approval checks; once the app has a starter catalogue, starter approvals and a `vocabulary-digests.json` in its flavor folder, add its ID to `releasePackagedApps` in
 `app/build.gradle`. CI builds and tests only Petits Pas's APKs; `verifyRoborazzi*` and `lint*`
 cover every flavor.

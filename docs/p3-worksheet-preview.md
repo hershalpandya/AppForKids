@@ -31,13 +31,6 @@ bash scripts/preview-worksheet.sh --review /path/to/private-review.json --build 
 
 In **Petits Pas · Aperçu**, check **Aperçu du brouillon**, then find **Les mots de même sens** in the all-games catalogue. This schema 1 correction shows **À classer** because only the exact original starter revision has a legacy mapping. Check year and labels, filter by year, clear filters and check no-match recovery. A same-ID draft appears once in place of the bundled game. Open the draft and tap **Jouer**. Tap **commencer**, then **beau** to check the changed hint. Tap **débuter** to retry, match the other pairs against the answer key, finish, replay and return to the catalogue. Check the shared [visual source](proposed-visual-direction.md), including readable tiles and selection and feedback states. Run the same preview command without `--build` after updating the draft. The preview helper validates the draft before loading it. For new classified drafts use schema 2 and the [classification contract](classification-contract.md), review the year and resolved labels with the parent, and try each applicable subject and topic filter. The [classified synthetic revision](../tests/fixtures/les-mots-classifies.json) demonstrates multiple subjects; its classification is a test fixture, not a curriculum recommendation.
 
-After reviewing the exact revision, record approval in private storage and use the [signed release workflow](parent-handoff.md#validate-and-approve-the-exact-revision) with the printed selector.
-
-```sh
-python3 scripts/release.py approve --store "$HOME/AppForKids-private/approved" \
-  tests/fixtures/les-mots-de-meme-sens-corrige.json
-```
-
-Approval prints `Approved les-mots-de-meme-sens@2`. Selecting it replaces the same game ID in a release. Leaving the ID out of the release selection uses the bundled revision 1. The automated checks play revision 2 offline in both the worksheet preview and a signed in-place update, and compare the definition in the signed APK with the reviewed fixture.
+To package a correction, give the private draft an app identity and a revision greater than the bundled starter. Follow the [frozen preview and release workflow](parent-handoff.md#validate-and-approve-the-exact-revision).
 
 For authoring fields and runtime changes, see the [game mechanics extension guide](game-mechanics.md).

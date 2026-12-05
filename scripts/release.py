@@ -12,30 +12,48 @@ import sys
 import tempfile
 import unicodedata
 from collections.abc import Callable
+from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any, cast
+from xml.etree import ElementTree
 
-from app_registry import PETITS_PAS, registry
+from app_registry import PETITS_PAS, AppProfile, registry
 
 REPO = Path(__file__).resolve().parents[1]
-# Release packaging, grades, vocabulary and typography are Petits Pas's. Other registered apps
-# get their own when their catalogues are built (#147, #150).
-APP = registry().app(PETITS_PAS)
-STARTER = APP.assets / "games"
-STARTER_APPROVALS = APP.folder / "starter-approvals.json"
-if os.environ.get("APPFORKIDS_TEST_STARTERS") == "1":
-    STARTER = REPO / "tests/fixtures/starter-catalogue"
-    STARTER_APPROVALS = STARTER / "approvals.json"
-VOCABULARY_DIGESTS = {
-    1: "c4e6e36b10b81ae08d309ef1383aed936f243cbc28a461a484225d275d741e4d",
-    2: "a1af09ae933e33b3eeb2e6ae2a2132f0cecb0b0d3c46f57d7cc949da6b0cbbca",
-    3: "358437882dc125b790d54a2402f479f3ba75895c36e211da19408a4e0f214fed",
-    4: "e9e43d13bf39e183e638876fd90564352621ea76b822551bb76d138fbbc854ee",
-}
+
+
+@dataclass(frozen=True)
+class ReleaseContext:
+    app: AppProfile
+    starter: Path
+    approvals: Path
+    digests: dict[int, str]
+
+
+def context_for(app_id: str, starter: Path | None = None) -> ReleaseContext:
+    app = registry().app(app_id)
+    approvals = app.folder / "starter-approvals.json"
+    if starter is not None:
+        approvals = starter / "approvals.json"
+    raw = read_json(app.folder / "vocabulary-digests.json")
+    if not isinstance(raw, dict):
+        raise ReleaseError("Expected vocabulary versions and approved digests")
+    try:
+        digests = {int(version): digest for version, digest in raw.items()}
+    except (ValueError, TypeError) as error:
+        raise ReleaseError("Invalid vocabulary version") from error
+    if not digests or any(
+        not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value)
+        for value in digests.values()
+    ):
+        raise ReleaseError("Invalid vocabulary digests")
+    return ReleaseContext(app, starter or app.assets / "games", approvals, digests)
+
+
 ART_MANIFEST = REPO / "app/src/main/assets/art/manifest.json"
 GAME_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SELECTOR = re.compile(rf"({GAME_ID})@([1-9][0-9]*)")
-PACKAGE = APP.application_id
 WORKSHEET_SYMBOLS = ("game", "mathematics", "french", "finish", "replay")
 FEEDBACK_ROLES = {"correctFeedback", "retryFeedback"}
 
@@ -99,21 +117,45 @@ def text_array(value: Any, location: object, minimum: int) -> None:
         nonempty(item, f"{location}[{index}]")
 
 
-def verified_vocabulary(version: int) -> Path:
-    path = APP.assets / f"classification-v{version}.json"
-    if hashlib.sha256(path.read_bytes()).hexdigest() != VOCABULARY_DIGESTS[version]:
+def verified_vocabulary(version: int, context: ReleaseContext) -> Path:
+    path = context.app.assets / f"classification-v{version}.json"
+    if hashlib.sha256(path.read_bytes()).hexdigest() != context.digests[version]:
         raise ReleaseError(
             f"{path.name} changed; retain version {version} and add a reviewed vocabulary version"
         )
     return path
 
 
-def classification_labels(game: dict[str, Any], source: object) -> str:
+CLASSIFICATION_STRINGS = {"subject_topics", "topic_separator", "subject_separator", "unclassified"}
+
+
+def game_strings(context: ReleaseContext, names: set[str]) -> dict[str, str]:
+    path = context.app.folder / "res/values/strings.xml"
+    try:
+        root = ElementTree.parse(path).getroot()
+    except ElementTree.ParseError as error:
+        raise ReleaseError(f"{path}: invalid Android strings") from error
+    result = {}
+    for item in root.findall("string"):
+        name = item.get("name")
+        if name is not None and name in names and item.text is not None:
+            result[name] = re.sub(
+                r"\\u([0-9a-fA-F]{4})", lambda match: chr(int(match[1], 16)), item.text.strip('"')
+            )
+    if set(result) != names:
+        raise ReleaseError(f"{path}: missing classification strings")
+    return result
+
+
+def classification_labels(
+    game: dict[str, Any], source: object, context: ReleaseContext | None = None
+) -> str:
+    context = context or context_for(PETITS_PAS)
     version = 1 if game["schemaVersion"] == 1 else game.get("vocabularyVersion")
-    if type(version) is not int or version not in VOCABULARY_DIGESTS:
-        known = ", ".join(str(number) for number in sorted(VOCABULARY_DIGESTS))
+    if type(version) is not int or version not in context.digests:
+        known = ", ".join(str(number) for number in sorted(context.digests))
         raise ReleaseError(f"{source}: unsupported vocabularyVersion; expected one of {known}")
-    vocabulary = read_json(verified_vocabulary(version))
+    vocabulary = read_json(verified_vocabulary(version, context))
     if game["schemaVersion"] == 1:
         classification = vocabulary["legacy"].get(f"{game['id']}@{game['revision']}", [])
     else:
@@ -121,6 +163,7 @@ def classification_labels(game: dict[str, Any], source: object) -> str:
         if not isinstance(classification, list) or not classification:
             raise ReleaseError(f"{source}: classification must contain at least one subject")
     labels, seen = [], set()
+    strings = game_strings(context, CLASSIFICATION_STRINGS)
     for entry in classification:
         fields(entry, {"subject", "topics"}, set(), f"{source}: classification")
         subject = entry["subject"]
@@ -137,15 +180,21 @@ def classification_labels(game: dict[str, Any], source: object) -> str:
         for topic in topics:
             if topic not in item["topics"]:
                 raise ReleaseError(f"{source}: unknown or mismatched topic {topic!r} for {subject}")
-        labels.append(item["label"] + " → " + ", ".join(item["topics"][topic] for topic in topics))
-    return "; ".join(labels) if labels else "À classer"
+        topic_labels = strings["topic_separator"].join(item["topics"][topic] for topic in topics)
+        labels.append(
+            strings["subject_topics"].replace("%1$s", item["label"]).replace("%2$s", topic_labels)
+        )
+    return strings["subject_separator"].join(labels) if labels else strings["unclassified"]
 
 
-def app_grades() -> tuple[str, ...]:
-    return APP.grades
-
-
-def validate_game(game: Any, source: object) -> dict[str, Any]:
+def validate_game(
+    game: Any,
+    source: object,
+    context: ReleaseContext | None = None,
+    *,
+    approved_art: set[str] | None = None,
+) -> dict[str, Any]:
+    context = context or context_for(PETITS_PAS)
     visual_hint = "use visualRows for text or symbols"
     text_fields = {"title", "objective", "instructions", "workedExample"}
     version = game.get("schemaVersion") if isinstance(game, dict) else None
@@ -155,7 +204,7 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
     fields(
         game,
         text_fields | classification_fields | {"schemaVersion", "id", "revision", "year", "type"},
-        {"completionMessage", "questions", "pairs"}
+        {"app", "completionMessage", "questions", "pairs"}
         | (
             {"presentation", "picture", "questionOrder", "pairVariations"}
             if version == 2
@@ -164,7 +213,9 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
         source,
         unsupported_hint=visual_hint,
     )
-    classification_labels(game, source)
+    if game.get("app", PETITS_PAS) != context.app.id:
+        raise ReleaseError(f"{source}: game belongs to a different app or lacks app identity")
+    classification_labels(game, source, context)
     if not isinstance(game["id"], str) or not re.fullmatch(GAME_ID, game["id"]):
         raise ReleaseError(
             f"{source}: id must use lowercase letters or digits separated by hyphens"
@@ -174,14 +225,15 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
     if type(game["revision"]) is not int or not 1 <= game["revision"] <= 2147483647:
         raise ReleaseError(f"{source}: revision must be a positive 32-bit integer")
     # Games and receipts without an app identity are French, so the year is a Petits Pas grade.
-    grades = app_grades()
+    grades = context.app.grades
     if game["year"] not in grades:
         raise ReleaseError(
             f"{source}: unsupported year {game['year']!r}; expected one of {', '.join(grades)}"
         )
     validate_content: Callable[[Any, object, str | None], None]
     if game["type"] == "tap-to-choose":
-        required, unexpected, validate_content = "questions", "pairs", validate_questions
+        required, unexpected = "questions", "pairs"
+        validate_content = partial(validate_questions, approved_art=approved_art)
     elif game["type"] == "matching":
         required, unexpected, validate_content = "pairs", "questions", validate_pairs
     else:
@@ -200,7 +252,7 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
             game["presentation"], {"completionMessage", "workedExample"}, game["id"], source
         )
     if "picture" in game:
-        validate_picture(game["picture"], f"{source}.picture")
+        validate_picture(game["picture"], f"{source}.picture", approved_art)
     if "questionOrder" in game and (
         game["type"] != "tap-to-choose" or game["questionOrder"] not in ("fixed", "shuffled")
     ):
@@ -230,7 +282,9 @@ def validate_presentation(presentation: Any, roles: set[str], game_id: str, sour
                 raise ReleaseError(f"{location}: clip must start with game-{game_id}-")
 
 
-def validate_questions(questions: Any, source: object, game_id: str | None) -> None:
+def validate_questions(
+    questions: Any, source: object, game_id: str | None, *, approved_art: set[str] | None = None
+) -> None:
     if not isinstance(questions, list) or not questions:
         raise ReleaseError(f"{source}: questions must contain at least one question")
 
@@ -244,14 +298,19 @@ def validate_questions(questions: Any, source: object, game_id: str | None) -> N
     }
     for index, question in enumerate(questions, 1):
         location = f"{source}: question {index}"
-        validate_question(question, location, game_id, question_fields)
+        validate_question(question, location, game_id, question_fields, approved_art=approved_art)
         if "variations" in question:
             variations = question["variations"]
             if not isinstance(variations, list) or not 1 <= len(variations) <= 2:
                 raise ReleaseError(f"{location}.variations: provide one or two variations")
             for number, variation in enumerate(variations, 1):
                 validate_question(
-                    variation, f"{location}.variations[{number}]", game_id, question_fields, False
+                    variation,
+                    f"{location}.variations[{number}]",
+                    game_id,
+                    question_fields,
+                    False,
+                    approved_art=approved_art,
                 )
             forms = [question, *variations]
             shown = {json.dumps(question_content(form), sort_keys=True) for form in forms}
@@ -309,6 +368,8 @@ def validate_question(
     game_id: str | None,
     question_fields: set[str],
     allow_variations: bool = True,
+    *,
+    approved_art: set[str] | None = None,
 ) -> None:
     optional = {"presentation", "cakeDiagrams", "picture"}
     if allow_variations:
@@ -326,7 +387,7 @@ def validate_question(
     if "cakeDiagrams" in question:
         validate_cake_diagrams(question["cakeDiagrams"], f"{location}.cakeDiagrams")
     if "picture" in question:
-        validate_picture(question["picture"], f"{location}.picture")
+        validate_picture(question["picture"], f"{location}.picture", approved_art)
     text_array(question["choices"], f"{location}.choices", 2)
     choice_keys = {unicodedata.normalize("NFC", choice.strip()) for choice in question["choices"]}
     if len(choice_keys) != len(question["choices"]):
@@ -351,13 +412,14 @@ def validate_answer_positions(questions: list[Any], source: object) -> None:
         )
 
 
-def validate_picture(picture: Any, location: str) -> None:
+def validate_picture(picture: Any, location: str, approved_art: set[str] | None) -> None:
     """A picture names approved clay art bundled in the APK, with words for TalkBack."""
     fields(picture, {"art", "description"}, set(), location)
     art = picture["art"]
     if not isinstance(art, str) or not re.fullmatch(rf"{GAME_ID}/{GAME_ID}", art):
         raise ReleaseError(f"{location}.art: expected folder/name, such as planets/mars")
-    if f"{art}.webp" not in read_json(ART_MANIFEST):
+    approved = read_json(ART_MANIFEST) if approved_art is None else approved_art
+    if f"{art}.webp" not in approved:
         raise ReleaseError(f"{location}.art: {art}.webp is not an approved picture")
     nonempty(picture["description"], f"{location}.description")
 
@@ -424,17 +486,17 @@ def validate_pairs(pairs: Any, source: object, game_id: str | None) -> None:
             )
 
 
-def starter_games() -> dict[str, dict[str, Any]]:
-    catalogue = STARTER / "catalogue.json"
+def starter_games(context: ReleaseContext) -> dict[str, dict[str, Any]]:
+    catalogue = context.starter / "catalogue.json"
     data = read_json(catalogue)
     fields(data, {"games"}, set(), catalogue)
     if not isinstance(data["games"], list) or not data["games"]:
         raise ReleaseError(f"{catalogue}: games must list at least one game definition")
 
     games = {}
-    approvals = read_json(STARTER_APPROVALS)
+    approvals = read_json(context.approvals)
     if not isinstance(approvals, dict):
-        raise ReleaseError(f"{STARTER_APPROVALS}: expected game IDs and their approval hashes")
+        raise ReleaseError(f"{context.approvals}: expected game IDs and their approval hashes")
     for name in data["games"]:
         if (
             not isinstance(name, str)
@@ -442,10 +504,10 @@ def starter_games() -> dict[str, dict[str, Any]]:
             or not re.fullmatch(rf"{GAME_ID}\.json", name)
         ):
             raise ReleaseError(f"{catalogue}: invalid game asset name {name!r}")
-        path = STARTER / name
+        path = context.starter / name
         if not path.is_file():
             raise ReleaseError(f"{catalogue}: missing game asset {path}")
-        game = validate_game(read_json(path), path)
+        game = validate_game(read_json(path), path, context)
         if game["id"] in games:
             raise ReleaseError(f"{catalogue}: duplicate game ID {game['id']!r}")
         if approvals.get(game["id"]) != receipt(game)["sha256"]:
@@ -462,15 +524,9 @@ def receipt(game: dict[str, Any]) -> dict[str, Any]:
     return {"sha256": hashlib.sha256(encoded(game)).hexdigest(), "game": game}
 
 
-def approve(store: Path, draft: Path) -> None:
-    game = validate_game(read_json(draft), draft)
-    starter = starter_games().get(game["id"])
-    if starter and game["revision"] <= starter["revision"]:
-        raise ReleaseError(f"{draft}: increase the revision beyond the bundled starter revision")
-    identifier = f"{game['id']}@{game['revision']}"
+def publish_receipt(store: Path, identifier: str, approval: dict[str, Any]) -> None:
     store.mkdir(mode=0o700, parents=True, exist_ok=True)
     target = store / f"{identifier}.json"
-    approval = receipt(game)
     with tempfile.TemporaryDirectory(dir=store) as directory:
         temporary = Path(directory) / "approval.json"
         temporary.write_bytes(encoded(approval))
@@ -481,11 +537,15 @@ def approve(store: Path, draft: Path) -> None:
                 raise ReleaseError(
                     f"{identifier} already has an approval; increase the revision"
                 ) from None
-    print(f"Approved {identifier} — {classification_labels(game, draft)}")
 
 
-def release_games(store: Path | None, identifiers: list[str]) -> dict[str, dict[str, Any]]:
-    games = starter_games()
+def release_games(
+    store: Path | None,
+    identifiers: list[str],
+    context: ReleaseContext,
+    snapshots: list[dict[str, Any]] | None = None,
+) -> dict[str, dict[str, Any]]:
+    games = starter_games(context)
     selected = set()
     for identifier in identifiers:
         match = SELECTOR.fullmatch(identifier)
@@ -497,16 +557,34 @@ def release_games(store: Path | None, identifiers: list[str]) -> dict[str, dict[
         selected.add(game_id)
         if store is None:
             raise ReleaseError("--store is required when choosing approved games")
-        path = store / f"{identifier}.json"
+        path = store / context.app.id / f"{identifier}.json"
+        if not path.is_file() and context.app.id == PETITS_PAS:
+            path = store / f"{identifier}.json"
         if not path.is_file():
             raise ReleaseError(f"{identifier} is not approved; missing approval asset {path}")
         data = read_json(path)
-        fields(data, {"sha256", "game"}, set(), path)
-        game = validate_game(data["game"], path)
-        if data != receipt(game) or game["id"] != game_id or str(game["revision"]) != revision:
-            raise ReleaseError(
-                f"{path}: approval does not match its game; restore the approved snapshot"
-            )
+        frozen = None
+        if isinstance(data, dict) and "snapshot" in data:
+            from release_snapshot import verified_approval
+
+            frozen = verified_approval(data, context)
+            game = frozen["game"]
+        else:
+            if context.app.id != PETITS_PAS:
+                raise ReleaseError(f"{path}: legacy approvals are only valid for Petits Pas")
+            fields(data, {"sha256", "game"}, set(), path)
+            game = validate_game(data["game"], path, context)
+            if data != receipt(game) or "app" in game:
+                raise ReleaseError(f"{path}: approval does not match its game")
+        if game["id"] != game_id or str(game["revision"]) != revision:
+            raise ReleaseError(f"{path}: approval does not match its game")
+        if frozen is not None:
+            if game_id in games and game["revision"] < games[game_id]["revision"]:
+                raise ReleaseError(f"{path}: approved revision is older than its bundled starter")
+            if snapshots is not None:
+                snapshots.append(frozen)
+            games[game_id] = game
+            continue
         # A saved release selection can still list an approval already shipped in the catalogue.
         if game_id in games and game["revision"] <= games[game_id]["revision"]:
             continue
@@ -514,22 +592,31 @@ def release_games(store: Path | None, identifiers: list[str]) -> dict[str, dict[
     return games
 
 
-def package_catalogue(output: Path, selection: Path | None) -> None:
+def package_catalogue(
+    output: Path,
+    selection: Path | None,
+    context: ReleaseContext,
+    *,
+    with_media: bool = False,
+) -> None:
     store, identifiers = None, []
     if selection:
         manifest = read_json(selection)
-        fields(manifest, {"store", "games"}, set(), selection)
+        fields(manifest, {"store", "games"}, {"app"}, selection)
+        if manifest.get("app", PETITS_PAS) != context.app.id:
+            raise ReleaseError(f"{selection}: release selection belongs to a different app")
         identifiers = manifest["games"]
         text_array(identifiers, f"{selection}: games", 0)
         store_value = manifest["store"]
         if store_value is not None or identifiers:
             nonempty(store_value, f"{selection}: store")
             store = Path(store_value)
-    games = release_games(store, identifiers)
+    snapshots: list[dict[str, Any]] = []
+    games = release_games(store, identifiers, context, snapshots)
 
     output.mkdir(parents=True, exist_ok=True)
-    for version in VOCABULARY_DIGESTS:
-        vocabulary = verified_vocabulary(version)
+    for version in context.digests:
+        vocabulary = verified_vocabulary(version, context)
         shutil.copyfile(vocabulary, output / vocabulary.name)
     assets = output / "games"
     assets.mkdir(parents=True, exist_ok=True)
@@ -540,6 +627,10 @@ def package_catalogue(output: Path, selection: Path | None) -> None:
     for game_id, game in games.items():
         (assets / f"{game_id}.json").write_bytes(encoded(game))
     (assets / "catalogue.json").write_bytes(encoded({"games": filenames}))
+    if with_media or snapshots:
+        from release_snapshot import stage_media
+
+        stage_media(output, context, snapshots)
 
 
 def inspect_apk(apk: Path, sdk_tools: Path) -> tuple[str, int, list[str]]:
@@ -562,10 +653,11 @@ def inspect_apk(apk: Path, sdk_tools: Path) -> tuple[str, int, list[str]]:
     return identity[1], int(identity[2]), certificates
 
 
-def build_apk(args: argparse.Namespace) -> None:
+def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
     if args.game and args.store is None:
         raise ReleaseError("--store is required when choosing approved games")
-    release_games(args.store, args.game)
+    snapshots: list[dict[str, Any]] = []
+    release_games(args.store, args.game, context, snapshots)
     if not 1 <= args.version_code <= 2100000000:
         raise ReleaseError("--version-code must be between 1 and 2100000000")
     if args.output.suffix != ".apk":
@@ -588,9 +680,9 @@ def build_apk(args: argparse.Namespace) -> None:
         previous_package, previous_version, previous_certificates = inspect_apk(
             args.previous_apk.resolve(), sdk_tools
         )
-        if previous_package != PACKAGE or args.version_code <= previous_version:
+        if previous_package != context.app.application_id or args.version_code <= previous_version:
             raise ReleaseError(
-                f"Use a previous {PACKAGE} APK and a version code higher than {previous_version}"
+                f"Use a previous {context.app.application_id} APK and a version code higher than {previous_version}"
             )
 
     with tempfile.TemporaryDirectory(prefix="appforkids-release-") as directory:
@@ -599,6 +691,7 @@ def build_apk(args: argparse.Namespace) -> None:
         manifest.write_bytes(
             encoded(
                 {
+                    "app": context.app.id,
                     "store": str(args.store.resolve()) if args.store else None,
                     "games": args.game,
                 }
@@ -608,7 +701,7 @@ def build_apk(args: argparse.Namespace) -> None:
         subprocess.run(
             [
                 REPO / "gradlew",
-                f":app:assemble{APP.gradle_variant('release')}",
+                f":app:assemble{context.app.gradle_variant('release')}",
                 f"-PappforkidsReleaseSelection={manifest}",
                 f"-PappforkidsReleaseBuildDir={build}",
                 f"-PappforkidsVersionCode={args.version_code}",
@@ -616,29 +709,44 @@ def build_apk(args: argparse.Namespace) -> None:
             cwd=REPO,
             check=True,
         )
-        apk = APP.apk(build, "release")
+        apk = context.app.apk(build, "release")
         package, version, certificates = inspect_apk(apk, sdk_tools)
-        if package != PACKAGE or version != args.version_code:
+        if package != context.app.application_id or version != args.version_code:
             raise ReleaseError(f"{apk}: unexpected APK identity {package!r} or version {version}")
         if previous_certificates is not None and certificates != previous_certificates:
             raise ReleaseError("The update was signed with a different key from the previous APK")
+        from zipfile import ZipFile
+
+        from release_snapshot import fingerprint, verify_preview_apk
+
+        with ZipFile(apk) as archive:
+            for payload in snapshots:
+                snapshot = {"sha256": fingerprint(payload), "snapshot": payload}
+                verify_preview_apk(snapshot, context, apk, aapt2=sdk_tools / "aapt2")
+                game = payload["game"]
+                if archive.read(f"assets/games/{game['id']}.json") != encoded(game):
+                    raise ReleaseError(f"{apk}: packaged game differs from approved snapshot")
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=args.output.parent) as publication:
             temporary = Path(publication) / "release.apk"
             shutil.copyfile(apk, temporary)
             temporary.replace(args.output)
-    print(f"Built signed {PACKAGE} version {args.version_code}: {args.output}")
+    print(f"Built signed {context.app.application_id} version {args.version_code}: {args.output}")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     validation = commands.add_parser("validate", help="check a draft before preview")
+    validation.add_argument("--app", default=PETITS_PAS, help="registered app ID")
     validation.add_argument("draft", type=Path)
     approval = commands.add_parser("approve", help="approve the reviewed draft")
+    approval.add_argument("--app", default=PETITS_PAS, help="registered app ID")
     approval.add_argument("--store", required=True, type=Path)
-    approval.add_argument("draft", type=Path)
+    approval.add_argument("--fingerprint", help="fingerprint printed when the preview opened")
+    approval.add_argument("draft", type=Path, help="opened preview receipt")
     release = commands.add_parser("build", help="build a signed APK from selected approvals")
+    release.add_argument("--app", default=PETITS_PAS, help="registered app ID")
     release.add_argument("--store", type=Path)
     release.add_argument("--game", action="append", default=[], metavar="ID@REVISION")
     release.add_argument("--version-code", required=True, type=int)
@@ -649,26 +757,32 @@ def main() -> int:
     package = commands.add_parser("package-catalogue", help="stage the game assets for Gradle")
     package.add_argument("output", type=Path)
     package.add_argument("--selection", type=Path)
+    package.add_argument("--with-media", action="store_true")
     package.add_argument("--app", default=PETITS_PAS, help="registered app ID")
     args = parser.parse_args()
     try:
+        starter = (
+            REPO / "tests/fixtures/starter-catalogue"
+            if os.environ.get("APPFORKIDS_TEST_STARTERS") == "1"
+            else None
+        )
+        app = registry().app(args.app)
+        context = context_for(app.id, starter if app.id == PETITS_PAS else None)
+
         if args.command == "validate":
-            game = validate_game(read_json(args.draft), args.draft)
+            game = validate_game(read_json(args.draft), args.draft, context)
             print(
-                f"Validated {game['id']}@{game['revision']} — {classification_labels(game, args.draft)}"
+                f"Validated {game['id']}@{game['revision']} — {classification_labels(game, args.draft, context)}"
             )
         elif args.command == "approve":
-            approve(args.store, args.draft)
+            from release_snapshot import approve_opened
+
+            approve_opened(args.store, args.draft, args.fingerprint, context)
         elif args.command == "build":
-            build_apk(args)
+            build_apk(args, context)
         else:
-            if args.app != APP.id:
-                raise ReleaseError(
-                    f"{args.app}: release packaging supports only {APP.id} so far "
-                    "(see issues #147 and #150)"
-                )
-            package_catalogue(args.output, args.selection)
-    except (OSError, ReleaseError, subprocess.CalledProcessError) as error:
+            package_catalogue(args.output, args.selection, context, with_media=args.with_media)
+    except (OSError, ValueError, ReleaseError, subprocess.CalledProcessError) as error:
         print(f"Release stopped: {error}", file=sys.stderr)
         if isinstance(error, subprocess.CalledProcessError) and error.stderr:
             print(error.stderr, file=sys.stderr)
@@ -677,4 +791,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.modules["release"] = sys.modules[__name__]
     sys.exit(main())
