@@ -33,6 +33,7 @@ if [[ $# != 1 || $1 != *.json || ! -f $1 || ! -r $1 ]]; then
 fi
 
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+python3 "$repo/scripts/worksheet_drafts.py" check-preview "$1"
 python3 "$repo/scripts/release.py" validate "$1"
 
 if "$build_preview"; then
