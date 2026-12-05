@@ -119,6 +119,7 @@ class WorksheetIntakeTest(unittest.TestCase):
         )
         self.assertFalse(result["ok"])
         self.assertTrue(any(item["code"] == "unavailable" for item in result["issues"]))
+        self.assertEqual([item["field"] for item in result["issues"]], ["targetApp"])
 
     def test_conflicting_input_fields_and_invalid_data_are_rejected(self) -> None:
         for raw in ('{"targetApp": "Petits Pas", "targetApp": "Little Steps"}', "[]", "{"):
@@ -141,10 +142,10 @@ class WorksheetIntakeTest(unittest.TestCase):
             path.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(resolve_intake({**VALID, "grade": "P2"}, path)["ok"])
 
-    def test_missing_source_options_are_specific_to_the_target_app(self) -> None:
+    def test_missing_source_options_describe_the_worksheet_not_the_target(self) -> None:
         result = resolve_intake({**VALID, "sourceLanguage": None})
         issue = next(item for item in result["issues"] if item["field"] == "sourceLanguage")
-        self.assertEqual(issue["options"], ["fr"])
+        self.assertEqual(issue["options"], ["en", "fr", "nl"])
 
     def test_invalid_route_and_grade_configuration_fails_registry_validation(self) -> None:
         original: dict[str, Any] = json.loads(REGISTRY.read_text(encoding="utf-8"))

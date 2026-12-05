@@ -83,11 +83,7 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
                 )
 
     source_options = sorted(
-        {
-            route["sourceLanguage"]
-            for route in data["routes"]
-            if route["enabled"] and (app is None or route["app"] == app["id"])
-        }
+        {route["sourceLanguage"] for route in data["routes"] if route["enabled"]}
     )
     source_text = field("sourceLanguage", source_options)
     source = None
@@ -113,7 +109,7 @@ def resolve_intake(request: object, registry: Path = REGISTRY) -> dict[str, Any]
     )
     grade_text = field("grade", grade_options)
     grade = None
-    if grade_text is not None:
+    if grade_text is not None and (app is None or app["draftGrades"]):
         matches = [value for value in grade_options if value.casefold() == grade_text.casefold()]
         if len(matches) != 1:
             issue(
