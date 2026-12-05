@@ -7,7 +7,7 @@
       "locale": "fr-BE",
       "schoolSystem": "fwb",
       "grades": ["P1", "P2", "P3", "P4", "P5", "P6"],
-      "draftGrades": ["P1", "P3"]
+      "draftGrades": ["P1", "P2", "P3", "P4", "P5", "P6"]
     },
     {
       "id": "kleine-stapjes",

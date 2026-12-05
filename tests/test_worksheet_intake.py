@@ -21,7 +21,7 @@ VALID = {
 
 class WorksheetIntakeTest(unittest.TestCase):
     def test_complete_requests_resolve_profile_route_grade_and_reviews(self) -> None:
-        for grade in ("P1", "P3"):
+        for grade in ("P1", "P2", "P3", "P4", "P5", "P6"):
             with self.subTest(grade=grade):
                 result = resolve_intake({**VALID, "sourceLanguage": "fr-BE", "grade": grade})
                 self.assertTrue(result["ok"])
@@ -38,10 +38,12 @@ class WorksheetIntakeTest(unittest.TestCase):
         issues = {item["field"]: item for item in result["issues"]}
         self.assertEqual(set(issues), {"sourceLanguage", "targetApp", "grade", "learningGoal"})
         self.assertIn("Petits Pas", issues["targetApp"]["options"])
-        self.assertEqual(issues["grade"]["options"], ["P1", "P3"])
+        self.assertEqual(issues["grade"]["options"], ["P1", "P2", "P3", "P4", "P5", "P6"])
         for field, value in (
             ("targetApp", "unknown"),
-            ("grade", "P2"),
+            ("grade", "P7"),
+            ("grade", "Class 1"),
+            ("grade", "Leerjaar 1"),
             ("sourceLanguage", "French or Dutch"),
             ("learningGoal", " "),
         ):
@@ -134,13 +136,14 @@ class WorksheetIntakeTest(unittest.TestCase):
                 self.assertNotEqual(process.returncode, 0)
                 self.assertFalse(json.loads(process.stdout)["ok"])
 
-    def test_new_grade_can_be_enabled_from_the_registry(self) -> None:
+    def test_registry_decides_which_grades_accept_drafts(self) -> None:
         data: dict[str, Any] = json.loads(REGISTRY.read_text(encoding="utf-8"))
-        data["apps"][0]["draftGrades"].append("P2")
+        data["apps"][0]["draftGrades"].remove("P6")
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "apps.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            self.assertTrue(resolve_intake({**VALID, "grade": "P2"}, path)["ok"])
+            self.assertTrue(resolve_intake({**VALID, "grade": "P5"}, path)["ok"])
+            self.assertFalse(resolve_intake({**VALID, "grade": "P6"}, path)["ok"])
 
     def test_missing_source_options_describe_the_worksheet_not_the_target(self) -> None:
         result = resolve_intake({**VALID, "sourceLanguage": None})

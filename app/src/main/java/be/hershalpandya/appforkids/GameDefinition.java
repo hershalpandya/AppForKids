@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -96,7 +97,7 @@ final class GameDefinition {
     classificationLabel = classification(data, vocabulary, schemaVersion, id, revision, resolved);
     classifications = Collections.unmodifiableList(resolved);
     year = data.getString("year");
-    if (!year.equals("P1") && !year.equals("P3")) {
+    if (gradeIndex(year) < 0) {
       throw new JSONException("Unsupported year for " + id);
     }
     title = data.getString("title");
@@ -297,6 +298,11 @@ final class GameDefinition {
     GamePresentation presentation(String role) {
       return GamePresentation.forRole(presentation, role);
     }
+  }
+
+  /** The grade's place in the app's school system, in catalogue order, or -1 if unsupported. */
+  static int gradeIndex(String grade) {
+    return Arrays.asList(AppProfile.GRADES).indexOf(grade);
   }
 
   private static List<String> strings(JSONArray entries) throws JSONException {

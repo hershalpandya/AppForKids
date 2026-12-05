@@ -15,6 +15,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, cast
 
+from app_registry import load_registry
+
 REPO = Path(__file__).resolve().parents[1]
 STARTER = REPO / "app/src/main/assets/games"
 STARTER_APPROVALS = REPO / "app/starter-approvals.json"
@@ -136,6 +138,11 @@ def classification_labels(game: dict[str, Any], source: object) -> str:
     return "; ".join(labels) if labels else "À classer"
 
 
+def french_grades() -> list[str]:
+    app = next(item for item in load_registry()["apps"] if item["id"] == "petits-pas")
+    return list(app["grades"])
+
+
 def validate_game(game: Any, source: object) -> dict[str, Any]:
     visual_hint = "use visualRows for text or symbols"
     text_fields = {"title", "objective", "instructions", "workedExample"}
@@ -164,8 +171,12 @@ def validate_game(game: Any, source: object) -> dict[str, Any]:
         raise ReleaseError(f"{source}: game id 'catalogue' is reserved")
     if type(game["revision"]) is not int or not 1 <= game["revision"] <= 2147483647:
         raise ReleaseError(f"{source}: revision must be a positive 32-bit integer")
-    if game["year"] not in ("P1", "P3"):
-        raise ReleaseError(f"{source}: unsupported year {game['year']!r}; expected P1 or P3")
+    # Games and receipts without an app identity are French, so the year is a Petits Pas grade.
+    grades = french_grades()
+    if game["year"] not in grades:
+        raise ReleaseError(
+            f"{source}: unsupported year {game['year']!r}; expected one of {', '.join(grades)}"
+        )
     validate_content: Callable[[Any, object, str | None], None]
     if game["type"] == "tap-to-choose":
         required, unexpected, validate_content = "questions", "pairs", validate_questions
