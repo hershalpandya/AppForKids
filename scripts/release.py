@@ -608,7 +608,7 @@ def build_apk(args: argparse.Namespace) -> None:
         subprocess.run(
             [
                 REPO / "gradlew",
-                ":app:assembleRelease",
+                ":app:assemblePetitsPasRelease",
                 f"-PappforkidsReleaseSelection={manifest}",
                 f"-PappforkidsReleaseBuildDir={build}",
                 f"-PappforkidsVersionCode={args.version_code}",

@@ -138,4 +138,5 @@
     <string name="completion_pairs">Bravo, tu as associé toutes les paires\u202F!</string>
     <!-- A worksheet row starting with this word and a colon names the verb to conjugate. -->
     <string name="verb_cue">Verbe</string>
+    <string name="listen_to">Écouter\u00A0: %1$s</string>
 </resources>

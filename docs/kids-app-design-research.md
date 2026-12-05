@@ -6,7 +6,7 @@ Every source was accessed on **2026-11-28**. Reference keys such as [W-2.5.8] po
 
 ## Current Petits Pas behavior reviewed
 
-Reviewed against `main` at b63c3f8 ([MainActivity](../app/src/main/java/be/hershalpandya/appforkids/MainActivity.java), [colors](../app/src/main/res/values/colors.xml), [bundled games](../app/src/main/assets/games/)).
+Reviewed against `main` at b63c3f8 ([MainActivity](../app/src/main/java/be/hershalpandya/appforkids/MainActivity.java), [colors](../app/src/main/res/values/colors.xml), [bundled games](../app/src/petitsPas/assets/games/), then in `app/src/main/assets/games/`).
 
 | Screen                         | What the child or parent sees today                                                                                                                                                                                                                                                                                                     |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

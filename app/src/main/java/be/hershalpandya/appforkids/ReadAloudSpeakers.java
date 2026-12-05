@@ -163,7 +163,8 @@ final class ReadAloudSpeakers {
         text.speaker.setAlpha(enabled ? 1f : 0.45f);
         if (!enabled) nextUnlock = Math.min(nextUnlock, deadline);
         String name = clips.size() == 1 ? clips.get(0).text() : text.view.getText().toString();
-        text.speaker.setContentDescription("Écouter\u00A0: " + name);
+        text.speaker.setContentDescription(
+            text.speaker.getContext().getString(R.string.listen_to, name));
       }
     }
     availableAt = visible;

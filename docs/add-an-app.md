@@ -24,7 +24,7 @@ Gradle builds an app only once `app/src/<flavor>/` exists:
 app/src/myApp/
 ├── res/values/strings.xml        # every string Petits Pas defines, translated
 ├── assets/games/catalogue.json   # the games to bundle (may start empty: {"games": []})
-├── assets/audio/                 # read-aloud clips, if any
+├── assets/audio/manifest.json    # read-aloud clips; with none: {"required": {}, "clips": {}}
 └── assets/classification-v1.json # the subject/topic vocabulary
 app/src/myAppDebug/
 └── res/values/strings.xml        # app_name only: the preview's name, e.g. "My App · Preview"
@@ -44,8 +44,6 @@ including the plurals: the shared engine has no fallback text, and
 APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:verifyRoborazziDebug
 ```
 
-The `verifyRoborazzi*` and `lint*` tasks cover every built flavor.
-
 ## What is still Petits Pas-only
 
 These tools read the Petits Pas profile today and refuse or ignore other apps. Each has an issue:
@@ -53,10 +51,13 @@ These tools read the Petits Pas profile today and refuse or ignore other apps. E
 | Tool                           | Limitation                                                                     | Issues                 |
 | ------------------------------ | ------------------------------------------------------------------------------ | ---------------------- |
 | `scripts/preview-worksheet.sh` | Builds and opens the Petits Pas preview only                                   | #145, #148, #152       |
-| `scripts/release.py`           | Grades, typography, vocabularies; `package-catalogue --app` refuses other apps | #144, #147, #150       |
+| `scripts/release.py`           | Grades, typography, vocabularies and approvals; builds only `petitsPasRelease` | #144, #147, #150       |
 | `scripts/read_aloud.py`        | Generates and checks clips in Petits Pas's `assets/audio`                      | #145, #148             |
 | Language review skill          | Belgian French only                                                            | #145, #146, #148, #149 |
 | Coverage gate                  | Measured on Petits Pas                                                         | —                      |
 
 Until those land, a new app can be built, tested and installed as a preview, but not released
-through `release.py`.
+through `release.py`. Its build bundles its games and vocabularies as checked in, without the
+approval checks; once `release.py` supports the app, add its ID to `releasePackagedApps` in
+`app/build.gradle`. CI builds and tests only Petits Pas's APKs; `verifyRoborazzi*` and `lint*`
+cover every flavor.
