@@ -21,6 +21,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import gemini_batch
+import speech_language
 from app_registry import PETITS_PAS, registry
 from gemini_limits import (
     LimitError,
@@ -31,6 +32,7 @@ from gemini_limits import (
     wait_for_slot,
 )
 from release import ReleaseError, fields, nonempty, read_json
+from speech_language import FRENCH, SpeechLanguage
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -48,8 +50,11 @@ def in_app_audio(path: Path) -> bool:
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
 # The macOS Keychain item holding the API key; the key itself never enters the repo.
 KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")
-# The family chose Kore by ear; good French pronunciation matters, not the accent.
-STYLE = "Parle doucement et distinctement, en bon français, à un enfant de six ans."
+# The language being voiced and checked. French unless a command names another app's language;
+# like the request pace, it is set once per run (`use_language`) rather than passed down to every
+# Gemini call.
+LANGUAGE: SpeechLanguage = FRENCH
+STYLE = FRENCH.style
 DEFAULT_MODEL = "gemini-3.8-flash-lite-tts"
 FLASH_MODEL = "gemini-3.8-flash-tts"
 SETTINGS = {
@@ -61,11 +66,31 @@ SETTINGS = {
 }
 # Batch rows carry no style: generateContent has no style annotation (see speech_request).
 BATCH_SETTINGS = {**SETTINGS, "style": ""}
-VOICE_SETTINGS = [
-    {**base, "model": model}
-    for base in (SETTINGS, BATCH_SETTINGS)
-    for model in (DEFAULT_MODEL, FLASH_MODEL)
-]
+
+
+def settings(language: SpeechLanguage | None = None) -> dict[str, str]:
+    """The live voice settings for a language: the shared voice with its own style line."""
+    return {**SETTINGS, "style": (language or LANGUAGE).style}
+
+
+def voice_settings(language: SpeechLanguage) -> list[dict[str, str]]:
+    """Every settings record an approved clip in this language may carry."""
+    return [
+        {**base, "model": model}
+        for base in (settings(language), BATCH_SETTINGS)
+        for model in (DEFAULT_MODEL, FLASH_MODEL)
+    ]
+
+
+VOICE_SETTINGS = voice_settings(FRENCH)
+
+
+def use_language(language: SpeechLanguage) -> None:
+    """Voice and check this run's clips in this language."""
+    global LANGUAGE
+    LANGUAGE = language
+
+
 # Texts read in one call, cut apart at the long pauses between them. Billing is per token, so
 # batching saves calls (and rate limit), not money; a short batch keeps the cuts reliable.
 BATCH_CHARACTERS = 600
@@ -175,12 +200,8 @@ EXTRA_SECONDS = 6.0
 
 
 # TTS reads every word it is sent, instructions included (#137): a text must be only what the
-# child hears.
-VOICE_INSTRUCTION = re.compile(
-    r"\b(?:parle|lis|lit|dis|prononce)\b[^.!?]*\b(?:doucement|distinctement|lentement|seulement"
-    r"|clairement|voix)\b|enfant de (?:six|6) ans|\bstyle\b",
-    re.IGNORECASE,
-)
+# child hears. Each SpeechLanguage has its own pattern; this is French's.
+VOICE_INSTRUCTION = FRENCH.voice_instruction
 
 
 def wav_seconds(audio: bytes) -> float:
@@ -194,7 +215,7 @@ def too_long(text: str, seconds: float) -> bool:
     return seconds > LEAD_SECONDS + SECONDS_PER_LETTER * letters + EXTRA_SECONDS
 
 
-def check(audio_dir: Path) -> None:
+def check(audio_dir: Path, language: SpeechLanguage | None = None) -> None:
     manifest = read_json(audio_dir / "manifest.json")
     fields(manifest, {"required", "clips"}, set(), "audio manifest")
     required, clips = manifest["required"], manifest["clips"]
@@ -209,7 +230,7 @@ def check(audio_dir: Path) -> None:
         expected.add(filename)
         fields(clip, {"text", "settings", "approval"}, set(), key)
         nonempty(clip["text"], key)
-        if clip["settings"] not in VOICE_SETTINGS:
+        if clip["settings"] not in voice_settings(language or LANGUAGE):
             raise ReleaseError(f"{key}: unsupported voice settings")
         approval = clip["approval"]
         fields(approval, {"text", "settings", "by", "date", "sha256"}, set(), key)
@@ -306,7 +327,7 @@ def synthesize(text: str, key: str, model: str = DEFAULT_MODEL) -> bytes:
                     {
                         "type": "text",
                         "text": text,
-                        "annotations": [{"type": "speech_metadata", "style": SETTINGS["style"]}],
+                        "annotations": [{"type": "speech_metadata", "style": LANGUAGE.style}],
                     }
                 ],
             }
@@ -350,7 +371,7 @@ def synthesize(text: str, key: str, model: str = DEFAULT_MODEL) -> bytes:
 
 def has_inner_pause(text: str) -> bool:
     """A « … » blank, or a worked example (« Exemple : … »), has a pause the batch cut mistakes for a gap."""
-    return "…" in text or "..." in text or text.startswith("Exemple")
+    return "…" in text or "..." in text or text.startswith(LANGUAGE.worked_example)
 
 
 def batches(texts: list[str], characters: int = BATCH_CHARACTERS) -> list[list[str]]:
@@ -499,7 +520,7 @@ def validate_request(texts: dict[str, str], output: Path) -> None:
         nonempty(text, key)
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
             raise ReleaseError(f"{key!r}: invalid clip key")
-        if VOICE_INSTRUCTION.search(text):
+        if LANGUAGE.voice_instruction.search(text):
             raise ReleaseError(
                 f"{key}: the text holds an instruction to the voice, which TTS would read aloud."
                 " Send only the words the child hears."
@@ -555,7 +576,7 @@ def generate(
             path.write_bytes(mp3)
             review[clip_key] = {
                 "text": texts[clip_key],
-                "settings": {**SETTINGS, "model": used},
+                "settings": {**settings(), "model": used},
                 "sha256": audio_digest(mp3, path),
             }
             save_review(review_path, review)  # after each clip: a spent limit loses nothing
@@ -716,80 +737,16 @@ def plan(texts: dict[str, str], model: str, characters: int) -> None:
 
 TRANSCRIBE_MODEL = "gemini-3.8-flash"
 TRANSCRIBE_GROUP = 8
-TRANSCRIBE_PROMPT = (
-    "Transcris mot pour mot chaque extrait audio français, séparément et dans l'ordre."
-    " Écris les petits nombres en lettres. Si un extrait a du bruit, de la musique, une voix"
-    " coupée ou deux phrases sans lien, ajoute à la fin de sa transcription [PROBLÈME: …]."
-)
-
-
-NUMBER_WORDS = {
-    "zéro": "0",
-    "un": "1",
-    "deux": "2",
-    "trois": "3",
-    "quatre": "4",
-    "cinq": "5",
-    "six": "6",
-    "sept": "7",
-    "huit": "8",
-    "neuf": "9",
-    "dix": "10",
-    "onze": "11",
-    "douze": "12",
-    "treize": "13",
-    "quatorze": "14",
-    "quinze": "15",
-    "seize": "16",
-    "vingt": "20",
-    "une": "1",
-}
-
-
-FRACTION_WORDS = {"2": "demi", "3": "tiers", "4": "quart", "8": "huitième"}
-SINGULAR = {
-    "demis": "demi",
-    "quarts": "quart",
-    "huitièmes": "huitième",
-    "moitiés": "moitié",
-    "ses": "ces",
-}
-
-
-def comparable(text: str) -> str:
-    """Lowercase words, small numbers as digits, « 3/4 » as « 3 quart » and silent endings
-    dropped, so a transcript matches any spelling that sounds the same: « trois quarts » matches
-    « 3/4 », « elle » matches « elles ». A different word, a filled-in « … » blank or a cut still
-    differs.
-
-    « un » is also the article; a transcript that reads « 1 » for it matches too, which is safe.
-    """
-    text = re.sub(
-        r"(\d+)\s*/\s*([2348])\b",
-        lambda match: f"{match[1]} {FRACTION_WORDS[match[2]]}",
-        text.lower().replace("’", "'"),
-    )
-    text = text.replace("+", " plus ").replace("î", "i").replace("û", "u")
-    words = (NUMBER_WORDS.get(word, word) for word in re.findall(r"[\w]+", text))
-    # Spaces dropped too: « bleu-vert » and « bleu vert » read alike.
-    return "".join(sound(SINGULAR.get(word, word)) for word in words)
-
-
-def sound(word: str) -> str:
-    """Drop the silent endings a transcript cannot hear: « elles » and « elle », « mangent » and
-    « mange », « devrons » and « devront », « joué » and « jouer » sound the same."""
-    for _ in range(2):  # « restent » and « reste » both become « rest »
-        word = re.sub(r"(?<=\w\w)(ent|s|x|t|d|e)$", "", word)
-    return re.sub(r"(er|ez|é)$", "é", word)
+TRANSCRIBE_PROMPT = FRENCH.transcribe_prompt
 
 
 def transcribe_group(review: Path, keys: list[str], model: str, api: str) -> list[str]:
     """Transcribe up to TRANSCRIBE_GROUP clips in one request; one transcript per clip, in order."""
-    parts: list[dict[str, Any]] = [{"text": TRANSCRIBE_PROMPT}]
+    parts: list[dict[str, Any]] = [{"text": LANGUAGE.transcribe_prompt}]
     for number, clip_key in enumerate(keys, 1):
         audio = base64.b64encode((review / f"{clip_key}.mp3").read_bytes()).decode()
         parts += [
-            {"text": f"Extrait {number} :"},
+            {"text": LANGUAGE.clip_heading.format(number=number)},
             {"inline_data": {"mime_type": "audio/mpeg", "data": audio}},
         ]
     body = {
@@ -854,14 +811,14 @@ def transcribe(review: Path, model: str = TRANSCRIBE_MODEL) -> list[str]:
         print(f"{len(heard)}/{len(expected)} transcribed", flush=True)
     flagged = []
     for clip_key, entry in expected.items():
-        same = comparable(heard[clip_key]) == comparable(entry["text"])
+        same = LANGUAGE.comparable(heard[clip_key]) == LANGUAGE.comparable(entry["text"])
         clip = review / f"{clip_key}.mp3"
         # A transcript can leave out extra speech, such as a spoken style line (#137).
         seconds = mp3_seconds(clip.read_bytes(), clip)
         if too_long(entry["text"], seconds):
             flagged.append(clip_key)
             print(f"⏱ {clip_key}: {seconds:.1f} s is too long for {entry['text']!r}", flush=True)
-        elif not same or "PROBLÈME" in heard[clip_key].upper():
+        elif not same or LANGUAGE.problem_marker in heard[clip_key].upper():
             flagged.append(clip_key)
             print(f"≠ {clip_key}: {entry['text']!r} → {heard[clip_key]!r}", flush=True)
     print(f"{len(expected) - len(flagged)} of {len(expected)} clips match their text")
@@ -922,8 +879,13 @@ def main() -> int:
     )
     collection.add_argument("output", type=Path, help="the folder given to batch-submit")
     collection.add_argument("--job", help="batches/… name, if batch-submit lost the response")
+    for command in (generation, planning, transcription, submission, collection):
+        command.add_argument(
+            "--app", default=PETITS_PAS, help="registered app ID; sets the speech language"
+        )
     args = parser.parse_args()
     try:
+        use_language(speech_language.for_app(args.app))
         if args.command == "check":
             check(args.audio_dir or audio_dir(args.app))
         elif args.command == "batch-collect":
@@ -945,7 +907,7 @@ def main() -> int:
                 if args.rpm is not None:
                     set_rpm(args.rpm)
                 generate(texts, args.output, args.model, args.batch_characters)
-    except (OSError, ReleaseError, LimitError) as error:
+    except (OSError, ReleaseError, LimitError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1
     return 0

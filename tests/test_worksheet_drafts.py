@@ -307,5 +307,90 @@ class WorksheetDraftTest(unittest.TestCase):
         self.assertFalse((self.root / "petits-pas/test-stars").exists())
 
 
+DUTCH_GAME = REPO / "tests/fixtures/kleine-stapjes/samen-tot-tien.json"
+DUTCH_REVIEW = (
+    "Splitsen en samen tot 10, researched without a worksheet.\n\n"
+    "## Grade guidance\n\nFlemish minimumdoelen, kleuter 2.2.2 and 4th year 2.1.1.\n\n"
+    "## Language review\n\nNo findings.\n"
+)
+
+
+class KleineStapjesDraftTest(unittest.TestCase):
+    """A Flemish Dutch draft follows its own app's grades, vocabulary and typography."""
+
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name)
+        self.root = self.base / "private"
+        self.intake = self.base / "intake.json"
+        self.intake.write_text(
+            json.dumps(
+                {
+                    "sourceLanguage": "nl",
+                    "targetApp": "Kleine Stapjes",
+                    "grade": "Leerjaar 1",
+                    "learningGoal": "Samen tellen tot 10",
+                }
+            ),
+            encoding="utf-8",
+        )
+        self.game: dict[str, Any] = json.loads(DUTCH_GAME.read_text(encoding="utf-8"))
+        self.game_file = self.base / "game.json"
+        self.review = self.base / "review.md"
+        self.review.write_text(DUTCH_REVIEW, encoding="utf-8")
+
+    def create(self, ok: bool = True) -> subprocess.CompletedProcess[str]:
+        self.game_file.write_text(json.dumps(self.game, ensure_ascii=False), encoding="utf-8")
+        process = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPT),
+                "create",
+                "--root",
+                str(self.root),
+                "--intake",
+                str(self.intake),
+                "--game",
+                str(self.game_file),
+                "--review",
+                str(self.review),
+            ],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(process.returncode == 0, ok, process.stderr)
+        return process
+
+    def test_a_flemish_draft_is_saved_under_its_app_and_checks_for_preview(self) -> None:
+        saved = Path(self.create().stdout.strip())
+        self.assertEqual(
+            saved.parent.parent.parent, (self.root / "kleine-stapjes/samen-tot-tien").resolve()
+        )
+        self.assertEqual(json.loads(saved.read_text(encoding="utf-8"))["app"], "kleine-stapjes")
+        key = (saved.parent / "answer-key.md").read_text(encoding="utf-8")
+        self.assertIn("**Samen tot 10** · Leerjaar 1", key)
+        self.assertIn("- Choices: 7 · **8** ✓ · 9", key)
+        subprocess.run([sys.executable, str(SCRIPT), "check-preview", str(saved)], check=True)
+
+    def test_french_typography_other_grades_and_untagged_french_games_are_refused(self) -> None:
+        cases: list[tuple[str, Any]] = [
+            ("title", "Samen tot 10\u202f!"),
+            ("year", "P1"),
+            ("year", "Leerjaar 2"),
+            ("app", "petits-pas"),
+        ]
+        for field, value in cases:
+            with self.subTest(field=field, value=value):
+                original = self.game[field]
+                self.game[field] = value
+                self.create(ok=False)
+                self.game[field] = original
+                self.assertFalse((self.root / "kleine-stapjes/samen-tot-tien").exists())
+        self.game["classification"] = [{"subject": "french", "topics": ["synonyms"]}]
+        self.create(ok=False)
+
+
 if __name__ == "__main__":
     unittest.main()

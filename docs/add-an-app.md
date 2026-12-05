@@ -40,24 +40,42 @@ including the plurals: the shared engine has no fallback text, and
 ## 3. Build and test
 
 ```sh
-./gradlew :app:assembleMyAppDebug
-APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:verifyRoborazziDebug
+./gradlew :app:assembleMyAppDebug :app:lintMyAppDebug
 ```
+
+The JVM unit and screenshot tests run only for the apps in `jvmTestedApps` in `app/build.gradle`:
+they drive the Petits Pas screens in French. Add the app there once it has its own tests and
+goldens.
+
+## 4. Take worksheet drafts
+
+An app accepts drafts for the grades in its `draftGrades`. Before listing any, give its language
+what drafting and review need ([Kleine Stapjes](../app/src/kleineStapjes/) is the worked example):
+
+- `vocabulary-digests.json` in the flavor folder, with the SHA-256 of each
+  `classification-v<n>.json`. Name the app's own language subject `language`, with the language's
+  name as its label.
+- A typography check for the language in `scripts/typography.py`, if the language has rules a
+  reader cannot see.
+- A `SpeechLanguage` adapter in `scripts/speech_language.py` before recording read-aloud clips.
+- A language review skill and level guidance, and a row for the app in the
+  [worksheet skill](../.agents/skills/worksheet-to-game/SKILL.md)'s table.
 
 ## What is still Petits Pas-only
 
 These tools read the Petits Pas profile today and refuse or ignore other apps. Each has an issue:
 
-| Tool                           | Limitation                                                                   | Issues                 |
-| ------------------------------ | ---------------------------------------------------------------------------- | ---------------------- |
-| `scripts/preview-worksheet.sh` | `--app` builds and opens the app's preview; draft validation is Petits Pas's | #145, #148, #152       |
-| `scripts/release.py`           | Only Petits Pas ships release configuration and approved starters so far     | #147, #150             |
-| `scripts/read_aloud.py`        | `check --app` works for any app; voice and transcription prompts are French  | #145, #148             |
-| Language review skill          | Belgian French only                                                          | #145, #146, #148, #149 |
-| Coverage gate                  | Measured on Petits Pas                                                       | —                      |
+| Tool                           | Limitation                                                               | Issues     |
+| ------------------------------ | ------------------------------------------------------------------------ | ---------- |
+| `scripts/preview-worksheet.sh` | Drafts for an app without a typography check skip that check             | #148, #152 |
+| `scripts/release.py`           | Only Petits Pas ships release configuration and approved starters so far | #147, #150 |
+| `scripts/read_aloud.py`        | Speaks French and Flemish Dutch; an app needs a `SpeechLanguage` adapter | #148       |
+| Language review skill          | Belgian French and Flemish Dutch                                         | #148, #149 |
+| Coverage gate                  | Measured on Petits Pas                                                   | —          |
+| JVM unit and screenshot tests  | Drive the Petits Pas screens in French, with one set of goldens          | —          |
 
 Until those land, a new app can be built, tested and installed as a preview, but not released
 through `release.py`. Its build bundles its games and vocabularies as checked in, without the
 approval checks; once the app has a starter catalogue, starter approvals and a `vocabulary-digests.json` in its flavor folder, add its ID to `releasePackagedApps` in
-`app/build.gradle`. CI builds and tests only Petits Pas's APKs; `verifyRoborazzi*` and `lint*`
-cover every flavor.
+`app/build.gradle`. CI builds and tests only Petits Pas's APKs and runs `verifyRoborazzi*` for the
+apps in `jvmTestedApps`; `lint*` covers every flavor.

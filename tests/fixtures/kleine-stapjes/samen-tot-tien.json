@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "app": "kleine-stapjes",
+  "id": "samen-tot-tien",
+  "revision": 1,
+  "year": "Leerjaar 1",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 1,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["sums"]
+    }
+  ],
+  "title": "Samen tot 10",
+  "objective": "Tel twee groepen samen tot 10.",
+  "instructions": "Tel de sterren. Tik op het juiste getal.",
+  "workedExample": "Voorbeeld: 2 en 1 is samen 3.",
+  "completionMessage": "Goed zo, je hebt alle groepen samengeteld.",
+  "questions": [
+    {
+      "prompt": "Hoeveel sterren zijn er samen?",
+      "visualRows": ["★ ★ ★", "★ ★"],
+      "choices": ["5", "4", "6"],
+      "answer": "5",
+      "correctFeedback": "Ja, 3 en 2 is samen 5.",
+      "retryFeedback": "Tel de bovenste rij. Tel dan verder met de onderste rij."
+    },
+    {
+      "prompt": "Hoeveel sterren zijn er samen?",
+      "visualRows": ["★ ★ ★ ★", "★ ★ ★ ★"],
+      "choices": ["7", "8", "9"],
+      "answer": "8",
+      "correctFeedback": "Ja, 4 en 4 is samen 8.",
+      "retryFeedback": "Tel de bovenste rij. Tel dan verder met de onderste rij."
+    },
+    {
+      "prompt": "Hoeveel is 6 + 3?",
+      "visualRows": ["6 + 3 = ?"],
+      "choices": ["8", "10", "9"],
+      "answer": "9",
+      "correctFeedback": "Ja, 6 + 3 = 9.",
+      "retryFeedback": "Begin bij 6 en tel 3 verder op je vingers."
+    }
+  ]
+}

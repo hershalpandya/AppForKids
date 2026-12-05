@@ -1,0 +1,89 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts"))
+import read_aloud  # noqa: E402
+import speech_language  # noqa: E402
+from release import ReleaseError  # noqa: E402
+from speech_language import DUTCH, FRENCH, for_app  # noqa: E402
+
+MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
+
+
+class SpeechLanguageTest(unittest.TestCase):
+    def test_each_app_speaks_its_own_registered_language(self) -> None:
+        self.assertIs(for_app("petits-pas"), FRENCH)
+        self.assertIs(for_app("kleine-stapjes"), DUTCH)
+        with self.assertRaisesRegex(ValueError, "en-IN"):
+            for_app("little-steps")
+
+    def test_french_adapter_keeps_the_read_aloud_names(self) -> None:
+        self.assertEqual(read_aloud.STYLE, FRENCH.style)
+        self.assertEqual(read_aloud.SETTINGS["style"], FRENCH.style)
+        self.assertEqual(read_aloud.VOICE_SETTINGS, read_aloud.voice_settings(FRENCH))
+        self.assertEqual(FRENCH.comparable("trois quarts"), FRENCH.comparable("3/4"))
+
+    def test_dutch_transcripts_match_spellings_that_sound_alike(self) -> None:
+        same = DUTCH.comparable
+        self.assertEqual(same("Drie plus vier is zeven."), same("3 + 4 = 7"))
+        self.assertEqual(same("één"), same("een"))
+        self.assertEqual(same("Drie kwart"), same("3/4"))
+        self.assertNotEqual(same("Vijf"), same("Zes"))
+
+    def test_voice_instructions_are_refused_in_each_language(self) -> None:
+        self.assertTrue(DUTCH.voice_instruction.search("Spreek rustig, tegen een kind."))
+        self.assertTrue(DUTCH.voice_instruction.search("Voor een kind van zes jaar"))
+        self.assertFalse(DUTCH.voice_instruction.search("Tel de sterren. Tik op het getal."))
+        self.assertTrue(FRENCH.voice_instruction.search("Parle doucement."))
+        with tempfile.TemporaryDirectory() as directory:
+            texts = {"hint": "Spreek duidelijk: tel verder."}
+            try:
+                read_aloud.use_language(DUTCH)
+                with self.assertRaisesRegex(ReleaseError, "instruction to the voice"):
+                    read_aloud.validate_request(texts, Path(directory) / "review")
+            finally:
+                read_aloud.use_language(FRENCH)
+
+    def test_dutch_clips_are_generated_and_checked_with_the_dutch_style(self) -> None:
+        self.assertEqual(read_aloud.settings(DUTCH)["style"], DUTCH.style)
+        self.assertNotIn(read_aloud.settings(DUTCH), read_aloud.voice_settings(FRENCH))
+        self.assertIn(read_aloud.settings(DUTCH), read_aloud.voice_settings(DUTCH))
+        try:
+            read_aloud.use_language(DUTCH)
+            self.assertTrue(read_aloud.has_inner_pause("Voorbeeld: 3 en 2 is 5."))
+            with tempfile.TemporaryDirectory() as directory:
+                review = Path(directory)
+                expected = {"sum": {"text": "3 + 4 = 7"}, "noise": {"text": "Tel verder."}}
+                heard = {"sum": "Drie plus vier is zeven.", "noise": "Tel verder. [PROBLEEM: ruis]"}
+                for key in expected:
+                    (review / f"{key}.mp3").write_bytes(MP3_FRAME * 40)
+                (review / "review.json").write_text(json.dumps(expected), encoding="utf-8")
+                (review / "transcripts.json").write_text(json.dumps(heard), encoding="utf-8")
+                self.assertEqual(read_aloud.transcribe(review), ["noise"])
+        finally:
+            read_aloud.use_language(FRENCH)
+
+    def test_check_command_uses_the_app_language_and_audio(self) -> None:
+        for app in ("petits-pas", "kleine-stapjes"):
+            with self.subTest(app=app):
+                result = subprocess.run(
+                    [sys.executable, REPO / "scripts/read_aloud.py", "check", "--app", app],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+        manifest = json.loads(
+            (read_aloud.audio_dir("kleine-stapjes") / "manifest.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(manifest, {"required": {}, "clips": {}})
+        self.assertEqual(speech_language.LANGUAGES["nl-BE"], DUTCH)
+
+
+if __name__ == "__main__":
+    unittest.main()

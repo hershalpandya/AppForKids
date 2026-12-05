@@ -12,7 +12,7 @@ final class Symbols {
     return switch (name) {
       case "game" -> R.drawable.symbol_game;
       case "mathematics" -> R.drawable.symbol_mathematics;
-      case "french" -> R.drawable.symbol_french;
+      case "language" -> R.drawable.symbol_language;
       case "finish" -> R.drawable.symbol_finish;
       case "replay" -> R.drawable.symbol_replay;
       default -> 0;
@@ -21,7 +21,17 @@ final class Symbols {
 
   /** A subject's own symbol, or the puzzle piece for a subject without one. */
   static int forSubject(String subject) {
-    int symbol = subject.equals("mathematics") || subject.equals("french") ? named(subject) : 0;
+    String kind = kind(subject);
+    int symbol = kind.equals("mathematics") || kind.equals("language") ? named(kind) : 0;
     return symbol == 0 ? R.drawable.symbol_game : symbol;
+  }
+
+  /**
+   * The shared kind of a subject ID: {@code language} is the app's own language, whatever the app.
+   * Petits Pas's approved vocabularies (v1 to v4) name it {@code french}; they are frozen, so that
+   * ID stays an alias instead of being rewritten.
+   */
+  static String kind(String subject) {
+    return subject.equals("french") ? "language" : subject;
   }
 }

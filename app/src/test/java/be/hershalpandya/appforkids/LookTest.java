@@ -31,7 +31,7 @@ public final class LookTest {
       need(faults, look, "the right answer's number", WHITE, c.good(), LARGE_TEXT_OR_EDGE);
       need(faults, look, "the chosen word", WHITE, c.selection(), TEXT);
       need(faults, look, "the mathematics label", WHITE, c.mathematics(), TEXT);
-      need(faults, look, "the French label", WHITE, c.french(), TEXT);
+      need(faults, look, "the language label", WHITE, c.language(), TEXT);
       need(faults, look, "a retry hint", c.ink(), Look.ATTENTION, TEXT);
       need(faults, look, "a retry card's edge", Look.ATTENTION_EDGE, Look.ATTENTION, 3.0);
     }

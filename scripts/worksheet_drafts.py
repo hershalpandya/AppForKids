@@ -18,9 +18,9 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+import typography
 from app_registry import registry
-from check_french_typography import findings
-from release import ReleaseError, read_json, validate_game
+from release import ReleaseError, context_for, read_json, validate_game
 from worksheet_intake import resolve_intake
 
 REPO = Path(__file__).resolve().parents[1]
@@ -172,12 +172,19 @@ def revision_paths(folder: Path) -> list[Path]:
     )
 
 
+def app_game(raw: Any, source: object, app_id: str) -> dict[str, Any]:
+    """A game validated against its own app: that app's grades, vocabulary and strings."""
+    if isinstance(raw, dict):
+        raw = {"app": app_id, **raw}
+    return validate_game(raw, source, context_for(app_id))
+
+
 def check_game(game: dict[str, Any], intake: dict[str, Any]) -> None:
     if game["year"] != intake["grade"]:
         raise DraftError("Draft year does not match the saved intake.")
-    typography = list(findings(game))
-    if typography:
-        raise DraftError("French typography check failed: " + typography[0])
+    problem = typography.failure(registry().app(intake["intake"]["targetApp"]), game)
+    if problem:
+        raise DraftError(problem)
 
 
 def checked_revision(revision: Path, intake: dict[str, Any]) -> dict[str, Any]:
@@ -187,8 +194,8 @@ def checked_revision(revision: Path, intake: dict[str, Any]) -> dict[str, Any]:
     payload = {name: (revision / name).read_bytes() for name in FILES}
     if manifest.get("sha256") != {name: digest(payload[name]) for name in FILES}:
         raise DraftError("Revision files changed after saving; save and review a new revision.")
-    game = validate_game(read_json(revision / "game.json"), revision / "game.json")
     app = intake["intake"]["targetApp"]
+    game = app_game(read_json(revision / "game.json"), revision / "game.json", app)
     identity = {"app": app, "game": game["id"], "revision": game["revision"]}
     if manifest.get("identity") != identity or revision.name != str(game["revision"]):
         raise DraftError("Revision identity does not match the saved game.")
@@ -210,8 +217,7 @@ def save_revision(
     requested = None if target_app is None else [app.id for app in registry().find_apps(target_app)]
     if requested is not None and requested != [intake["intake"]["targetApp"]]:
         raise DraftError("A different target app needs an independent draft and new intake.")
-    game = validate_game(read_json(game_path), game_path)
-    game = {"app": intake["intake"]["targetApp"], **game}
+    game = app_game(read_json(game_path), game_path, intake["intake"]["targetApp"])
     check_game(game, intake)
     revisions = revision_paths(folder)
     if first and revisions:
@@ -259,7 +265,7 @@ def initialize(root: Path, intake_path: Path, game_path: Path, review_path: Path
         raise DraftError(
             "Intake is incomplete or invalid: " + json.dumps(resolved["issues"], ensure_ascii=False)
         )
-    game = validate_game(read_json(game_path), game_path)
+    game = app_game(read_json(game_path), game_path, resolved["intake"]["targetApp"])
     folder = root / resolved["intake"]["targetApp"] / game["id"]
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
     try:

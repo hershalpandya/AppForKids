@@ -5,7 +5,14 @@ New read-aloud clips default to Gemini 3.8 Flash-Lite TTS (`gemini-3.8-flash-lit
 Approved Gemini 3.8 Flash TTS recordings can share the bundle with Flash-Lite recordings.
 Pass `--model gemini-3.8-flash-tts` to generate with Flash TTS for comparison.
 Good French pronunciation matters, not a Belgian accent. `scripts/read_aloud.py` runs on the
-maintainer's Mac and sends only the child-facing French text, never names or profiles. The app
+maintainer's Mac and sends only the child-facing text, never names or profiles.
+
+Every command takes `--app` (default `petits-pas`) and works in that app's language and audio
+folder. What the script knows about a language (the style line, the voice-instruction guard, the
+transcription prompt and how a transcript is compared with its text) is one `SpeechLanguage` in
+`scripts/speech_language.py`: French, and Flemish Dutch for Kleine Stapjes, which has no clips yet.
+A clip's approved settings carry its language's style line, so a clip recorded for one app does
+not pass another app's check. The app
 itself never calls Gemini: it plays the approved MP3s bundled in the APK, offline. The maintainer
 read Gemini's API terms as allowing this, since an adult uses the API on their own computer and
 only the finished audio ships.
@@ -80,7 +87,7 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
    beside it only while it shows the approved text. Any text, settings or audio change requires a
    new listen and approval.
 
-Run `python3 scripts/read_aloud.py check` before committing. Gradle runs it for every app build.
+Run `python3 scripts/read_aloud.py check --app <app-id>` before committing. Gradle runs it for every app build.
 The check detects missing approved clips, mismatched approvals, clips too long for their text and
 sources left in the asset directory. The app reads the approved bundle entirely offline.
 
@@ -174,7 +181,7 @@ For example, put this on a question of a game with ID `compter-les-etoiles`.
 }
 ```
 
-Use a symbol from the app's set (`game`, `mathematics`, `french`, `finish` or `replay`) only
+Use a symbol from the app's set (`game`, `mathematics`, `language`, `finish` or `replay`) only
 where it helps the child recognise the task or understand its state. For clips, use lowercase
 hyphenated keys prefixed with `game-<id>-`, such as `game-<id>-prompt-1`. Keep each clip tied to
 the precise displayed text. A 🔊 appears only when the bundled manifest and MP3 match that text.

@@ -41,6 +41,10 @@ if (!builtApps.any { it.id == 'petits-pas' }) {
 def buildTypeNames = ['debug', 'release', 'coverage']
 def releaseSelection = providers.gradleProperty('appforkidsReleaseSelection')
 def releasePackagedApps = ['petits-pas']
+// The JVM unit and screenshot tests drive the French Petits Pas screens and compare them with one
+// set of goldens, so they run only for these apps. Another app is checked by the Python tests
+// (every string translated) and its own lint until it has tests and goldens of its own.
+def jvmTestedApps = ['petits-pas']
 
 // The looks' and games' pictures, drawn with scripts/game_art.py and approved by the parent.
 // The clay art is shared by every app (docs/adr/0006-shared-clay-art.md).
@@ -97,7 +101,8 @@ builtApps.each { app ->
     def checkReadAloud = tasks.register("check${name}ReadAloud", Exec) {
         inputs.dir(audio)
         workingDir rootProject.projectDir
-        commandLine "python3", rootProject.file("scripts/read_aloud.py"), "check", "--audio-dir", audio
+        commandLine "python3", rootProject.file("scripts/read_aloud.py"), "check", "--app", app.id,
+                "--audio-dir", audio
     }
     def stageReadAloud = tasks.register("stage${name}ReadAloud", Sync) {
         dependsOn checkReadAloud
@@ -252,11 +257,12 @@ androidComponents {
     }
 }
 
-// Whole-project commands run every built app's variant.
+// Whole-project commands run every JVM-tested app's variant; lint runs every built app's.
 ['Debug', 'Coverage'].each { buildType ->
     ['verifyRoborazzi', 'recordRoborazzi'].each { action ->
         tasks.register("${action}${buildType}") {
-            dependsOn appStaging.keySet().collect { "${action}${it.capitalize()}${buildType}" }
+            dependsOn appStaging.findAll { flavor, staged -> staged.app.id in jvmTestedApps }
+                .keySet().collect { "${action}${it.capitalize()}${buildType}" }
         }
     }
 }

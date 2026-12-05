@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "subjects": {
+    "mathematics": {
+      "label": "Wiskunde",
+      "topics": {
+        "counting": "Tellen",
+        "splitting": "Splitsen",
+        "sums": "Optellen en aftrekken"
+      }
+    },
+    "language": {
+      "label": "Nederlands",
+      "topics": { "reading": "Lezen" }
+    }
+  }
+}

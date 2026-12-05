@@ -31,7 +31,7 @@ class AppRegistryTest(unittest.TestCase):
             with self.subTest(spelling=spelling):
                 self.assertEqual([app.id for app in apps.find_apps(spelling)], ["petits-pas"])
         self.assertEqual(apps.find_apps("Petit"), [])
-        self.assertEqual([app.id for app in apps.drafting_apps()], ["petits-pas"])
+        self.assertEqual([app.id for app in apps.drafting_apps()], ["petits-pas", "kleine-stapjes"])
         route = apps.route("petits-pas", "fr")
         self.assertIsNotNone(route)
         self.assertIsNone(apps.route("petits-pas", "nl"))
@@ -74,6 +74,7 @@ class AppRegistryTest(unittest.TestCase):
         self.assertIn("app_name", expected)
         built = [app for app in registry().apps if app.folder.is_dir()]
         self.assertIn("petits-pas", [app.id for app in built])
+        self.assertIn("kleine-stapjes", [app.id for app in built])
         for app in built:
             with self.subTest(app=app.id):
                 self.assertEqual(names(app.folder), expected)

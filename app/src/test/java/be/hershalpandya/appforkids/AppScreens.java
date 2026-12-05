@@ -251,6 +251,43 @@ final class AppScreens {
     return speaker;
   }
 
+  /**
+   * Fails unless every child picture of the view described {@code description}, such as each star
+   * of a counting row, is drawn whole: none is clipped by the card around it or the screen.
+   */
+  AppScreens picturesWhole(String description) {
+    idle();
+    View described =
+        find(
+            activity.getWindow().getDecorView(),
+            view ->
+                view.getContentDescription() != null
+                    && description.equals(view.getContentDescription().toString()));
+    if (described == null) throw new AssertionError("Nothing described « " + description + " »");
+    List<View> pictures = new ArrayList<>();
+    collectPictures(described, pictures);
+    if (pictures.isEmpty()) throw new AssertionError("No pictures in « " + description + " »");
+    for (View picture : pictures) {
+      Rect visible = new Rect();
+      if (!picture.getGlobalVisibleRect(visible)
+          || visible.width() != picture.getWidth()
+          || visible.height() != picture.getHeight()) {
+        throw new AssertionError(
+            "A picture of « " + description + " » is cut off on " + device + ": " + visible);
+      }
+    }
+    return this;
+  }
+
+  private static void collectPictures(View view, List<View> pictures) {
+    if (view instanceof android.widget.ImageView) pictures.add(view);
+    if (view instanceof ViewGroup) {
+      ViewGroup group = (ViewGroup) view;
+      for (int i = 0; i < group.getChildCount(); i++)
+        collectPictures(group.getChildAt(i), pictures);
+    }
+  }
+
   AppScreens fullyVisible(String label) {
     View control = findControl(activity.getWindow().getDecorView(), label::equals);
     Rect visible = new Rect();

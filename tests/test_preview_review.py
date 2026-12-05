@@ -41,8 +41,11 @@ class PreviewReviewTest(unittest.TestCase):
         self.save()
         with self.assertRaises(ReleaseError):
             check(self.draft, self.review, "petits-pas")
-        with self.assertRaisesRegex(DraftError, "only for Petits Pas"):
+        with self.assertRaisesRegex(DraftError, "not yet available for Little Steps"):
             check(self.draft, self.review, "little-steps")
+        # A Petits Pas draft cannot be reviewed or previewed as another app's game.
+        with self.assertRaisesRegex(ReleaseError, "different app"):
+            check(self.draft, self.review, "kleine-stapjes")
 
     def test_findings_and_assets(self) -> None:
         self.data["findings"] = [
@@ -87,6 +90,42 @@ class PreviewReviewTest(unittest.TestCase):
         self.draft.write_text(json.dumps(game, ensure_ascii=False), encoding="utf-8")
         with self.assertRaisesRegex(DraftError, "Audio does not match"):
             prepare(self.draft, self.root / "new-review.json")
+
+
+class KleineStapjesPreviewReviewTest(unittest.TestCase):
+    def test_a_flemish_draft_is_reviewed_for_its_own_app(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            draft = root / "game.json"
+            review = root / "review.json"
+            draft.write_bytes(
+                (REPO / "tests/fixtures/kleine-stapjes/samen-tot-tien.json").read_bytes()
+            )
+            prepare(draft, review, "kleine-stapjes")
+            data = json.loads(review.read_text(encoding="utf-8"))
+            self.assertEqual(data["app"], "kleine-stapjes")
+            self.assertEqual(data["grade"], "Leerjaar 1")
+            self.assertEqual(
+                set(data["assets"]), {"classification-v1.json", "art/argile/star.webp"}
+            )
+            for entry in data["reviews"].values():
+                entry.update(reviewer="Reviewer", notes="Checked each item.")
+            review.write_text(json.dumps(data), encoding="utf-8")
+            check(draft, review, "kleine-stapjes")
+            with self.assertRaisesRegex(ReleaseError, "different app"):
+                check(draft, review, "petits-pas")
+            with ZipFile(root / "preview.apk", "w") as archive:
+                # A Petits Pas preview APK: same file name, another app's vocabulary.
+                archive.write(
+                    REPO / "app/src/petitsPas/assets/classification-v1.json",
+                    "assets/classification-v1.json",
+                )
+                archive.write(
+                    REPO / "app/src/main/assets/art/argile/star.webp",
+                    "assets/art/argile/star.webp",
+                )
+            with self.assertRaisesRegex(DraftError, "outdated classification-v1.json"):
+                check(draft, review, "kleine-stapjes", root / "preview.apk")
 
 
 if __name__ == "__main__":

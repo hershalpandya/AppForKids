@@ -54,7 +54,7 @@ def context_for(app_id: str, starter: Path | None = None) -> ReleaseContext:
 ART_MANIFEST = REPO / "app/src/main/assets/art/manifest.json"
 GAME_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SELECTOR = re.compile(rf"({GAME_ID})@([1-9][0-9]*)")
-WORKSHEET_SYMBOLS = ("game", "mathematics", "french", "finish", "replay")
+WORKSHEET_SYMBOLS = ("game", "mathematics", "language", "finish", "replay")
 FEEDBACK_ROLES = {"correctFeedback", "retryFeedback"}
 
 

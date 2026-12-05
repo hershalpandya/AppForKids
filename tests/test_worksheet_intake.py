@@ -38,7 +38,10 @@ class WorksheetIntakeTest(unittest.TestCase):
         issues = {item["field"]: item for item in result["issues"]}
         self.assertEqual(set(issues), {"sourceLanguage", "targetApp", "grade", "learningGoal"})
         self.assertIn("Petits Pas", issues["targetApp"]["options"])
-        self.assertEqual(issues["grade"]["options"], ["P1", "P2", "P3", "P4", "P5", "P6"])
+        self.assertEqual(
+            issues["grade"]["options"],
+            sorted([f"P{n}" for n in range(1, 7)] + [f"Leerjaar {n}" for n in range(1, 7)]),
+        )
         for field, value in (
             ("targetApp", "unknown"),
             ("grade", "P7"),
@@ -115,9 +118,35 @@ class WorksheetIntakeTest(unittest.TestCase):
         self.assertEqual(process.returncode, 0)
         self.assertEqual(json.loads(process.stdout)["intake"]["targetApp"], "petits-pas")
 
+    def test_kleine_stapjes_resolves_every_leerjaar_with_its_flemish_route(self) -> None:
+        dutch = {**VALID, "targetApp": "Kleine Stapjes", "sourceLanguage": "Nederlands"}
+        for number in range(1, 7):
+            with self.subTest(grade=number):
+                result = resolve_intake({**dutch, "grade": f"leerjaar {number}"})
+                self.assertTrue(result["ok"], result)
+                self.assertEqual(result["grade"], f"Leerjaar {number}")
+                self.assertEqual(result["intake"]["targetApp"], "kleine-stapjes")
+                self.assertEqual(result["intake"]["sourceLanguage"], "nl")
+                self.assertEqual(result["profile"]["locale"], "nl-BE")
+                self.assertEqual(result["profile"]["schoolSystem"], "flanders")
+                self.assertIn("flemish-dutch-language-review", result["reviewRequirements"])
+                self.assertIn("flanders-grade-fit", result["reviewRequirements"])
+
+    def test_grades_from_another_school_system_are_rejected_with_local_labels(self) -> None:
+        dutch = {**VALID, "targetApp": "Kleine Stapjes", "sourceLanguage": "nl"}
+        for grade in ("P1", "Class 1", "Leerjaar 7", "1"):
+            with self.subTest(grade=grade):
+                result = resolve_intake({**dutch, "grade": grade})
+                self.assertFalse(result["ok"])
+                issue = next(item for item in result["issues"] if item["field"] == "grade")
+                self.assertEqual(issue["options"], [f"Leerjaar {n}" for n in range(1, 7)])
+        french = resolve_intake({**dutch, "sourceLanguage": "fr", "grade": "Leerjaar 1"})
+        self.assertFalse(french["ok"])
+        self.assertIn("unsupported_route", [item["code"] for item in french["issues"]])
+
     def test_other_registered_apps_are_not_yet_available_for_drafting(self) -> None:
         result = resolve_intake(
-            {**VALID, "targetApp": "Kleine Stapjes", "sourceLanguage": "nl", "grade": "Leerjaar 1"}
+            {**VALID, "targetApp": "Little Steps", "sourceLanguage": "en", "grade": "Class 1"}
         )
         self.assertFalse(result["ok"])
         self.assertTrue(any(item["code"] == "unavailable" for item in result["issues"]))

@@ -1894,25 +1894,57 @@ public final class MainActivity extends Activity {
       symbols.setGravity(Gravity.CENTER);
       return symbols;
     }
-    LinearLayout line = new LinearLayout(this);
-    line.setOrientation(LinearLayout.HORIZONTAL);
-    line.setGravity(Gravity.CENTER);
-    line.setContentDescription(row);
-    line.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
     int count = objects.length();
     // Smaller when the words are enlarged, so the task still fits beside its answers.
     int size = getResources().getConfiguration().fontScale >= 1.3f || count > 5 ? 56 : 76;
+    // More than five stars go in lines of five, like a five-frame, and a narrow card shrinks the
+    // stars: a child counts only whole stars.
+    int margin = dp(6);
+    LinearLayout frame =
+        new LinearLayout(this) {
+          @Override
+          protected void onMeasure(int widthSpec, int heightSpec) {
+            int side = dp(size);
+            if (MeasureSpec.getMode(widthSpec) != MeasureSpec.UNSPECIFIED) {
+              int perLine = Math.min(count, STARS_PER_LINE);
+              side = Math.min(side, MeasureSpec.getSize(widthSpec) / perLine - 2 * margin);
+            }
+            for (int i = 0; i < getChildCount(); i++) {
+              LinearLayout line = (LinearLayout) getChildAt(i);
+              for (int j = 0; j < line.getChildCount(); j++) {
+                android.view.ViewGroup.LayoutParams params = line.getChildAt(j).getLayoutParams();
+                params.width = side;
+                params.height = side;
+              }
+            }
+            super.onMeasure(widthSpec, heightSpec);
+          }
+        };
+    frame.setOrientation(LinearLayout.VERTICAL);
+    frame.setContentDescription(row);
+    frame.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+    LinearLayout line = null;
     for (int i = 0; i < count; i++) {
+      if (i % STARS_PER_LINE == 0) {
+        line = new LinearLayout(this);
+        line.setOrientation(LinearLayout.HORIZONTAL);
+        frame.addView(line);
+      }
       ImageView object = new ImageView(this);
       object.setImageBitmap(star);
       object.setScaleType(ImageView.ScaleType.FIT_CENTER);
       object.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
       LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(size), dp(size));
-      params.setMargins(dp(6), dp(4), dp(6), dp(4));
+      params.setMargins(margin, dp(4), margin, dp(4));
       line.addView(object, params);
     }
-    return line;
+    LinearLayout centred = new LinearLayout(this);
+    centred.setGravity(Gravity.CENTER);
+    centred.addView(frame);
+    return centred;
   }
+
+  private static final int STARS_PER_LINE = 5;
 
   /** A decorative picture from {@code assets/art}, or null when it is not bundled. */
   private ImageView picture(String path) {

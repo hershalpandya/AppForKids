@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything Kleine Stapjes says to a child or a parent, in Flemish Dutch (nl-BE). It has every
+  name that app/src/petitsPas/res/values/strings.xml has. Dutch typography: no space before
+  ? ! : or ;, curly apostrophes (auto’s) and no guillemets.
+  Read-aloud clips (assets/audio) are matched to these exact texts: change both together.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Kleine Stapjes</string>
+
+    <!-- Child chooser -->
+    <string name="who_plays">Wie gaat er spelen?</string>
+    <string name="playing_for">Voor %1$s</string>
+    <string name="change_child">Ander kind kiezen</string>
+    <string name="profiles_on_device">De profielen blijven op dit toestel. Als je de gegevens wist of de app verwijdert, verdwijnen ze. Back-ups maken en gegevens overzetten hangt af van het toestel.</string>
+    <string name="profiles_unreadable">De profielen kunnen niet gelezen worden. Sluit de app af en open de app opnieuw. Er zijn geen gegevens vervangen.</string>
+    <string name="erase_damaged_profiles">Beschadigde profielen wissen</string>
+    <string name="erase_all_profiles_title">Alle profielen wissen?</string>
+    <string name="erase_all_profiles_message">Alle profielen, resultaten en voortgang op dit toestel gaan verloren.</string>
+    <string name="ask_parent_to_add_child">Vraag een ouder om een kind toe te voegen.</string>
+    <string name="add_child">Kind toevoegen</string>
+    <string name="add_child_message">Een voornaam of bijnaam is genoeg.</string>
+    <string name="child_name_hint">Voornaam of bijnaam</string>
+    <string name="child_name_invalid">Typ een naam van 1 tot 40 tekens.</string>
+    <string name="child_name_duplicate">Die naam bestaat al. Kies een andere voornaam of bijnaam.</string>
+
+    <!-- Parents' area -->
+    <string name="parents_area">Voor de ouders</string>
+    <string name="parent_check_title">Controle voor de ouders</string>
+    <!-- %2$s is × or +. -->
+    <string name="parent_question">Hoeveel is %1$d\u00A0%2$s %3$d?</string>
+    <string name="automatic_audio">Automatisch voorlezen</string>
+    <string name="appearance">Uiterlijk</string>
+    <string name="look_chosen">%1$s, gekozen</string>
+    <string name="look_bonbon">Snoepjes</string>
+    <string name="look_papier">Knipwerk</string>
+    <string name="look_cosmos">Heelal</string>
+    <string name="look_argile">Boetseerklei</string>
+    <string name="no_child_profiles">Geen kindprofielen.</string>
+    <string name="delete_child">%1$s verwijderen</string>
+    <string name="delete_child_title">%1$s verwijderen?</string>
+    <string name="delete_child_message">Het profiel, de resultaten en de voortgang van dit kind worden van dit toestel verwijderd. De andere kinderen en de spelletjes blijven beschikbaar.</string>
+    <!-- %1$s is the child's name after of_name. -->
+    <string name="reset_child">Resultaten en voortgang %1$s wissen</string>
+    <string name="reset_child_title">Resultaten en voortgang %1$s wissen?</string>
+    <string name="reset_child_message">Alle resultaten en de voortgang van lopende spelletjes worden gewist. De andere kinderen en de spelletjes blijven beschikbaar.</string>
+    <!-- Dutch has no elision: one form, and no letters that would select the other. -->
+    <string name="of_name">van %1$s</string>
+    <string name="of_name_elided">van %1$s</string>
+    <string name="elision_letters"></string>
+    <string name="no_games_started">Nog geen spelletje begonnen.</string>
+    <string name="results_and_progress">Resultaten en voortgang</string>
+    <!-- %4$s is the play time, such as “ · 2 min 05 s”, or nothing. -->
+    <string name="summary_best_score">%1$s — Beste score: %2$d/%3$d%4$s</string>
+    <string name="summary_unscored">%1$s — Spel gedaan, score niet bewaard.</string>
+    <string name="summary_in_progress">%1$s — %2$s%3$s</string>
+    <!-- OpenMoji asks for this credit; CC BY-SA 4.0 asks to say the colours were changed. -->
+    <string name="symbols_credit">Symbolen van OpenMoji (openmoji.org), kleuren aangepast. Licentie: CC BY-SA 4.0.</string>
+
+    <!-- Damaged data -->
+    <string name="repair_damaged_data">Beschadigde gegevens herstellen</string>
+    <string name="repair_title">Gegevens herstellen?</string>
+    <string name="repair_loses_unreadable">Onleesbare gegevens gaan verloren. Leesbare gegevens blijven bewaard.</string>
+    <string name="repair_keeps_readable">De beschadigde gegevens worden hersteld. Leesbare resultaten en voortgang blijven bewaard.</string>
+    <string name="repair_failed">Herstellen is niet gelukt. Probeer het opnieuw.</string>
+    <string name="save_failed">Bewaren is niet gelukt. Probeer het opnieuw.</string>
+    <string name="delete_failed">Verwijderen is niet gelukt. Probeer het opnieuw.</string>
+    <string name="reset_failed">Wissen is niet gelukt. Probeer het opnieuw.</string>
+    <string name="results_progress_unreadable">De resultaten of de voortgang kunnen niet gelezen worden. Probeer het opnieuw.</string>
+    <string name="results_unreadable">De bewaarde resultaten kunnen niet gelezen worden.</string>
+    <string name="progress_save_failed">De voortgang kon niet bewaard worden.</string>
+    <string name="result_save_failed">Het resultaat kon niet bewaard worden. Ga terug naar de spelletjes en herstel de resultaten samen met een ouder.</string>
+
+    <!-- Dialog buttons -->
+    <string name="ok">OK</string>
+    <string name="cancel">Annuleren</string>
+    <string name="add">Toevoegen</string>
+    <string name="check">Controleren</string>
+    <string name="erase">Wissen</string>
+    <string name="delete">Verwijderen</string>
+    <string name="repair">Herstellen</string>
+    <string name="reset">Wissen</string>
+    <string name="back">Terug</string>
+    <string name="try_again">Probeer nog eens.</string>
+
+    <!-- Catalogue and filters -->
+    <string name="games">De spelletjes</string>
+    <string name="games_unavailable">De spelletjes zijn niet beschikbaar.</string>
+    <string name="preview_draft">Voorbeeld van het ontwerp</string>
+    <string name="preview_draft_failed">Het ontwerp kan niet geopend worden.</string>
+    <string name="filters">Filters</string>
+    <string name="no_games_for_filter">Geen spelletjes voor deze keuze.</string>
+    <string name="clear_filters">Filters wissen</string>
+    <string name="back_to_filters">Terug naar de filters</string>
+    <string name="year">Leerjaar</string>
+    <string name="year_filter">Leerjaar: %1$s</string>
+    <string name="all_years">Alle leerjaren</string>
+    <string name="all_years_short">Alle</string>
+    <string name="subject">Vak</string>
+    <string name="subject_filter">Vak: %1$s</string>
+    <string name="all_subjects">Alle vakken</string>
+    <string name="all_subjects_short">Alle</string>
+    <string name="topic">Onderwerp</string>
+    <string name="topic_filter">Onderwerp: %1$s</string>
+    <string name="all_topics">Alle onderwerpen</string>
+    <string name="all_topics_short">Alle</string>
+    <string name="game_done">★ Spel gedaan</string>
+    <string name="previous_version_done">★ Vorige versie gedaan</string>
+    <string name="best_score">Beste score: %1$d/%2$d</string>
+    <!-- Points, then answered items, by the number of items: “Bezig: 3/8 · 2/4 opdrachten”. -->
+    <plurals name="in_progress">
+        <item quantity="one">Bezig: %1$d/%2$d · %3$d/%4$d opdracht</item>
+        <item quantity="other">Bezig: %1$d/%2$d · %3$d/%4$d opdrachten</item>
+    </plurals>
+    <!-- A game whose classification predates the vocabulary. -->
+    <string name="unclassified">Nog in te delen</string>
+    <string name="subject_topics">%1$s → %2$s</string>
+    <string name="topic_separator">", "</string>
+    <string name="subject_separator">"; "</string>
+
+    <!-- Playing -->
+    <string name="play">Spelen</string>
+    <string name="next">Volgende</string>
+    <string name="finish">Klaar</string>
+    <string name="replay">Opnieuw spelen</string>
+    <string name="back_to_catalogue">Terug naar de spelletjes</string>
+    <string name="game_over">Spel gedaan!</string>
+    <!-- “van” is “of” between two numbers, not a counted noun: no plural needed. -->
+    <string name="question_progress" tools:ignore="PluralsCandidate">Vraag %1$d van %2$d</string>
+    <string name="pair_progress" tools:ignore="PluralsCandidate">Paren gekoppeld: %1$d van %2$d</string>
+    <string name="pick_left_word">Tik op een woord links.</string>
+    <string name="chosen_word">Gekozen woord: %1$s</string>
+    <string name="matched_word">%1$s, gekoppeld</string>
+    <string name="left_column">Links</string>
+    <string name="right_column">Rechts</string>
+    <string name="completion_questions">Goed zo, je hebt alle vragen beantwoord.</string>
+    <string name="completion_pairs">Goed zo, je hebt alle paren gekoppeld!</string>
+    <!-- A worksheet row starting with this word and a colon names the verb to conjugate. -->
+    <string name="verb_cue">Werkwoord</string>
+    <string name="listen_to">Luisteren: %1$s</string>
+</resources>

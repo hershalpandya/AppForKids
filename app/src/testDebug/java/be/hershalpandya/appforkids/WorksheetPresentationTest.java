@@ -65,7 +65,7 @@ public final class WorksheetPresentationTest {
     JSONObject pair = draft.getJSONArray("pairs").getJSONObject(0);
     pair.put("left", AppScreens.P3_GAME);
     pair.put(
-        "presentation", new JSONObject().put("left", clip(id, "title").put("symbol", "french")));
+        "presentation", new JSONObject().put("left", clip(id, "title").put("symbol", "language")));
 
     AppScreens app = preview(draft, AppScreens.P3_GAME, Device.PHONE_100);
     assertTrue(app.speakers().contains(AppScreens.P3_GAME));
@@ -223,6 +223,21 @@ public final class WorksheetPresentationTest {
             null,
             2);
     assertNull(MatchingRound.restore(game.pairsFor(outOfRange), outOfRange));
+  }
+
+  @Test
+  public void longStarRowsShowEveryStarWhole() throws Exception {
+    String nine = "★ ★ ★ ★ ★ ★ ★ ★ ★";
+    for (Device device : new Device[] {Device.TABLET_100, Device.TABLET_130, Device.PHONE_100}) {
+      JSONObject draft = starter("compter-les-etoiles", "mathematics", "counting");
+      JSONObject first = draft.getJSONArray("questions").getJSONObject(0);
+      first.put("visualRows", new JSONArray().put(nine));
+      JSONArray forms = first.optJSONArray("variations");
+      for (int i = 0; forms != null && i < forms.length(); i++) {
+        forms.getJSONObject(i).put("visualRows", new JSONArray().put(nine));
+      }
+      preview(draft, AppScreens.P1_GAME, device).picturesWhole(nine);
+    }
   }
 
   @Test
