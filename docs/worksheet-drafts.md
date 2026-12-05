@@ -13,7 +13,8 @@ record source references, judgment, findings and presentation decisions.
 ## Save the first revision
 
 Resolve intake with `scripts/worksheet_intake.py`, author the game and write a source review with
-a `## Grade guidance` section (the curriculum source and grade guidance used for the year) and
+a section whose heading names the grade guidance, such as `## Grade guidance` or
+`## Sources and grade guidance` (the curriculum source and grade guidance used for the year), and
 an `## Language review` section for that revision. Run the required reviews before saving. Supply
 the original intake request, the reviewed game JSON and source review to the draft command:
 

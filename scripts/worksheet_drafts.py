@@ -52,14 +52,18 @@ def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def section(review: str, heading: str, missing: str) -> str:
-    """The `## heading` section of a review, which must say something."""
-    match = re.search(rf"(?m)^## {re.escape(heading)}\s*$", review)
+def section(review: str, heading: str, missing: str, pattern: str | None = None) -> str:
+    """The section under a `## ` heading, which must say something.
+
+    The heading is `heading` exactly, or any heading matching `pattern` (ignoring case).
+    """
+    title = pattern or re.escape(heading)
+    match = re.search(rf"(?im)^## (?:{title})\s*$", review)
     if not match:
         raise DraftError(missing)
     end = re.search(r"(?m)^## ", review[match.end() :])
     text = review[match.start() : match.end() + end.start() if end else len(review)].strip()
-    if not text.removeprefix(f"## {heading}").strip():
+    if not review[match.end() : match.end() + end.start() if end else len(review)].strip():
         raise DraftError(f"{heading} must not be empty.")
     return text
 
@@ -228,8 +232,9 @@ def save_revision(
     section(
         payload["source-review.md"].decode("utf-8"),
         "Grade guidance",
-        "Source review must include a Grade guidance section: the curriculum source and "
-        f"grade guidance used for {game['year']}.",
+        "Source review must include a section whose heading names the grade guidance, such as "
+        f"## Grade guidance: the curriculum source and grade guidance used for {game['year']}.",
+        r"[^\n]*\bgrade guidance\b[^\n]*",
     )
     manifest = {
         "identity": {"app": app, "game": game["id"], "revision": game["revision"]},

@@ -161,8 +161,31 @@ class WorksheetDraftTest(unittest.TestCase):
             self.review,
             ok=False,
         )
-        self.assertIn("Grade guidance", rejected.stderr)
+        self.assertIn("grade guidance", rejected.stderr)
         self.assertFalse((self.root / "petits-pas/test-stars").exists())
+        self.review.write_text(
+            "## Sources and grade guidance\n\n## Language review\n\nNo findings.\n",
+            encoding="utf-8",
+        )
+        empty = self.run_cli(
+            "create",
+            "--root",
+            self.root,
+            "--intake",
+            self.intake,
+            "--game",
+            self.game_file,
+            "--review",
+            self.review,
+            ok=False,
+        )
+        self.assertIn("must not be empty", empty.stderr)
+        self.review.write_text(
+            "## Sources and grade guidance\n\nFWB référentiel, P1 counting.\n\n"
+            "## Language review\n\nNo findings.\n",
+            encoding="utf-8",
+        )
+        self.create()
 
     def test_lookup_missing_and_ambiguous_requests_folder(self) -> None:
         first = self.create()
