@@ -692,10 +692,13 @@
           "choices": ["va", "vas", "vont"],
           "answer": "vont",
           "correctFeedback": "Oui ! Les enfants vont sauter : aller au présent, puis sauter.",
-          "retryFeedback": "Les enfants, c’est ils. Récite aller : nous allons, vous allez, ils …",
+          "retryFeedback": "Remplace « les enfants » par « ils ». Cherche la forme du verbe aller au présent.",
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-147"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-2-le-futur-retry-les-enfants"
             },
             "correctFeedback": {
               "clip": "game-conjugaison-2-le-futur-variation-audio-148"
@@ -724,7 +727,7 @@
       ]
     }
   ],
-  "revision": 5,
+  "revision": 6,
   "schemaVersion": 2,
   "title": "Conjugaison 2 : le futur",
   "type": "tap-to-choose",

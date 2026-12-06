@@ -279,10 +279,13 @@
           "choices": ["avons joué", "jouez", "avez joué"],
           "answer": "avez joué",
           "correctFeedback": "Oui ! Avoir avec vous, puis joué : vous avez joué.",
-          "retryFeedback": "Hier, c’est le passé. Cherche avoir avec vous, puis joué.",
+          "retryFeedback": "La phrase parle d’hier. Trouve la forme du verbe avoir qui va avec « vous », puis ajoute le mot « joué ».",
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-135"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-3-le-passe-compose-retry-dans-la-cour"
             },
             "correctFeedback": {
               "clip": "game-conjugaison-3-le-passe-compose-variation-audio-136"
@@ -736,7 +739,7 @@
       ]
     }
   ],
-  "revision": 5,
+  "revision": 6,
   "schemaVersion": 2,
   "title": "Conjugaison 3 : le passé composé",
   "type": "tap-to-choose",
