@@ -138,10 +138,10 @@ class SpeechLanguageTest(unittest.TestCase):
                     check=False,
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)
-        manifest = json.loads(
-            (read_aloud.audio_dir("kleine-stapjes") / "manifest.json").read_text(encoding="utf-8")
-        )
-        self.assertEqual(manifest, {"required": {}, "clips": {}})
+        audio = read_aloud.audio_dir("kleine-stapjes")
+        self.assertEqual(audio, REPO / "app/src/kleineStapjes/assets/audio")
+        manifest = json.loads((audio / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(manifest), {"required", "clips"})
 
 
 if __name__ == "__main__":

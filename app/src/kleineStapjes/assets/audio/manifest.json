@@ -1,4 +1,54 @@
 {
-  "required": {},
-  "clips": {}
+  "required": {
+    "game-tel-en-koppel-instructions": "Tik op sterren. Tik op het cijfer.",
+    "game-tel-en-koppel-retry": "Tel de sterren één voor één."
+  },
+  "clips": {
+    "game-tel-en-koppel-instructions": {
+      "text": "Tik op sterren. Tik op het cijfer.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Spreek rustig en duidelijk, in verzorgd Vlaams Nederlands, tegen een kind van zes jaar.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tik op sterren. Tik op het cijfer.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Spreek rustig en duidelijk, in verzorgd Vlaams Nederlands, tegen een kind van zes jaar.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "1762147b122fab8e2a416c7b397b4799a1d4efc1d1b6f54fe1f6e0631ddb5086",
+        "by": "Hershal Pandya",
+        "date": "2026-12-06"
+      }
+    },
+    "game-tel-en-koppel-retry": {
+      "text": "Tel de sterren één voor één.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Spreek rustig en duidelijk, in verzorgd Vlaams Nederlands, tegen een kind van zes jaar.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tel de sterren één voor één.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Spreek rustig en duidelijk, in verzorgd Vlaams Nederlands, tegen een kind van zes jaar.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "52895fb83c9a5ca2c9ae1cc4c23a23dd35602410b22569a65b20931afbad92d1",
+        "by": "Hershal Pandya",
+        "date": "2026-12-06"
+      }
+    }
+  }
 }
