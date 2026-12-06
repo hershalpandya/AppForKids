@@ -62,10 +62,13 @@
           "choices": ["va", "vont", "allons"],
           "answer": "vont",
           "correctFeedback": "Oui ! À la place de mes parents, on peut dire ils : ils vont.",
-          "retryFeedback": "Mes parents : on peut dire ils. Récite aller : je vais, nous allons, vous allez, ils …",
+          "retryFeedback": "Remplace « mes parents » par « ils ». Cherche la forme du verbe aller qui va avec ce sujet.",
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-114"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-retry-mes-parents"
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-115"
@@ -335,10 +338,13 @@
           "choices": ["Nous", "Il", "J’"],
           "answer": "J’",
           "correctFeedback": "Oui ! Avec j’, on dit j’ai : j’ai un vélo.",
-          "retryFeedback": "Récite le verbe avoir avec chaque sujet. Quel sujet va avec « ai » ?",
+          "retryFeedback": "Essaie chaque sujet au début de la phrase. Quelle phrase sonne juste ?",
           "presentation": {
             "prompt": {
               "clip": "game-conjugaison-1-le-present-variation-audio-53"
+            },
+            "retryFeedback": {
+              "clip": "game-conjugaison-1-le-present-retry-ai-un-velo"
             },
             "correctFeedback": {
               "clip": "game-conjugaison-1-le-present-variation-audio-134"
@@ -737,7 +743,7 @@
       ]
     }
   ],
-  "revision": 5,
+  "revision": 6,
   "schemaVersion": 2,
   "title": "Conjugaison 1 : le présent",
   "type": "tap-to-choose",

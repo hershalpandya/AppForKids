@@ -26,6 +26,10 @@
     "game-compter-les-etoiles-retry-2": "Compte la première ligne, puis continue sur la suivante.",
     "game-compter-les-etoiles-retry-3": "Montre chaque étoile du doigt en comptant les deux lignes.",
     "game-compter-les-etoiles-title": "Les étoiles à compter",
+    "game-conjugaison-1-le-present-retry-ai-un-velo": "Essaie chaque sujet au début de la phrase. Quelle phrase sonne juste ?",
+    "game-conjugaison-1-le-present-retry-mes-parents": "Remplace « mes parents » par « ils ». Cherche la forme du verbe aller qui va avec ce sujet.",
+    "game-conjugaison-2-le-futur-retry-les-enfants": "Remplace « les enfants » par « ils ». Cherche la forme du verbe aller au présent.",
+    "game-conjugaison-3-le-passe-compose-retry-dans-la-cour": "La phrase parle d’hier. Trouve la forme du verbe avoir qui va avec « vous », puis ajoute le mot « joué ».",
     "game-done": "★ Jeu terminé",
     "game-ecrire-et-decouper-les-fractions-instructions": "Regarde le dessin ou lis la situation. Touche ta réponse.",
     "game-ecrire-et-decouper-les-fractions-title": "Écrire et découper les fractions",
@@ -697,6 +701,98 @@
         "by": "Codex (review delegated by the parent)",
         "date": "2026-11-30",
         "sha256": "dca92c6eda9e61a399aca8441de7af513db836bc68a90e9f2abbe1711ddaaca7"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-ai-un-velo": {
+      "text": "Essaie chaque sujet au début de la phrase. Quelle phrase sonne juste ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Essaie chaque sujet au début de la phrase. Quelle phrase sonne juste ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex clip approval reviewer (transcript review delegated by the parent)",
+        "date": "2026-12-06",
+        "sha256": "eda1a52f431e1f7bec46744ba3ad880e85bcbb04dd7e7d283551e11e2cf755ef"
+      }
+    },
+    "game-conjugaison-1-le-present-retry-mes-parents": {
+      "text": "Remplace « mes parents » par « ils ». Cherche la forme du verbe aller qui va avec ce sujet.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Remplace « mes parents » par « ils ». Cherche la forme du verbe aller qui va avec ce sujet.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex clip approval reviewer (transcript review delegated by the parent)",
+        "date": "2026-12-06",
+        "sha256": "399d1146eb037c415e0b51aec514320a4a4835c900722abddc5fa9a9ada8c8e7"
+      }
+    },
+    "game-conjugaison-2-le-futur-retry-les-enfants": {
+      "text": "Remplace « les enfants » par « ils ». Cherche la forme du verbe aller au présent.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Remplace « les enfants » par « ils ». Cherche la forme du verbe aller au présent.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex clip approval reviewer (transcript review delegated by the parent)",
+        "date": "2026-12-06",
+        "sha256": "7bd959ae1cc17b40bc5d3b308cc4adf199256ed2833e2d355d70f97cf1268178"
+      }
+    },
+    "game-conjugaison-3-le-passe-compose-retry-dans-la-cour": {
+      "text": "La phrase parle d’hier. Trouve la forme du verbe avoir qui va avec « vous », puis ajoute le mot « joué ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "La phrase parle d’hier. Trouve la forme du verbe avoir qui va avec « vous », puis ajoute le mot « joué ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "by": "Codex clip approval reviewer (transcript review delegated by the parent)",
+        "date": "2026-12-06",
+        "sha256": "7a0a71b57d4b6b1880e2ff1f04a96348649c3b23169332834de401979823a216"
       }
     },
     "game-done": {
