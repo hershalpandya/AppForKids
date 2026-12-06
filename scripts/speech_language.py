@@ -260,22 +260,24 @@ def indian_english_comparable(text: str) -> str:
         text,
     )
     text = re.sub(r"(?<!\w)-(?=\s*\.?\d)|(?<=\d)-(?=\s*\.?\d)", " minus ", text)
-    text = re.sub(r"(?<=\d)\s*/\s*(?=\d)", " over ", text)
+    text = re.sub(r"(?<=\d)\s*/\s*(?=\.?\d)", " over ", text)
     text = re.sub(r"\.(?=\d)", " point ", text)
     text = text.replace("+", " plus ").replace("−", " minus ").replace("×", " times ")
     text = text.replace("=", " equals ")
     return " ".join(ENGLISH_SMALL_NUMBERS.get(word, word) for word in re.findall(r"[\w']+", text))
 
 
+ENGLISH_MANNER = r"(?:gently|slowly|clearly|softly|distinctly)"
+ENGLISH_VOICE = r"(?:Indian English|an? [^.!?]+\b(?:voice|accent))"
+
 INDIAN_ENGLISH = SpeechLanguage(
     locale="en-IN",
     style="Speak gently and clearly in Indian English to a young child.",
     voice_instruction=re.compile(
-        r"\b(?:speak|read|say|pronounce)\s+"
-        r"(?:gently|slowly|clearly|softly|distinctly)"
-        r"(?:[ ,]+(?:and )?(?:gently|slowly|clearly|softly|distinctly))*"
-        r"(?:[ ,]+in Indian English\b|(?=\s*[.!?:]|$))"
-        r"|\b(?:speak|read|say|pronounce)\s+in (?:Indian English|an? [^.!?]+\b(?:voice|accent))\b"
+        r"\b(?:speak|read|say|pronounce)\s+(?:"
+        rf"{ENGLISH_MANNER}(?:[ ,]+(?:and )?{ENGLISH_MANNER})*"
+        rf"(?:[ ,]+in {ENGLISH_VOICE}\b|(?=\s*[.!?:]|$))"
+        rf"|in {ENGLISH_VOICE}\b)"
         r"|\b(?:use|adopt)\s+(?:an?\s+)?Indian English (?:voice|accent)\b"
         r"|\b(?:voice|speech) style\s*:",
         re.IGNORECASE,

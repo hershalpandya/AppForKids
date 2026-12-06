@@ -47,6 +47,7 @@ class SpeechLanguageTest(unittest.TestCase):
         self.assertNotEqual(same("Choose -.5."), same("Choose .5."))
         self.assertNotEqual(same("2.5"), same("2 5"))
         self.assertNotEqual(same("3/5"), same("3 5"))
+        self.assertNotEqual(same("3/.5"), same("3 .5"))
         self.assertEqual(same("1,23,456"), same("123456"))
         self.assertNotEqual(same("4,5"), same("45"))
         self.assertNotEqual(same("one quarter"), same("one quarters"))
@@ -55,6 +56,11 @@ class SpeechLanguageTest(unittest.TestCase):
         self.assertNotEqual(same("forty or five"), same("forty-five"))
         self.assertTrue(INDIAN_ENGLISH.voice_instruction.search("Speak slowly in Indian English."))
         self.assertTrue(INDIAN_ENGLISH.voice_instruction.search(INDIAN_ENGLISH.style))
+        self.assertTrue(
+            INDIAN_ENGLISH.voice_instruction.search(
+                "Speak slowly in a gentle voice to a young child. Tap the answer."
+            )
+        )
         self.assertTrue(INDIAN_ENGLISH.voice_instruction.search("Speak gently. Tap the answer."))
         self.assertTrue(
             INDIAN_ENGLISH.voice_instruction.search("Read slowly and clearly. Tap the answer.")
