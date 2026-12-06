@@ -90,9 +90,7 @@ class KleineStapjesReleaseTest(unittest.TestCase):
         (store / "les-planetes@1.json").write_text("{}", encoding="utf-8")
         selection = self.workspace / "selection.json"
         selection.write_text(
-            json.dumps(
-                {"app": "kleine-stapjes", "store": str(store), "games": ["les-planetes@1"]}
-            ),
+            json.dumps({"app": "kleine-stapjes", "store": str(store), "games": ["les-planetes@1"]}),
             encoding="utf-8",
         )
         result = self.package("--selection", selection)

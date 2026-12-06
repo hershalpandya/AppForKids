@@ -627,8 +627,10 @@ def classification_label(subject: str, topic: str | None = None) -> str:
 
 def shown_question(game: dict[str, Any]) -> dict[str, Any]:
     """The question or variation on screen, told apart by its prompt, choices and text rows."""
-    forms = [
-        form for question in game["questions"] for form in (question, *question.get("variations", ()))
+    forms: list[dict[str, Any]] = [
+        form
+        for question in game["questions"]
+        for form in (question, *question.get("variations", ()))
     ]
     deadline = time.monotonic() + 20
     while time.monotonic() < deadline:
@@ -706,7 +708,10 @@ def play_kleine_stapjes_starters() -> None:
     visible(koppel["title"])
 
     choose_filter(all_years, year)
-    choose_filter(UI.text("subject_filter", UI.text("all_subjects_short")), classification_label("mathematics"))
+    choose_filter(
+        UI.text("subject_filter", UI.text("all_subjects_short")),
+        classification_label("mathematics"),
+    )
     choose_filter(
         UI.text("topic_filter", UI.text("all_topics_short")),
         classification_label("mathematics", "splitting"),
