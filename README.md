@@ -33,6 +33,9 @@ You can also follow these steps directly.
    > Install the preview APK from `app/build/outputs/apk/petitsPas/debug/` on my
    > running Android emulator and open it. Use the emulator's serial from
    > `adb devices`. Tell me how to find « Les étoiles à compter » in P1.
+   > Set up your command environment with JDK 17 and the Android SDK, including
+   > its platform-tools folder. Ask me for either installation path if you
+   > cannot find it.
 
 4. Follow [Customize your own app](docs/customize-your-own-app.md) for copy-and-paste
    prompts that set up a separate app, preview a small change and check it with the

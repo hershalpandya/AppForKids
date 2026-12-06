@@ -199,6 +199,7 @@
           <option value="mac">macOS (Bash)</option>
           <option value="windows">Windows (PowerShell)</option>
         </select>
+        <p id="terminal-shell"></p>
         <ol>
           <li>
             Get the project from
@@ -426,8 +427,7 @@
         name.setCustomValidity(
           name.value.trim() ? "" : "Enter a name for your app."
         );
-        const reserved =
-          /^be\.hershalpandya\.appforkids(?:\.(?:kleinestapjes|littlesteps))?(?:\.(?:preview|coverage))?$/;
+        const reserved = /^be\.hershalpandya\.appforkids(?:\.|$)/;
         applicationId.setCustomValidity(
           reserved.test(applicationId.value)
             ? "Choose an ID separate from the bundled apps."
@@ -438,6 +438,9 @@
       function render() {
         validate();
         const windows = system.value === "windows";
+        element("terminal-shell").textContent = windows
+          ? "Run your setup and signing commands in the same PowerShell window."
+          : "In Terminal, type bash before running the setup and signing commands. Keep using that Bash session.";
         const gradle = windows ? ".\\gradlew.bat" : "./gradlew";
         const python = windows ? "python" : "python3";
         const emulator = serial.validity.valid ? serial.value : "emulator-5554";
@@ -445,20 +448,24 @@
         const packageName = applicationId.validity.valid
           ? applicationId.value
           : "com.example.rangessample";
+        const toolPaths =
+          "Set up your command environment with JDK 17 and the Android SDK, including its platform-tools folder. Ask me for either installation path if you cannot find it.";
         const code = (id, lines) => {
           element(id).textContent = lines.join("\n");
         };
 
         code("try-app", [
           `Build the bundled Petits Pas preview with ${gradle} :app:assemblePetitsPasDebug. Install the APK from app/build/outputs/apk/petitsPas/debug/ on ${emulator} and open it. Tell me how to find « Les étoiles à compter » in P1.`,
+          toolPaths,
         ]);
         code("create-app", [
           `Follow docs/add-an-app.md. Create a separate French app named ${displayName} with app ID mes-rangees and Android application ID ${packageName}. Copy the Petits Pas registry entry and its French route into new entries with the new IDs and name. Set the grades to P1 only and leave draftGrades empty. Preserve the existing apps.`,
           "",
-          "In app/src/mesRangees, copy Petits Pas's strings and change only app_name. Add the preview name with « · Aperçu » in app/src/mesRangeesDebug. Use docs/samples/parent-handoff/les-rangees-a-comparer-v2.json as the only game. Set its app to mes-rangees and use schemaVersion 2 and vocabularyVersion 1. Classify it under mathematics and counting. Preserve its questions and answers and run the French typography check. Add a version 1 vocabulary with the Petits Pas labels for this subject and topic, its SHA-256 in vocabulary-digests.json, a catalogue and an empty audio manifest. Leave starter-approvals.json for after I have played. Use the synthetic sample and keep credentials and family data out of the project and chat.",
+          "In app/src/mesRangees, copy Petits Pas's strings and change only app_name. Add the preview name with « · Aperçu » in app/src/mesRangeesDebug. Use docs/samples/parent-handoff/les-rangees-a-comparer-v2.json as the only game. Set its app to mes-rangees and use schemaVersion 2 and vocabularyVersion 1. Classify it under mathematics and counting. Preserve its questions and answers and run the French typography check. Add a version 1 vocabulary with the Petits Pas labels for this subject and topic. Save it as UTF-8 with LF line endings before hashing it. Add its SHA-256 in vocabulary-digests.json, a catalogue and an empty audio manifest. Leave starter-approvals.json for after I have played. Use the synthetic sample and keep credentials and family data out of the project and chat.",
         ]);
         code("preview-app", [
           `Validate the game with ${python} scripts/release.py validate --app mes-rangees app/src/mesRangees/assets/games/les-rangees-a-comparer.json. Build with ${gradle} :app:assembleMesRangeesDebug. Install the preview APK on ${emulator} and open ${packageName}.preview. Tell me how to find « Les rangées à comparer » and leave it open for me to check.`,
+          toolPaths,
         ]);
         code("record-starter", [
           `Record this reviewed game in app/src/mesRangees/starter-approvals.json. Use release.read_json and the SHA-256 from release.receipt(game) with scripts on Python's import path. Map the game ID to that hash. Then run ${python} scripts/release.py package-catalogue --app mes-rangees --with-media with a temporary output folder. Report the result.`,

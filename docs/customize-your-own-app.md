@@ -19,6 +19,9 @@ Start by [getting a copy of the project](../README.md#start-here).
 
    **macOS (Bash)**
 
+   Open Terminal and type `bash` first. Keep using that Bash session for these
+   commands and for signing.
+
    ```bash
    export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
    export ANDROID_HOME="$HOME/Library/Android/sdk"
@@ -71,8 +74,8 @@ ID is the name Android uses internally to recognise your app, such as
 > Keep its ID, revision, questions and answers. Set app to `mes-rangees`, schemaVersion
 > to 2, vocabularyVersion to 1, and classify it as mathematics, topic counting.
 > Apply the repo's French typography rules. Make a version 1 vocabulary with
-> that subject and topic using their labels from Petits Pas, and create its
-> vocabulary-digests.json using the SHA-256 of the vocabulary file. Add the game
+> that subject and topic using their labels from Petits Pas. Save it as UTF-8 with
+> LF line endings, then create vocabulary-digests.json using its SHA-256. Add the game
 > to the catalogue and use an empty audio manifest. Leave starter-approvals.json
 > for after I have played the preview. Use existing tools and the synthetic
 > sample. Keep my family data and signing credentials out of the project and chat.
@@ -84,6 +87,9 @@ Paste this second prompt when the files are ready.
 > `:app:assembleMesRangeesDebug`, install it on my running emulator using
 > its serial from `adb devices`, and open `com.example.rangessample.preview`.
 > On Windows use `python` and `.\gradlew.bat`. On macOS use `python3` and `./gradlew`.
+> Set up your command environment with JDK 17 and the Android SDK, including
+> its platform-tools folder. Ask me for either installation path if you cannot
+> find it.
 > Report what you checked and tell me how to find « Les rangées à comparer » in P1.
 > Keep the app open so I can check both questions against the sample answer key.
 

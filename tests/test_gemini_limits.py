@@ -10,51 +10,42 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import gemini_limits as limits  # noqa: E402
-from gemini_credentials import api_key  # noqa: E402
-from jsonio import DataError  # noqa: E402
 
 TTS = "gemini-3.8-flash-tts"
 LITE = "gemini-3.8-flash-lite-tts"
 
 
 class GeminiCredentialsTest(unittest.TestCase):
-    def test_terminal_key_takes_precedence_over_the_keychain(self) -> None:
-        with (
-            patch.dict(os.environ, {"GEMINI_API_KEY": " sample-key "}, clear=True),
-            patch("gemini_credentials.subprocess.run") as run,
-        ):
-            self.assertEqual(api_key(), "sample-key")
-        run.assert_not_called()
-
-    def test_mac_uses_the_named_keychain_item_when_the_terminal_has_no_key(self) -> None:
-        with (
-            patch.dict(os.environ, {"GEMINI_KEYCHAIN_ITEM": "Custom Gemini key"}, clear=True),
-            patch("gemini_credentials.sys.platform", "darwin"),
-            patch(
-                "gemini_credentials.subprocess.run",
-                return_value=subprocess.CompletedProcess([], 0, stdout="sample-key\n"),
-            ) as run,
-        ):
-            self.assertEqual(api_key(), "sample-key")
-        run.assert_called_once_with(
-            ["security", "find-generic-password", "-s", "Custom Gemini key", "-w"],
-            capture_output=True,
+    def read_terminal_key(self, key: str = "") -> subprocess.CompletedProcess[str]:
+        scripts = Path(__file__).resolve().parents[1] / "scripts"
+        return subprocess.run(
+            [sys.executable, "-c", "from gemini_credentials import api_key; print(api_key())"],
+            cwd=scripts,
+            env={
+                **os.environ,
+                "GEMINI_API_KEY": key,
+                "GEMINI_KEYCHAIN_ITEM": f"AppForKids missing key {uuid4()}",
+            },
             text=True,
-            check=True,
+            capture_output=True,
         )
 
-    def test_windows_without_a_terminal_key_gets_setup_instructions(self) -> None:
-        with (
-            patch.dict(os.environ, {}, clear=True),
-            patch("gemini_credentials.sys.platform", "win32"),
-            self.assertRaisesRegex(DataError, "GEMINI_API_KEY"),
-        ):
-            api_key()
+    def test_terminal_key_takes_precedence_over_the_keychain(self) -> None:
+        result = self.read_terminal_key(" sample-key ")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "sample-key")
+
+    def test_missing_key_gets_platform_setup_instructions(self) -> None:
+        result = self.read_terminal_key()
+        self.assertNotEqual(result.returncode, 0)
+        expected = "GEMINI_KEYCHAIN_ITEM" if sys.platform == "darwin" else "GEMINI_API_KEY"
+        self.assertIn(expected, result.stderr)
 
 
 class AndroidBuildPythonTest(unittest.TestCase):

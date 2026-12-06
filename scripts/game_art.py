@@ -353,7 +353,9 @@ def approve(review: Path, paths: list[str]) -> None:
 def check(art_dir: Path = ART) -> None:
     """Every bundled picture is in the manifest with its exact contents, and nothing else is."""
     manifest = read_manifest(art_dir / "manifest.json")
-    bundled = {str(path.relative_to(art_dir)) for path in art_dir.rglob("*.webp") if path.is_file()}
+    bundled = {
+        path.relative_to(art_dir).as_posix() for path in art_dir.rglob("*.webp") if path.is_file()
+    }
     problems = [f"Not approved: {path}" for path in sorted(bundled - set(manifest))]
     problems += [f"Missing: {path}" for path in sorted(set(manifest) - bundled)]
     problems += [
