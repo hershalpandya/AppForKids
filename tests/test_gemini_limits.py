@@ -3,11 +3,15 @@
 import ast
 import datetime
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -15,6 +19,33 @@ import gemini_limits as limits  # noqa: E402
 
 TTS = "gemini-3.8-flash-tts"
 LITE = "gemini-3.8-flash-lite-tts"
+
+
+class GeminiCredentialsTest(unittest.TestCase):
+    def read_terminal_key(self, key: str = "") -> subprocess.CompletedProcess[str]:
+        scripts = Path(__file__).resolve().parents[1] / "scripts"
+        return subprocess.run(
+            [sys.executable, "-c", "from gemini_credentials import api_key; print(api_key())"],
+            cwd=scripts,
+            env={
+                **os.environ,
+                "GEMINI_API_KEY": key,
+                "GEMINI_KEYCHAIN_ITEM": f"AppForKids missing key {uuid4()}",
+            },
+            text=True,
+            capture_output=True,
+        )
+
+    def test_terminal_key_takes_precedence_over_the_keychain(self) -> None:
+        result = self.read_terminal_key(" sample-key ")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "sample-key")
+
+    def test_missing_key_gets_platform_setup_instructions(self) -> None:
+        result = self.read_terminal_key()
+        self.assertNotEqual(result.returncode, 0)
+        expected = "GEMINI_KEYCHAIN_ITEM" if sys.platform == "darwin" else "GEMINI_API_KEY"
+        self.assertIn(expected, result.stderr)
 
 
 class AndroidBuildPythonTest(unittest.TestCase):
@@ -41,7 +72,7 @@ class StoredLimitsTest(unittest.TestCase):
             limits.default_rpm("gemini-9-unknown")
 
     def test_the_day_resets_at_midnight_pacific_time(self) -> None:
-        zone = limits.RESET_ZONE
+        zone = ZoneInfo(limits.RESET_ZONE)
         before = datetime.datetime(2026, 12, 2, 23, 59, tzinfo=zone)
         after = datetime.datetime(2026, 12, 3, 0, 1, tzinfo=zone)
         self.assertEqual("2026-12-02", limits.reset_day(before))

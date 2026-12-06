@@ -27,10 +27,10 @@ A game without a card picture shows its subject's symbol until its picture is ap
 
 ## Draw and approve pictures
 
+Set up your [Gemini API key](customize-your-own-app.md#set-up-a-gemini-api-key).
 Draw all game cards in a single sequential run, paced by the `--rpm` the `gemini-calls` skill sets:
 
 ```sh
-export GEMINI_KEYCHAIN_ITEM="MemeTheSheep Gemini API"
 uv run --locked scripts/game_art.py cards --rpm "$rpm" --out "$review"
 ```
 

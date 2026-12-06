@@ -19,8 +19,9 @@ itself never calls Gemini: it plays the approved MP3s bundled in the APK, offlin
 read Gemini's API terms as allowing this, since an adult uses the API on their own computer and
 only the finished audio ships.
 
-The API key stays in the macOS Keychain. The script reads the item named `GEMINI API KEY`, or the
-name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
+The script reads `GEMINI_API_KEY` from the terminal environment or uses the macOS
+Keychain item named `GEMINI API KEY`. See [Gemini API key setup](customize-your-own-app.md#set-up-a-gemini-api-key)
+for both systems and the Windows command options.
 
 ## Generate and approve
 

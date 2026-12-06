@@ -21,10 +21,9 @@ Rejected: one project per app (the engine would fork), and runtime language swit
 
 ## Consequences
 
-- Adding an app is a registry entry and a folder, with no Java change. Gradle packages approved
-  releases only for apps listed in `releasePackagedApps`, which `release.py` supports. See
+- Adding an app is a registry entry and a folder, with no Java change. Gradle uses
+  `release.py` to package approved releases when the flavor has starter approvals. See
   [Add an app](../add-an-app.md).
 - Every app must translate every string; a missing one fails the tests rather than showing French.
 - Petits Pas keeps its application ID, so family tablets update in place.
-- Release, preview and read-aloud tooling still assume Petits Pas until issues #144–#152 extend
-  them.
+- Tooling limits and app-specific checks are listed in [Add an app](../add-an-app.md).

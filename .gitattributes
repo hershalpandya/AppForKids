@@ -1,0 +1,2 @@
+# The release tool verifies the exact bytes of each flavor's approved vocabulary.
+app/src/**/classification-v*.json text eol=lf

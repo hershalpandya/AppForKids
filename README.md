@@ -6,6 +6,44 @@ symbols, scoring and parent screens) and builds one app per entry in the
 [app registry](config/apps.json). Each app brings its own language, school grades, text, games and
 read-aloud clips.
 
+AppForKids is free to use, modify and share under the [MIT License](LICENSE), with
+[separate terms for some bundled assets](docs/third-party-notices.md). Use it as-is and
+at your own risk. You are responsible for the builds you make and distribute. Support
+is optional. The license's warranty disclaimer and limits on maintainer liability
+apply to the extent permitted by law.
+
+## Start here
+
+Open `docs/setup-wizard.html` in your browser from a downloaded or cloned copy.
+The wizard asks for a few settings and gives you prompts and commands to copy.
+You can also follow these steps directly.
+
+1. Get [your own copy on GitHub](https://github.com/hershalpandya/AppForKids). Use
+   **Fork** if you want to keep your changes on GitHub, then use **Code** to copy the
+   address and clone it to your computer. A clone is a local copy. You can also use
+   **Code → Download ZIP** and unzip it if you just want to try the app.
+2. Install Python 3.14 or newer, JDK 17 and Android Studio. Follow the
+   [macOS or Windows setup](docs/customize-your-own-app.md#set-up-macos-or-windows) to install the
+   Android tools and start an emulator, which is a virtual tablet on your computer.
+3. Open the AppForKids folder as a project in your coding assistant. Ask it to run
+   the bundled app on your emulator:
+
+   > Build the Petits Pas preview with `./gradlew :app:assemblePetitsPasDebug`
+   > on macOS or `.\gradlew.bat :app:assemblePetitsPasDebug` on Windows.
+   > Install the preview APK from `app/build/outputs/apk/petitsPas/debug/` on my
+   > running Android emulator and open it. Use the emulator's serial from
+   > `adb devices`. Tell me how to find « Les étoiles à compter » in P1.
+   > Set up your command environment with JDK 17 and the Android SDK, including
+   > its platform-tools folder. Ask me for either installation path if you
+   > cannot find it.
+
+4. Follow [Customize your own app](docs/customize-your-own-app.md) for copy-and-paste
+   prompts that set up a separate app, preview a small change and check it with the
+   invented worksheet sample. Then [create your own signing key](docs/customize-your-own-app.md#create-your-own-signing-key)
+   and try installing and updating your signed APK.
+5. To generate game pictures or read-aloud clips later, see
+   [Set up a Gemini API key](docs/customize-your-own-app.md#set-up-a-gemini-api-key).
+
 | App            | Language                 | School system                        | Status                      |
 | -------------- | ------------------------ | ------------------------------------ | --------------------------- |
 | **Petits Pas** | Belgian French (`fr-BE`) | Fédération Wallonie-Bruxelles, P1–P6 | Shipped: 14 games           |
