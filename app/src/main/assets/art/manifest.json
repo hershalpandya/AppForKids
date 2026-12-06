@@ -64,6 +64,11 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "e85fbacea1fa4ffb88888100c681c0b7f0f5b5b2e7ae33f9b7b06ec425f1e21f"
   },
+  "games/tel-en-koppel.webp": {
+    "prompt": "A picture for a children's learning game card: playful clay stars and blank matching tiles. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "80982c7d722ad4480c53424b1af4b8423f9b6286ac7fc69633d70c7a979ec0ec"
+  },
   "planets/jupiter.webp": {
     "prompt": "A picture for a children's science game: the planet Jupiter, a big ball of clay with cream, orange and brown stripes and one oval red spot. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and a few subtle fingerprints, gentle studio light. Keep the body's true colours so a six-year-old recognises it. Simple, clear shapes. No face, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",

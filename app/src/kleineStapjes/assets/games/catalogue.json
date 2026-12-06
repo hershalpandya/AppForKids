@@ -1,3 +1,6 @@
 {
-  "games": []
+  "games": [
+    "splitsen-en-optellen-tot-10.json",
+    "tel-en-koppel.json"
+  ]
 }

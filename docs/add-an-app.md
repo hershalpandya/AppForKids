@@ -65,15 +65,16 @@ what drafting and review need ([Kleine Stapjes](../app/src/kleineStapjes/) is th
 
 These tools read the Petits Pas profile today and refuse or ignore other apps. Each has an issue:
 
-| Tool                           | Limitation                                                               | Issues     |
-| ------------------------------ | ------------------------------------------------------------------------ | ---------- |
-| `scripts/preview-worksheet.sh` | Drafts for an app without a typography check skip that check             | #152       |
-| `scripts/release.py`           | Only Petits Pas ships release configuration and approved starters so far | #147, #150 |
-| Coverage gate                  | Measured on Petits Pas                                                   | —          |
-| JVM unit and screenshot tests  | Drive the Petits Pas screens in French, with one set of goldens          | —          |
+| Tool                           | Limitation                                                                 | Issues |
+| ------------------------------ | -------------------------------------------------------------------------- | ------ |
+| `scripts/preview-worksheet.sh` | Drafts for an app without a typography check skip that check               | #152   |
+| `scripts/release.py`           | Petits Pas and Kleine Stapjes ship approved starters; Little Steps not yet | #150   |
+| `scripts/smoke_test.py`        | Walks the starters of the apps in its `STARTER_PLAYS` only                 | #150   |
+| Coverage gate                  | Measured on Petits Pas                                                     | —      |
+| JVM unit and screenshot tests  | Drive the Petits Pas screens in French, with one set of goldens            | —      |
 
-Until those land, a new app can be built, tested and installed as a preview, but not released
-through `release.py`. Its build bundles its games and vocabularies as checked in, without the
+Until an app ships approved starters, it can be built, tested and installed as a preview, but not
+released through `release.py`. Its build bundles its games and vocabularies as checked in, without the
 approval checks; once the app has a starter catalogue, starter approvals and a `vocabulary-digests.json` in its flavor folder, add its ID to `releasePackagedApps` in
 `app/build.gradle`. CI builds and tests only Petits Pas's APKs and runs `verifyRoborazzi*` for the
 apps in `jvmTestedApps`; `lint*` covers every flavor.

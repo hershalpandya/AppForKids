@@ -40,7 +40,7 @@ if (!builtApps.any { it.id == 'petits-pas' }) {
 }
 def buildTypeNames = ['debug', 'release', 'coverage']
 def releaseSelection = providers.gradleProperty('appforkidsReleaseSelection')
-def releasePackagedApps = ['petits-pas']
+def releasePackagedApps = ['petits-pas', 'kleine-stapjes']
 // The JVM unit and screenshot tests drive the French Petits Pas screens and compare them with one
 // set of goldens, so they run only for these apps. Another app is checked by the Python tests
 // (every string translated) and its own lint until it has tests and goldens of its own.
@@ -79,7 +79,7 @@ builtApps.each { app ->
         commandLine 'python3', rootProject.file('scripts/app_registry.py'), 'generate', app.id,
                 profile.get().file('be/hershalpandya/appforkids/AppProfile.java').asFile
     }
-    // scripts/release.py packages only the apps it supports (Petits Pas so far; #147, #150).
+    // scripts/release.py packages the apps listed in releasePackagedApps (Little Steps: #150).
     // Any other app bundles its own games and vocabularies as checked in.
     def prepareCatalogue = app.id in releasePackagedApps
         ? tasks.register("prepare${name}ReleaseCatalogue", Exec) {

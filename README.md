@@ -40,7 +40,7 @@ keeps its original application ID, so family tablets update in place. See
 
 Follow [Add an app](docs/add-an-app.md): add a registry entry, create the flavor folder with a full
 `strings.xml` and a catalogue, and build. The guide lists which tools already work for any app and
-which are still Petits Pas-only.
+which still need work for a new one.
 
 ## Add a game or install Petits Pas
 
