@@ -12,13 +12,14 @@ import xml.etree.ElementTree as ET
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Any
 
 import app_coverage
 from app_registry import default_app_id, registry
 from app_strings import AppStrings
 
-# The app under test; its controls are found by the app's own strings. Its game content is still
-# Petits Pas's French starter catalogue until #147 and #150.
+# The app under test; its controls are found by the app's own strings and its games by
+# STARTER_PLAYS below (Little Steps: #150).
 APP = registry().app(default_app_id())
 UI = AppStrings.load(APP)
 # The coverage build type installs as be.hershalpandya.appforkids.coverage.
@@ -606,12 +607,172 @@ def play_starter() -> None:
     airplane_mode_is_on()
 
 
+def add_child(name: str) -> None:
+    tap(UI.text("add_child"))
+    pass_parent_check()
+    enter_text(name)
+    tap(UI.text("add"))
+
+
+def bundled_game(game_id: str) -> dict[str, Any]:
+    game: dict[str, Any] = json.loads((APP.assets / f"games/{game_id}.json").read_text())
+    return game
+
+
+def classification_label(subject: str, topic: str | None = None) -> str:
+    vocabulary = json.loads((APP.assets / "classification-v1.json").read_text())
+    entry = vocabulary["subjects"][subject]
+    return str(entry["label"] if topic is None else entry["topics"][topic])
+
+
+def shown_question(game: dict[str, Any]) -> dict[str, Any]:
+    """The question or variation on screen, told apart by its prompt, choices and text rows."""
+    forms = [
+        form for question in game["questions"] for form in (question, *question.get("variations", ()))
+    ]
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        hierarchy = read_hierarchy(fresh=True)
+        labels = (
+            {node.get("text", "") for node in hierarchy.iter("node")}
+            if hierarchy is not None
+            else set()
+        )
+        shown = [
+            form
+            for form in forms
+            if form["prompt"] in labels
+            and set(form["choices"]) <= labels
+            and all(row in labels for row in form["visualRows"] if "★" not in row)
+        ]
+        if len(shown) == 1:
+            return shown[0]
+        time.sleep(0.2)
+    raise AssertionError(f"Expected exactly one question of {game['id']} on screen")
+
+
+def play_choices(game: dict[str, Any]) -> None:
+    """Answer each question from the bundled answers, the first one wrong once."""
+    count = len(game["questions"])
+    for number in range(1, count + 1):
+        visible(UI.text("question_progress", number, count))
+        question = shown_question(game)
+        if number == 1:
+            tap(next(choice for choice in question["choices"] if choice != question["answer"]))
+            visible(question["retryFeedback"])
+        tap(question["answer"])
+        visible(question["correctFeedback"])
+        tap(UI.text("next" if number < count else "finish"))
+    visible(UI.text("game_over"))
+    visible(game["completionMessage"])
+
+
+def play_pairs(game: dict[str, Any]) -> None:
+    """Match each pair from the bundled answers, after one wrong pair and its retry hint."""
+    pairs = game["pairs"]
+    visible(UI.text("pair_progress", 0, len(pairs)))
+    tap(pairs[0]["left"])
+    visible(UI.text("chosen_word", pairs[0]["left"]))
+    tap(pairs[1]["right"])
+    visible(pairs[0]["retryFeedback"])
+    visible(UI.text("pair_progress", 0, len(pairs)))
+    for matched, pair in enumerate(pairs, start=1):
+        # A wrong pair keeps its left tile chosen, so the retry taps only the right one.
+        if matched > 1:
+            tap(pair["left"])
+        tap(pair["right"])
+        visible(pair["correctFeedback"])
+        visible(UI.text("pair_progress", matched, len(pairs)))
+    tap(UI.text("finish"))
+    visible(UI.text("game_over"))
+    visible(game["completionMessage"])
+
+
+def play_kleine_stapjes_starters() -> None:
+    """Both Leerjaar 1 starters, offline, for two children whose results stay apart."""
+    splitsen = bundled_game("splitsen-en-optellen-tot-10")
+    koppel = bundled_game("tel-en-koppel")
+    year, empty_year = "Leerjaar 1", "Leerjaar 2"
+    all_years = UI.text("year_filter", UI.text("all_years_short"))
+    airplane_mode_is_on()
+    restart_app()
+    visible(APP.name)
+    visible(UI.text("who_plays"))
+    add_child("Alice")
+    add_child("Bob")
+    tap("Alice")
+    visible(UI.text("games"))
+    visible(splitsen["title"])
+    visible(koppel["title"])
+
+    choose_filter(all_years, year)
+    choose_filter(UI.text("subject_filter", UI.text("all_subjects_short")), classification_label("mathematics"))
+    choose_filter(
+        UI.text("topic_filter", UI.text("all_topics_short")),
+        classification_label("mathematics", "splitting"),
+    )
+    visible(splitsen["objective"], absent=(koppel["title"],))
+    tap(splitsen["title"])
+    visible(splitsen["workedExample"])
+    tap(UI.text("play"))
+    play_choices(splitsen)
+    tap(UI.text("back_to_catalogue"))
+    visible(UI.text("game_done"))
+    count = len(splitsen["questions"])
+    visible(UI.text("best_score", 2 * count - 1, 2 * count))
+
+    tap(UI.text("filters"), scroll_up_first=True)
+    tap(UI.text("year_filter", year))
+    tap(empty_year)
+    visible(UI.text("no_games_for_filter"))
+    tap(UI.text("clear_filters"))
+    choose_filter(
+        UI.text("topic_filter", UI.text("all_topics_short")),
+        classification_label("mathematics", "counting"),
+    )
+    visible(koppel["objective"], absent=(splitsen["title"],))
+    tap(koppel["title"])
+    visible(koppel["workedExample"])
+    tap(UI.text("play"))
+    play_pairs(koppel)
+    tap(UI.text("back_to_catalogue"))
+    visible(UI.text("best_score", 5, 6))
+
+    tap(SWITCH_CHILD, scroll_up_first=True)
+    tap("Bob")
+    tap(UI.text("filters"))
+    tap(UI.text("clear_filters"))
+    visible(splitsen["title"], absent=(UI.text("game_done"),))
+    visible(UI.text("playing_for", "Bob"), scroll_up_first=True)
+
+    restart_app()
+    visible(UI.text("who_plays"))
+    visible("Bob")
+    tap("Alice")
+    visible(UI.text("game_done"))
+    visible(UI.text("best_score", 5, 6))
+    tap(SWITCH_CHILD, scroll_up_first=True)
+    tap(UI.text("parents_area"))
+    pass_parent_check()
+    tap(UI.text("delete_child", "Bob"))
+    visible(UI.text("delete_child_title", "Bob"))
+    tap(UI.text("delete"))
+    visible(UI.text("delete_child", "Alice"), absent=(UI.text("delete_child", "Bob"),))
+    tap(UI.text("back"))
+    visible("Alice", absent=("Bob",))
+    airplane_mode_is_on()
+
+
+# Each packaged app's walk through its own bundled starters.
+STARTER_PLAYS = {"petits-pas": play_starter, "kleine-stapjes": play_kleine_stapjes_starters}
+
+
 def run(report_directory: Path) -> int:
     report_directory.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     failure = None
     try:
-        play_starter()
+        STARTER_PLAYS[APP.id]()
     except Exception:
         failure = traceback.format_exc()
         print(failure, file=sys.stderr)
@@ -620,7 +781,7 @@ def run(report_directory: Path) -> int:
     case = ET.SubElement(
         suite,
         "testcase",
-        name="Pupils switch years and play both starters in airplane mode",
+        name=f"{APP.name}: pupils play both starters in airplane mode",
         time=f"{time.monotonic() - started:.2f}",
     )
     if failure:
@@ -632,7 +793,7 @@ def run(report_directory: Path) -> int:
     )
     if failure:
         return 1
-    print("P1 and P3 offline APK smoke test passed.")
+    print(f"{APP.name} offline APK smoke test passed.")
     return 0
 
 

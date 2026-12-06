@@ -1,0 +1,57 @@
+{
+  "app": "kleine-stapjes",
+  "schemaVersion": 2,
+  "id": "tel-en-koppel",
+  "revision": 2,
+  "year": "Leerjaar 1",
+  "type": "matching",
+  "title": "Tel en koppel",
+  "objective": "Koppel sterren aan cijfers.",
+  "instructions": "Tik op sterren. Tik op het cijfer.",
+  "workedExample": "Voorbeeld: ★ ↔ 1",
+  "completionMessage": "Je hebt alle sterren geteld!",
+  "pairs": [
+    {
+      "left": "★★",
+      "right": "2",
+      "correctFeedback": "Je hebt 2 sterren geteld!",
+      "retryFeedback": "Tel de sterren één voor één.",
+      "presentation": {
+        "retryFeedback": {
+          "clip": "game-tel-en-koppel-retry"
+        }
+      }
+    },
+    {
+      "left": "★★★",
+      "right": "3",
+      "correctFeedback": "Je hebt 3 sterren geteld!",
+      "retryFeedback": "Tel de sterren één voor één.",
+      "presentation": {
+        "retryFeedback": {
+          "clip": "game-tel-en-koppel-retry"
+        }
+      }
+    },
+    {
+      "left": "★★★★★",
+      "right": "5",
+      "correctFeedback": "Je hebt 5 sterren geteld!",
+      "retryFeedback": "Tel de sterren één voor één.",
+      "presentation": {
+        "retryFeedback": {
+          "clip": "game-tel-en-koppel-retry"
+        }
+      }
+    }
+  ],
+  "vocabularyVersion": 1,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": [
+        "counting"
+      ]
+    }
+  ]
+}

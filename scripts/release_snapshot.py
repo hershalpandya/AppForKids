@@ -264,11 +264,12 @@ def stage_media(output: Path, app: AppProfile, snapshots: list[dict[str, Any]]) 
 
     from game_art import ArtError
     from game_art import check as check_art
+    from languages import speech_for_app
     from read_aloud import check as check_audio
 
     try:
         check_art(output / "art")
-        check_audio(output / "audio")
+        check_audio(output / "audio", speech_for_app(app.id))
     except ArtError as error:
         raise DataError(str(error)) from error
     art_manifest_path.unlink()
