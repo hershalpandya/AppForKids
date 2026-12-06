@@ -60,6 +60,7 @@ public final class CatalogueFilterTest {
   @Test
   public void clipKeysMatchTheRecordedClips() {
     assertEquals("year-p1", CatalogueFilter.clip(Facet.YEAR, "P1"));
+    assertEquals("year-leerjaar-1", CatalogueFilter.clip(Facet.YEAR, "Leerjaar 1"));
     assertEquals(
         "topic-mathematics-counting", CatalogueFilter.clip(Facet.TOPIC, "mathematics\ncounting"));
     CatalogueFilter filter = CatalogueFilter.ALL.with(Facet.SUBJECT, "mathematics");

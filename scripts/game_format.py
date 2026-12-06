@@ -26,6 +26,8 @@ ART_MANIFEST = REPO / "app/src/main/assets/art/manifest.json"
 GAME_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 
 WORKSHEET_SYMBOLS = ("game", "mathematics", "language", "finish", "replay")
+# Names presentations may still use for a symbol, written before the subject became `language`.
+SYMBOL_ALIASES = {"french": "language"}
 
 FEEDBACK_ROLES = {"correctFeedback", "retryFeedback"}
 
@@ -148,7 +150,7 @@ def validate_game(
         raise GameError(f"{source}: game id 'catalogue' is reserved")
     if type(game["revision"]) is not int or not 1 <= game["revision"] <= 2147483647:
         raise GameError(f"{source}: revision must be a positive 32-bit integer")
-    # Games and receipts without an app identity are French, so the year is a Petits Pas grade.
+    # The year is one of the game's own app's grades; a game without an app is Petits Pas's.
     grades = vocabulary.app.grades
     if game["year"] not in grades:
         raise GameError(
@@ -198,7 +200,10 @@ def validate_presentation(presentation: Any, roles: set[str], game_id: str, sour
         fields(entry, set(), {"clip", "symbol"}, location)
         if not entry:
             raise GameError(f"{location}: provide a clip or symbol")
-        if "symbol" in entry and entry["symbol"] not in WORKSHEET_SYMBOLS:
+        if (
+            "symbol" in entry
+            and SYMBOL_ALIASES.get(entry["symbol"], entry["symbol"]) not in WORKSHEET_SYMBOLS
+        ):
             raise GameError(f"{location}: unknown worksheet symbol {entry['symbol']!r}")
         if "clip" in entry:
             clip = entry["clip"]

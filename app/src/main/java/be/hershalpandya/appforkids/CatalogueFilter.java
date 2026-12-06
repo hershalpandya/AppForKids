@@ -96,11 +96,13 @@ final class CatalogueFilter {
 
   /**
    * The clip key of a choice, such as {@code year-p1} or {@code topic-mathematics-counting}, and
-   * {@code year-all} for all. A worksheet's new value gets a key with no approved clip, and so no
-   * 🔊, until it is recorded.
+   * {@code year-all} for all; {@code Leerjaar 1} gives {@code year-leerjaar-1}. A worksheet's new
+   * value gets a key with no approved clip, and so no 🔊, until it is recorded.
    */
   static String clip(Facet facet, String choice) {
-    String part = choice == null ? "all" : choice.replace('\n', '-').toLowerCase(Locale.ROOT);
+    // Clip keys are [a-z0-9] words joined by "-": "Leerjaar 1" becomes leerjaar-1.
+    String part =
+        choice == null ? "all" : choice.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-");
     return facet.key + "-" + part;
   }
 

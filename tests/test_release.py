@@ -135,6 +135,8 @@ class ReleaseTest(unittest.TestCase):
         presentation = {
             "prompt": {"symbol": "mathematics", "clip": f"game-{self.game['id']}-prompt-1"},
             "choice-1": {"clip": f"game-{self.game['id']}-choice-1-1"},
+            # The language symbol's name before it became `language`, still accepted.
+            "retryFeedback": {"symbol": "french"},
         }
         self.game["questions"][0]["presentation"] = presentation
         accepted = self.approve()

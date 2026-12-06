@@ -6,18 +6,21 @@ package be.hershalpandya.appforkids;
  */
 final class Symbols {
   /**
-   * Subject IDs that frozen vocabularies spell differently, by the shared kind they stand for.
-   * Petits Pas's approved vocabularies (v1 to v4) name its language subject {@code french}; they
-   * are frozen, so that ID stays an alias instead of being rewritten.
+   * Subject IDs and symbol names that frozen data spells differently, by the shared kind they stand
+   * for. Petits Pas's approved vocabularies (v1 to v4) and older presentations name its language
+   * {@code french}; they are frozen, so that name stays an alias instead of being rewritten.
    */
   private static final java.util.Map<String, String> SUBJECT_ALIASES =
       java.util.Collections.singletonMap("french", "language");
 
   private Symbols() {}
 
-  /** The drawable for a symbol name, or 0 when no symbol has that name. */
+  /**
+   * The drawable for a symbol name, or 0 when no symbol has that name. Presentations written before
+   * the subject became {@code language} may still name it {@code french}.
+   */
   static int named(String name) {
-    return switch (name) {
+    return switch (kind(name)) {
       case "game" -> R.drawable.symbol_game;
       case "mathematics" -> R.drawable.symbol_mathematics;
       case "language" -> R.drawable.symbol_language;
