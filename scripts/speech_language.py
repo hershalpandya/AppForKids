@@ -240,10 +240,11 @@ def indian_english_comparable(text: str) -> str:
     """Compare small numbers, maths signs and punctuation without hiding different words."""
     text = text.lower().replace("’", "'")
     text = re.sub(
-        r"(?<=\d),(?=\d)",
-        "",
+        r"(?<![\d,])\d{1,3}(?:,\d{2})*,\d{3}(?![\d,])",
+        lambda match: match[0].replace(",", ""),
         text,
     )
+    text = re.sub(r"(?<=\d),(?=\d)", " comma ", text)
     text = re.sub(
         r"(\d+)\s*/\s*([2348])\b",
         english_spoken_fraction,
@@ -258,7 +259,9 @@ def indian_english_comparable(text: str) -> str:
         ),
         text,
     )
-    text = re.sub(r"(?<!\w)-(?=\s*\d)|(?<=\d)-(?=\s*\d)", " minus ", text)
+    text = re.sub(r"(?<!\w)-(?=\s*\.?\d)|(?<=\d)-(?=\s*\.?\d)", " minus ", text)
+    text = re.sub(r"(?<=\d)\s*/\s*(?=\d)", " over ", text)
+    text = re.sub(r"\.(?=\d)", " point ", text)
     text = text.replace("+", " plus ").replace("−", " minus ").replace("×", " times ")
     text = text.replace("=", " equals ")
     return " ".join(ENGLISH_SMALL_NUMBERS.get(word, word) for word in re.findall(r"[\w']+", text))
@@ -269,8 +272,10 @@ INDIAN_ENGLISH = SpeechLanguage(
     style="Speak gently and clearly in Indian English to a young child.",
     voice_instruction=re.compile(
         r"\b(?:speak|read|say|pronounce)\s+"
-        r"(?:(?:gently|slowly|clearly|softly|distinctly)[ ,]+(?:and )?)*in Indian English\b"
-        r"|\b(?:speak|read|say|pronounce)\b[^.!?]*\bin an? [^.!?]+\b(?:voice|accent)\b"
+        r"(?:gently|slowly|clearly|softly|distinctly)"
+        r"(?:[ ,]+(?:and )?(?:gently|slowly|clearly|softly|distinctly))*"
+        r"(?:[ ,]+in Indian English\b|(?=\s*[.!?:]|$))"
+        r"|\b(?:speak|read|say|pronounce)\s+in (?:Indian English|an? [^.!?]+\b(?:voice|accent))\b"
         r"|\b(?:use|adopt)\s+(?:an?\s+)?Indian English (?:voice|accent)\b"
         r"|\b(?:voice|speech) style\s*:",
         re.IGNORECASE,

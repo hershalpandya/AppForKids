@@ -43,16 +43,28 @@ class SpeechLanguageTest(unittest.TestCase):
         self.assertNotEqual(same("10 - 2"), same("10 2"))
         self.assertEqual(same("Choose minus four."), same("Choose -4."))
         self.assertNotEqual(same("Choose -4."), same("Choose 4."))
+        self.assertEqual(same("Choose minus point five."), same("Choose -.5."))
+        self.assertNotEqual(same("Choose -.5."), same("Choose .5."))
+        self.assertNotEqual(same("2.5"), same("2 5"))
+        self.assertNotEqual(same("3/5"), same("3 5"))
+        self.assertEqual(same("1,23,456"), same("123456"))
+        self.assertNotEqual(same("4,5"), same("45"))
         self.assertNotEqual(same("one quarter"), same("one quarters"))
         self.assertNotEqual(same("Name the letter A."), same("Name the letter one."))
         self.assertNotEqual(same("forty-five"), same("fifty-four"))
         self.assertNotEqual(same("forty or five"), same("forty-five"))
         self.assertTrue(INDIAN_ENGLISH.voice_instruction.search("Speak slowly in Indian English."))
         self.assertTrue(INDIAN_ENGLISH.voice_instruction.search(INDIAN_ENGLISH.style))
+        self.assertTrue(INDIAN_ENGLISH.voice_instruction.search("Speak gently. Tap the answer."))
+        self.assertTrue(
+            INDIAN_ENGLISH.voice_instruction.search("Read slowly and clearly. Tap the answer.")
+        )
         for prompt in (
             "Tap the number with four tens.",
             "Say only the number in the tens place.",
             "Read the story in Indian English.",
+            "Read the line in a soft voice.",
+            "Say the answer in a clear voice.",
         ):
             with self.subTest(prompt=prompt):
                 self.assertFalse(INDIAN_ENGLISH.voice_instruction.search(prompt))

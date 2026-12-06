@@ -47,20 +47,15 @@ Vary where the answer sits among the choices; release validation refuses a game 
 
 For a correction, reopen the latest saved game and source review. Apply the parent’s correction
 under the same app and game ID, increment the revision by one, and update the source review.
-Keep working copies until the revision has passed review. Save the new or corrected revision
-using the [private draft workflow](../../../docs/worksheet-drafts.md), which preserves the intake
-and revision history and generates the matching answer key. For an older unmanaged draft,
-resolve its intake and save it into a private folder first.
+Keep working copies through review and presentation. For an older unmanaged draft, resolve its
+intake before making changes and use the private draft workflow when saving the revision.
 
 ## Review the draft
 
 Dispatch one reviewer per lens the content needs, in parallel, on a cheaper model: subject accuracy with sources (science, mathematics), and phonetics and reading pedagogy when the game teaches syllables or sounds. Give each the draft paths and ask for numbered findings marked must-fix, optional or uncertain. The language lens is the app's language review, below. The step is done when every must-fix is applied, each optional one is applied or declined in the source review, and the uncertain ones are listed for the parent.
 
 Before every preview, for a new draft and after each correction, call the Skill tool with the
-app's language review on that revision. Record its language review section in the source review;
-the `worksheet_drafts.py create` or `revise` command checks the app's typography and copies
-the review into that revision's generated answer key. Confirm the command exits 0 and the review
-appears in both files.
+app's language review on that revision. Record its language review section in the source review.
 
 After the language review, follow [worksheet presentation guidance](../../../docs/parent-handoff.md#symbols-and-read-aloud-for-worksheet-drafts) to decide which prompts, choices and feedback need symbols or audio for this worksheet and year. Record the rationale, exact texts, keys and approval status in the private source review. Add the symbols and approved clip keys to the draft, then check them in the preview.
 
@@ -70,8 +65,12 @@ Every new game gets its own card picture, so it looks as lively as the starters 
 
 ## Open the preview
 
-Select an Android emulator using `adb devices` and `ANDROID_SERIAL` when needed. Start a tablet AVD with its window visible. If no AVD exists, use the [CI tablet setup](../../../.github/workflows/android-apk.yml) as a reference and select a system image that matches the host architecture. Save the reviewed revision with the private draft command and use the printed game path as
-`draft_path`. Complete the private [review evidence](../../../docs/worksheet-drafts.md#review-before-each-preview) for that revision. From the checkout, include the app ID as `app` in the game JSON and run `bash scripts/preview-worksheet.sh --review "$review_path" --snapshot "$snapshot_path" --build "$draft_path"` with a private snapshot path to build, install and launch the preview app. After a correction, review the new revision and use its new evidence; omit `--build` only when the installed APK has the required assets.
+Select an Android emulator using `adb devices` and `ANDROID_SERIAL` when needed. Start a tablet AVD with its window visible. If no AVD exists, use the [CI tablet setup](../../../.github/workflows/android-apk.yml) as a reference and select a system image that matches the host architecture.
+
+After review and presentation, save the revision with the [private draft command](../../../docs/worksheet-drafts.md).
+The `worksheet_drafts.py create` or `revise` command checks the app's typography and generates an
+answer key. Confirm the command exits 0 and compare the generated key with the saved game. Use the
+printed game path as `draft_path`. Complete the private [review evidence](../../../docs/worksheet-drafts.md#review-before-each-preview) for that revision. From the checkout, include the app ID as `app` in the game JSON and run `bash scripts/preview-worksheet.sh --review "$review_path" --snapshot "$snapshot_path" --build "$draft_path"` with a private snapshot path to build, install and launch the preview app. After a correction, review the new revision and use its new evidence; omit `--build` only when the installed APK has the required assets.
 
 Inspect the app's preview name and draft banner. If the preview reports a draft error, resolve it. In the all-games catalogue, check the draft’s year and resolved labels, exercise applicable year, subject and topic filters, clear filters and check no-match recovery. A same-ID draft replaces the bundled game and uses its own classification. Open the draft by title and play it against the answer key, including wrong answers, retry hints, correct feedback, completion, replay and return. Check legibility, countable objects, tile states and touch targets against the visual source. Relaunch the preview with `--look papier`, `--look cosmos` and `--look argile` (the default is `bonbon`) and check the card picture, the counting stars and the feedback cards in each look. For a correction, navigate to each changed part and verify the revised content is visible, even when the title is the same. Reopen the verified draft at its instructions screen before reporting it ready.
 
