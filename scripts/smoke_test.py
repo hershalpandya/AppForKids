@@ -102,6 +102,11 @@ def status_bar_frames(rotation: str) -> list[tuple[int, int, int, int]]:
     return _status_bar_frames
 
 
+def spaced(text: str | None) -> str:
+    """French no-break spaces as plain ones: older Android reports them as typed, newer as spaces."""
+    return (text or "").replace("\u00a0", " ").replace("\u202f", " ")
+
+
 def visible_matches(
     text: str,
     package: str = PACKAGE,
@@ -124,13 +129,15 @@ def visible_matches(
         )
         if hierarchy is not None:
             matches = [
-                node for node in nodes if node.get("text") == text and node.get("enabled") == "true"
+                node
+                for node in nodes
+                if spaced(node.get("text")) == spaced(text) and node.get("enabled") == "true"
             ]
             if not matches:
                 matches = [
                     node
                     for node in nodes
-                    if (node.get("text") or "").casefold() == text.casefold()
+                    if spaced(node.get("text")).casefold() == spaced(text).casefold()
                     and node.get("enabled") == "true"
                 ]
                 if len({node.get("text") for node in matches}) > 1:
@@ -713,7 +720,8 @@ def open_child_chooser() -> None:
         time.sleep(1)
         hierarchy = read_hierarchy(fresh=True)
         if hierarchy is not None and any(
-            node.get("text") == UI.text("who_plays") for node in hierarchy.iter("node")
+            spaced(node.get("text")) == spaced(UI.text("who_plays"))
+            for node in hierarchy.iter("node")
         ):
             return
     raise AssertionError("The child chooser did not open")
