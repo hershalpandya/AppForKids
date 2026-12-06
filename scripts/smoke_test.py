@@ -690,6 +690,35 @@ def play_pairs(game: dict[str, Any]) -> None:
     visible(game["completionMessage"])
 
 
+def open_child_chooser() -> None:
+    """Scroll the header fully into view and tap it until the chooser opens.
+
+    A header scrolled up under the status bar can still read as visible, and a tap there lands on
+    the status bar.
+    """
+    width, height = display_size()
+    for _ in range(3):
+        adb(
+            "shell",
+            "input",
+            "swipe",
+            str(width // 2),
+            str(height // 3),
+            str(width // 2),
+            str(height * 5 // 6),
+            "300",
+        )
+        time.sleep(0.5)
+        tap(SWITCH_CHILD, scroll_up_first=True)
+        time.sleep(1)
+        hierarchy = read_hierarchy(fresh=True)
+        if hierarchy is not None and any(
+            node.get("text") == UI.text("who_plays") for node in hierarchy.iter("node")
+        ):
+            return
+    raise AssertionError("The child chooser did not open")
+
+
 def play_kleine_stapjes_starters() -> None:
     """Both Leerjaar 1 starters, offline, for two children whose results stay apart."""
     splitsen = bundled_game("splitsen-en-optellen-tot-10")
@@ -743,7 +772,7 @@ def play_kleine_stapjes_starters() -> None:
     tap(UI.text("back_to_catalogue"))
     visible(UI.text("best_score", 5, 6))
 
-    tap(SWITCH_CHILD, scroll_up_first=True)
+    open_child_chooser()
     tap("Bob")
     tap(UI.text("filters"))
     tap(UI.text("clear_filters"))
@@ -756,7 +785,7 @@ def play_kleine_stapjes_starters() -> None:
     tap("Alice")
     visible(UI.text("game_done"))
     visible(UI.text("best_score", 5, 6))
-    tap(SWITCH_CHILD, scroll_up_first=True)
+    open_child_chooser()
     tap(UI.text("parents_area"))
     pass_parent_check()
     tap(UI.text("delete_child", "Bob"))
