@@ -23,11 +23,11 @@ All symbols come from OpenMoji **17.0.0**, colour set (`color/svg/<code>.svg` in
 | `symbol_replay`        | « Rejouer »                             | 1F501 repeat           | arrows → `primary`, strokes 2 → 4 to read small                                            |
 | `symbol_finish`        | « Terminer »                            | 1F3C1 chequered flag   | outline only                                                                               |
 | `symbol_mathematics`   | Mathematics game card                   | 1F522 numbers          | dark squares → `illustration_blue`                                                         |
-| `symbol_french`        | French game card                        | 1F4D6 open book        | cover → `primary`, top cover → `primary_light`                                             |
+| `symbol_language`      | The app's own language game card        | 1F4D6 open book        | cover → `primary`, top cover → `primary_light`                                             |
 | `symbol_game`          | Game card in any other subject          | 1F9E9 puzzle piece     | pieces → `illustration_blue` and `illustration_green`                                      |
 | `symbol_filters`       | « Filtres »                             | 1F50D magnifying glass | handle → `primary`, rim → `primary_light`, lens shine → `illustration_blue`                |
 | `symbol_clear_filters` | « Effacer les filtres »                 | 1F9F9 broom            | handle → `star_ink`, band → `illustration_blue`                                            |
-| `symbol_year`          | A year filter (« Année : … », P1 to P6)   | 1F4C5 calendar         | header → `primary`, page curl → `primary_light`                                            |
+| `symbol_year`          | A year filter (« Année : … », P1 to P6) | 1F4C5 calendar         | header → `primary`, page curl → `primary_light`                                            |
 | `symbol_subject`       | A subject filter (« Matière : … »)      | 1F4DA books            | covers → `primary`, `illustration_blue`, `illustration_green`; top cover → `primary_light` |
 | `symbol_topic`         | A topic filter (« Sujet : … »)          | 1F3F7 label            | label → `star_ink`                                                                         |
 | `symbol_listen`        | 🔊 beside a text or button (read it)    | 1F50A speaker          | body → `primary`, cone → `primary_light`, waves → `illustration_blue`, 2 → 4               |

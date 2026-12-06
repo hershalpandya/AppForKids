@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage='Usage: bash scripts/preview-worksheet.sh --review /path/to/review.json [--app ID] [--snapshot /private/opened.json] [--build] [--look bonbon|papier|cosmos|argile] /path/to/game-draft.json'
-app=petits-pas
+app=
 review=
 snapshot=
 build_preview=false
@@ -54,9 +54,15 @@ if [[ $# != 1 || $1 != *.json || ! -f $1 || ! -r $1 || -z $review ]]; then
 fi
 
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+# The draft names its app; one without app identity is a Petits Pas game. An explicit --app must
+# agree with it, which preview_review.py checks before anything is built or installed.
+if [[ -z $app ]]; then
+    app=$(PYTHONPATH="$repo/scripts" python3 -c 'import json, sys
+from app_registry import app_of
+print(app_of(json.load(open(sys.argv[1], encoding="utf-8"))))' "$1")
+fi
 python3 "$repo/scripts/preview_review.py" --app "$app" --review "$review" "$1"
 
-# Draft validation is still Petits Pas's (#145, #148); the build and package follow --app.
 flavor=$(python3 "$repo/scripts/app_registry.py" get "$app" flavor)
 package=$(python3 "$repo/scripts/app_registry.py" get "$app" previewApplicationId)
 sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}
@@ -94,7 +100,7 @@ if [[ -n $snapshot ]]; then
     PYTHONPATH="$repo/scripts" python3 - "$scratch/opened.json" "$snapshot" <<'PYTHON'
 import sys
 from pathlib import Path
-from release import encoded, read_json
+from jsonio import encoded, read_json
 from worksheet_drafts import private
 
 source, output = Path(sys.argv[1]), private(Path(sys.argv[2]))
@@ -149,7 +155,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
-from release import encoded, read_json
+from jsonio import encoded, read_json
 from worksheet_drafts import private
 
 source, output = Path(sys.argv[1]), private(Path(sys.argv[2]))

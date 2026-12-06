@@ -185,16 +185,16 @@ enum Look {
       int goodInk,
       int selection,
       int mathematics,
-      int french,
+      int language,
       int brand) {
 
     /** A subject's colour, behind white words and its game pictures. */
     int subject(String subject) {
-      switch (subject) {
+      switch (Symbols.kind(subject)) {
         case "mathematics":
           return mathematics;
-        case "french":
-          return french;
+        case "language":
+          return language;
         default:
           return selection;
       }

@@ -135,6 +135,8 @@ class ReleaseTest(unittest.TestCase):
         presentation = {
             "prompt": {"symbol": "mathematics", "clip": f"game-{self.game['id']}-prompt-1"},
             "choice-1": {"clip": f"game-{self.game['id']}-choice-1-1"},
+            # The language symbol's name before it became `language`, still accepted.
+            "retryFeedback": {"symbol": "french"},
         }
         self.game["questions"][0]["presentation"] = presentation
         accepted = self.approve()
@@ -609,7 +611,8 @@ class ReleaseTest(unittest.TestCase):
         self.command = self.workspace / "scripts/release.py"
         self.command.parent.mkdir()
         shutil.copyfile(COMMAND, self.command)
-        shutil.copyfile(REPO / "scripts/app_registry.py", self.command.parent / "app_registry.py")
+        for module in ("app_registry", "app_strings", "game_format", "jsonio", "release_snapshot"):
+            shutil.copyfile(REPO / f"scripts/{module}.py", self.command.parent / f"{module}.py")
         (self.workspace / "config").mkdir()
         shutil.copyfile(REPO / "config/apps.json", self.workspace / "config/apps.json")
         games = self.workspace / "app/src/petitsPas/assets/games"

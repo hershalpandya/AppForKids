@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check private, revision-bound review evidence before a Petits Pas preview."""
+"""Check private, revision-bound review evidence before an app's worksheet preview."""
 
 import argparse
 import base64
@@ -11,14 +11,13 @@ from pathlib import Path
 from typing import Any
 from zipfile import ZipFile
 
-from app_registry import PETITS_PAS, registry
-from check_french_typography import findings
-from release import ReleaseError, context_for, encoded, fields, nonempty, read_json, validate_game
+from app_registry import app_of, default_app_id, registry
+from game_format import AppVocabulary
+from jsonio import DataError, encoded, fields, nonempty, read_json
 from release_snapshot import capture, opened, verify_preview_apk
-from worksheet_drafts import DraftError, check_preview, private
+from worksheet_drafts import DraftError, check_preview, checked_draft, drafting_app, private
 
 REPO = Path(__file__).resolve().parents[1]
-APP = registry().app(PETITS_PAS)
 
 
 def sha(path: Path) -> str:
@@ -27,11 +26,12 @@ def sha(path: Path) -> str:
 
 def asset_inputs(game: Any) -> dict[str, str]:
     """Resolve referenced art and audio against assets packaged for this app."""
+    app = registry().app(app_of(game))
     assets: dict[str, str] = {}
-    audio_manifest = read_json(APP.assets / "audio/manifest.json")
+    audio_manifest = read_json(app.assets / "audio/manifest.json")
     art_manifest = read_json(REPO / "app/src/main/assets/art/manifest.json")
     version = 1 if game["schemaVersion"] == 1 else game["vocabularyVersion"]
-    vocabulary = APP.assets / f"classification-v{version}.json"
+    vocabulary = app.assets / f"classification-v{version}.json"
     assets[vocabulary.name] = sha(vocabulary)
 
     def visit(value: Any) -> None:
@@ -49,7 +49,7 @@ def asset_inputs(game: Any) -> dict[str, str]:
                     else value.get(role)
                 )
                 approval = clip.get("approval", {})
-                path = APP.assets / "audio" / f"{entry['clip']}.mp3"
+                path = app.assets / "audio" / f"{entry['clip']}.mp3"
                 if (
                     clip.get("text") != text
                     or approval.get("text") != text
@@ -72,7 +72,7 @@ def asset_inputs(game: Any) -> dict[str, str]:
                 assets[f"art/{key}"] = sha(path)
             if "clip" in value:
                 key = value["clip"]
-                path = APP.assets / "audio" / f"{key}.mp3"
+                path = app.assets / "audio" / f"{key}.mp3"
                 clips = audio_manifest.get("clips", {})
                 if key not in clips or not path.is_file():
                     raise DraftError(f"Missing app audio: {key}")
@@ -82,22 +82,23 @@ def asset_inputs(game: Any) -> dict[str, str]:
 
     visit(game)
     if "app" in game:
-        payload = capture(game, context_for(game["app"]))["snapshot"]
+        payload = capture(game, AppVocabulary.for_app(game["app"]))["snapshot"]
         for name, value in payload["assets"].items():
             if value is not None:
                 assets[name] = hashlib.sha256(base64.b64decode(value)).hexdigest()
     return dict(sorted(assets.items()))
 
 
-def prepare(draft: Path, evidence: Path) -> None:
+def prepare(draft: Path, evidence: Path, app: str | None = None) -> None:
+    app = app or default_app_id()
     private(evidence)
-    game = validate_game(read_json(draft), draft)
+    game = checked_draft(read_json(draft), draft, app)
     assets = asset_inputs(game)
     lenses = ["answers", "gradeFit", "regionalWording", "language"]
     if any(key.startswith("audio/") for key in assets):
         lenses.append("pronunciation")
     template = {
-        "app": PETITS_PAS,
+        "app": app,
         "game": game["id"],
         "revision": game["revision"],
         "grade": game["year"],
@@ -112,15 +113,9 @@ def prepare(draft: Path, evidence: Path) -> None:
 
 
 def check(draft: Path, evidence: Path, app: str, apk: Path | None = None) -> None:
-    if app != PETITS_PAS:
-        raise DraftError("Review and validation are available only for Petits Pas.")
+    profile = drafting_app(app)
     check_preview(draft)
-    game = validate_game(read_json(draft), draft)
-    if game["year"] not in APP.draft_grades:
-        raise DraftError("Draft grade is not enabled for this app.")
-    problems = list(findings(game))
-    if problems:
-        raise DraftError("French typography check failed: " + problems[0])
+    game = checked_draft(read_json(draft), draft, app)
     private(evidence)
     review = read_json(evidence)
     fields(
@@ -174,12 +169,12 @@ def check(draft: Path, evidence: Path, app: str, apk: Path | None = None) -> Non
             raise DraftError(
                 "Resolve every finding that could misteach or break play before preview."
             )
-    print(f"Reviewed {game['id']}@{game['revision']} for {APP.name}")
+    print(f"Reviewed {game['id']}@{game['revision']} for {profile.name}")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--app", default=PETITS_PAS)
+    parser.add_argument("--app", default=default_app_id())
     parser.add_argument(
         "--prepare", action="store_true", help="write an uncompleted private review template"
     )
@@ -192,9 +187,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.prepare:
-            if args.app != PETITS_PAS:
-                raise DraftError("Review and validation are available only for Petits Pas.")
-            prepare(args.draft, args.review)
+            prepare(args.draft, args.review, args.app)
         else:
             check(args.draft, args.review, args.app, args.apk)
             if args.freeze:
@@ -202,13 +195,13 @@ def main() -> int:
                     raise DraftError(
                         "Freezing requires the installed APK, aapt2 and a game output path"
                     )
-                context = context_for(args.app)
+                vocabulary = AppVocabulary.for_app(args.app)
                 evidence = read_json(args.review)
                 draft_bytes = args.draft.read_bytes()
                 if hashlib.sha256(draft_bytes).hexdigest() != evidence["draftSha256"]:
                     raise DraftError("Draft changed during preview preparation")
-                snapshot = capture(json.loads(draft_bytes), context)
-                payload = opened(snapshot, context)
+                snapshot = capture(json.loads(draft_bytes), vocabulary)
+                payload = opened(snapshot, vocabulary)
                 hashes = {
                     name: hashlib.sha256(base64.b64decode(value)).hexdigest()
                     for name, value in payload["assets"].items()
@@ -216,12 +209,12 @@ def main() -> int:
                 }
                 if hashes != evidence["assets"]:
                     raise DraftError("Referenced assets changed during preview preparation")
-                verify_preview_apk(snapshot, context, args.apk, aapt2=args.aapt2)
+                verify_preview_apk(snapshot, vocabulary, args.apk, aapt2=args.aapt2)
                 args.game_output.write_bytes(encoded(payload["game"]))
                 args.freeze.write_bytes(encoded(snapshot))
     except (
         DraftError,
-        ReleaseError,
+        DataError,
         OSError,
         ValueError,
         KeyError,

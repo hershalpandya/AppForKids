@@ -251,6 +251,37 @@ final class AppScreens {
     return speaker;
   }
 
+  /**
+   * Fails unless the counting row described {@code description} is whole on screen and every one of
+   * its stars lies inside it, so none is cut off by its card or the screen.
+   */
+  AppScreens starsWhole(String description) {
+    idle();
+    View described =
+        find(
+            activity.getWindow().getDecorView(),
+            view ->
+                view instanceof StarFrame
+                    && view.getContentDescription() != null
+                    && description.equals(view.getContentDescription().toString()));
+    if (described == null) throw new AssertionError("No stars described « " + description + " »");
+    StarFrame stars = (StarFrame) described;
+    Rect visible = new Rect();
+    if (!stars.getGlobalVisibleRect(visible)
+        || visible.width() != stars.getWidth()
+        || visible.height() != stars.getHeight()) {
+      throw new AssertionError("« " + description + " » is cut off on " + device + ": " + visible);
+    }
+    Rect frame = new Rect(0, 0, stars.getWidth(), stars.getHeight());
+    for (Rect star : stars.starBounds()) {
+      if (!frame.contains(star)) {
+        throw new AssertionError(
+            "A star of « " + description + " » is outside its row on " + device + ": " + star);
+      }
+    }
+    return this;
+  }
+
   AppScreens fullyVisible(String label) {
     View control = findControl(activity.getWindow().getDecorView(), label::equals);
     Rect visible = new Rect();

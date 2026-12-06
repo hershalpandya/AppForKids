@@ -13,6 +13,7 @@ from collections.abc import Callable
 
 from smoke_test import (
     PACKAGE,
+    UI,
     adb,
     airplane_mode_is_on,
     display_size,
@@ -25,15 +26,15 @@ from smoke_test import (
 )
 
 # Each 🔊 is named « Écouter : » and what it reads.
-SPEAKER = "Écouter\u00a0: "
+SPEAKER = UI.text("listen_to", "")
 # What the chooser shows with no child yet, in screen order, and each text's clip.
 CHOOSER = {
-    "Qui va jouer\u202f?": "who-plays",
-    "Demande à un parent d’ajouter un enfant.": "ask-parent-to-add-child",
-    "Ajouter un enfant": "add-child",
-    "Espace parents": "parents-area",
+    UI.text("who_plays"): "who-plays",
+    UI.text("ask_parent_to_add_child"): "ask-parent-to-add-child",
+    UI.text("add_child"): "add-child",
+    UI.text("parents_area"): "parents-area",
 }
-PARENT_CHECK = "Vérification pour les parents"
+PARENT_CHECK = UI.text("parent_check_title")
 GAME = "Les étoiles à compter"
 INSTRUCTIONS = "Compte les étoiles. Touche le bon nombre."
 
@@ -135,17 +136,17 @@ def each_speaker_reads_only_its_text() -> None:
 def speaker_never_presses_its_button() -> None:
     for at_inner_edge in (False, True):
         clear_log()
-        tap_speaker("Ajouter un enfant", at_inner_edge=at_inner_edge)
+        tap_speaker(UI.text("add_child"), at_inner_edge=at_inner_edge)
         wait_for(lambda: named() == ["add-child"], "« Ajouter un enfant »")
         no_parent_check()
-        visible("Qui va jouer\u202f?")
+        visible(UI.text("who_plays"))
 
 
 def another_speaker_replaces_the_clip() -> None:
     clear_log()
-    tap_speaker("Demande à un parent d’ajouter un enfant.")
+    tap_speaker(UI.text("ask_parent_to_add_child"))
     wait_for(lambda: speaking() == 1, "the first clip")
-    tap_speaker("Espace parents")
+    tap_speaker(UI.text("parents_area"))
     overlapping = 0
     deadline = time.monotonic() + 20
     while named()[-1:] != ["parents-area"] or speaking():
@@ -161,7 +162,7 @@ def another_speaker_replaces_the_clip() -> None:
 
 def start_long_clip() -> None:
     clear_log()
-    tap_speaker("Demande à un parent d’ajouter un enfant.")
+    tap_speaker(UI.text("ask_parent_to_add_child"))
     wait_for(lambda: speaking() == 1, "the clip to play")
 
 
@@ -187,28 +188,28 @@ def rotation_stops() -> None:
     finally:
         adb("shell", "settings", "put", "system", "user_rotation", rotation)
         adb("shell", "settings", "put", "system", "accelerometer_rotation", automatic)
-    visible("Qui va jouer\u202f?")
+    visible(UI.text("who_plays"))
 
 
 def play_loop_speakers_never_press_their_buttons() -> None:
     """The 🔊 beside a game card and beside « Jouer » read without opening anything."""
-    tap("Ajouter un enfant")
+    tap(UI.text("add_child"))
     pass_parent_check()
     enter_text("Zoe")
-    tap("Ajouter")
+    tap(UI.text("add"))
     tap("Zoe")
-    visible("Filtres")
+    visible(UI.text("filters"))
     clear_log()
     tap_speaker(GAME, at_inner_edge=True)
     heard_alone("game-compter-les-etoiles-title", GAME)
-    visible("Filtres")
+    visible(UI.text("filters"))
     # Opening a game reads its instructions by itself (#76); let that finish first.
     clear_log()
     tap(GAME)
     heard_alone("game-compter-les-etoiles-instructions", INSTRUCTIONS)
     clear_log()
-    tap_speaker("Jouer", at_inner_edge=True)
-    heard_alone("play", "Jouer")
+    tap_speaker(UI.text("play"), at_inner_edge=True)
+    heard_alone("play", UI.text("play"))
     visible(INSTRUCTIONS)
 
 
@@ -216,7 +217,7 @@ def quick_taps_never_overlap() -> None:
     """Two speakers tapped back to back: the first clip stops, the second plays alone."""
     bounds = speakers()
     clear_log()
-    for label in (INSTRUCTIONS, "Jouer"):
+    for label in (INSTRUCTIONS, UI.text("play")):
         left, top, right, bottom = bounds[label]
         adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
     overlapping = 0
@@ -241,7 +242,7 @@ def leaving_stops() -> None:
 def main() -> int:
     airplane_mode_is_on()
     restart_app()
-    visible("Qui va jouer\u202f?")
+    visible(UI.text("who_plays"))
     if speaking():
         raise AssertionError("Audio played before anyone tapped 🔊")
     for check in (

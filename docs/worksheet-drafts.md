@@ -22,7 +22,8 @@ python3 scripts/worksheet_drafts.py create --root /path/to/private-worksheets \
   --intake /path/to/intake.json --game /path/to/game.json --review /path/to/review.md
 ```
 
-The command validates the intake, game, grade and French typography. It saves the complete
+The command validates the intake, the game against its app's grades and vocabulary, and the
+app's typography (French for Petits Pas, Dutch for Kleine Stapjes). It saves the complete
 resolved intake and prints the saved game path. Give this path to `preview-worksheet.sh`. The
 preview helper checks the managed revision and its review and answer key before opening it.
 Existing standalone draft files remain supported by the preview helper.
@@ -32,8 +33,8 @@ Existing standalone draft files remain supported by the preview helper.
 Create a private evidence template for the exact saved game and complete it after the reviews:
 
 ```sh
-python3 scripts/preview_review.py --prepare --review /path/to/private-worksheets/review.json \
-  /path/to/private-worksheets/game.json
+python3 scripts/preview_review.py --app kleine-stapjes --prepare \
+  --review /path/to/private-worksheets/review.json /path/to/private-worksheets/game.json
 bash scripts/preview-worksheet.sh --review /path/to/private-worksheets/review.json \
   --build /path/to/private-worksheets/game.json
 ```
@@ -47,7 +48,7 @@ revision and reviewed again. Preferences may remain unresolved or be declined. D
 review complete until the reviewer has checked that exact revision. An empty template cannot pass.
 
 The template records hashes of the definition and referenced assets. Any change requires a new
-template and review. The helper validates the definition and classification, French typography,
+template and review. The helper validates the definition and classification, the app's typography,
 app, grade and asset references, then checks the expected package and the installed APK's assets.
 It refuses an old installed APK; rebuild it with `--build`. After opening the corrected revision,
 play the changed exercise against the answer key, including its wrong answer and retry path.

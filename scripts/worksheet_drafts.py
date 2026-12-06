@@ -18,9 +18,10 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from app_registry import registry
-from check_french_typography import findings
-from release import ReleaseError, read_json, validate_game
+import languages
+from app_registry import AppProfile, registry
+from game_format import AppVocabulary, validate_game
+from jsonio import DataError, read_json
 from worksheet_intake import resolve_intake
 
 REPO = Path(__file__).resolve().parents[1]
@@ -172,12 +173,42 @@ def revision_paths(folder: Path) -> list[Path]:
     )
 
 
-def check_game(game: dict[str, Any], intake: dict[str, Any]) -> None:
-    if game["year"] != intake["grade"]:
+def drafting_app(app_id: str) -> AppProfile:
+    """An app whose worksheet drafts can be reviewed and previewed."""
+    app = registry().app(app_id)
+    if not app.draft_grades:
+        raise DraftError(f"Worksheet drafts are not yet available for {app.name}.")
+    return app
+
+
+def checked_draft(
+    game: Any, source: object, app_id: str, grade: str | None = None
+) -> dict[str, Any]:
+    """The one check a worksheet draft passes before it is saved, reviewed or previewed.
+
+    The app takes drafts; the game fits the format and the app's vocabulary; its year is one of
+    the app's draft grades, and the intake's grade when one is given; its text passes the app's
+    typography check. Raises DraftError, or DataError for the format, with the first problem.
+    """
+    app = drafting_app(app_id)
+    checked = validate_game(game, source, AppVocabulary.for_app(app_id))
+    if grade is not None and checked["year"] != grade:
         raise DraftError("Draft year does not match the saved intake.")
-    typography = list(findings(game))
-    if typography:
-        raise DraftError("French typography check failed: " + typography[0])
+    if checked["year"] not in app.draft_grades:
+        raise DraftError("Draft grade is not enabled for this app.")
+    problem = languages.typography_failure(app, checked)
+    if problem:
+        raise DraftError(problem)
+    return checked
+
+
+def intake_draft(raw: Any, source: object, intake: dict[str, Any]) -> dict[str, Any]:
+    """A draft checked for the app and grade of its intake; a draft without app identity takes
+    the intake's app."""
+    app = intake["intake"]["targetApp"]
+    if isinstance(raw, dict):
+        raw = {"app": app, **raw}
+    return checked_draft(raw, source, app, intake["grade"])
 
 
 def checked_revision(revision: Path, intake: dict[str, Any]) -> dict[str, Any]:
@@ -187,12 +218,11 @@ def checked_revision(revision: Path, intake: dict[str, Any]) -> dict[str, Any]:
     payload = {name: (revision / name).read_bytes() for name in FILES}
     if manifest.get("sha256") != {name: digest(payload[name]) for name in FILES}:
         raise DraftError("Revision files changed after saving; save and review a new revision.")
-    game = validate_game(read_json(revision / "game.json"), revision / "game.json")
     app = intake["intake"]["targetApp"]
+    game = intake_draft(read_json(revision / "game.json"), revision / "game.json", intake)
     identity = {"app": app, "game": game["id"], "revision": game["revision"]}
     if manifest.get("identity") != identity or revision.name != str(game["revision"]):
         raise DraftError("Revision identity does not match the saved game.")
-    check_game(game, intake)
     key_format = manifest.get("answerKeyFormat", 1)
     expected = revision_files(app, game, payload["source-review.md"].decode("utf-8"), key_format)
     if payload["source-review.md"] != expected["source-review.md"]:
@@ -210,9 +240,7 @@ def save_revision(
     requested = None if target_app is None else [app.id for app in registry().find_apps(target_app)]
     if requested is not None and requested != [intake["intake"]["targetApp"]]:
         raise DraftError("A different target app needs an independent draft and new intake.")
-    game = validate_game(read_json(game_path), game_path)
-    game = {"app": intake["intake"]["targetApp"], **game}
-    check_game(game, intake)
+    game = intake_draft(read_json(game_path), game_path, intake)
     revisions = revision_paths(folder)
     if first and revisions:
         raise DraftError("This game folder already has revisions; use revise.")
@@ -259,13 +287,13 @@ def initialize(root: Path, intake_path: Path, game_path: Path, review_path: Path
         raise DraftError(
             "Intake is incomplete or invalid: " + json.dumps(resolved["issues"], ensure_ascii=False)
         )
-    game = validate_game(read_json(game_path), game_path)
+    game = intake_draft(read_json(game_path), game_path, resolved)
     folder = root / resolved["intake"]["targetApp"] / game["id"]
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
     try:
         (folder / "intake.json").write_bytes(json_bytes(resolved))
         return save_revision(folder, game_path, review_path, first=True)
-    except DraftError, ReleaseError, OSError, ValueError:
+    except DraftError, DataError, OSError, ValueError:
         # Do not leave an incomplete folder that could be mistaken for a draft.
         shutil.rmtree(folder)
         raise
@@ -283,7 +311,7 @@ def locate(root: Path, app: str, game_id: str) -> Path:
                 game = checked_revision(revisions[-1], intake)
                 if game["id"] == game_id:
                     matches.append(folder)
-        except DraftError, ReleaseError, OSError, ValueError, KeyError:
+        except DraftError, DataError, OSError, ValueError, KeyError:
             continue
     if len(matches) != 1:
         raise DraftError(
@@ -333,7 +361,7 @@ def main() -> int:
             print(locate(args.root, args.app, args.game))
         else:
             check_preview(args.draft)
-    except (DraftError, ReleaseError, OSError, ValueError, KeyError) as error:
+    except (DraftError, DataError, OSError, ValueError, KeyError) as error:
         print(f"Worksheet draft: {error}", file=sys.stderr)
         return 1
     return 0

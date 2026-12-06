@@ -33,18 +33,17 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 import androidx.core.graphics.Insets;
-import androidx.core.util.Consumer;
 import androidx.core.util.Function;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import be.hershalpandya.appforkids.CatalogueFilter.Facet;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -89,10 +88,7 @@ public final class MainActivity extends Activity {
   private List<GameDefinition> games;
   private String previewMessage;
   private Screen screen = Screen.CATALOGUE;
-  private String year;
-  private String subject;
-  private String topicSubject;
-  private String topic;
+  private CatalogueFilter filter = CatalogueFilter.ALL;
   private GameDefinition game;
   private GameRound round;
   private MatchingRound matchingRound;
@@ -203,10 +199,7 @@ public final class MainActivity extends Activity {
 
   private void restoreScreen(Bundle state) {
     screen = Screen.valueOf(state.getString("screen", Screen.CATALOGUE.name()));
-    year = state.getString("year");
-    subject = state.getString("subject");
-    topicSubject = state.getString("topicSubject");
-    topic = state.getString("topic");
+    filter = CatalogueFilter.restore(state::getString);
     if (screen == Screen.CHOOSER
         || screen == Screen.PARENTS
         || screen == Screen.HOME
@@ -287,10 +280,9 @@ public final class MainActivity extends Activity {
     super.onSaveInstanceState(state);
     state.putString("screen", screen.name());
     if (selectedChild != null) state.putString("childId", selectedChild.id);
-    state.putString("year", year);
-    state.putString("subject", subject);
-    state.putString("topicSubject", topicSubject);
-    state.putString("topic", topic);
+    for (Map.Entry<String, String> choice : filter.saved().entrySet()) {
+      state.putString(choice.getKey(), choice.getValue());
+    }
     if (game != null) {
       state.putString("game", game.id);
       state.putInt("gameRevision", game.revision);
@@ -577,7 +569,7 @@ public final class MainActivity extends Activity {
             "filters");
         int count = 0;
         for (GameDefinition entry : games) {
-          if (matchesFilters(entry)) {
+          if (filter.accepts(entry)) {
             count++;
             GameCard card = gameCard(content, entry);
             speakers.add(
@@ -1073,72 +1065,32 @@ public final class MainActivity extends Activity {
     return language().of(name);
   }
 
-  private boolean matchesFilters(GameDefinition entry) {
-    if (year != null && !year.equals(entry.year)) return false;
-    boolean subjectMatch = subject == null;
-    boolean topicMatch = topic == null;
-    for (GameDefinition.Classification classification : entry.classifications) {
-      if (classification.subject.equals(subject)) subjectMatch = true;
-      if (classification.subject.equals(topicSubject) && classification.topics.contains(topic)) {
-        topicMatch = true;
-      }
-    }
-    return subjectMatch && topicMatch;
-  }
-
   private void renderFilters(LinearLayout content) {
-    Map<String, String> subjects = new LinkedHashMap<>();
-    Map<String, String> topics = new LinkedHashMap<>();
-    for (GameDefinition entry : games) {
-      for (GameDefinition.Classification item : entry.classifications) {
-        subjects.put(item.subject, item.subjectLabel);
-        for (int i = 0; i < item.topics.size(); i++) {
-          topics.put(item.subject + "\n" + item.topics.get(i), item.topicLabels.get(i));
-        }
-      }
-    }
-
     switch (screen) {
       case FILTERS:
         speakers.add(heading(content, getString(R.string.filters), 38), "filters");
-        speakers.add(
-            button(
-                content,
-                getString(
-                    R.string.year_filter,
-                    year == null ? getString(R.string.all_years_short) : year),
-                22,
-                false,
-                R.drawable.symbol_year,
-                () -> show(Screen.FILTER_YEAR)),
-            "filter-year-" + clipPart(year));
-        speakers.add(
-            button(
-                content,
-                getString(
-                    R.string.subject_filter,
-                    subject == null
-                        ? getString(R.string.all_subjects_short)
-                        : subjects.get(subject)),
-                22,
-                false,
-                R.drawable.symbol_subject,
-                () -> show(Screen.FILTER_SUBJECT)),
-            "filter-subject-" + clipPart(subject));
-        speakers.add(
-            button(
-                content,
-                getString(
-                    R.string.topic_filter,
-                    topic == null
-                        ? getString(R.string.all_topics_short)
-                        : topics.get(topicSubject + "\n" + topic)),
-                22,
-                false,
-                R.drawable.symbol_topic,
-                () -> show(Screen.FILTER_TOPIC)),
-            "filter-topic-" + clipPart(topic == null ? null : topicSubject + "-" + topic));
-        if (year != null || subject != null || topic != null) {
+        filterButton(
+            content,
+            Facet.YEAR,
+            R.string.year_filter,
+            R.string.all_years_short,
+            R.drawable.symbol_year,
+            Screen.FILTER_YEAR);
+        filterButton(
+            content,
+            Facet.SUBJECT,
+            R.string.subject_filter,
+            R.string.all_subjects_short,
+            R.drawable.symbol_subject,
+            Screen.FILTER_SUBJECT);
+        filterButton(
+            content,
+            Facet.TOPIC,
+            R.string.topic_filter,
+            R.string.all_topics_short,
+            R.drawable.symbol_topic,
+            Screen.FILTER_TOPIC);
+        if (filter.active()) {
           speakers.add(
               button(
                   content,
@@ -1153,71 +1105,61 @@ public final class MainActivity extends Activity {
         break;
       case FILTER_YEAR:
         speakers.add(heading(content, getString(R.string.year), 38), "year");
-        Map<String, String> years = new LinkedHashMap<>();
-        for (String grade : AppProfile.GRADES) years.put(grade, grade);
         filterChoices(
             content,
+            Facet.YEAR,
             new FilterChoice(getString(R.string.all_years), "all-years", R.drawable.symbol_year),
-            years.keySet(),
-            value ->
-                new FilterChoice(
-                    years.get(value), "year-" + clipPart(value), R.drawable.symbol_year),
-            value -> year = value);
+            value -> R.drawable.symbol_year);
         break;
       case FILTER_SUBJECT:
         speakers.add(heading(content, getString(R.string.subject), 38), "subject");
         filterChoices(
             content,
+            Facet.SUBJECT,
             new FilterChoice(
                 getString(R.string.all_subjects), "all-subjects", R.drawable.symbol_subject),
-            subjects.keySet(),
-            value ->
-                new FilterChoice(
-                    subjects.get(value), "subject-" + clipPart(value), Symbols.forSubject(value)),
-            value -> subject = value);
+            Symbols::forSubject);
         break;
       case FILTER_TOPIC:
         speakers.add(heading(content, getString(R.string.topic), 38), "topic");
         filterChoices(
             content,
+            Facet.TOPIC,
             new FilterChoice(getString(R.string.all_topics), "all-topics", R.drawable.symbol_topic),
-            topics.keySet(),
-            value ->
-                new FilterChoice(
-                    topics.get(value),
-                    "topic-" + clipPart(value.replace('\n', '-')),
-                    R.drawable.symbol_topic),
-            value -> {
-              String[] parts = value == null ? null : value.split("\n", 2);
-              topicSubject = parts == null ? null : parts[0];
-              topic = parts == null ? null : parts[1];
-            });
+            value -> R.drawable.symbol_topic);
         break;
       default:
         throw new IllegalStateException("Expected a filter screen");
     }
   }
 
+  /** The button that opens a facet's choices, naming the current choice. */
+  private void filterButton(
+      LinearLayout content, Facet facet, int format, int all, int symbol, Screen choices) {
+    String chosen = filter.chosen(facet);
+    String label =
+        chosen == null
+            ? getString(all)
+            : CatalogueFilter.options(facet, games, AppProfile.GRADES).get(chosen);
+    speakers.add(
+        button(content, getString(format, label), 22, false, symbol, () -> show(choices)),
+        filter.buttonClip(facet));
+  }
+
   /** One button on a filter choice screen: its words, its clip and its symbol. */
   private record FilterChoice(String label, String clip, int symbol) {}
 
-  /**
-   * The part of a filter's clip key for a chosen value, such as {@code p1} or {@code all}. A
-   * worksheet's new value gets a key with no approved clip, and so no 🔊, until it is recorded.
-   */
-  private static String clipPart(String value) {
-    return value == null ? "all" : value.toLowerCase(Locale.ROOT);
-  }
-
   private void filterChoices(
-      LinearLayout content,
-      FilterChoice all,
-      Iterable<String> options,
-      Function<String, FilterChoice> describe,
-      Consumer<String> select) {
-    choiceButton(content, all, () -> select.accept(null));
-    for (String option : options) {
-      choiceButton(content, describe.apply(option), () -> select.accept(option));
+      LinearLayout content, Facet facet, FilterChoice all, Function<String, Integer> symbol) {
+    choiceButton(content, all, () -> filter = filter.with(facet, null));
+    Map<String, String> options = CatalogueFilter.options(facet, games, AppProfile.GRADES);
+    for (Map.Entry<String, String> option : options.entrySet()) {
+      FilterChoice choice =
+          new FilterChoice(
+              option.getValue(),
+              CatalogueFilter.clip(facet, option.getKey()),
+              symbol.apply(option.getKey()));
+      choiceButton(content, choice, () -> filter = filter.with(facet, option.getKey()));
     }
     speakers.add(
         button(
@@ -1246,10 +1188,7 @@ public final class MainActivity extends Activity {
   }
 
   private void clearFilters() {
-    year = null;
-    subject = null;
-    topicSubject = null;
-    topic = null;
+    filter = CatalogueFilter.ALL;
     show(Screen.CATALOGUE);
   }
 
@@ -1894,24 +1833,13 @@ public final class MainActivity extends Activity {
       symbols.setGravity(Gravity.CENTER);
       return symbols;
     }
-    LinearLayout line = new LinearLayout(this);
-    line.setOrientation(LinearLayout.HORIZONTAL);
-    line.setGravity(Gravity.CENTER);
-    line.setContentDescription(row);
-    line.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
     int count = objects.length();
     // Smaller when the words are enlarged, so the task still fits beside its answers.
     int size = getResources().getConfiguration().fontScale >= 1.3f || count > 5 ? 56 : 76;
-    for (int i = 0; i < count; i++) {
-      ImageView object = new ImageView(this);
-      object.setImageBitmap(star);
-      object.setScaleType(ImageView.ScaleType.FIT_CENTER);
-      object.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(size), dp(size));
-      params.setMargins(dp(6), dp(4), dp(6), dp(4));
-      line.addView(object, params);
-    }
-    return line;
+    StarFrame stars = new StarFrame(this, star, count, dp(size), dp(6), dp(4));
+    stars.setContentDescription(row);
+    stars.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+    return stars;
   }
 
   /** A decorative picture from {@code assets/art}, or null when it is not bundled. */

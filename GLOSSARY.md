@@ -36,7 +36,13 @@ depends on.
 - **Starter** — a game bundled with a fresh install; approved in `starter-approvals.json`.
 - **Classification** — a game's subject and topics, chosen from an approved, versioned
   _vocabulary_ (`classification-v<n>.json`).
+- **Language subject** — the subject ID `language`: the app's own language (« Français »,
+  « Nederlands »), whatever the app. Petits Pas's frozen vocabularies call it `french`.
 - **Read-aloud clip** — a verified recording of one piece of on-screen text, bundled in the APK.
+- **Speech language** — what read-aloud knows about one language: its style line, voice-instruction
+  guard and transcription rules (`scripts/speech_language.py`).
+- **Language** — what the tools know about one language (`scripts/languages.py`): the names a
+  parent may give it, its typography check and its speech languages by regional locale.
 - **Look** — a selectable colour palette and button shape. All looks share the clay art.
 
 ## Drafting and release
