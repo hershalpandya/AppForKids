@@ -1,6 +1,7 @@
 """Kleine Stapjes packages its own approved starters and refuses other apps' games and approvals."""
 
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -48,6 +49,25 @@ class KleineStapjesReleaseTest(unittest.TestCase):
         draft = REPO / "app/src/petitsPas/assets/games/compter-les-etoiles.json"
         result = self.release("validate", "--app", "kleine-stapjes", draft)
         self.assertNotEqual(result.returncode, 0)
+        self.assertIn("different app", result.stderr)
+
+    def test_a_petits_pas_game_asset_cannot_join_the_starters(self) -> None:
+        sys.path.insert(0, str(REPO / "scripts"))
+        from release import ReleaseError, context_for, receipt, starter_games
+
+        starter = self.workspace / "games"
+        shutil.copytree(GAMES, starter)
+        planets = REPO / "app/src/petitsPas/assets/games/les-planetes.json"
+        shutil.copyfile(planets, starter / planets.name)
+        catalogue = json.loads((starter / "catalogue.json").read_text(encoding="utf-8"))
+        (starter / "catalogue.json").write_text(
+            json.dumps({"games": [*catalogue["games"], planets.name]}), encoding="utf-8"
+        )
+        approvals = json.loads((REPO / "app/src/kleineStapjes/starter-approvals.json").read_text())
+        approvals["les-planetes"] = receipt(json.loads(planets.read_text()))["sha256"]
+        (starter / "approvals.json").write_text(json.dumps(approvals), encoding="utf-8")
+        with self.assertRaisesRegex(ReleaseError, "different app"):
+            starter_games(context_for("kleine-stapjes", starter))
 
     def test_a_kleine_stapjes_starter_is_not_a_petits_pas_draft(self) -> None:
         result = self.release("validate", "--app", "petits-pas", GAMES / "tel-en-koppel.json")
