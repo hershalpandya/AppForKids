@@ -14,7 +14,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Self, cast
 
 from app_registry import AppProfile, app_of, registry
 from app_strings import AppStrings, formatted
@@ -44,7 +44,7 @@ class AppVocabulary:
     digests: dict[int, str]
 
     @classmethod
-    def for_app(cls, app_id: str) -> AppVocabulary:
+    def for_app(cls, app_id: str) -> Self:
         app = registry().app(app_id)
         raw = read_json(app.folder / "vocabulary-digests.json")
         if not isinstance(raw, dict):

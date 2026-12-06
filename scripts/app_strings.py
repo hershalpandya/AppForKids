@@ -9,6 +9,7 @@ repeating its French text.
 
 import re
 from dataclasses import dataclass
+from typing import Self
 from xml.etree import ElementTree
 
 from app_registry import AppProfile
@@ -47,8 +48,8 @@ class AppStrings:
     app: AppProfile
     strings: dict[str, str]
 
-    @staticmethod
-    def load(app: AppProfile, build_type: str | None = None) -> AppStrings:
+    @classmethod
+    def load(cls, app: AppProfile, build_type: str | None = None) -> Self:
         """The app's strings; with a build type, its own strings win, as Android merges them."""
         folders = [app.folder]
         if build_type is not None:
@@ -64,7 +65,7 @@ class AppStrings:
                 raise DataError(f"{path}: invalid Android strings") from error
             for item in root.findall("string"):
                 strings[item.get("name", "")] = unescaped(item.text or "")
-        return AppStrings(app, strings)
+        return cls(app, strings)
 
     def has(self, name: str) -> bool:
         return name in self.strings
