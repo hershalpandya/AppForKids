@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Make your own learning app · AppForKids</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        line-height: 1.55;
+        color: #23332d;
+        background: #f5f4ed;
+        --accent: #205942;
+        --muted: #46594f;
+        --line: #c9d2c9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 56rem;
+        margin: auto;
+        padding: 2rem clamp(1rem, 5vw, 3rem) 4rem;
+      }
+      h1,
+      h2 {
+        line-height: 1.15;
+      }
+      h1 {
+        margin: 0.4rem 0 0.7rem;
+        font-size: clamp(2.1rem, 6vw, 3.5rem);
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        margin-top: 0;
+        font-size: 1.75rem;
+      }
+      h3 {
+        margin-bottom: 0.25rem;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.17em;
+      }
+      p,
+      li {
+        max-width: 67ch;
+      }
+      li + li {
+        margin-top: 0.5rem;
+      }
+      .brand {
+        font-weight: 750;
+        color: var(--accent);
+      }
+      .lede,
+      small {
+        color: var(--muted);
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin: 1.75rem 0 1rem;
+      }
+      button {
+        font: inherit;
+        font-weight: 650;
+        color: var(--accent);
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 0.45rem;
+        padding: 0.45rem 0.75rem;
+        cursor: pointer;
+      }
+      button[aria-current="step"],
+      #next {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #a34a24;
+        outline-offset: 3px;
+      }
+      section {
+        background: white;
+        padding: clamp(1rem, 4vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 0.9rem;
+      }
+      label {
+        display: block;
+        font-weight: 700;
+        margin-top: 0.85rem;
+      }
+      input,
+      select {
+        margin-top: 0.25rem;
+        display: block;
+        width: min(100%, 28rem);
+        padding: 0.48rem;
+        font: inherit;
+        color: inherit;
+        border: 1px solid #778c7d;
+        border-radius: 0.35rem;
+        background: white;
+      }
+      small {
+        display: block;
+        margin-top: 0.3rem;
+      }
+      .snippet {
+        position: relative;
+        margin: 0.6rem 0 1rem;
+        border: 1px solid var(--line);
+        border-radius: 0.55rem;
+        background: #edf2eb;
+      }
+      .snippet button {
+        display: block;
+        margin: 0.5rem 0.5rem 0 auto;
+        padding: 0.25rem 0.55rem;
+      }
+      pre {
+        margin: 0;
+        padding: 0.25rem 0.85rem 0.9rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          0.9rem/1.6 ui-monospace,
+          monospace;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      #message {
+        min-height: 1.55rem;
+        margin: 0.65rem 0 0;
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://github.com/hershalpandya/AppForKids"
+          >AppForKids</a
+        >
+        <h1>Make your own learning app</h1>
+        <p class="lede">
+          Try a game from an invented worksheet, make it yours, and install it
+          on a virtual Android tablet.
+        </p>
+        <p>
+          Keep this page open while you work in your coding assistant and
+          terminal. Your entries stay on this page.
+        </p>
+      </header>
+
+      <noscript>
+        <p>
+          Enable JavaScript to generate prompts, or follow the
+          <a
+            href="https://github.com/hershalpandya/AppForKids/blob/main/docs/customize-your-own-app.md"
+            >written walkthrough</a
+          >.
+        </p>
+      </noscript>
+
+      <nav aria-label="Setup steps" hidden>
+        <button type="button" aria-controls="setup" aria-current="step">
+          Set up
+        </button>
+        <button type="button" aria-controls="customize">Customize</button>
+        <button type="button" aria-controls="sign">Sign and install</button>
+        <button type="button" aria-controls="update">Update and share</button>
+        <button type="button" aria-controls="gemini">Gemini key</button>
+      </nav>
+
+      <section id="setup">
+        <h2 tabindex="-1">Set up your computer</h2>
+        <label for="system">Operating system</label>
+        <select id="system">
+          <option value="mac">macOS (Bash)</option>
+          <option value="windows">Windows (PowerShell)</option>
+        </select>
+        <ol>
+          <li>
+            Get the project from
+            <a href="https://github.com/hershalpandya/AppForKids">GitHub</a>
+            using <strong>Code → Download ZIP</strong>, then unzip it. Open that
+            folder as a project in your coding assistant.
+          </li>
+          <li>
+            Install Python 3.14 or newer, JDK 17 and Android Studio. Follow the
+            <a
+              href="https://github.com/hershalpandya/AppForKids/blob/main/docs/customize-your-own-app.md#set-up-macos-or-windows"
+              >computer setup</a
+            >
+            to install the Android tools, set their paths in your terminal and
+            start a virtual tablet.
+          </li>
+          <li>
+            Run <code>adb devices</code> in that terminal. Use the serial beside
+            your running emulator.
+          </li>
+        </ol>
+        <label for="serial">Emulator serial</label>
+        <input
+          id="serial"
+          value="emulator-5554"
+          pattern="emulator-[0-9]+"
+          required
+          spellcheck="false"
+          aria-describedby="serial-help"
+        />
+        <small id="serial-help"
+          >An emulator serial looks like emulator-5554.</small
+        >
+        <h3>Try the bundled game</h3>
+        <p>
+          Copy this prompt into your coding assistant. Open
+          <strong>Les étoiles à compter</strong> under P1 when the app launches.
+        </p>
+        <div class="snippet">
+          <button type="button" data-copy="try-app">Copy prompt</button>
+          <pre id="try-app"></pre>
+        </div>
+      </section>
+
+      <section id="customize" hidden>
+        <h2 tabindex="-1">Customize a practice app</h2>
+        <label for="app-name">Name shown on the tablet</label>
+        <input id="app-name" value="Mes rangées" maxlength="60" required />
+        <label for="app-id">Android application ID</label>
+        <input
+          id="app-id"
+          value="com.example.rangessample"
+          pattern="[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+"
+          maxlength="120"
+          required
+          spellcheck="false"
+          aria-describedby="app-id-help"
+        />
+        <small id="app-id-help"
+          >Keep the example for practice. For a build you share, choose a unique
+          ID with at least two parts split by dots. Each part starts with a
+          lowercase letter.</small
+        >
+        <h3>Ask your assistant to make the app</h3>
+        <div class="snippet">
+          <button type="button" data-copy="create-app">Copy prompt</button>
+          <pre id="create-app"></pre>
+        </div>
+        <h3>Ask your assistant to open the preview</h3>
+        <div class="snippet">
+          <button type="button" data-copy="preview-app">Copy prompt</button>
+          <pre id="preview-app"></pre>
+        </div>
+        <p>
+          Play <strong>Les rangées à comparer</strong>. Try a wrong answer to
+          see the hint, then answer <strong>En haut</strong> and
+          <strong>En bas</strong>. After checking both questions, ask your
+          assistant to prepare the reviewed game for release.
+        </p>
+        <div class="snippet">
+          <button type="button" data-copy="record-starter">Copy prompt</button>
+          <pre id="record-starter"></pre>
+        </div>
+      </section>
+
+      <section id="sign" hidden>
+        <h2 tabindex="-1">Sign and install your app</h2>
+        <p>
+          A keystore holds the private key Android uses to recognise your app's
+          updates. Create it once. Run this in your own terminal and enter the
+          password only at the hidden prompt.
+        </p>
+        <div class="snippet">
+          <button type="button" data-copy="create-key">Copy commands</button>
+          <pre id="create-key"></pre>
+        </div>
+        <p>
+          Keep the key and password out of Git, shared folders and chat. Back up
+          the keystore to an encrypted location. Save the password and key alias
+          separately in your password manager. Losing access to the key prevents
+          in-place updates.
+        </p>
+        <h3>Build the first APK</h3>
+        <p>
+          In the same terminal, run these commands to create the signed Android
+          installation file. Use the same keystore password at the signing
+          prompt.
+        </p>
+        <div class="snippet">
+          <button type="button" data-copy="build-first">Copy commands</button>
+          <pre id="build-first"></pre>
+        </div>
+        <p>
+          After the build succeeds, install the APK on the running emulator.
+        </p>
+        <div class="snippet">
+          <button type="button" data-copy="install-first">Copy command</button>
+          <pre id="install-first"></pre>
+        </div>
+        <p>
+          Open your app, create a made-up child profile such as
+          <strong>Zoe</strong> and finish the game. Return to the catalogue and
+          note the best score on the game card.
+        </p>
+      </section>
+
+      <section id="update" hidden>
+        <h2 tabindex="-1">Update and share</h2>
+        <p>
+          Ask your assistant to change the release display name in the app's
+          <code>strings.xml</code>. Leave the first installation in place. The
+          update uses the same application ID and signing key with a higher
+          version code.
+        </p>
+        <div class="snippet">
+          <button type="button" data-copy="build-update">Copy command</button>
+          <pre id="build-update"></pre>
+        </div>
+        <p>After the update builds, install it over the first version.</p>
+        <div class="snippet">
+          <button type="button" data-copy="install-update">Copy command</button>
+          <pre id="install-update"></pre>
+        </div>
+        <p>
+          Find the app by its new name and check that <strong>Zoe</strong> and
+          the best score are still there.
+        </p>
+        <h3>Share your build</h3>
+        <p>
+          Use your own unique application ID from the first shared release
+          onward. Send the signed APK and its license notices. Share only things
+          you have permission to distribute, such as the invented sample.
+          Recipients can open the APK from Files on Android.
+        </p>
+        <p>
+          <a
+            href="https://github.com/hershalpandya/AppForKids/blob/main/docs/customize-your-own-app.md#share-your-signed-apk"
+            >Sharing and installation instructions</a
+          >
+          ·
+          <a
+            href="https://github.com/hershalpandya/AppForKids/blob/main/docs/third-party-notices.md"
+            >License notices</a
+          >
+        </p>
+      </section>
+
+      <section id="gemini" hidden>
+        <h2 tabindex="-1">Set up Gemini for new media</h2>
+        <p>
+          This step is optional. The installed app works offline. A Gemini key
+          lets you generate new pictures and read-aloud recordings with the
+          authoring tools on your computer.
+        </p>
+        <ol>
+          <li>
+            Open
+            <a href="https://aistudio.google.com/apikey">Google AI Studio</a>
+            and create an API key in a project you control. Check its billing
+            and rate limits. Save the key in your password manager.
+          </li>
+          <li id="gemini-method"></li>
+          <li>
+            Follow the
+            <a
+              href="https://github.com/hershalpandya/AppForKids/blob/main/docs/customize-your-own-app.md#set-up-a-gemini-api-key"
+              >media setup instructions</a
+            >
+            for installing the authoring tools and running your first request.
+          </li>
+        </ol>
+        <div id="gemini-command" class="snippet" hidden>
+          <button type="button" data-copy="set-gemini">Copy commands</button>
+          <pre id="set-gemini"></pre>
+        </div>
+        <p>Keep the API key out of Git, chat and APKs.</p>
+      </section>
+
+      <div class="actions" hidden>
+        <button id="back" type="button">Back</button>
+        <button id="next" type="button">Next</button>
+      </div>
+      <p id="message" role="status"></p>
+      <footer>
+        <p class="lede">
+          AppForKids is free to use as-is and at your own risk. You are
+          responsible for the builds you make and share.
+          <a href="https://github.com/hershalpandya/AppForKids#appforkids"
+            >License and terms</a
+          >
+        </p>
+      </footer>
+    </main>
+    <script>
+      const element = (id) => document.getElementById(id);
+      const system = element("system");
+      const serial = element("serial");
+      const name = element("app-name");
+      const applicationId = element("app-id");
+      const message = element("message");
+      const steps = [...document.querySelectorAll("nav button")];
+      let currentStep = 0;
+
+      function validate() {
+        name.setCustomValidity(
+          name.value.trim() ? "" : "Enter a name for your app."
+        );
+        const reserved =
+          /^be\.hershalpandya\.appforkids(?:\.(?:kleinestapjes|littlesteps))?(?:\.(?:preview|coverage))?$/;
+        applicationId.setCustomValidity(
+          reserved.test(applicationId.value)
+            ? "Choose an ID separate from the bundled apps."
+            : ""
+        );
+      }
+
+      function render() {
+        validate();
+        const windows = system.value === "windows";
+        const gradle = windows ? ".\\gradlew.bat" : "./gradlew";
+        const python = windows ? "python" : "python3";
+        const emulator = serial.validity.valid ? serial.value : "emulator-5554";
+        const displayName = JSON.stringify(name.value.trim() || "Mes rangées");
+        const packageName = applicationId.validity.valid
+          ? applicationId.value
+          : "com.example.rangessample";
+        const code = (id, lines) => {
+          element(id).textContent = lines.join("\n");
+        };
+
+        code("try-app", [
+          `Build the bundled Petits Pas preview with ${gradle} :app:assemblePetitsPasDebug. Install the APK from app/build/outputs/apk/petitsPas/debug/ on ${emulator} and open it. Tell me how to find « Les étoiles à compter » in P1.`,
+        ]);
+        code("create-app", [
+          `Follow docs/add-an-app.md. Create a separate French app named ${displayName} with app ID mes-rangees and Android application ID ${packageName}. Copy the Petits Pas registry entry and its French route into new entries with the new IDs and name. Set the grades to P1 only and leave draftGrades empty. Preserve the existing apps.`,
+          "",
+          "In app/src/mesRangees, copy Petits Pas's strings and change only app_name. Add the preview name with « · Aperçu » in app/src/mesRangeesDebug. Use docs/samples/parent-handoff/les-rangees-a-comparer-v2.json as the only game. Set its app to mes-rangees and use schemaVersion 2 and vocabularyVersion 1. Classify it under mathematics and counting. Preserve its questions and answers and run the French typography check. Add a version 1 vocabulary with the Petits Pas labels for this subject and topic, its SHA-256 in vocabulary-digests.json, a catalogue and an empty audio manifest. Leave starter-approvals.json for after I have played. Use the synthetic sample and keep credentials and family data out of the project and chat.",
+        ]);
+        code("preview-app", [
+          `Validate the game with ${python} scripts/release.py validate --app mes-rangees app/src/mesRangees/assets/games/les-rangees-a-comparer.json. Build with ${gradle} :app:assembleMesRangeesDebug. Install the preview APK on ${emulator} and open ${packageName}.preview. Tell me how to find « Les rangées à comparer » and leave it open for me to check.`,
+        ]);
+        code("record-starter", [
+          `Record this reviewed game in app/src/mesRangees/starter-approvals.json. Use release.read_json and the SHA-256 from release.receipt(game) with scripts on Python's import path. Map the game ID to that hash. Then run ${python} scripts/release.py package-catalogue --app mes-rangees --with-media with a temporary output folder. Report the result.`,
+        ]);
+
+        if (windows) {
+          code("create-key", [
+            '$customSigningDir = "$HOME\\AppForKids-signing\\mes-rangees"',
+            '$customKeystore = "$customSigningDir\\mes-rangees.p12"',
+            "$customAlias = 'mes-rangees'",
+            "New-Item -ItemType Directory -Force $customSigningDir",
+            "keytool -genkeypair -storetype PKCS12 -keystore $customKeystore -alias $customAlias -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Mes rangees'",
+          ]);
+          code("build-first", [
+            "function Build-Signed {",
+            "    $env:APPFORKIDS_KEYSTORE = $customKeystore",
+            "    $env:APPFORKIDS_KEY_ALIAS = $customAlias",
+            "    $password = Read-Host 'Signing key password' -AsSecureString",
+            "    try {",
+            "        $env:APPFORKIDS_STORE_PASSWORD = [System.Net.NetworkCredential]::new('', $password).Password",
+            "        $env:APPFORKIDS_KEY_PASSWORD = $env:APPFORKIDS_STORE_PASSWORD",
+            "        python scripts/release.py build --app mes-rangees @args",
+            "    } finally {",
+            "        Remove-Item Env:APPFORKIDS_STORE_PASSWORD, Env:APPFORKIDS_KEY_PASSWORD -ErrorAction SilentlyContinue",
+            "        $password.Dispose()",
+            "    }",
+            "}",
+            "",
+            '$customApkDir = "$HOME\\AppForKids-private\\mes-rangees\\apks"',
+            'Build-Signed --version-code 1 --output "$customApkDir\\mes-rangees-v1.apk"',
+          ]);
+          code("build-update", [
+            'Build-Signed --version-code 2 --previous-apk "$customApkDir\\mes-rangees-v1.apk" --output "$customApkDir\\mes-rangees-v2.apk"',
+          ]);
+          code("install-first", [
+            `adb -s ${emulator} install "$customApkDir\\mes-rangees-v1.apk"`,
+          ]);
+          code("install-update", [
+            `adb -s ${emulator} install -r "$customApkDir\\mes-rangees-v2.apk"`,
+          ]);
+          element("gemini-method").textContent =
+            "Run these commands in your own PowerShell window. Paste the key only at the hidden prompt. Close the terminal when you finish using the key.";
+        } else {
+          code("create-key", [
+            'custom_signing_dir="$HOME/AppForKids-signing/mes-rangees"',
+            'custom_keystore="$custom_signing_dir/mes-rangees.p12"',
+            "custom_alias=mes-rangees",
+            'mkdir -p -m 700 "$custom_signing_dir"',
+            'keytool -genkeypair -storetype PKCS12 -keystore "$custom_keystore" -alias "$custom_alias" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Mes rangees"',
+          ]);
+          code("build-first", [
+            "build_signed() (",
+            '  export APPFORKIDS_KEYSTORE="$custom_keystore"',
+            '  export APPFORKIDS_KEY_ALIAS="$custom_alias"',
+            "  read -rsp 'Signing key password: ' APPFORKIDS_STORE_PASSWORD || exit 1",
+            "  printf '\\n'",
+            "  export APPFORKIDS_STORE_PASSWORD",
+            '  export APPFORKIDS_KEY_PASSWORD="$APPFORKIDS_STORE_PASSWORD"',
+            '  python3 scripts/release.py build --app mes-rangees "$@"',
+            ")",
+            "",
+            'custom_apk_dir="$HOME/AppForKids-private/mes-rangees/apks"',
+            'build_signed --version-code 1 --output "$custom_apk_dir/mes-rangees-v1.apk"',
+          ]);
+          code("build-update", [
+            'build_signed --version-code 2 --previous-apk "$custom_apk_dir/mes-rangees-v1.apk" --output "$custom_apk_dir/mes-rangees-v2.apk"',
+          ]);
+          code("install-first", [
+            `adb -s ${emulator} install "$custom_apk_dir/mes-rangees-v1.apk"`,
+          ]);
+          code("install-update", [
+            `adb -s ${emulator} install -r "$custom_apk_dir/mes-rangees-v2.apk"`,
+          ]);
+          element("gemini-method").textContent =
+            "Open Keychain Access and add a password item named GEMINI API KEY to your login keychain. Put the key in its password field.";
+        }
+        code("set-gemini", [
+          "$secret = Read-Host 'Gemini API key' -AsSecureString",
+          "try {",
+          "    $env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password",
+          "} finally {",
+          "    $secret.Dispose()",
+          "}",
+        ]);
+        element("gemini-command").hidden = !windows;
+      }
+
+      function showStep(index, focus = true) {
+        const required = [[serial], [name, applicationId]];
+        if (
+          index > currentStep &&
+          (required[currentStep] || []).some((field) => !field.reportValidity())
+        )
+          return;
+        currentStep = index;
+        steps.forEach((button, position) => {
+          const active = position === index;
+          if (active) button.setAttribute("aria-current", "step");
+          else button.removeAttribute("aria-current");
+          element(button.getAttribute("aria-controls")).hidden = !active;
+        });
+        element("back").disabled = index === 0;
+        element("next").hidden = index === steps.length - 1;
+        message.textContent = "";
+        if (focus)
+          element(steps[index].getAttribute("aria-controls"))
+            .querySelector("h2")
+            .focus();
+      }
+
+      async function copySnippet(id) {
+        const snippet = element(id);
+        const fields =
+          id === "try-app" ? [serial] : [serial, name, applicationId];
+        const invalid = fields.find((field) => !field.validity.valid);
+        if (invalid) {
+          showStep(invalid === serial ? 0 : 1);
+          invalid.reportValidity();
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(snippet.textContent);
+          message.textContent = "Copied.";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(snippet);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          message.textContent =
+            "Text selected. Copy it with your keyboard or the browser menu.";
+        }
+      }
+
+      document.querySelector("nav").hidden = false;
+      document.querySelector(".actions").hidden = false;
+      for (const field of [system, serial, name, applicationId])
+        field.addEventListener("input", render);
+      steps.forEach((step, index) =>
+        step.addEventListener("click", () => showStep(index))
+      );
+      element("back").addEventListener("click", () =>
+        showStep(currentStep - 1)
+      );
+      element("next").addEventListener("click", () =>
+        showStep(currentStep + 1)
+      );
+      for (const button of document.querySelectorAll("[data-copy]")) {
+        button.addEventListener("click", () =>
+          copySnippet(button.dataset.copy)
+        );
+      }
+      if (/Windows/i.test(navigator.userAgent)) system.value = "windows";
+      render();
+      showStep(0, false);
+    </script>
+  </body>
+</html>

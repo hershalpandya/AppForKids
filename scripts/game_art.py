@@ -12,7 +12,6 @@ import io
 import json
 import os
 import shutil
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -20,15 +19,15 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from gemini_credentials import api_key
 from gemini_limits import LimitError, default_rpm, record_request, wait_for_slot
+from jsonio import DataError
 
 REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "app/src/main/assets/art"
 MANIFEST = ART / "manifest.json"
 MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3.1-flash-image")
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-# The macOS Keychain item holding the API key; the key itself never enters the repo.
-KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")
 RETRIES = 5
 # Requests run at --rpm, or at 60% of the model's stored limit (gemini_limits.py), and count
 # against its daily budget.
@@ -180,21 +179,6 @@ def prompt_for(look: str, asset: str) -> str:
     if asset == "star":
         return f"{style} {STAR}{ON_WHITE}"
     raise ArtError(f"Unknown asset {asset!r}; choose from {', '.join(ASSETS)}")
-
-
-def api_key() -> str:
-    try:
-        found = subprocess.run(
-            ["security", "find-generic-password", "-s", KEYCHAIN_ITEM, "-w"],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-    except (OSError, subprocess.CalledProcessError) as error:
-        raise ArtError(
-            f"No Keychain item {KEYCHAIN_ITEM!r}; set GEMINI_KEYCHAIN_ITEM to its name"
-        ) from error
-    return found.stdout.strip()
 
 
 def pace_request() -> None:
@@ -431,7 +415,7 @@ def main() -> int:
             approve(arguments.review, arguments.paths)
         else:
             check()
-    except (ArtError, LimitError, OSError, json.JSONDecodeError) as error:
+    except (ArtError, DataError, LimitError, OSError, json.JSONDecodeError) as error:
         print(error, file=sys.stderr)
         return 1
     return 0

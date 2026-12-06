@@ -3,18 +3,58 @@
 import ast
 import datetime
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import gemini_limits as limits  # noqa: E402
+from gemini_credentials import api_key  # noqa: E402
+from jsonio import DataError  # noqa: E402
 
 TTS = "gemini-3.8-flash-tts"
 LITE = "gemini-3.8-flash-lite-tts"
+
+
+class GeminiCredentialsTest(unittest.TestCase):
+    def test_terminal_key_takes_precedence_over_the_keychain(self) -> None:
+        with (
+            patch.dict(os.environ, {"GEMINI_API_KEY": " sample-key "}, clear=True),
+            patch("gemini_credentials.subprocess.run") as run,
+        ):
+            self.assertEqual(api_key(), "sample-key")
+        run.assert_not_called()
+
+    def test_mac_uses_the_named_keychain_item_when_the_terminal_has_no_key(self) -> None:
+        with (
+            patch.dict(os.environ, {"GEMINI_KEYCHAIN_ITEM": "Custom Gemini key"}, clear=True),
+            patch("gemini_credentials.sys.platform", "darwin"),
+            patch(
+                "gemini_credentials.subprocess.run",
+                return_value=subprocess.CompletedProcess([], 0, stdout="sample-key\n"),
+            ) as run,
+        ):
+            self.assertEqual(api_key(), "sample-key")
+        run.assert_called_once_with(
+            ["security", "find-generic-password", "-s", "Custom Gemini key", "-w"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+
+    def test_windows_without_a_terminal_key_gets_setup_instructions(self) -> None:
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            patch("gemini_credentials.sys.platform", "win32"),
+            self.assertRaisesRegex(DataError, "GEMINI_API_KEY"),
+        ):
+            api_key()
 
 
 class AndroidBuildPythonTest(unittest.TestCase):
@@ -41,7 +81,7 @@ class StoredLimitsTest(unittest.TestCase):
             limits.default_rpm("gemini-9-unknown")
 
     def test_the_day_resets_at_midnight_pacific_time(self) -> None:
-        zone = limits.RESET_ZONE
+        zone = ZoneInfo(limits.RESET_ZONE)
         before = datetime.datetime(2026, 12, 2, 23, 59, tzinfo=zone)
         after = datetime.datetime(2026, 12, 3, 0, 1, tzinfo=zone)
         self.assertEqual("2026-12-02", limits.reset_day(before))

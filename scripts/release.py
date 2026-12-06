@@ -222,14 +222,19 @@ def package_catalogue(
 
 def inspect_apk(apk: Path, sdk_tools: Path) -> tuple[str, int, list[str]]:
     signature = subprocess.run(
-        [sdk_tools / "apksigner", "verify", "--print-certs", apk],
+        [
+            sdk_tools / ("apksigner.bat" if sys.platform == "win32" else "apksigner"),
+            "verify",
+            "--print-certs",
+            apk,
+        ],
         check=True,
         capture_output=True,
         text=True,
     ).stdout
     certificates = re.findall(r"^Signer #\d+ certificate SHA-256 digest: (\w+)$", signature, re.M)
     manifest = subprocess.run(
-        [sdk_tools / "aapt", "dump", "badging", apk],
+        [sdk_tools / ("aapt.exe" if sys.platform == "win32" else "aapt"), "dump", "badging", apk],
         check=True,
         capture_output=True,
         text=True,
@@ -287,7 +292,7 @@ def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
         build = work / "build"
         subprocess.run(
             [
-                REPO / "gradlew",
+                REPO / ("gradlew.bat" if sys.platform == "win32" else "gradlew"),
                 f":app:assemble{context.app.gradle_variant('release')}",
                 f"-PappforkidsReleaseSelection={manifest}",
                 f"-PappforkidsReleaseBuildDir={build}",
@@ -305,9 +310,10 @@ def build_apk(args: argparse.Namespace, context: ReleaseContext) -> None:
         from zipfile import ZipFile
 
         with ZipFile(apk) as archive:
+            aapt2 = sdk_tools / ("aapt2.exe" if sys.platform == "win32" else "aapt2")
             for payload in snapshots:
                 snapshot = {"sha256": fingerprint(payload), "snapshot": payload}
-                verify_preview_apk(snapshot, context.vocabulary, apk, aapt2=sdk_tools / "aapt2")
+                verify_preview_apk(snapshot, context.vocabulary, apk, aapt2=aapt2)
                 game = payload["game"]
                 if archive.read(f"assets/games/{game['id']}.json") != encoded(game):
                     raise ReleaseError(f"{apk}: packaged game differs from approved snapshot")

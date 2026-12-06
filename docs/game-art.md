@@ -34,6 +34,9 @@ export GEMINI_KEYCHAIN_ITEM="MemeTheSheep Gemini API"
 uv run --locked scripts/game_art.py cards --rpm "$rpm" --out "$review"
 ```
 
+See [Gemini API key setup](customize-your-own-app.md#set-up-a-gemini-api-key) for Windows
+or to set up a key and Keychain item of your own.
+
 The review folder stays outside the checkout. Open each WebP and check that it reads clearly at the
 card's 176 dp tablet size, has no writing or answer, and uses the clay palette. Approve the reviewed
 set into the APK with:

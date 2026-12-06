@@ -3,6 +3,9 @@
 An app is one registry entry plus one flavor folder. The shared engine, clay art, symbols, looks
 and game mechanics come for free. See [ADR 0008](adr/0008-one-flavor-per-app.md) for why.
 
+For a first app based on the invented French sample, use the
+[guided walkthrough](customize-your-own-app.md).
+
 ## 1. Register it
 
 Add an entry to [`config/apps.json`](../config/apps.json) with a lower-case hyphenated `id`, a
@@ -61,7 +64,15 @@ what drafting and review need ([Kleine Stapjes](../app/src/kleineStapjes/) is th
 - A language review skill and level guidance, and a row for the app in the
   [worksheet skill](../.agents/skills/worksheet-to-game/SKILL.md)'s table.
 
-## What is still Petits Pas-only
+## Release your app
+
+Gradle picks up a flavor's `starter-approvals.json` automatically. Before you add it,
+you can preview the checked-in games. To release the app with `scripts/release.py`,
+add at least one reviewed starter to the catalogue, its hash to `starter-approvals.json`,
+and the vocabulary hashes to `vocabulary-digests.json` in the flavor folder.
+See the [sample starter and signing walkthrough](customize-your-own-app.md).
+
+## Testing and preview limits
 
 These tools read the Petits Pas profile today and refuse or ignore other apps. Each has an issue:
 
@@ -72,8 +83,5 @@ These tools read the Petits Pas profile today and refuse or ignore other apps. E
 | Coverage gate                  | Measured on Petits Pas                                          | —      |
 | JVM unit and screenshot tests  | Drive the Petits Pas screens in French, with one set of goldens | —      |
 
-Until an app ships approved starters, it can be built, tested and installed as a preview, but not
-released through `release.py`. Its build bundles its games and vocabularies as checked in, without the
-approval checks; once the app has a starter catalogue, starter approvals and a `vocabulary-digests.json` in its flavor folder, add its ID to `releasePackagedApps` in
-`app/build.gradle`. CI builds and tests only Petits Pas's APKs and runs `verifyRoborazzi*` for the
+CI builds and tests only Petits Pas's APKs and runs `verifyRoborazzi*` for the
 apps in `jvmTestedApps`; `lint*` covers every flavor.

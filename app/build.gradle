@@ -40,7 +40,9 @@ if (!builtApps.any { it.id == 'petits-pas' }) {
 }
 def buildTypeNames = ['debug', 'release', 'coverage']
 def releaseSelection = providers.gradleProperty('appforkidsReleaseSelection')
-def releasePackagedApps = ['petits-pas', 'kleine-stapjes', 'little-steps']
+def pythonCommand = System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3'
+// Keep shipped apps on the checked path even if a starter approvals file goes missing.
+def shippedApps = ['petits-pas', 'kleine-stapjes', 'little-steps']
 // The JVM unit and screenshot tests drive the French Petits Pas screens and compare them with one
 // set of goldens, so they run only for these apps. Another app is checked by the Python tests
 // (every string translated) and its own lint until it has tests and goldens of its own.
@@ -53,7 +55,7 @@ def stagedArtAssets = layout.buildDirectory.dir('generated/approved-art-assets')
 def checkArt = tasks.register('checkArt', Exec) {
     inputs.dir(artAssets)
     workingDir rootProject.projectDir
-    commandLine "python3", rootProject.file("scripts/game_art.py"), "check"
+    commandLine pythonCommand, rootProject.file("scripts/game_art.py"), "check"
 }
 def stageArt = tasks.register('stageArt', Sync) {
     dependsOn checkArt
@@ -73,20 +75,20 @@ builtApps.each { app ->
     def catalogue = layout.buildDirectory.dir("generated/approved-release-assets/${flavor}")
     def audio = file("src/${flavor}/assets/audio")
     def stagedAudio = layout.buildDirectory.dir("generated/approved-audio-assets/${flavor}")
+    def packaged = app.id in shippedApps || file("src/${flavor}/starter-approvals.json").isFile()
     def generateProfile = tasks.register("generate${name}AppProfile", Exec) {
         inputs.files(appRegistryFile, rootProject.file('scripts/app_registry.py'))
         outputs.dir(profile)
-        commandLine 'python3', rootProject.file('scripts/app_registry.py'), 'generate', app.id,
+        commandLine pythonCommand, rootProject.file('scripts/app_registry.py'), 'generate', app.id,
                 profile.get().file('be/hershalpandya/appforkids/AppProfile.java').asFile
     }
-    // scripts/release.py packages the apps listed in releasePackagedApps.
-    // Any other app bundles its own games and vocabularies as checked in.
-    def prepareCatalogue = app.id in releasePackagedApps
+    // A flavor without starter approvals can still preview its checked-in catalogue.
+    def prepareCatalogue = packaged
         ? tasks.register("prepare${name}ReleaseCatalogue", Exec) {
             outputs.dir(catalogue)
             // The local approvals directory is outside the checkout and may change between builds.
             outputs.upToDateWhen { false }
-            commandLine 'python3', rootProject.file('scripts/release.py'), 'package-catalogue',
+            commandLine pythonCommand, rootProject.file('scripts/release.py'), 'package-catalogue',
                     catalogue.get().asFile, '--app', app.id, '--with-media'
             if (releaseSelection.present) {
                 args '--selection', releaseSelection.get()
@@ -101,7 +103,7 @@ builtApps.each { app ->
     def checkReadAloud = tasks.register("check${name}ReadAloud", Exec) {
         inputs.dir(audio)
         workingDir rootProject.projectDir
-        commandLine "python3", rootProject.file("scripts/read_aloud.py"), "check", "--app", app.id,
+        commandLine pythonCommand, rootProject.file("scripts/read_aloud.py"), "check", "--app", app.id,
                 "--audio-dir", audio
     }
     def stageReadAloud = tasks.register("stage${name}ReadAloud", Sync) {
@@ -111,8 +113,8 @@ builtApps.each { app ->
     }
     appStaging[flavor] = [
         app: app, profile: profile, catalogue: catalogue, stagedAudio: stagedAudio,
-        packaged: app.id in releasePackagedApps,
-        tasks: app.id in releasePackagedApps
+        packaged: packaged,
+        tasks: packaged
             ? [generateProfile, prepareCatalogue]
             : [generateProfile, prepareCatalogue, stageReadAloud, stageArt],
     ]

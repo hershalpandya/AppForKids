@@ -6,9 +6,7 @@ import base64
 import datetime
 import io
 import json
-import os
 import re
-import subprocess
 import sys
 import time
 import uuid
@@ -25,6 +23,7 @@ from audio_clip import audio_digest, mp3_seconds, too_long, wav_seconds
 
 # Named here as well so test_read_aloud can call and patch it on read_aloud.
 from audio_clip import split_speech as split_speech
+from gemini_credentials import api_key
 from gemini_limits import (
     LimitError,
     default_rpm,
@@ -50,8 +49,6 @@ def in_app_audio(path: Path) -> bool:
 
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
-# The macOS Keychain item holding the API key; the key itself never enters the repo.
-KEYCHAIN_ITEM = os.environ.get("GEMINI_KEYCHAIN_ITEM", "GEMINI API KEY")
 # The language being voiced and checked. French unless a command names another app's language;
 # like the request pace, it is set once per run (`use_language`) rather than passed down to every
 # Gemini call.
@@ -183,21 +180,6 @@ def check(audio_dir: Path, language: SpeechLanguage | None = None) -> None:
     unexpected = {path.name for path in audio_dir.iterdir()} - expected
     if unexpected:
         raise DataError(f"Unapproved files in {audio_dir}: {', '.join(sorted(unexpected))}")
-
-
-def api_key() -> str:
-    try:
-        found = subprocess.run(
-            ["security", "find-generic-password", "-s", KEYCHAIN_ITEM, "-w"],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-    except (OSError, subprocess.CalledProcessError) as error:
-        raise DataError(
-            f"No Keychain item {KEYCHAIN_ITEM!r}; set GEMINI_KEYCHAIN_ITEM to its name"
-        ) from error
-    return found.stdout.strip()
 
 
 # A longer wait is a spent daily limit: stop rather than sleep until the reset.

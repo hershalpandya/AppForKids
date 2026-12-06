@@ -7,10 +7,10 @@ counts them against a share of the per-day limit, so no run of any script can sp
 
 import contextlib
 import datetime
-import fcntl
 import json
 import math
 import re
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -33,7 +33,7 @@ PACING_SHARE = 0.6
 # AI Studio playground) spend from the same limit and this script cannot see them.
 DAILY_SHARE = 0.9
 # Google resets the daily limit at midnight Pacific time.
-RESET_ZONE = ZoneInfo("America/Los_Angeles")
+RESET_ZONE = "America/Los_Angeles"
 STATE_DIR = Path.home() / ".cache" / "appforkids"
 
 
@@ -71,7 +71,8 @@ def daily_budget(model: str, today: datetime.date | None = None) -> int:
 
 def reset_day(now: datetime.datetime | None = None) -> str:
     """The limit's day: the date in Pacific time, as Google resets at midnight there."""
-    return (now or datetime.datetime.now(RESET_ZONE)).astimezone(RESET_ZONE).date().isoformat()
+    zone = ZoneInfo(RESET_ZONE)
+    return (now or datetime.datetime.now(zone)).astimezone(zone).date().isoformat()
 
 
 def _state_path(kind: str, model: str) -> Path:
@@ -148,7 +149,15 @@ def wait_for_slot(model: str, interval_seconds: float, next_start: float) -> flo
     try:
         STATE_DIR.mkdir(parents=True, exist_ok=True)
         with _state_path("pace", model).open("a+") as slot_file:
-            fcntl.flock(slot_file, fcntl.LOCK_EX)
+            if sys.platform == "win32":
+                import msvcrt
+
+                slot_file.seek(0)
+                msvcrt.locking(slot_file.fileno(), msvcrt.LK_LOCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(slot_file, fcntl.LOCK_EX)
             slot_file.seek(0)
             with contextlib.suppress(ValueError, OverflowError):
                 delay = max(delay, float(slot_file.read() or 0) - time.time())
