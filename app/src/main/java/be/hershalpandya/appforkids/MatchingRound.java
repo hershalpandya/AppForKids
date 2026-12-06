@@ -130,11 +130,11 @@ final class MatchingRound {
    * what it won, or only the score while no word is chosen.
    */
   PointsLine pointsLine() {
-    int maximum = 2 * pairs.size();
+    int maximum = GameRound.maximum(pairs.size());
     if (selected != NO_SELECTION) return PointsLine.atStake(attempts[selected], score(), maximum);
     if (feedback != null && !matched.isEmpty())
       return PointsLine.won(attempts[matched.get(matched.size() - 1)], score(), maximum);
-    return new PointsLine(PointsLine.Kind.SCORE, 0, score(), maximum);
+    return PointsLine.scoreOnly(score(), maximum);
   }
 
   int selected() {

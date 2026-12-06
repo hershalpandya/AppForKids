@@ -15,6 +15,10 @@ record PointsLine(Kind kind, int points, int score, int maximum) {
     WON
   }
 
+  static PointsLine scoreOnly(int score, int maximum) {
+    return new PointsLine(Kind.SCORE, 0, score, maximum);
+  }
+
   static PointsLine atStake(int attemptsSoFar, int score, int maximum) {
     return new PointsLine(Kind.AT_STAKE, GameRound.points(attemptsSoFar + 1), score, maximum);
   }

@@ -920,7 +920,7 @@ public final class MainActivity extends Activity {
               R.plurals.in_progress,
               entry.pairs.size(),
               restored.score(),
-              entry.pairs.size() * 2,
+              GameRound.maximum(entry.pairs.size()),
               restored.matchedCount(),
               entry.pairs.size());
     }
@@ -931,7 +931,7 @@ public final class MainActivity extends Activity {
             R.plurals.in_progress,
             entry.questions.size(),
             restored.score(),
-            entry.questions.size() * 2,
+            GameRound.maximum(entry.questions.size()),
             restored.answeredCount(),
             entry.questions.size());
   }
@@ -1029,7 +1029,7 @@ public final class MainActivity extends Activity {
     timer.stop(SystemClock.elapsedRealtime());
     int seconds = timer.seconds(SystemClock.elapsedRealtime());
     if (localData.finishRound(
-        selectedChild, game.id, game.revision, count, score, count * 2, seconds)) {
+        selectedChild, game.id, game.revision, count, score, GameRound.maximum(count), seconds)) {
       show(Screen.COMPLETE);
       return;
     }
@@ -1293,12 +1293,15 @@ public final class MainActivity extends Activity {
     catalogueButton(task);
   }
 
-  /** The points line (#125), with {@code atStake} naming the question's or the pair's value. */
-  private String pointsText(PointsLine line, int atStake) {
+  /**
+   * The points line (#125), with {@code atStakePlural} naming the question's or the pair's value.
+   */
+  private String pointsText(PointsLine line, int atStakePlural) {
     switch (line.kind()) {
       case AT_STAKE:
         return getResources()
-            .getQuantityString(atStake, line.points(), line.points(), line.score(), line.maximum());
+            .getQuantityString(
+                atStakePlural, line.points(), line.points(), line.score(), line.maximum());
       case WON:
         return getResources()
             .getQuantityString(

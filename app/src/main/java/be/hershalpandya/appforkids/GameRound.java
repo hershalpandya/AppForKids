@@ -159,10 +159,15 @@ final class GameRound {
   /** The points line under « Question n sur m »: this question's value, or what it just won. */
   PointsLine pointsLine() {
     int attemptsSoFar = attempts[questionIndex];
-    int maximum = 2 * questionCount();
+    int maximum = maximum(questionCount());
     return isAnswered()
         ? PointsLine.won(attemptsSoFar, score(), maximum)
         : PointsLine.atStake(attemptsSoFar, score(), maximum);
+  }
+
+  /** A game's maximum score: 2 points for each question or pair (ADR 0007). */
+  static int maximum(int items) {
+    return 2 * items;
   }
 
   static int points(int attempts) {
