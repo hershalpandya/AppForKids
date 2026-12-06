@@ -23,7 +23,7 @@ python3 scripts/worksheet_drafts.py create --root /path/to/private-worksheets \
 ```
 
 The command validates the intake, the game against its app's grades and vocabulary, and the
-app's typography (French for Petits Pas, Dutch for Kleine Stapjes). It saves the complete
+app's typography. It saves the complete
 resolved intake and prints the saved game path. Give this path to `preview-worksheet.sh`. The
 preview helper checks the managed revision and its review and answer key before opening it.
 Existing standalone draft files remain supported by the preview helper.

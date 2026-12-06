@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "subjects": {
+    "mathematics": {
+      "label": "Mathematics",
+      "topics": {
+        "place-value": "Place Value"
+      }
+    },
+    "language": {
+      "label": "English",
+      "topics": { "reading": "Reading" }
+    }
+  }
+}

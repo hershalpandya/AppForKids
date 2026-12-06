@@ -14,7 +14,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-NNBSP, NBSP = "\u202f", "\u00a0"
+from typography import NBSP, NNBSP, match_findings
+
 RULES = [
     # A ; ! or ? needs U+202F before it, except after another ! or ?.
     (re.compile(f"(?<![{NNBSP}!?])[;!?]"), "use U+202F before {char}"),
@@ -27,23 +28,8 @@ RULES = [
 ]
 
 
-def strings(value: Any, path: str) -> Iterator[tuple[str, str]]:
-    if isinstance(value, str):
-        yield path, value
-    elif isinstance(value, dict):
-        for key, item in value.items():
-            yield from strings(item, f"{path}.{key}" if path else str(key))
-    elif isinstance(value, list):
-        for index, item in enumerate(value):
-            yield from strings(item, f"{path}[{index}]")
-
-
 def findings(game: Any) -> Iterator[str]:
-    for path, text in strings(game, ""):
-        for pattern, message in RULES:
-            for match in pattern.finditer(text):
-                shown = text.replace(NNBSP, "⍽").replace(NBSP, "␣")
-                yield f"{path}: col {match.start() + 1}: {message.format(char=match.group())}: {shown}"
+    return match_findings(game, RULES)
 
 
 def main() -> int:

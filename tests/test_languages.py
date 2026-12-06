@@ -45,8 +45,7 @@ class LanguageTest(unittest.TestCase):
 
     def test_each_app_finds_its_voice_from_its_locale(self) -> None:
         self.assertEqual(languages.speech_for_app("kleine-stapjes").locale, "nl-BE")
-        with self.assertRaisesRegex(ValueError, "en-IN"):
-            languages.speech_for_app("little-steps")
+        self.assertEqual(languages.speech_for_app("little-steps").locale, "en-IN")
 
 
 class AppTypographyTest(unittest.TestCase):
@@ -62,9 +61,13 @@ class AppTypographyTest(unittest.TestCase):
             "nl-BE typography", str(languages.typography_failure(kleine_stapjes, FRENCH_QUESTION))
         )
 
-    def test_a_language_without_a_check_reports_nothing(self) -> None:
+    def test_english_drafts_use_english_punctuation(self) -> None:
         little_steps = registry().app("little-steps")
-        self.assertIsNone(languages.typography_failure(little_steps, {"prompt": "Anything !"}))
+        self.assertIsNone(languages.typography_failure(little_steps, {"prompt": "How many tens?"}))
+        self.assertIn(
+            "en-IN typography",
+            str(languages.typography_failure(little_steps, {"prompt": "How many tens ?"})),
+        )
 
 
 if __name__ == "__main__":

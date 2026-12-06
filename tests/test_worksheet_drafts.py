@@ -348,7 +348,7 @@ class KleineStapjesDraftTest(unittest.TestCase):
             checked_draft(self.game, "draft", "kleine-stapjes", "Leerjaar 2")
         with self.assertRaisesRegex(GameError, "unsupported year 'P1'"):
             checked_draft({**self.game, "year": "P1"}, "draft", "kleine-stapjes")
-        with self.assertRaisesRegex(DraftError, "not yet available for Little Steps"):
+        with self.assertRaisesRegex(GameError, "different app"):
             checked_draft(self.game, "draft", "little-steps")
         with self.assertRaisesRegex(DraftError, "nl-BE typography check failed"):
             checked_draft({**self.game, "title": "Samen tot tien !"}, "draft", "kleine-stapjes")

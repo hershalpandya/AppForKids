@@ -41,11 +41,10 @@ class PreviewReviewTest(unittest.TestCase):
         self.save()
         with self.assertRaises(ReleaseError):
             check(self.draft, self.review, "petits-pas")
-        with self.assertRaisesRegex(DraftError, "not yet available for Little Steps"):
-            check(self.draft, self.review, "little-steps")
         # A Petits Pas draft cannot be reviewed or previewed as another app's game.
-        with self.assertRaisesRegex(ReleaseError, "different app"):
-            check(self.draft, self.review, "kleine-stapjes")
+        for app in ("kleine-stapjes", "little-steps"):
+            with self.subTest(app=app), self.assertRaisesRegex(ReleaseError, "different app"):
+                check(self.draft, self.review, app)
 
     def test_findings_and_assets(self) -> None:
         self.data["findings"] = [

@@ -6,11 +6,11 @@ symbols, scoring and parent screens) and builds one app per entry in the
 [app registry](config/apps.json). Each app brings its own language, school grades, text, games and
 read-aloud clips.
 
-| App            | Language                 | School system                        | Status                    |
-| -------------- | ------------------------ | ------------------------------------ | ------------------------- |
-| **Petits Pas** | Belgian French (`fr-BE`) | Fédération Wallonie-Bruxelles, P1–P6 | Shipped: 14 games         |
-| Kleine Stapjes | Flemish Dutch (`nl-BE`)  | Flanders, Leerjaar 1–6               | Registered, not built yet |
-| Little Steps   | Indian English (`en-IN`) | CBSE, Class 1–5                      | Registered, not built yet |
+| App            | Language                 | School system                        | Status                      |
+| -------------- | ------------------------ | ------------------------------------ | --------------------------- |
+| **Petits Pas** | Belgian French (`fr-BE`) | Fédération Wallonie-Bruxelles, P1–P6 | Shipped: 14 games           |
+| Kleine Stapjes | Flemish Dutch (`nl-BE`)  | Flanders, Leerjaar 1–6               | Worksheet preview available |
+| Little Steps   | Indian English (`en-IN`) | CBSE, Class 1–5                      | Worksheet preview available |
 
 Terms such as _app_, _flavor_, _draft_, _revision_ and _catalogue_ are defined in the
 [glossary](GLOSSARY.md).

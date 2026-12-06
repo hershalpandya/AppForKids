@@ -10,7 +10,8 @@ maintainer's Mac and sends only the child-facing text, never names or profiles.
 Every command takes `--app` (default `APPFORKIDS_APP`, else `petits-pas`) and works in that app's language and audio
 folder. What the script knows about a language (the style line, the voice-instruction guard, the
 transcription prompt and how a transcript is compared with its text) is one `SpeechLanguage` in
-`scripts/speech_language.py`: French, and Flemish Dutch for Kleine Stapjes, which has no clips yet.
+`scripts/speech_language.py`: Belgian French for Petits Pas, Flemish Dutch for Kleine Stapjes,
+and Indian English for Little Steps. The Dutch and English audio manifests are currently empty.
 `scripts/languages.py` picks it from the app's locale.
 A clip's approved settings carry its language's style line, so a clip recorded for one app does
 not pass another app's check. The app
@@ -23,13 +24,16 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
 
 ## Generate and approve
 
+Set `app` to the registered app ID for the recording, such as `little-steps`. Use the same ID
+and review folder through generation, collection and transcription.
+
 1. Put the clips' keys and exact texts in a JSON file, such as `{"play": "Jouer"}`, and choose a
    durable review folder outside the app's asset directory. For bulk recordings that can wait,
    submit once with the Batch API and collect the same job later:
 
    ```sh
-   uv run --with lameenc python scripts/read_aloud.py batch-submit texts.json "$review"
-   uv run --with lameenc python scripts/read_aloud.py batch-collect "$review"
+   uv run --with lameenc python scripts/read_aloud.py batch-submit --app "$app" texts.json "$review"
+   uv run --with lameenc python scripts/read_aloud.py batch-collect --app "$app" "$review"
    ```
 
    Batch is the default for anything more than a screenful of texts: each text is its own
@@ -52,17 +56,17 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
    For an immediate preview, use live generation instead:
 
    ```sh
-   uv run --with lameenc python scripts/read_aloud.py generate texts.json "$review"
+   uv run --with lameenc python scripts/read_aloud.py generate --app "$app" texts.json "$review"
    ```
 
    Live generation combines up to 600 characters per call and cuts the pauses between texts.
    Failed cuts split in halves; a text with a « … » blank or worked example is sent alone. Do not
    raise the cap: a 1,468-character batch failed to cut and cost more requests than 600-character
-   batches. `read_aloud.py plan texts.json` estimates requests; live runs use 60% of stored RPM and
+   batches. `read_aloud.py plan --app "$app" texts.json` estimates requests; live runs use 60% of stored RPM and
    stop at 90% of RPD, including retries. `--rpm` overrides the pace. Resume a stopped live run
    with the same command and folder. Both paths write MP3s and `review.json` for approval.
 
-2. Run `uv run python scripts/read_aloud.py transcribe "$review"`. It sends 8 clips per live
+2. Run `uv run python scripts/read_aloud.py transcribe --app "$app" "$review"`. It sends 8 clips per live
    request, saves `transcripts.json` after each, and resumes from it if stopped. It marks words
    that differ from the exact text with `≠` and exits 1 if any differ. Read each difference before
    regenerating: the transcript can flag homophones such as « ses » and « ces », or digits. For
@@ -78,9 +82,9 @@ name in `GEMINI_KEYCHAIN_ITEM`, each time it runs.
    too-long clip and names it for resubmission. When the parent has delegated listening (30 November 2026), a
    clean transcript is the approval: put `Claude (transcript check delegated by the parent)` in `by`.
    Otherwise have the parent listen to the entire file and confirm the text, pronunciation and absence of
-   noise or music. Put the approved bytes in `app/src/petitsPas/assets/audio/<key>.mp3` and add the
-   entry under `clips` in `app/src/petitsPas/assets/audio/manifest.json`. Use a lowercase,
-   hyphen-separated key. Set the entry's `text` and `settings` from the tool's output, and add
+   noise or music. Get the flavor with `python3 scripts/app_registry.py get "$app" flavor`.
+   In its `app/src/<flavor>/assets/audio/` folder, save the approved bytes as `<key>.mp3` and
+   add the entry under `clips` in `manifest.json`. Use a lowercase, hyphen-separated key. Set the entry's `text` and `settings` from the tool's output, and add
    `approval` with the same `text` and `settings`, the output's `sha256`, the approving parent's
    name in `by` and the approval `date` in YYYY-MM-DD form.
 3. For each clip used by a screen, put its key and exact displayed text in `required` in the same
