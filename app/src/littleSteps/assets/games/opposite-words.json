@@ -1,0 +1,40 @@
+{
+  "app": "little-steps",
+  "schemaVersion": 2,
+  "id": "opposite-words",
+  "revision": 1,
+  "year": "Class 1",
+  "type": "matching",
+  "title": "Opposite Words",
+  "objective": "Read a word and match it with its opposite.",
+  "instructions": "Tap a word on the left. Then tap its opposite on the right.",
+  "workedExample": "Example: up ↔ down",
+  "completionMessage": "You read each word and matched it with its opposite.",
+  "pairs": [
+    {
+      "left": "hot",
+      "right": "cold",
+      "correctFeedback": "Yes! You matched hot with cold. Summer is hot. Winter is cold.",
+      "retryFeedback": "Summer is hot. Which word tells how winter feels?"
+    },
+    {
+      "left": "open",
+      "right": "close",
+      "correctFeedback": "Yes! You matched open with close. Open your bag. Then close it.",
+      "retryFeedback": "You open your bag. Which word tells what you do next?"
+    },
+    {
+      "left": "big",
+      "right": "small",
+      "correctFeedback": "Yes! You matched big with small. The cat is big. The rat is small.",
+      "retryFeedback": "The cat is big. Which word tells how the rat is?"
+    }
+  ],
+  "vocabularyVersion": 1,
+  "classification": [
+    {
+      "subject": "language",
+      "topics": ["reading"]
+    }
+  ]
+}
