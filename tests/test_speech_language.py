@@ -10,7 +10,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 import read_aloud  # noqa: E402
 from languages import speech_for_app as for_app  # noqa: E402
 from release import ReleaseError  # noqa: E402
-from speech_language import DUTCH, FRENCH  # noqa: E402
+from speech_language import DUTCH, FRENCH, INDIAN_ENGLISH  # noqa: E402
 
 MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
 
@@ -19,8 +19,7 @@ class SpeechLanguageTest(unittest.TestCase):
     def test_each_app_speaks_its_own_registered_language(self) -> None:
         self.assertIs(for_app("petits-pas"), FRENCH)
         self.assertIs(for_app("kleine-stapjes"), DUTCH)
-        with self.assertRaisesRegex(ValueError, "en-IN"):
-            for_app("little-steps")
+        self.assertIs(for_app("little-steps"), INDIAN_ENGLISH)
 
     def test_french_adapter_keeps_the_read_aloud_names(self) -> None:
         self.assertEqual(read_aloud.STYLE, FRENCH.style)
@@ -34,6 +33,15 @@ class SpeechLanguageTest(unittest.TestCase):
         self.assertEqual(same("één"), same("een"))
         self.assertEqual(same("Drie kwart"), same("3/4"))
         self.assertNotEqual(same("Vijf"), same("Zes"))
+
+    def test_indian_english_compares_spoken_maths_and_checks_voice_instructions(self) -> None:
+        same = INDIAN_ENGLISH.comparable
+        self.assertEqual(same("Twenty-four plus six equals thirty."), same("24 + 6 = 30"))
+        self.assertEqual(same("Three quarters."), same("3/4"))
+        self.assertNotEqual(same("forty-five"), same("fifty-four"))
+        self.assertNotEqual(same("forty or five"), same("forty-five"))
+        self.assertTrue(INDIAN_ENGLISH.voice_instruction.search("Speak slowly in Indian English."))
+        self.assertFalse(INDIAN_ENGLISH.voice_instruction.search("Tap the number with four tens."))
 
     def test_voice_instructions_are_refused_in_each_language(self) -> None:
         self.assertTrue(DUTCH.voice_instruction.search("Spreek rustig, tegen een kind."))
@@ -69,7 +77,7 @@ class SpeechLanguageTest(unittest.TestCase):
             read_aloud.use_language(FRENCH)
 
     def test_check_command_uses_the_app_language_and_audio(self) -> None:
-        for app in ("petits-pas", "kleine-stapjes"):
+        for app in ("petits-pas", "kleine-stapjes", "little-steps"):
             with self.subTest(app=app):
                 result = subprocess.run(
                     [sys.executable, REPO / "scripts/read_aloud.py", "check", "--app", app],

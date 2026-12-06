@@ -39,7 +39,7 @@
       "locale": "en-IN",
       "schoolSystem": "cbse",
       "grades": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"],
-      "draftGrades": []
+      "draftGrades": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"]
     }
   ],
   "routes": [

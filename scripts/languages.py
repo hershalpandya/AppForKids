@@ -9,10 +9,10 @@ from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
-import check_dutch_typography
 import check_french_typography
 from app_registry import AppProfile, registry
-from speech_language import DUTCH, FRENCH, SpeechLanguage
+from speech_language import DUTCH, FRENCH, INDIAN_ENGLISH, SpeechLanguage
+from typography import english_dutch_findings
 
 
 @dataclass(frozen=True)
@@ -44,10 +44,15 @@ LANGUAGES = (
     Language(
         "nl",
         frozenset({"dutch", "nederlands", "néerlandais", "neerlandais", "vlaams", "flemish"}),
-        check_dutch_typography.findings,
+        english_dutch_findings,
         {DUTCH.locale: DUTCH},
     ),
-    Language("en", frozenset({"english", "anglais"})),
+    Language(
+        "en",
+        frozenset({"english", "anglais", "indian english"}),
+        english_dutch_findings,
+        {INDIAN_ENGLISH.locale: INDIAN_ENGLISH},
+    ),
 )
 _BY_CODE = {language.code: language for language in LANGUAGES}
 

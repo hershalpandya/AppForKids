@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Little Steps</string>
+
+    <!-- Child chooser -->
+    <string name="who_plays">Who will play?</string>
+    <string name="playing_for">Playing as %1$s</string>
+    <string name="change_child">Change player</string>
+    <string name="profiles_on_device">Profiles are saved on this device. Clearing app data or uninstalling the app deletes them. Backups and transfers depend on your device.</string>
+    <string name="profiles_unreadable">Couldn’t read the profiles. Close and reopen the app. Your profile data is still there.</string>
+    <string name="erase_damaged_profiles">Erase damaged profiles</string>
+    <string name="erase_all_profiles_title">Erase all profiles?</string>
+    <string name="erase_all_profiles_message">All profiles, results and progress on this device will be lost.</string>
+    <string name="ask_parent_to_add_child">Ask a parent to add a child.</string>
+    <string name="add_child">Add a child</string>
+    <string name="add_child_message">Enter a first name or nickname.</string>
+    <string name="child_name_hint">First name or nickname</string>
+    <string name="child_name_invalid">Enter a name of 1 to 40 characters.</string>
+    <string name="child_name_duplicate">That name is already in use. Choose another first name or nickname.</string>
+
+    <!-- Parents’ area -->
+    <string name="parents_area">Parents’ Area</string>
+    <string name="parent_check_title">Parent check</string>
+    <string name="parent_question">What is %1$d %2$s %3$d?</string>
+    <string name="automatic_audio">Read aloud automatically</string>
+    <string name="appearance">Appearance</string>
+    <string name="look_chosen">%1$s, selected</string>
+    <string name="look_bonbon">Sweet Shop</string>
+    <string name="look_papier">Paper Cut-outs</string>
+    <string name="look_cosmos">Space</string>
+    <string name="look_argile">Modelling Clay</string>
+    <string name="no_child_profiles">No child profiles yet.</string>
+    <string name="delete_child">Delete %1$s</string>
+    <string name="delete_child_title">Delete %1$s?</string>
+    <string name="delete_child_message">This child’s profile, results and progress will be deleted from this device. Other profiles and games will still be available.</string>
+    <string name="reset_child">Reset the results and progress %1$s</string>
+    <string name="reset_child_title">Reset the results and progress %1$s?</string>
+    <string name="reset_child_message">This child’s results and ongoing progress will be erased. Other profiles and games will still be available.</string>
+    <!-- English uses the same form before every name. -->
+    <string name="of_name">for %1$s</string>
+    <string name="of_name_elided">for %1$s</string>
+    <string name="elision_letters"></string>
+    <string name="no_games_started">No games started yet.</string>
+    <string name="results_and_progress">Results and progress</string>
+    <string name="summary_best_score">%1$s — Best score: %2$d/%3$d%4$s</string>
+    <string name="summary_unscored">%1$s — Game complete, score unavailable.</string>
+    <string name="summary_in_progress">%1$s — %2$s%3$s</string>
+    <string name="symbols_credit">Symbols by OpenMoji (openmoji.org), with modified colours. Licence CC BY-SA 4.0.</string>
+
+    <!-- Damaged data -->
+    <string name="repair_damaged_data">Repair damaged data</string>
+    <string name="repair_title">Repair damaged data?</string>
+    <string name="repair_loses_unreadable">Unreadable data will be lost. Readable data will be kept.</string>
+    <string name="repair_keeps_readable">Damaged data will be repaired. Readable results and progress will be kept.</string>
+    <string name="repair_failed">Couldn’t repair the data. Try again.</string>
+    <string name="save_failed">Couldn’t save. Try again.</string>
+    <string name="delete_failed">Couldn’t delete. Try again.</string>
+    <string name="reset_failed">Couldn’t reset. Try again.</string>
+    <string name="results_progress_unreadable">Couldn’t read the results or progress. Try again.</string>
+    <string name="results_unreadable">Couldn’t read the saved results.</string>
+    <string name="progress_save_failed">Couldn’t save your progress.</string>
+    <string name="result_save_failed">Couldn’t save your result. Go back to the catalogue and ask a parent to repair the results.</string>
+
+    <!-- Dialog buttons -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="check">Check</string>
+    <string name="erase">Erase</string>
+    <string name="delete">Delete</string>
+    <string name="repair">Repair</string>
+    <string name="reset">Reset</string>
+    <string name="back">Back</string>
+    <string name="try_again">Try again.</string>
+
+    <!-- Catalogue and filters -->
+    <string name="games">Games</string>
+    <string name="games_unavailable">Games are unavailable.</string>
+    <string name="preview_draft">Draft preview</string>
+    <string name="preview_draft_failed">Couldn’t open the draft.</string>
+    <string name="filters">Filters</string>
+    <string name="no_games_for_filter">No games match these filters.</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="back_to_filters">Back to filters</string>
+    <string name="year">Class</string>
+    <string name="year_filter">Filter by class: %1$s</string>
+    <string name="all_years">All classes</string>
+    <string name="all_years_short">All</string>
+    <string name="subject">Subject</string>
+    <string name="subject_filter">Subject: %1$s</string>
+    <string name="all_subjects">All subjects</string>
+    <string name="all_subjects_short">All</string>
+    <string name="topic">Topic</string>
+    <string name="topic_filter">Topic: %1$s</string>
+    <string name="all_topics">All topics</string>
+    <string name="all_topics_short">All</string>
+    <string name="game_done">★ Game complete</string>
+    <string name="previous_version_done">★ Earlier version complete</string>
+    <string name="best_score">Best score: %1$d/%2$d</string>
+    <!-- Points, then answered items, by the number of items. -->
+    <plurals name="in_progress">
+        <item quantity="one">In progress: %1$d/%2$d · %3$d/%4$d item</item>
+        <item quantity="other">In progress: %1$d/%2$d · %3$d/%4$d items</item>
+    </plurals>
+    <string name="unclassified">Unclassified</string>
+    <string name="subject_topics">%1$s → %2$s</string>
+    <string name="topic_separator">", "</string>
+    <string name="subject_separator">"; "</string>
+
+    <!-- Playing -->
+    <string name="play">Play</string>
+    <string name="next">Next</string>
+    <string name="finish">Finish</string>
+    <string name="replay">Play again</string>
+    <string name="back_to_catalogue">Back to the catalogue</string>
+    <string name="game_over">Game complete!</string>
+    <string name="question_progress">Question %1$d of %2$d</string>
+    <string name="pair_progress">Pairs matched: %1$d of %2$d</string>
+    <string name="pick_left_word">Tap a word on the left.</string>
+    <string name="chosen_word">Selected word: %1$s</string>
+    <string name="matched_word">%1$s, matched</string>
+    <string name="left_column">Left</string>
+    <string name="right_column">Right</string>
+    <string name="completion_questions">You answered every question.</string>
+    <string name="completion_pairs">You matched every pair!</string>
+    <string name="verb_cue">Verb</string>
+    <string name="listen_to">Listen to %1$s</string>
+</resources>

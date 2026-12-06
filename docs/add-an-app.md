@@ -67,10 +67,8 @@ These tools read the Petits Pas profile today and refuse or ignore other apps. E
 
 | Tool                           | Limitation                                                               | Issues     |
 | ------------------------------ | ------------------------------------------------------------------------ | ---------- |
-| `scripts/preview-worksheet.sh` | Drafts for an app without a typography check skip that check             | #148, #152 |
+| `scripts/preview-worksheet.sh` | Drafts for an app without a typography check skip that check             | #152       |
 | `scripts/release.py`           | Only Petits Pas ships release configuration and approved starters so far | #147, #150 |
-| `scripts/read_aloud.py`        | Speaks French and Flemish Dutch; an app needs a `SpeechLanguage` adapter | #148       |
-| Language review skill          | Belgian French and Flemish Dutch                                         | #148, #149 |
 | Coverage gate                  | Measured on Petits Pas                                                   | —          |
 | JVM unit and screenshot tests  | Drive the Petits Pas screens in French, with one set of goldens          | —          |
 

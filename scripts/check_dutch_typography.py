@@ -8,30 +8,12 @@ Exit status: 0 when clean, 1 with findings, 2 when the draft cannot be read.
 
 import argparse
 import json
-import re
 import sys
-from collections.abc import Iterator
 from pathlib import Path
-from typing import Any
 
-from check_french_typography import NBSP, NNBSP, strings
+from typography import english_dutch_findings as findings
 
-RULES = [
-    # A space of any width between a word and its ; : ! or ? is French, not Dutch.
-    (re.compile(f"(?<=\\w)[ {NBSP}{NNBSP}]+[;:!?]"), "remove the space before {char}"),
-    (re.compile("[«»]"), "use “ ” instead of {char}"),
-    (re.compile("'"), "use the typographic apostrophe U+2019 for {char}"),
-    (re.compile('"'), "use “ ” instead of {char}"),
-]
-
-
-def findings(game: Any) -> Iterator[str]:
-    for path, text in strings(game, ""):
-        for pattern, message in RULES:
-            for match in pattern.finditer(text):
-                shown = text.replace(NNBSP, "⍽").replace(NBSP, "␣")
-                char = match.group().strip(f" {NBSP}{NNBSP}")
-                yield f"{path}: col {match.start() + 1}: {message.format(char=char)}: {shown}"
+__all__ = ["findings"]
 
 
 def main() -> int:

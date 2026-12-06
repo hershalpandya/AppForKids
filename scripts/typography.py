@@ -1,0 +1,36 @@
+"""Shared draft text traversal and punctuation rules for English and Dutch."""
+
+import re
+from collections.abc import Iterator
+from typing import Any
+
+NNBSP, NBSP = "\u202f", "\u00a0"
+
+
+def strings(value: Any, path: str) -> Iterator[tuple[str, str]]:
+    if isinstance(value, str):
+        yield path, value
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            yield from strings(item, f"{path}.{key}" if path else str(key))
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            yield from strings(item, f"{path}[{index}]")
+
+
+ENGLISH_DUTCH_RULES = [
+    # A space of any width between a word and its ; : ! or ? is French typography.
+    (re.compile(f"(?<=\\w)[ {NBSP}{NNBSP}]+[;:!?]"), "remove the space before {char}"),
+    (re.compile("[«»]"), "use “ ” instead of {char}"),
+    (re.compile("'"), "use the typographic apostrophe U+2019 for {char}"),
+    (re.compile('"'), "use “ ” instead of {char}"),
+]
+
+
+def english_dutch_findings(game: Any) -> Iterator[str]:
+    for path, text in strings(game, ""):
+        for pattern, message in ENGLISH_DUTCH_RULES:
+            for match in pattern.finditer(text):
+                shown = text.replace(NNBSP, "⍽").replace(NBSP, "␣")
+                char = match.group().strip(f" {NBSP}{NNBSP}")
+                yield f"{path}: col {match.start() + 1}: {message.format(char=char)}: {shown}"

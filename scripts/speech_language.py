@@ -3,8 +3,8 @@
 A `SpeechLanguage` holds everything `read_aloud.py` needs to voice and check clips in a language:
 the style line sent beside the text, the pattern of an instruction to the voice (which TTS would
 read aloud, #137), the transcription prompt and its words, and how to compare a transcript with
-its text. French is the first adapter, Flemish Dutch the second. `languages.speech_for_app` finds an
-app's adapter from its registered locale.
+its text. `languages.speech_for_app` finds an app's adapter
+from its registered locale.
 """
 
 import re
@@ -183,4 +183,99 @@ DUTCH = SpeechLanguage(
     worked_example="Voorbeeld",
     problem_marker="PROBLEEM",
     comparable=dutch_comparable,
+)
+
+
+# Indian English -------------------------------------------------------------------------------
+
+ENGLISH_SMALL_NUMBERS = {
+    word: str(number)
+    for number, word in enumerate(
+        [
+            "zero",
+            "one",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "eleven",
+            "twelve",
+            "thirteen",
+            "fourteen",
+            "fifteen",
+            "sixteen",
+            "seventeen",
+            "eighteen",
+            "nineteen",
+            "twenty",
+        ]
+    )
+}
+ENGLISH_TENS = {
+    word: number
+    for number, word in enumerate(
+        ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"], start=2
+    )
+}
+ENGLISH_FRACTIONS = {"2": "half", "3": "third", "4": "quarter", "8": "eighth"}
+
+
+def indian_english_comparable(text: str) -> str:
+    """Compare small numbers, maths signs and punctuation without hiding different words."""
+    text = text.lower().replace("’", "'")
+    text = re.sub(
+        r"(?<=\d),(?=\d)",
+        "",
+        text,
+    )
+    text = re.sub(
+        r"(\d+)\s*/\s*([2348])\b",
+        lambda match: f"{match[1]} {ENGLISH_FRACTIONS[match[2]]}",
+        text,
+    )
+    text = re.sub(
+        r"\b("
+        + "|".join(ENGLISH_TENS)
+        + r")(?:[ -](one|two|three|four|five|six|seven|eight|nine))?\b",
+        lambda match: str(
+            10 * ENGLISH_TENS[match[1]] + int(ENGLISH_SMALL_NUMBERS.get(match[2], "0"))
+        ),
+        text,
+    )
+    text = text.replace("+", " plus ").replace("−", " minus ").replace("×", " times ")
+    text = text.replace("=", " equals ")
+    equivalents = {
+        **ENGLISH_SMALL_NUMBERS,
+        "a": "1",
+        "halves": "half",
+        "thirds": "third",
+        "quarters": "quarter",
+        "eighths": "eighth",
+    }
+    return " ".join(equivalents.get(word, word) for word in re.findall(r"[\w']+", text))
+
+
+INDIAN_ENGLISH = SpeechLanguage(
+    locale="en-IN",
+    style="Speak gently and clearly in Indian English to a young child.",
+    voice_instruction=re.compile(
+        r"\b(?:speak|read|say|pronounce)\b[^.!?]*"
+        r"\b(?:gently|slowly|clearly|softly|distinctly|only|aloud in|voice|accent)\b"
+        r"|\bin Indian English\b|\bstyle\b",
+        re.IGNORECASE,
+    ),
+    transcribe_prompt=(
+        "Transcribe each Indian English clip word for word, separately and in order."
+        " Write small numbers in words. If a clip contains noise, music, cut-off speech or"
+        " unrelated speech, add [PROBLEM: …] at the end of its transcript."
+    ),
+    clip_heading="Clip {number}:",
+    worked_example="Example",
+    problem_marker="PROBLEM",
+    comparable=indian_english_comparable,
 )

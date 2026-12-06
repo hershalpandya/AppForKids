@@ -14,7 +14,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-NNBSP, NBSP = "\u202f", "\u00a0"
+from typography import NBSP, NNBSP, strings
+
 RULES = [
     # A ; ! or ? needs U+202F before it, except after another ! or ?.
     (re.compile(f"(?<![{NNBSP}!?])[;!?]"), "use U+202F before {char}"),
@@ -25,17 +26,6 @@ RULES = [
     (re.compile("'"), "use the typographic apostrophe U+2019 for {char}"),
     (re.compile('["\u201c\u201d\u2018]'), "use « » with U+00A0 inside instead of {char}"),
 ]
-
-
-def strings(value: Any, path: str) -> Iterator[tuple[str, str]]:
-    if isinstance(value, str):
-        yield path, value
-    elif isinstance(value, dict):
-        for key, item in value.items():
-            yield from strings(item, f"{path}.{key}" if path else str(key))
-    elif isinstance(value, list):
-        for index, item in enumerate(value):
-            yield from strings(item, f"{path}[{index}]")
 
 
 def findings(game: Any) -> Iterator[str]:
