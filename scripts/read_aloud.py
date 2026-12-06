@@ -33,7 +33,7 @@ from gemini_limits import (
     wait_for_slot,
 )
 from jsonio import DataError, fields, nonempty, read_json
-from speech_language import FRENCH, SpeechLanguage
+from languages import SpeechLanguage
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -49,17 +49,16 @@ def in_app_audio(path: Path) -> bool:
 
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/interactions"
-# The language being voiced and checked. French unless a command names another app's language;
+# The language being voiced and checked: the default app's unless a command names another app;
 # like the request pace, it is set once per run (`use_language`) rather than passed down to every
 # Gemini call.
-LANGUAGE: SpeechLanguage = FRENCH
-STYLE = FRENCH.style
+LANGUAGE: SpeechLanguage = languages.speech_for_app(default_app_id())
 DEFAULT_MODEL = "gemini-3.8-flash-lite-tts"
 FLASH_MODEL = "gemini-3.8-flash-tts"
 SETTINGS = {
     "model": DEFAULT_MODEL,
     "voice": "Kore",
-    "style": STYLE,
+    "style": LANGUAGE.style,
     "audioformat": "mp3",
     "audiobitrate": "48",
 }
@@ -81,7 +80,7 @@ def voice_settings(language: SpeechLanguage) -> list[dict[str, str]]:
     ]
 
 
-VOICE_SETTINGS = voice_settings(FRENCH)
+VOICE_SETTINGS = voice_settings(LANGUAGE)
 
 
 def use_language(language: SpeechLanguage) -> None:

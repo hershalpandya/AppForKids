@@ -42,7 +42,7 @@ The convention is a narrow no-break space (U+202F) before `; ! ?`, a no-break sp
 A colon between digits (`10:30`) takes no space. For a draft, run the checker and get exit status 0 before preview:
 
 ```sh
-python3 scripts/check_french_typography.py "$draft_path"
+python3 scripts/check_typography.py --language fr "$draft_path"
 ```
 
 It shows U+202F as `⍽` and U+00A0 as `␣`. A finding on a symbol in `visualRows` (for example `? + 2 = 5`) is a judgement: keep the symbol and say so in the report. For app strings, read each literal for the same rules.

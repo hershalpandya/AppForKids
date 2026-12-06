@@ -58,9 +58,12 @@ what drafting and review need ([Kleine Stapjes](../app/src/kleineStapjes/) is th
 - `vocabulary-digests.json` in the flavor folder, with the SHA-256 of each
   `classification-v<n>.json`. Name the app's own language subject `language`, with the language's
   name as its label.
-- The language's entry in `scripts/languages.py`: the names a parent may give it, its typography
-  check if it has rules a reader cannot see, and, before recording read-aloud clips, a
-  `SpeechLanguage` adapter from `scripts/speech_language.py` for the app's locale.
+- A language pack, if the language has none yet: one module in
+  [`scripts/language_packs/`](../scripts/language_packs/) (copy `nl.py`) exporting `LANGUAGE`,
+  with the names a parent may give it, its typography rules if it has any a reader cannot see,
+  and, before recording read-aloud clips, a `SpeechLanguage` for the app's locale. Add it to
+  `LANGUAGES` in `scripts/languages.py`. `scripts/check_typography.py --language <code>` then
+  checks drafts in it.
 - A language review skill and level guidance, and a row for the app in the
   [worksheet skill](../.agents/skills/worksheet-to-game/SKILL.md)'s table.
 
@@ -72,6 +75,14 @@ add at least one reviewed starter to the catalogue, its hash to `starter-approva
 and the vocabulary hashes to `vocabulary-digests.json` in the flavor folder.
 See the [sample starter and signing walkthrough](customize-your-own-app.md).
 
+Name the starters the APK smoke test plays in `smoke-test.json` in the flavor folder: a
+tap-to-choose starter, a matching starter, and a grade with no starters
+([Kleine Stapjes's](../app/src/kleineStapjes/smoke-test.json)):
+
+```json
+{ "choices": "<game id>", "pairs": "<game id>", "emptyYear": "<grade>" }
+```
+
 ## Testing and preview limits
 
 These tools read the Petits Pas profile today and refuse or ignore other apps. Each has an issue:
@@ -79,7 +90,6 @@ These tools read the Petits Pas profile today and refuse or ignore other apps. E
 | Tool                           | Limitation                                                      | Issues |
 | ------------------------------ | --------------------------------------------------------------- | ------ |
 | `scripts/preview-worksheet.sh` | Drafts for an app without a typography check skip that check    | #152   |
-| `scripts/smoke_test.py`        | A new app needs its own entry in `STARTER_PLAYS`                | —      |
 | Coverage gate                  | Measured on Petits Pas                                          | —      |
 | JVM unit and screenshot tests  | Drive the Petits Pas screens in French, with one set of goldens | —      |
 

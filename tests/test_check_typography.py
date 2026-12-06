@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
-COMMAND = REPO / "scripts/check_french_typography.py"
+COMMAND = REPO / "scripts/check_typography.py"
 NNBSP, NBSP = "\u202f", "\u00a0"
 
 
@@ -22,7 +22,10 @@ class FrenchTypographyTest(unittest.TestCase):
     def check(self, game: Any) -> subprocess.CompletedProcess[str]:
         self.draft.write_text(json.dumps(game, ensure_ascii=False), encoding="utf-8")
         return subprocess.run(
-            [sys.executable, COMMAND, self.draft], capture_output=True, text=True, cwd=REPO
+            [sys.executable, COMMAND, "--language", "fr", self.draft],
+            capture_output=True,
+            text=True,
+            cwd=REPO,
         )
 
     def test_clean_draft_has_no_findings(self) -> None:
@@ -90,7 +93,7 @@ class FrenchTypographyTest(unittest.TestCase):
         for name, fields in expected.items():
             with self.subTest(draft=name):
                 result = subprocess.run(
-                    [sys.executable, COMMAND, fixtures / name],
+                    [sys.executable, COMMAND, "--language", "fr", fixtures / name],
                     capture_output=True,
                     text=True,
                     cwd=REPO,
@@ -102,7 +105,10 @@ class FrenchTypographyTest(unittest.TestCase):
     def test_unreadable_draft_is_an_error(self) -> None:
         self.draft.write_text("{broken", encoding="utf-8")
         result = subprocess.run(
-            [sys.executable, COMMAND, self.draft], capture_output=True, text=True, cwd=REPO
+            [sys.executable, COMMAND, "--language", "fr", self.draft],
+            capture_output=True,
+            text=True,
+            cwd=REPO,
         )
         self.assertEqual(result.returncode, 2)
         self.assertIn("cannot read", result.stderr)
@@ -110,3 +116,21 @@ class FrenchTypographyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OtherLanguagesTest(unittest.TestCase):
+    """The same command checks Dutch and English drafts by their own pack's rules."""
+
+    def test_each_language_uses_its_own_rules(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            draft = Path(directory) / "draft.json"
+            draft.write_text(json.dumps({"prompt": f"Combien{NNBSP}?"}), encoding="utf-8")
+            for language, status in (("en", 1), ("nl", 1), ("fr", 0)):
+                with self.subTest(language=language):
+                    result = subprocess.run(
+                        [sys.executable, COMMAND, "--language", language, draft],
+                        capture_output=True,
+                        text=True,
+                        cwd=REPO,
+                    )
+                    self.assertEqual(result.returncode, status, result.stdout + result.stderr)

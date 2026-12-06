@@ -30,7 +30,7 @@ Read the game's `year` and apply the [Flemish level guidance](../../../docs/flem
 Dutch puts no space before `; : ! ?`, writes the apostrophe as ’ (U+2019) and quotes with “ ” or ‘ ’. Run the checker on a draft and get exit status 0 before preview:
 
 ```sh
-python3 scripts/check_dutch_typography.py "$draft_path"
+python3 scripts/check_typography.py --language nl "$draft_path"
 ```
 
 A lone `?` standing for a blank in `visualRows` (`4 + ? = 9`) is not punctuation and passes. For app strings, read each literal for the same rules.

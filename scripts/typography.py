@@ -1,4 +1,5 @@
-"""Shared draft text traversal and punctuation rules for English and Dutch."""
+"""Draft text traversal and matching for the language packs' typography checks, and the curly
+quote rules that English and Dutch share."""
 
 import re
 from collections.abc import Iterator
@@ -18,7 +19,8 @@ def strings(value: Any, path: str) -> Iterator[tuple[str, str]]:
             yield from strings(item, f"{path}[{index}]")
 
 
-ENGLISH_DUTCH_RULES = [
+# No space before ; : ! or ?, “ ” quotes and ’ apostrophes, as English and Dutch write them.
+CURLY_QUOTE_RULES = [
     # A space of any width between a word and its ; : ! or ? is French typography.
     (re.compile(f"(?<=\\w)[ {NBSP}{NNBSP}]+[;:!?]"), "remove the space before {char}"),
     (re.compile("[«»]"), "use “ ” instead of {char}"),
@@ -40,5 +42,5 @@ def match_findings(
                 yield f"{path}: col {match.start() + 1}: {message.format(char=char)}: {shown}"
 
 
-def english_dutch_findings(game: Any) -> Iterator[str]:
-    return match_findings(game, ENGLISH_DUTCH_RULES, trim=f" {NBSP}{NNBSP}")
+def curly_quote_findings(game: Any) -> Iterator[str]:
+    return match_findings(game, CURLY_QUOTE_RULES, trim=f" {NBSP}{NNBSP}")

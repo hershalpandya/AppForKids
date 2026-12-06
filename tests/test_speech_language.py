@@ -8,9 +8,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 import read_aloud  # noqa: E402
+from language_packs.en import INDIAN_ENGLISH  # noqa: E402
+from language_packs.fr import FRENCH  # noqa: E402
+from language_packs.nl import DUTCH  # noqa: E402
 from languages import speech_for_app as for_app  # noqa: E402
 from release import ReleaseError  # noqa: E402
-from speech_language import DUTCH, FRENCH, INDIAN_ENGLISH  # noqa: E402
 
 MP3_FRAME = bytes.fromhex("fff364c4") + bytes(140)
 
@@ -22,7 +24,7 @@ class SpeechLanguageTest(unittest.TestCase):
         self.assertIs(for_app("little-steps"), INDIAN_ENGLISH)
 
     def test_french_adapter_keeps_the_read_aloud_names(self) -> None:
-        self.assertEqual(read_aloud.STYLE, FRENCH.style)
+        self.assertIs(read_aloud.LANGUAGE, FRENCH)
         self.assertEqual(read_aloud.SETTINGS["style"], FRENCH.style)
         self.assertEqual(read_aloud.VOICE_SETTINGS, read_aloud.voice_settings(FRENCH))
         self.assertEqual(FRENCH.comparable("trois quarts"), FRENCH.comparable("3/4"))

@@ -18,8 +18,8 @@ import app_coverage
 from app_registry import default_app_id, registry
 from app_strings import AppStrings
 
-# The app under test; its controls are found by the app's own strings and its games by
-# STARTER_PLAYS below (Little Steps: #150).
+# The app under test; its controls are found by the app's own strings and its starters by its
+# flavor's smoke-test.json, or by its own walk in DETAILED_WALKS below.
 APP = registry().app(default_app_id())
 UI = AppStrings.load(APP)
 # The coverage build type installs as be.hershalpandya.appforkids.coverage.
@@ -809,16 +809,26 @@ def play_two_starters(choices_id: str, pairs_id: str, empty_year: str) -> None:
     airplane_mode_is_on()
 
 
-# Each packaged app's walk through its own bundled starters.
-STARTER_PLAYS: dict[str, Callable[[], None]] = {
-    "petits-pas": play_starter,
-    "kleine-stapjes": lambda: play_two_starters(
-        "splitsen-en-optellen-tot-10", "tel-en-koppel", empty_year="Leerjaar 2"
-    ),
-    "little-steps": lambda: play_two_starters(
-        "tens-and-ones", "opposite-words", empty_year="Class 3"
-    ),
-}
+# Petits Pas keeps its own detailed walk, written before apps had their own folders.
+DETAILED_WALKS: dict[str, Callable[[], None]] = {"petits-pas": play_starter}
+
+
+def play_app_starters() -> None:
+    """The app's walk through its bundled starters: its detailed walk, or the two-starter walk
+    over the tap-to-choose and matching starters its flavor's smoke-test.json names."""
+    walk = DETAILED_WALKS.get(APP.id)
+    if walk is not None:
+        walk()
+        return
+    plan_path = APP.folder / "smoke-test.json"
+    try:
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        choices, pairs, empty_year = plan["choices"], plan["pairs"], plan["emptyYear"]
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise AssertionError(
+            f"{plan_path}: name the app's choices and pairs starters and an emptyYear"
+        ) from error
+    play_two_starters(choices, pairs, empty_year=empty_year)
 
 
 def run(report_directory: Path) -> int:
@@ -826,7 +836,7 @@ def run(report_directory: Path) -> int:
     started = time.monotonic()
     failure = None
     try:
-        STARTER_PLAYS[APP.id]()
+        play_app_starters()
     except Exception:
         failure = traceback.format_exc()
         print(failure, file=sys.stderr)
