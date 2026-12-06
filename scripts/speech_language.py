@@ -222,7 +222,18 @@ ENGLISH_TENS = {
         ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"], start=2
     )
 }
-ENGLISH_FRACTIONS = {"2": "half", "3": "third", "4": "quarter", "8": "eighth"}
+ENGLISH_FRACTIONS = {
+    "2": ("half", "halves"),
+    "3": ("third", "thirds"),
+    "4": ("quarter", "quarters"),
+    "8": ("eighth", "eighths"),
+}
+
+
+def english_spoken_fraction(match: re.Match[str]) -> str:
+    numerator, denominator = match.groups()
+    singular, plural = ENGLISH_FRACTIONS[denominator]
+    return f"{numerator} {singular if int(numerator) == 1 else plural}"
 
 
 def indian_english_comparable(text: str) -> str:
@@ -235,7 +246,7 @@ def indian_english_comparable(text: str) -> str:
     )
     text = re.sub(
         r"(\d+)\s*/\s*([2348])\b",
-        lambda match: f"{match[1]} {ENGLISH_FRACTIONS[match[2]]}",
+        english_spoken_fraction,
         text,
     )
     text = re.sub(
@@ -247,26 +258,21 @@ def indian_english_comparable(text: str) -> str:
         ),
         text,
     )
+    text = re.sub(r"(?<!\w)-(?=\s*\d)|(?<=\d)-(?=\s*\d)", " minus ", text)
     text = text.replace("+", " plus ").replace("−", " minus ").replace("×", " times ")
     text = text.replace("=", " equals ")
-    equivalents = {
-        **ENGLISH_SMALL_NUMBERS,
-        "a": "1",
-        "halves": "half",
-        "thirds": "third",
-        "quarters": "quarter",
-        "eighths": "eighth",
-    }
-    return " ".join(equivalents.get(word, word) for word in re.findall(r"[\w']+", text))
+    return " ".join(ENGLISH_SMALL_NUMBERS.get(word, word) for word in re.findall(r"[\w']+", text))
 
 
 INDIAN_ENGLISH = SpeechLanguage(
     locale="en-IN",
     style="Speak gently and clearly in Indian English to a young child.",
     voice_instruction=re.compile(
-        r"\b(?:speak|read|say|pronounce)\b[^.!?]*"
-        r"\b(?:gently|slowly|clearly|softly|distinctly|only|aloud in|voice|accent)\b"
-        r"|\bin Indian English\b|\bstyle\b",
+        r"\b(?:speak|read|say|pronounce)\s+"
+        r"(?:(?:gently|slowly|clearly|softly|distinctly)[ ,]+(?:and )?)*in Indian English\b"
+        r"|\b(?:speak|read|say|pronounce)\b[^.!?]*\bin an? [^.!?]+\b(?:voice|accent)\b"
+        r"|\b(?:use|adopt)\s+(?:an?\s+)?Indian English (?:voice|accent)\b"
+        r"|\b(?:voice|speech) style\s*:",
         re.IGNORECASE,
     ),
     transcribe_prompt=(
@@ -276,6 +282,6 @@ INDIAN_ENGLISH = SpeechLanguage(
     ),
     clip_heading="Clip {number}:",
     worked_example="Example",
-    problem_marker="PROBLEM",
+    problem_marker="[PROBLEM:",
     comparable=indian_english_comparable,
 )

@@ -14,7 +14,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from typography import NBSP, NNBSP, strings
+from typography import NBSP, NNBSP, match_findings
 
 RULES = [
     # A ; ! or ? needs U+202F before it, except after another ! or ?.
@@ -29,11 +29,7 @@ RULES = [
 
 
 def findings(game: Any) -> Iterator[str]:
-    for path, text in strings(game, ""):
-        for pattern, message in RULES:
-            for match in pattern.finditer(text):
-                shown = text.replace(NNBSP, "⍽").replace(NBSP, "␣")
-                yield f"{path}: col {match.start() + 1}: {message.format(char=match.group())}: {shown}"
+    return match_findings(game, RULES)
 
 
 def main() -> int:

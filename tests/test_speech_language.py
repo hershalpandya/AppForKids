@@ -38,10 +38,24 @@ class SpeechLanguageTest(unittest.TestCase):
         same = INDIAN_ENGLISH.comparable
         self.assertEqual(same("Twenty-four plus six equals thirty."), same("24 + 6 = 30"))
         self.assertEqual(same("Three quarters."), same("3/4"))
+        self.assertEqual(same("One quarter."), same("1/4"))
+        self.assertEqual(same("Ten minus two."), same("10 - 2"))
+        self.assertNotEqual(same("10 - 2"), same("10 2"))
+        self.assertEqual(same("Choose minus four."), same("Choose -4."))
+        self.assertNotEqual(same("Choose -4."), same("Choose 4."))
+        self.assertNotEqual(same("one quarter"), same("one quarters"))
+        self.assertNotEqual(same("Name the letter A."), same("Name the letter one."))
         self.assertNotEqual(same("forty-five"), same("fifty-four"))
         self.assertNotEqual(same("forty or five"), same("forty-five"))
         self.assertTrue(INDIAN_ENGLISH.voice_instruction.search("Speak slowly in Indian English."))
-        self.assertFalse(INDIAN_ENGLISH.voice_instruction.search("Tap the number with four tens."))
+        self.assertTrue(INDIAN_ENGLISH.voice_instruction.search(INDIAN_ENGLISH.style))
+        for prompt in (
+            "Tap the number with four tens.",
+            "Say only the number in the tens place.",
+            "Read the story in Indian English.",
+        ):
+            with self.subTest(prompt=prompt):
+                self.assertFalse(INDIAN_ENGLISH.voice_instruction.search(prompt))
 
     def test_voice_instructions_are_refused_in_each_language(self) -> None:
         self.assertTrue(DUTCH.voice_instruction.search("Spreek rustig, tegen een kind."))
@@ -75,6 +89,26 @@ class SpeechLanguageTest(unittest.TestCase):
                 self.assertEqual(read_aloud.transcribe(review), ["noise"])
         finally:
             read_aloud.use_language(FRENCH)
+
+    def test_english_transcript_flags_only_the_problem_tag(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            review = Path(directory)
+            text = "Solve the problem."
+            for key in ("clean", "noisy"):
+                (review / f"{key}.mp3").write_bytes(MP3_FRAME * 40)
+            (review / "review.json").write_text(
+                json.dumps({key: {"text": text} for key in ("clean", "noisy")}),
+                encoding="utf-8",
+            )
+            (review / "transcripts.json").write_text(
+                json.dumps({"clean": text, "noisy": text + " [PROBLEM: music]"}),
+                encoding="utf-8",
+            )
+            try:
+                read_aloud.use_language(INDIAN_ENGLISH)
+                self.assertEqual(read_aloud.transcribe(review), ["noisy"])
+            finally:
+                read_aloud.use_language(FRENCH)
 
     def test_check_command_uses_the_app_language_and_audio(self) -> None:
         for app in ("petits-pas", "kleine-stapjes", "little-steps"):

@@ -1,6 +1,6 @@
 ---
 name: worksheet-to-game
-description: Turn worksheet images, a scanned PDF, a transcription or a researched topic into a playable AppForKids draft for Petits Pas P1–P6, Kleine Stapjes Leerjaar 1–6 or Little Steps Classes 1–5. Use for a new worksheet game, a game with no worksheet, or a parent's correction to an existing draft.
+description: Turn worksheets or researched topics into AppForKids drafts and revise them after parent corrections.
 ---
 
 ## Resolve a new request
@@ -23,18 +23,15 @@ the intake is not resolved.
 Ask the parent only about unresolved choices, preserving the other values, then run the command
 again. Explain an unsupported cross-language route using its returned message; never start a draft
 for it. Once `ok` is true, use the resolved profile, grade and route for the draft, apply every
-returned review requirement, and save the complete result in the private source review. Petits
-Pas accepts P1 to P6, Kleine Stapjes Leerjaar 1 to 6 and Little Steps Classes 1 to 5.
-The registry's `draftGrades` defines the supported grades.
+returned review requirement, and save the complete result in the private source review.
 
-Each app writes in its own language, with its own guidance. Wherever a step below says the app's
-language review, level guidance, curriculum or typography checker, use the row of the target app:
+Use the resolved app's guidance for curriculum, grade fit and language review.
 
-| App            | Language review                  | Level guidance                                                                  | Curriculum                                                                                     | Typography checker                   |
-| -------------- | -------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------ |
-| Petits Pas     | `french-language-review`         | [French level guidance](../../../docs/french-level-guidance.md)                 | FWB référentiels (for example [mathematics](https://ifpc.cfwb.be/v5/documents/tc/refMATH.pdf)) | `scripts/check_french_typography.py` |
-| Kleine Stapjes | `flemish-dutch-language-review`  | [Flemish level guidance](../../../docs/flemish-level-guidance.md)               | Flemish minimumdoelen and the school's own materials                                           | `scripts/check_dutch_typography.py`  |
-| Little Steps   | `indian-english-language-review` | [Indian English level guidance](../../../docs/indian-english-level-guidance.md) | CBSE frameworks, NCERT class materials and the school's own materials                          | Shared draft check                   |
+| App            | Language review                  | Level guidance                                                                  | Curriculum                                                                                     |
+| -------------- | -------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Petits Pas     | `french-language-review`         | [French level guidance](../../../docs/french-level-guidance.md)                 | FWB référentiels (for example [mathematics](https://ifpc.cfwb.be/v5/documents/tc/refMATH.pdf)) |
+| Kleine Stapjes | `flemish-dutch-language-review`  | [Flemish level guidance](../../../docs/flemish-level-guidance.md)               | Flemish minimumdoelen and school materials                                                     |
+| Little Steps   | `indian-english-language-review` | [Indian English level guidance](../../../docs/indian-english-level-guidance.md) | CBSE frameworks, NCERT class materials and school materials                                    |
 
 ## Read the source
 
@@ -61,9 +58,9 @@ Dispatch one reviewer per lens the content needs, in parallel, on a cheaper mode
 
 Before every preview, for a new draft and after each correction, call the Skill tool with the
 app's language review on that revision. Record its language review section in the source review;
-the private draft command copies it into the generated answer key and checks the app's
-typography. The step is done when both files contain the review for that revision and the app's
-typography checker exits 0 on the draft.
+the `worksheet_drafts.py create` or `revise` command checks the app's typography and copies
+the review into that revision's generated answer key. Confirm the command exits 0 and the review
+appears in both files.
 
 After the language review, follow [worksheet presentation guidance](../../../docs/parent-handoff.md#symbols-and-read-aloud-for-worksheet-drafts) to decide which prompts, choices and feedback need symbols or audio for this worksheet and year. Record the rationale, exact texts, keys and approval status in the private source review. Add the symbols and approved clip keys to the draft, then check them in the preview.
 
@@ -76,7 +73,7 @@ Every new game gets its own card picture, so it looks as lively as the starters 
 Select an Android emulator using `adb devices` and `ANDROID_SERIAL` when needed. Start a tablet AVD with its window visible. If no AVD exists, use the [CI tablet setup](../../../.github/workflows/android-apk.yml) as a reference and select a system image that matches the host architecture. Save the reviewed revision with the private draft command and use the printed game path as
 `draft_path`. Complete the private [review evidence](../../../docs/worksheet-drafts.md#review-before-each-preview) for that revision. From the checkout, include the app ID as `app` in the game JSON and run `bash scripts/preview-worksheet.sh --review "$review_path" --snapshot "$snapshot_path" --build "$draft_path"` with a private snapshot path to build, install and launch the preview app. After a correction, review the new revision and use its new evidence; omit `--build` only when the installed APK has the required assets.
 
-Inspect the preview app (**Petits Pas · Aperçu**, **Kleine Stapjes · Proefversie**, **Little Steps · Preview**) for its draft banner (**Aperçu du brouillon**, **Voorbeeld van het ontwerp**, **Draft preview**) and resolve any draft error (**Impossible d’ouvrir le brouillon.**, **Het ontwerp kan niet geopend worden.**, **Couldn’t open the draft.**). In the all-games catalogue, check the draft’s year and resolved labels, exercise applicable year, subject and topic filters, clear filters and check no-match recovery. A same-ID draft replaces the bundled game and uses its own classification. Open the draft by title and play it against the answer key, including wrong answers, retry hints, correct feedback, completion, replay and return. Check legibility, countable objects, tile states and touch targets against the visual source. Relaunch the preview with `--look papier`, `--look cosmos` and `--look argile` (the default is `bonbon`) and check the card picture, the counting stars and the feedback cards in each look. For a correction, navigate to each changed part and verify the revised content is visible, even when the title is the same. Reopen the verified draft at its instructions screen before reporting it ready.
+Inspect the app's preview name and draft banner. If the preview reports a draft error, resolve it. In the all-games catalogue, check the draft’s year and resolved labels, exercise applicable year, subject and topic filters, clear filters and check no-match recovery. A same-ID draft replaces the bundled game and uses its own classification. Open the draft by title and play it against the answer key, including wrong answers, retry hints, correct feedback, completion, replay and return. Check legibility, countable objects, tile states and touch targets against the visual source. Relaunch the preview with `--look papier`, `--look cosmos` and `--look argile` (the default is `bonbon`) and check the card picture, the counting stars and the feedback cards in each look. For a correction, navigate to each changed part and verify the revised content is visible, even when the title is the same. Reopen the verified draft at its instructions screen before reporting it ready.
 
 Give the parent the source review, answer key, preview title, app ID, game ID, revision, classification and fingerprint printed after opening. List any language findings marked **uncertain, for the parent**. If no emulator is available, open the separate debug preview on the family tablet using the [tablet instructions](../../../docs/agents/developing.md#the-family-tablet).
 

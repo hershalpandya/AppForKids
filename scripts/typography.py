@@ -27,10 +27,18 @@ ENGLISH_DUTCH_RULES = [
 ]
 
 
-def english_dutch_findings(game: Any) -> Iterator[str]:
+def match_findings(
+    game: Any, rules: list[tuple[re.Pattern[str], str]], trim: str = ""
+) -> Iterator[str]:
     for path, text in strings(game, ""):
-        for pattern, message in ENGLISH_DUTCH_RULES:
+        for pattern, message in rules:
             for match in pattern.finditer(text):
                 shown = text.replace(NNBSP, "⍽").replace(NBSP, "␣")
-                char = match.group().strip(f" {NBSP}{NNBSP}")
+                char = match.group()
+                if trim:
+                    char = char.strip(trim)
                 yield f"{path}: col {match.start() + 1}: {message.format(char=char)}: {shown}"
+
+
+def english_dutch_findings(game: Any) -> Iterator[str]:
+    return match_findings(game, ENGLISH_DUTCH_RULES, trim=f" {NBSP}{NNBSP}")

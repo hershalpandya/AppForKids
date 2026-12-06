@@ -13,10 +13,10 @@ description: Review every Little Steps worksheet draft or correction before prev
    and use curly apostrophes and quotation marks. In app strings, preserve numbered placeholders
    and read each resulting sentence with example values.
 3. Solve every question and check its alternatives and feedback against the learning goal. A
-   retry hint gives a strategy. Correct feedback names the answer or the work done. Read the
-   generated answer key against the game. If read-aloud is selected, compare each clip with its
-   text and review pronunciation in Indian English; log that review before preview.
+   retry hint gives a strategy. Correct feedback names the answer or the work done.
 4. Record the revision, Class and findings under `## Language review` in the private source
    review. Name the affected field, correction or remaining uncertainty. Fix errors that could
-   misteach the child or block play before preview. The private draft and preview checks run
-   the app’s typography rules. For app strings, record what was checked in the pull request.
+   misteach the child or block play. After saving the revision, compare the generated answer
+   key with the game. If the draft uses approved clips, compare each clip with its text and
+   record the Indian English pronunciation check in the review evidence before previewing it.
+   For app strings, record what was checked in the pull request.
