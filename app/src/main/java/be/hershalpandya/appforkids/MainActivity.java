@@ -1219,6 +1219,8 @@ public final class MainActivity extends Activity {
     body(
         task,
         getString(R.string.question_progress, round.questionIndex() + 1, round.questionCount()));
+    // Shown, not read aloud: points are hard to follow at six (#92, #125).
+    body(task, pointsText(round.pointsLine(), R.plurals.question_points));
     present(heading(task, question.prompt, 34), question.presentation("prompt"));
     renderQuestionVisuals(task, question);
 
@@ -1291,8 +1293,24 @@ public final class MainActivity extends Activity {
     catalogueButton(task);
   }
 
+  /** The points line (#125), with {@code atStake} naming the question's or the pair's value. */
+  private String pointsText(PointsLine line, int atStake) {
+    switch (line.kind()) {
+      case AT_STAKE:
+        return getResources()
+            .getQuantityString(atStake, line.points(), line.points(), line.score(), line.maximum());
+      case WON:
+        return getResources()
+            .getQuantityString(
+                R.plurals.points_won, line.points(), line.points(), line.score(), line.maximum());
+      default:
+        return getString(R.string.score_so_far, line.score(), line.maximum());
+    }
+  }
+
   private final class MatchingBoard {
     private final TextView progress;
+    private final TextView points;
     private final TextView selection;
     private final LinearLayout feedbackCard;
     private final TextView feedback;
@@ -1335,6 +1353,9 @@ public final class MainActivity extends Activity {
         presentTile(rightTiles[rightIndex], rightPair.right, rightPair.presentation("right"));
       }
       keepWordsWhole(board);
+      // Under the words, where the board has room: the left column would push « Terminer » off the
+      // first screen at 200% text. Shown, not read aloud: points are hard to follow at six (#92).
+      points = body(panes.end, "");
       feedbackCard = card(status, c.surface());
       feedback = body(feedbackCard, "");
       speakers.add(
@@ -1429,6 +1450,7 @@ public final class MainActivity extends Activity {
       boolean complete = matchingRound.isComplete();
       progress.setText(
           getString(R.string.pair_progress, matchingRound.matchedCount(), leftTiles.length));
+      points.setText(pointsText(matchingRound.pointsLine(), R.plurals.pair_points));
       selection.setText(
           selected == MatchingRound.NO_SELECTION
               ? getString(R.string.pick_left_word)

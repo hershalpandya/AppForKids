@@ -128,6 +128,21 @@
     <!-- “van” is “of” between two numbers, not a counted noun: no plural needed. -->
     <string name="question_progress" tools:ignore="PluralsCandidate">Vraag %1$d van %2$d</string>
     <string name="pair_progress" tools:ignore="PluralsCandidate">Paren gekoppeld: %1$d van %2$d</string>
+    <!-- The points line on a question or matching screen (#125): what the question or chosen
+      pair is still worth, what it just won, and the score so far out of the maximum. -->
+    <plurals name="question_points">
+        <item quantity="one">Deze vraag: %1$d punt · Score: %2$d/%3$d</item>
+        <item quantity="other">Deze vraag: %1$d punten · Score: %2$d/%3$d</item>
+    </plurals>
+    <plurals name="pair_points">
+        <item quantity="one">Dit paar: %1$d punt · Score: %2$d/%3$d</item>
+        <item quantity="other">Dit paar: %1$d punten · Score: %2$d/%3$d</item>
+    </plurals>
+    <plurals name="points_won">
+        <item quantity="one">+%1$d punt · Score: %2$d/%3$d</item>
+        <item quantity="other">+%1$d punten · Score: %2$d/%3$d</item>
+    </plurals>
+    <string name="score_so_far">Score: %1$d/%2$d</string>
     <string name="pick_left_word">Tik op een kaartje links.</string>
     <string name="chosen_word">Gekozen kaartje: %1$s</string>
     <string name="matched_word">%1$s, gekoppeld</string>

@@ -156,6 +156,15 @@ final class GameRound {
     return score;
   }
 
+  /** The points line under « Question n sur m »: this question's value, or what it just won. */
+  PointsLine pointsLine() {
+    int attemptsSoFar = attempts[questionIndex];
+    int maximum = 2 * questionCount();
+    return isAnswered()
+        ? PointsLine.won(attemptsSoFar, score(), maximum)
+        : PointsLine.atStake(attemptsSoFar, score(), maximum);
+  }
+
   static int points(int attempts) {
     if (attempts <= 0 || attempts >= 3) return 0;
     return attempts == 1 ? 2 : 1;
