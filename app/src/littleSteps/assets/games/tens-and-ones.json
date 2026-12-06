@@ -1,0 +1,59 @@
+{
+  "app": "little-steps",
+  "schemaVersion": 2,
+  "id": "tens-and-ones",
+  "revision": 1,
+  "year": "Class 2",
+  "type": "tap-to-choose",
+  "title": "Tens and Ones",
+  "objective": "Build and split two-digit numbers.",
+  "instructions": "Look at the tens and ones. Tap one answer.",
+  "workedExample": "Example: 3 tens make 30. Add 4 ones to make 34.",
+  "questionOrder": "shuffled",
+  "completionMessage": "You built and split numbers using tens and ones.",
+  "vocabularyVersion": 1,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["place-value"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which number has 4 tens and 6 ones?",
+      "visualRows": [],
+      "choices": ["46", "64", "40"],
+      "answer": "46",
+      "correctFeedback": "4 tens make 40. Add 6 ones to make 46.",
+      "retryFeedback": "Build the tens first. Then add the ones."
+    },
+    {
+      "prompt": "How many tens are in 72?",
+      "visualRows": [],
+      "choices": ["2", "7", "9"],
+      "answer": "7",
+      "correctFeedback": "The 7 is in the tens place, so 72 has 7 tens.",
+      "retryFeedback": "In a two-digit number, look at the digit on the left."
+    },
+    {
+      "prompt": "Which number has 5 tens and 0 ones?",
+      "visualRows": [],
+      "choices": ["5", "55", "50"],
+      "answer": "50",
+      "correctFeedback": "You made 50 with 5 tens and no ones.",
+      "retryFeedback": "Count in tens. What goes in the ones place when there are no ones?"
+    },
+    {
+      "prompt": "Which shows the tens and ones in 38?",
+      "visualRows": [],
+      "choices": [
+        "8 tens and 3 ones",
+        "3 tens and 8 ones",
+        "3 tens and 5 ones"
+      ],
+      "answer": "3 tens and 8 ones",
+      "correctFeedback": "The 3 shows 3 tens. The 8 shows 8 ones.",
+      "retryFeedback": "Read the tens on the left and the ones on the right."
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import sys
 import time
 import traceback
 import xml.etree.ElementTree as ET
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -719,11 +719,16 @@ def open_child_chooser() -> None:
     raise AssertionError("The child chooser did not open")
 
 
-def play_kleine_stapjes_starters() -> None:
-    """Both Leerjaar 1 starters, offline, for two children whose results stay apart."""
-    splitsen = bundled_game("splitsen-en-optellen-tot-10")
-    koppel = bundled_game("tel-en-koppel")
-    year, empty_year = "Leerjaar 1", "Leerjaar 2"
+def play_two_starters(choices_id: str, pairs_id: str, empty_year: str) -> None:
+    """A tap-to-choose and a matching starter, offline, for two children whose results stay apart."""
+    choices = bundled_game(choices_id)
+    pairs = bundled_game(pairs_id)
+    [chosen] = choices["classification"]
+    [matched] = pairs["classification"]
+    choices_best = UI.text(
+        "best_score", 2 * len(choices["questions"]) - 1, 2 * len(choices["questions"])
+    )
+    pairs_best = UI.text("best_score", 2 * len(pairs["pairs"]) - 1, 2 * len(pairs["pairs"]))
     all_years = UI.text("year_filter", UI.text("all_years_short"))
     airplane_mode_is_on()
     restart_app()
@@ -733,50 +738,49 @@ def play_kleine_stapjes_starters() -> None:
     add_child("Bob")
     tap("Alice")
     visible(UI.text("games"))
-    visible(splitsen["title"])
-    visible(koppel["title"])
+    visible(choices["title"])
+    visible(pairs["title"])
 
-    choose_filter(all_years, year)
+    choose_filter(all_years, choices["year"])
     choose_filter(
         UI.text("subject_filter", UI.text("all_subjects_short")),
-        classification_label("mathematics"),
+        classification_label(chosen["subject"]),
     )
     choose_filter(
         UI.text("topic_filter", UI.text("all_topics_short")),
-        classification_label("mathematics", "splitting"),
+        classification_label(chosen["subject"], chosen["topics"][0]),
     )
-    visible(splitsen["objective"], absent=(koppel["title"],))
-    tap(splitsen["title"])
-    visible(splitsen["workedExample"])
+    visible(choices["objective"], absent=(pairs["title"],))
+    tap(choices["title"])
+    visible(choices["workedExample"])
     tap(UI.text("play"))
-    play_choices(splitsen)
+    play_choices(choices)
     tap(UI.text("back_to_catalogue"))
     visible(UI.text("game_done"))
-    count = len(splitsen["questions"])
-    visible(UI.text("best_score", 2 * count - 1, 2 * count))
+    visible(choices_best)
 
     tap(UI.text("filters"), scroll_up_first=True)
-    tap(UI.text("year_filter", year))
+    tap(UI.text("year_filter", choices["year"]))
     tap(empty_year)
     visible(UI.text("no_games_for_filter"))
     tap(UI.text("clear_filters"))
     choose_filter(
         UI.text("topic_filter", UI.text("all_topics_short")),
-        classification_label("mathematics", "counting"),
+        classification_label(matched["subject"], matched["topics"][0]),
     )
-    visible(koppel["objective"], absent=(splitsen["title"],))
-    tap(koppel["title"])
-    visible(koppel["workedExample"])
+    visible(pairs["objective"], absent=(choices["title"],))
+    tap(pairs["title"])
+    visible(pairs["workedExample"])
     tap(UI.text("play"))
-    play_pairs(koppel)
+    play_pairs(pairs)
     tap(UI.text("back_to_catalogue"))
-    visible(UI.text("best_score", 5, 6))
+    visible(pairs_best)
 
     open_child_chooser()
     tap("Bob")
     tap(UI.text("filters"))
     tap(UI.text("clear_filters"))
-    visible(splitsen["title"], absent=(UI.text("game_done"),))
+    visible(choices["title"], absent=(UI.text("game_done"),))
     visible(UI.text("playing_for", "Bob"), scroll_up_first=True)
 
     restart_app()
@@ -784,7 +788,7 @@ def play_kleine_stapjes_starters() -> None:
     visible("Bob")
     tap("Alice")
     visible(UI.text("game_done"))
-    visible(UI.text("best_score", 5, 6))
+    visible(pairs_best)
     open_child_chooser()
     tap(UI.text("parents_area"))
     pass_parent_check()
@@ -798,7 +802,15 @@ def play_kleine_stapjes_starters() -> None:
 
 
 # Each packaged app's walk through its own bundled starters.
-STARTER_PLAYS = {"petits-pas": play_starter, "kleine-stapjes": play_kleine_stapjes_starters}
+STARTER_PLAYS: dict[str, Callable[[], None]] = {
+    "petits-pas": play_starter,
+    "kleine-stapjes": lambda: play_two_starters(
+        "splitsen-en-optellen-tot-10", "tel-en-koppel", empty_year="Leerjaar 2"
+    ),
+    "little-steps": lambda: play_two_starters(
+        "tens-and-ones", "opposite-words", empty_year="Class 3"
+    ),
+}
 
 
 def run(report_directory: Path) -> int:
