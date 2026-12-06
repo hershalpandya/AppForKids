@@ -1,6 +1,6 @@
 ---
 name: pick-up-github-issue
-description: Pick up a GitHub issue, ask for decisions before Go, then own implementation, review, testing, merge, and closure.
+description: Pick up a GitHub issue, ask for decisions before Go, then work autonomously through implementation, review, testing, merge, and closure.
 ---
 
 # Pick up a GitHub issue
@@ -26,6 +26,21 @@ and continue the work.
 Own the issue through implementation, testing, merge, and closure, subject to any limits I set.
 Follow the repo's workflow.
 
+### Autonomy
+
+After Go, work autonomously to the end. Settle each later choice yourself with the recommended
+default and record it in the PR.
+
+Wherever a skill or doc asks the parent or lead developer to approve something (clips, a card
+picture, a game fingerprint, starter sign-off), dispatch an independent fresh-context review agent
+with the evidence instead. Its APPROVE, with no blocking findings, is the approval: record it where
+the workflow records approvals and name the agent review as the approver. A REJECT is a finding to
+fix and review again.
+
+Gemini calls are the one checkpoint: they cost money. Before any Gemini call, follow
+`$gemini-calls`, then ask me in chat with the model, call count and estimated cost, and wait for
+my yes. Keep going on independent work while you wait.
+
 ### Required skills
 
 - **`$code-review`** for every change. Run the Spec and Standards reviews with fresh-context
@@ -45,7 +60,8 @@ equivalent repo workflow and report what you could verify.
 ## Finish
 
 Exercise the changed behavior through its normal entry point. On the family tablet, verify media
-volume is **0** before testing. Ask before raising it and restore the original settings afterward.
+volume is **0** before testing and restore the original settings afterward. Verify audible
+playback by transcript and offline playback with airplane mode on, keeping the volume at 0.
 
 Track CI on the merge candidate. Diagnose failures, retry transient failures, and rerun checks
 affected by fixes. Record which acceptance items passed, which still need evidence, and which I
@@ -53,6 +69,7 @@ explicitly waived.
 
 Honor any merge hold. Otherwise, when the required reviews, checks, and acceptance items are
 satisfied or explicitly waived, merge the PR if one is needed. Verify the issue is closed. If the
-merge didn't close it automatically, close it. Report the PR, merge result, and any outstanding
-work. If something needs my action, ask for that specific action and keep going on independent
+merge didn't close it automatically, close it. Report the PR, merge result, the agent
+approvals you recorded, and any outstanding work. If something only I can do blocks the issue,
+such as typing the signing password, ask for that specific action and keep going on independent
 work.

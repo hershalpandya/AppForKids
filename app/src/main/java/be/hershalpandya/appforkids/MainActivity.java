@@ -52,6 +52,12 @@ import org.json.JSONException;
 
 public final class MainActivity extends Activity {
 
+  /**
+   * From the third school year (P3, Leerjaar 3, Class 3) a game's 🔊 buttons wait a moment, so the
+   * child tries reading first. Every app lists its grades from the first year, so this is index 2.
+   */
+  private static final int FIRST_READ_FIRST_GRADE = 2;
+
   /** The look the parent chose, and its colours ({@link Look}). */
   private Look look;
 
@@ -382,7 +388,7 @@ public final class MainActivity extends Activity {
 
   private void startSpeakerScreen() {
     speakers.startScreen(
-        screen.isGame() && GameDefinition.gradeIndex(game.year) >= GameDefinition.gradeIndex("P3"));
+        screen.isGame() && GameDefinition.gradeIndex(game.year) >= FIRST_READ_FIRST_GRADE);
   }
 
   private void show(Screen next) {

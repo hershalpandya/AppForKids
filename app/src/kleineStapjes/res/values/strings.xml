@@ -128,8 +128,8 @@
     <!-- “van” is “of” between two numbers, not a counted noun: no plural needed. -->
     <string name="question_progress" tools:ignore="PluralsCandidate">Vraag %1$d van %2$d</string>
     <string name="pair_progress" tools:ignore="PluralsCandidate">Paren gekoppeld: %1$d van %2$d</string>
-    <string name="pick_left_word">Tik op een woord links.</string>
-    <string name="chosen_word">Gekozen woord: %1$s</string>
+    <string name="pick_left_word">Tik op een kaartje links.</string>
+    <string name="chosen_word">Gekozen kaartje: %1$s</string>
     <string name="matched_word">%1$s, gekoppeld</string>
     <string name="left_column">Links</string>
     <string name="right_column">Rechts</string>
