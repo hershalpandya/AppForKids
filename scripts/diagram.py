@@ -903,9 +903,9 @@ def planet_drawing(request: dict[str, Any]) -> dw.Drawing:
     if name == "sun":
         drawing.append(sun(clay, width / 2, height / 2, height * 0.32))
     elif name == "saturn":
-        drawing.append(planet(clay, name, width / 2, height / 2, width * 0.44 / SATURN_RING))
+        drawing.append(planet(clay, name, width / 2, height / 2, width * 0.42 / SATURN_RING))
     else:
-        drawing.append(planet(clay, name, width / 2, height / 2, height * 0.44))
+        drawing.append(planet(clay, name, width / 2, height / 2, height * 0.4))
     return drawing
 
 
