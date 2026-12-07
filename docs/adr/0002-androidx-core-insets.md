@@ -28,7 +28,7 @@ Compose would rewrite the screen that #35 is about to change and would touch pro
 ## When a device check is warranted
 
 - Inset or window changes: run the existing API 35 CI jobs. If the change can behave differently below Android 11, also run the matrix probe on the `verify/issue-49-insets` branch.
-- Layout at large text sizes, touch targets, the Samsung keyboard, or anything the child sees and touches: one family-tablet session using the `coverage` build, following [developing](../agents/developing.md). Share that session between tickets that change the same controls.
+- Anything the child sees and touches: the emulator first, then a family-tablet session only for what the `testing` skill lists as tablet-only, such as the Samsung keyboard, real touch and Android 12's large text. Share that session between tickets that change the same controls.
 
 ## Pilot result
 

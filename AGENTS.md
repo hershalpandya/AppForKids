@@ -2,6 +2,10 @@
 
 ## Agent skills
 
+### Testing
+
+Call the `testing` skill before you test, verify or check any change, whatever skill or prompt started the task.
+
 ### Issue tracker
 
 Read [issue tracker operations](docs/agents/issue-tracker.md) when reading, publishing or updating GitHub issues.

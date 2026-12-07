@@ -65,7 +65,7 @@ Every new game gets its own card picture, so it looks as lively as the starters 
 
 ## Open the preview
 
-Select an Android emulator using `adb devices` and `ANDROID_SERIAL` when needed. Start a tablet AVD with its window visible. If no AVD exists, use the [CI tablet setup](../../../.github/workflows/android-apk.yml) as a reference and select a system image that matches the host architecture.
+Prepare the emulator with `scripts/test-devices.sh emulator`, as in the `testing` skill, and export the `ANDROID_SERIAL` it prints. If no AVD exists, use the [CI tablet setup](../../../.github/workflows/android-apk.yml) as a reference and select a system image that matches the host architecture.
 
 After review and presentation, save the revision with the [private draft command](../../../docs/worksheet-drafts.md).
 The `worksheet_drafts.py create` or `revise` command checks the app's typography and generates an
