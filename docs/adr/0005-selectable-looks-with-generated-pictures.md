@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by ADR-0009
 ---
 
 # Selectable looks with generated pictures
@@ -10,7 +10,7 @@ look changes: game rules, scoring, French text and the [design rules](../propose
 stay.
 
 The per-look picture variation recorded here is superseded by [ADR 0006](0006-shared-clay-art.md).
-The four colour palettes and button shapes remain selectable.
+[ADR 0009](0009-retire-selectable-looks.md) retires the selectable palettes and button shapes.
 
 We give the app four looks the parent switches in « Espace parents ». Each is a set of colours in
 `Look.java`, a chunky "press-down" button shape, and four pictures: a backdrop, a guide in two

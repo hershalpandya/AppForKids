@@ -14,7 +14,8 @@ art manifest requires only that shared set plus the shared game-card pictures. `
 generates and approves those assets, and the app continues to work offline after packaging.
 
 This supersedes the per-look illustration arrangement in [ADR 0005](0005-selectable-looks-with-generated-pictures.md).
-It leaves the four colour palettes, button shapes, OpenMoji controls and game rules unchanged.
+It left the four colour palettes and button shapes selectable.
+[ADR 0009](0009-retire-selectable-looks.md) retires that choice and retains the shared clay art.
 
 ## Consequences
 
