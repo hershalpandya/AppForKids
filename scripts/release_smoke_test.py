@@ -54,6 +54,7 @@ def verify_catalogue(apk: Path) -> None:
                 "assets/classification-v2.json",
                 "assets/classification-v3.json",
                 "assets/classification-v4.json",
+                "assets/classification-v5.json",
                 catalogue,
                 *(f"assets/games/{entry}" for entry in approved),
                 *ART_PROFILE_ASSETS,
