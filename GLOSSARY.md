@@ -40,9 +40,12 @@ depends on.
   « Nederlands »), whatever the app. Petits Pas's frozen vocabularies call it `french`.
 - **Read-aloud clip** — a verified recording of one piece of on-screen text, bundled in the APK.
 - **Speech language** — what read-aloud knows about one language: its style line, voice-instruction
-  guard and transcription rules (`scripts/speech_language.py`).
-- **Language** — what the tools know about one language (`scripts/languages.py`): the names a
-  parent may give it, its typography check and its speech languages by regional locale.
+  guard and transcription rules. Part of its language pack.
+- **Language** — what the tools know about one language: the names a parent may give it, its
+  typography check and its speech languages by regional locale. Found through
+  `scripts/languages.py`.
+- **Language pack** — one language's module in `scripts/language_packs/` (`fr.py`, `nl.py`,
+  `en.py`), holding all of its **Language**. Adding a language is a new pack.
 - **Look** — a selectable colour palette and button shape. All looks share the clay art.
 
 ## Drafting and release

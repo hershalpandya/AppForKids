@@ -10,8 +10,8 @@ maintainer's Mac and sends only the child-facing text, never names or profiles.
 Every command takes `--app` (default `APPFORKIDS_APP`, else `petits-pas`) and works in that app's language and audio
 folder. What the script knows about a language (the style line, the voice-instruction guard, the
 transcription prompt and how a transcript is compared with its text) is one `SpeechLanguage` in
-`scripts/speech_language.py`: Belgian French for Petits Pas, Flemish Dutch for Kleine Stapjes,
-and Indian English for Little Steps. The English audio manifest is currently empty.
+its language pack in `scripts/language_packs/`: Belgian French for Petits Pas, Flemish Dutch for
+Kleine Stapjes, and Indian English for Little Steps. The English audio manifest is currently empty.
 `scripts/languages.py` picks it from the app's locale.
 A clip's approved settings carry its language's style line, so a clip recorded for one app does
 not pass another app's check. The app

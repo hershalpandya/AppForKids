@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import languages  # noqa: E402
 from app_registry import registry  # noqa: E402
-from check_dutch_typography import findings as dutch  # noqa: E402
+from language_packs.nl import LANGUAGE as DUTCH  # noqa: E402
 
 FRENCH_QUESTION = {"prompt": "Combien d’étoiles ?"}
 DUTCH_QUESTION = {"prompt": "Hoeveel sterren?"}
@@ -19,7 +19,7 @@ class DutchTypographyTest(unittest.TestCase):
             "workedExample": "Voorbeeld: 3 en 2 is samen 5.",
             "retryFeedback": "Tel de auto’s nog eens! Zeg “samen”.",
         }
-        self.assertEqual(list(dutch(game)), [])
+        self.assertEqual(DUTCH.typography_findings(game), [])
 
     def test_french_habits_are_reported(self) -> None:
         for text, message in (
@@ -31,7 +31,7 @@ class DutchTypographyTest(unittest.TestCase):
             ('Zeg "samen".', 'instead of "'),
         ):
             with self.subTest(text=text):
-                found = list(dutch({"prompt": text}))
+                found = DUTCH.typography_findings({"prompt": text})
                 self.assertTrue(found)
                 self.assertIn(message, found[0])
 
