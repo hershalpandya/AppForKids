@@ -671,14 +671,21 @@ def shown_question(game: dict[str, Any]) -> dict[str, Any]:
 def play_choices(game: dict[str, Any]) -> None:
     """Answer each question from the bundled answers, the first one wrong once."""
     count = len(game["questions"])
+    maximum, score = 2 * count, 0
     for number in range(1, count + 1):
         visible(UI.text("question_progress", number, count))
+        visible(UI.quantity("question_points", 2, 2, score, maximum))
         question = shown_question(game)
+        won = 2
         if number == 1:
             tap(next(choice for choice in question["choices"] if choice != question["answer"]))
             visible(question["retryFeedback"])
+            visible(UI.quantity("question_points", 1, 1, score, maximum))
+            won = 1
         tap(question["answer"])
         visible(question["correctFeedback"])
+        score += won
+        visible(UI.quantity("points_won", won, won, score, maximum))
         tap(UI.text("next" if number < count else "finish"))
     visible(UI.text("game_over"))
     visible(game["completionMessage"])
@@ -687,19 +694,27 @@ def play_choices(game: dict[str, Any]) -> None:
 def play_pairs(game: dict[str, Any]) -> None:
     """Match each pair from the bundled answers, after one wrong pair and its retry hint."""
     pairs = game["pairs"]
+    maximum, score = 2 * len(pairs), 0
     visible(UI.text("pair_progress", 0, len(pairs)))
+    visible(UI.text("score_so_far", 0, maximum))
     tap(pairs[0]["left"])
     visible(UI.text("chosen_word", pairs[0]["left"]))
+    visible(UI.quantity("pair_points", 2, 2, 0, maximum))
     tap(pairs[1]["right"])
     visible(pairs[0]["retryFeedback"])
     visible(UI.text("pair_progress", 0, len(pairs)))
+    visible(UI.quantity("pair_points", 1, 1, 0, maximum))
     for matched, pair in enumerate(pairs, start=1):
         # A wrong pair keeps its left tile chosen, so the retry taps only the right one.
         if matched > 1:
             tap(pair["left"])
+            visible(UI.quantity("pair_points", 2, 2, score, maximum))
         tap(pair["right"])
         visible(pair["correctFeedback"])
         visible(UI.text("pair_progress", matched, len(pairs)))
+        won = 1 if matched == 1 else 2
+        score += won
+        visible(UI.quantity("points_won", won, won, score, maximum))
     tap(UI.text("finish"))
     visible(UI.text("game_over"))
     visible(game["completionMessage"])
