@@ -359,7 +359,7 @@ def cake(drawing: dw.Drawing, clay: Clay, number_: int, spec: dict[str, Any], cx
                 fill=STRAWBERRY if highlighted else VANILLA,
                 stroke=CUT,
                 stroke_width=3,
-                stroke_opacity=0.45,
+                stroke_opacity=0.7,
                 stroke_linejoin="round",
                 data_cake=str(number_),
                 data_part=str(index + 1),
@@ -572,6 +572,15 @@ EARTH = (
 )
 
 
+VENUS_SWIRLS = (
+    (-0.62, 0.32, "#e2c584"),
+    (-0.25, -0.3, "#fbeccb"),
+    (0.08, 0.34, "#dcbd7c"),
+    (0.42, -0.26, "#fbeccb"),
+    (0.7, 0.22, "#e2c584"),
+)
+
+
 def planet_surface(name: str, cx: float, cy: float, r: float) -> list[Any]:
     shapes: list[Any] = []
     if name == "mercury":
@@ -579,21 +588,18 @@ def planet_surface(name: str, cx: float, cy: float, r: float) -> list[Any]:
         shapes += craters(name, cx, cy, r, 12, "#aaa5a9", "#827c83")
     elif name == "venus":
         shapes.append(dw.Circle(cx, cy, r, fill="#f1dca6"))
-        for k in range(5):
-            shapes.append(
-                blob(
-                    cx,
-                    cy,
-                    r,
-                    [
-                        (-1.1, -0.86 + 0.42 * k),
-                        (-0.2, -0.95 + 0.42 * k + 0.05 * (k % 2)),
-                        (1.1, -0.8 + 0.42 * k),
-                        (0.2, -0.7 + 0.42 * k),
-                    ],
-                    "#ddc184",
-                )
+        # Thick clouds: curved, swirling streaks rather than straight bands.
+        for k, (y, bend, colour) in enumerate(VENUS_SWIRLS):
+            streak = dw.Path(
+                fill="none",
+                stroke=colour,
+                stroke_width=0.13 * r,
+                stroke_linecap="round",
+                stroke_opacity=0.9,
             )
+            x0 = cx + (-0.95 + 0.12 * (k % 2)) * r
+            streak.M(x0, cy + y * r).Q(cx, cy + (y + bend) * r, cx + 0.95 * r, cy + (y - 0.1) * r)
+            shapes.append(streak)
     elif name == "earth":
         shapes.append(dw.Circle(cx, cy, r, fill="#3b8fde"))
         for outline, colour in EARTH:
@@ -606,7 +612,16 @@ def planet_surface(name: str, cx: float, cy: float, r: float) -> list[Any]:
             (-0.25, 0.48, 0.22),
             (0.05, 0.86, 0.34),
         ):
-            shapes.append(dw.Ellipse(cx + x * r, cy + y * r, w * r, 0.075 * r, fill="#ffffff"))
+            puff = [
+                (x - w, y + 0.02),
+                (x - 0.5 * w, y - 0.07),
+                (x, y - 0.1),
+                (x + 0.6 * w, y - 0.05),
+                (x + w, y + 0.03),
+                (x + 0.3 * w, y + 0.08),
+                (x - 0.4 * w, y + 0.07),
+            ]
+            shapes.append(blob(cx, cy, r, puff, "#ffffff"))
     elif name == "mars":
         shapes.append(dw.Circle(cx, cy, r, fill="#c9572f"))
         shapes.append(
@@ -619,7 +634,7 @@ def planet_surface(name: str, cx: float, cy: float, r: float) -> list[Any]:
             )
         )
         shapes += craters(name, cx, cy, r, 7, "#c9572f", "#8f321a", spread=0.65)
-        shapes.append(dw.Ellipse(cx - 0.05 * r, cy - 0.78 * r, 0.3 * r, 0.12 * r, fill="#fbf2ec"))
+        shapes.append(dw.Ellipse(cx - 0.05 * r, cy - 0.8 * r, 0.22 * r, 0.085 * r, fill="#f2d9cb"))
     elif name == "jupiter":
         shapes.append(dw.Circle(cx, cy, r, fill="#ecd0a8"))
         bands = ("#c88654", "#f7e8cf", "#b56a43", "#f4d9b3", "#c88654", "#f7e8cf", "#d39b6b")
@@ -700,7 +715,7 @@ def planet(clay: Clay, name: str, cx: float, cy: float, r: float) -> dw.Group:
     )
     clip = dw.ClipPath()
     clip.append(dw.Circle(cx, cy, r))
-    ball = dw.Group(filter=clay(r * 0.42, seed=len(name), relief=0.55))
+    ball = dw.Group(filter=clay(r * 0.42, seed=len(name), grain=1.4, relief=0.65))
     surface = dw.Group(clip_path=clip)
     for shape in planet_surface(name, cx, cy, r):
         surface.append(shape)
