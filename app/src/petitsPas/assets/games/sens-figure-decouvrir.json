@@ -1,0 +1,279 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "sens-figure-decouvrir",
+  "revision": 4,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Propre ou figuré ? (2)",
+  "objective": "Découvrir la différence entre le sens propre et le sens figuré.",
+  "instructions": "Lis l’aide. Imagine la scène. Touche la bonne réponse.",
+  "workedExample": "Sens propre : les mots disent ce qui se passe. Sens figuré : les mots veulent dire autre chose. « Je mange une pomme. » est au sens propre. « Il est haut comme trois pommes. » est au sens figuré.",
+  "completionMessage": "Bravo, tu as appris à reconnaitre les deux sens.",
+  "vocabularyVersion": 5,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["figurative-meaning"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "« Mon chaton ronronne. » Un vrai chat peut faire ce bruit.",
+      "visualRows": [
+        "👀 Propre : les mots disent ce qui se passe.",
+        "💭 Figuré : les mots veulent dire autre chose.",
+        "🐈"
+      ],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens propre",
+      "correctFeedback": "Oui ! Tu as vu que cela arrive pour de vrai.",
+      "retryFeedback": "Peux-tu voir et entendre cela chez toi ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-1"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-1"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-1"
+        }
+      }
+    },
+    {
+      "prompt": "« J’ai un chat dans la gorge. » Ma voix gratte. Il n’y a pas d’animal !",
+      "visualRows": [
+        "👀 Propre : les mots disent ce qui se passe.",
+        "💭 Figuré : les mots veulent dire autre chose.",
+        "🗣️"
+      ],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens figuré",
+      "correctFeedback": "Oui ! Tu as vu que le chat est une image.",
+      "retryFeedback": "Lis l’aide : y a-t-il un animal ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-2"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-2"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-2"
+        }
+      }
+    },
+    {
+      "prompt": "« Noé remplit un verre d’eau. »",
+      "visualRows": [
+        "👀 Propre : les mots disent ce qui se passe.",
+        "💭 Figuré : les mots veulent dire autre chose."
+      ],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens propre",
+      "correctFeedback": "Oui ! Tu as vu que Noé le fait pour de vrai.",
+      "retryFeedback": "Imagine Noé. Peux-tu faire la même chose ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-3"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-3"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-3"
+        }
+      }
+    },
+    {
+      "prompt": "« Elle se noie dans un verre d’eau. » Elle panique pour un tout petit problème.",
+      "visualRows": [
+        "👀 Propre : les mots disent ce qui se passe.",
+        "💭 Figuré : les mots veulent dire autre chose.",
+        "😰"
+      ],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens figuré",
+      "correctFeedback": "Oui ! Tu as vu que c’est une image.",
+      "retryFeedback": "Un verre est petit. Peut-on nager dedans ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-4"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-4"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-4"
+        }
+      }
+    },
+    {
+      "prompt": "« Il lance une pierre. »",
+      "visualRows": [
+        "👀 Propre : les mots disent ce qui se passe.",
+        "💭 Figuré : les mots veulent dire autre chose."
+      ],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens propre",
+      "correctFeedback": "Oui ! Tu as vu une vraie pierre.",
+      "retryFeedback": "Peux-tu toucher cette pierre ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-5"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-5"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-5"
+        }
+      }
+    },
+    {
+      "prompt": "« Il a un cœur de pierre. »",
+      "visualRows": [
+        "👀 Propre : les mots disent ce qui se passe.",
+        "💭 Figuré : les mots veulent dire autre chose."
+      ],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens figuré",
+      "correctFeedback": "Oui ! Tu as vu qu’un cœur n’est pas en pierre.",
+      "retryFeedback": "Imagine son cœur. Est-ce vraiment un caillou ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-6"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-6"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-6"
+        }
+      }
+    },
+    {
+      "prompt": "« Maman porte une pierre précieuse. »",
+      "visualRows": [],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens propre",
+      "correctFeedback": "Oui ! Tu as vu que c’est une vraie pierre.",
+      "retryFeedback": "Peut-on ranger cette pierre dans une boite ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-7"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-7"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-7"
+        }
+      }
+    },
+    {
+      "prompt": "« Papa porte un sac à dos. »",
+      "visualRows": [],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens propre",
+      "correctFeedback": "Oui ! Tu as vu que c’est un vrai sac.",
+      "retryFeedback": "Peux-tu porter cet objet ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-8"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-8"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-8"
+        }
+      }
+    },
+    {
+      "prompt": "« Léa ne veut jamais aider : elle a un poil dans la main. »",
+      "visualRows": [],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens figuré",
+      "correctFeedback": "Oui ! Tu as vu que c’est une image : elle est paresseuse.",
+      "retryFeedback": "Imagine Léa. Pourquoi ne veut-elle pas aider ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-9"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-9"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-9"
+        }
+      }
+    },
+    {
+      "prompt": "« L’avion vole dans les nuages. »",
+      "visualRows": [],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens propre",
+      "correctFeedback": "Oui ! Tu as vu qu’un avion vole dans le ciel.",
+      "retryFeedback": "Un avion peut-il vraiment aller là ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-10"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-10"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-10"
+        }
+      }
+    },
+    {
+      "prompt": "« Mon frère a la tête dans les nuages. »",
+      "visualRows": [],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens figuré",
+      "correctFeedback": "Oui ! Tu as vu que c’est une image : il rêve.",
+      "retryFeedback": "Sa tête est-elle vraiment dans le ciel ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-11"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-11"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-11"
+        }
+      }
+    },
+    {
+      "prompt": "« Zoé dévore son livre. »",
+      "visualRows": [],
+      "choices": ["Sens propre", "Sens figuré"],
+      "answer": "Sens figuré",
+      "correctFeedback": "Oui ! Tu as vu que Zoé ne mange pas le livre.",
+      "retryFeedback": "Est-ce que Zoé mange du papier ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-decouvrir-prompt-12"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-decouvrir-correct-12"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-decouvrir-retry-12"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-sens-figure-decouvrir-completion"
+    },
+    "workedExample": {
+      "clip": "game-sens-figure-decouvrir-worked-example"
+    }
+  }
+}

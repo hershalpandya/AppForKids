@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "subjects": {
+    "mathematics": {
+      "label": "Mathématiques",
+      "topics": { "counting": "Compter", "fractions": "Fractions" }
+    },
+    "french": {
+      "label": "Français",
+      "topics": {
+        "synonyms": "Mots de même sens",
+        "syllables": "Syllabes",
+        "conjugation": "Conjugaison",
+        "figurative-meaning": "Sens propre et sens figuré"
+      }
+    },
+    "science": {
+      "label": "Éveil scientifique",
+      "topics": { "solar-system": "Le système solaire" }
+    }
+  }
+}
