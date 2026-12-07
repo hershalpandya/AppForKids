@@ -112,9 +112,15 @@ FRENCH = SpeechLanguage(
 )
 
 
+def french_plural(count: int) -> str:
+    """French counts 0 as singular, as CLDR's `one`: « 0 point », « 2 points »."""
+    return "one" if count in (0, 1) else "other"
+
+
 LANGUAGE = Language(
     "fr",
     frozenset({"french", "français", "francais"}),
     typography_findings,
     {FRENCH.locale: FRENCH},
+    french_plural,
 )

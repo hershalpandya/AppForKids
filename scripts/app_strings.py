@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import Self
 from xml.etree import ElementTree
 
+import languages
 from app_registry import AppProfile
 from jsonio import DataError
 
@@ -87,15 +88,13 @@ class AppStrings:
     def quantity(self, name: str, count: int, *args: object) -> str:
         """The plural called `name` for `count`, as shown on screen with these arguments.
 
-        Only the quantities the apps' small counts need: French says « 0 point », as CLDR's
-        `one`, while Dutch and English say « 0 punten » and « 0 points ».
+        The app's language pack says which quantity Android picks for the count.
         """
         try:
             items = self.plurals[name]
         except KeyError:
             raise DataError(f"{self.app.name} has no plural {name!r}") from None
-        one = count == 1 or (count == 0 and self.app.language == "fr")
-        return formatted(items["one" if one else "other"], args)
+        return formatted(items[languages.of_app(self.app).plural(count)], args)
 
     def pattern(self, name: str, *groups: str) -> re.Pattern[str]:
         """A regex for the string called `name`, with each placeholder replaced by its group."""

@@ -611,8 +611,23 @@ class ReleaseTest(unittest.TestCase):
         self.command = self.workspace / "scripts/release.py"
         self.command.parent.mkdir()
         shutil.copyfile(COMMAND, self.command)
-        for module in ("app_registry", "app_strings", "game_format", "jsonio", "release_snapshot"):
+        modules = (
+            "app_registry",
+            "app_strings",
+            "game_format",
+            "jsonio",
+            "languages",
+            "release_snapshot",
+            "typography",
+        )
+        for module in modules:
             shutil.copyfile(REPO / f"scripts/{module}.py", self.command.parent / f"{module}.py")
+        # app_strings asks the app's language pack how it counts plurals.
+        shutil.copytree(
+            REPO / "scripts/language_packs",
+            self.command.parent / "language_packs",
+            ignore=shutil.ignore_patterns("__pycache__"),
+        )
         (self.workspace / "config").mkdir()
         shutil.copyfile(REPO / "config/apps.json", self.workspace / "config/apps.json")
         games = self.workspace / "app/src/petitsPas/assets/games"
