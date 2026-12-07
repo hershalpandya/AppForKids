@@ -2,14 +2,14 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-expressions-2",
-  "revision": 3,
+  "revision": 4,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Les animaux qui parlent (4)",
-  "objective": "Comprendre et compléter les expressions des mots croisés.",
+  "objective": "Comprendre et compléter des expressions imagées.",
   "instructions": "Lis la petite histoire. L’image montre le sens propre, pour rire. Touche la bonne réponse.",
   "workedExample": "Exemple : « Il pleut des cordes » veut dire « il pleut très fort ».",
-  "completionMessage": "Bravo, tu as appris les expressions des mots croisés.",
+  "completionMessage": "Bravo, tu as appris de nouvelles expressions imagées.",
   "vocabularyVersion": 5,
   "classification": [
     {
@@ -138,7 +138,7 @@
       },
       "picture": {
         "art": "games/sf-main",
-        "description": "Une main géante aide à porter une boite."
+        "description": "Une fillette, une boite et une main géante."
       }
     },
     {

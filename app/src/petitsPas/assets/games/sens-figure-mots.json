@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-mots",
-  "revision": 3,
+  "revision": 4,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Les mots nouveaux (1)",
@@ -61,7 +61,7 @@
       },
       "picture": {
         "art": "games/sf-taureau",
-        "description": "Un grand animal brun avec des cornes."
+        "description": "Un grand animal brun."
       }
     },
     {
@@ -84,7 +84,7 @@
       },
       "picture": {
         "art": "games/sf-ane",
-        "description": "Un animal gris avec de longues oreilles."
+        "description": "Un animal gris."
       }
     },
     {

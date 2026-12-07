@@ -79,7 +79,9 @@
     "year-p2": "P2",
     "year-p4": "P4",
     "year-p5": "P5",
-    "year-p6": "P6"
+    "year-p6": "P6",
+    "topic-french-figurative-meaning": "Sens propre et sens figuré",
+    "filter-topic-french-figurative-meaning": "Sujet : Sens propre et sens figuré"
   },
   "clips": {
     "add-child": {
@@ -35848,24 +35850,24 @@
       }
     },
     "game-sens-figure-expressions-2-completion": {
-      "text": "Bravo, tu as appris les expressions des mots croisés.",
+      "text": "Bravo, tu as appris de nouvelles expressions imagées.",
       "settings": {
         "model": "gemini-3.8-flash-lite-tts",
         "voice": "Kore",
-        "style": "",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
         "audioformat": "mp3",
         "audiobitrate": "48"
       },
       "approval": {
-        "text": "Bravo, tu as appris les expressions des mots croisés.",
+        "text": "Bravo, tu as appris de nouvelles expressions imagées.",
         "settings": {
           "model": "gemini-3.8-flash-lite-tts",
           "voice": "Kore",
-          "style": "",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
           "audioformat": "mp3",
           "audiobitrate": "48"
         },
-        "sha256": "fc4792347a0bed1ec7bc6da305e59f8e88e42fe5fc540a1e45b8b97231c0489c",
+        "sha256": "58719c0e4d8a4aa05f936fea391e030bc960f88fc698443c7dcfa281d5522e93",
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-07"
       }
@@ -38396,6 +38398,52 @@
           "audiobitrate": "48"
         },
         "sha256": "7477e8e11a702cc9f81cad0902d3d966a8819dfef873258cc7e04a16aa12bbb4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "topic-french-figurative-meaning": {
+      "text": "Sens propre et sens figuré",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sens propre et sens figuré",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "4d98f9eb61fc901b15b92663af8969369b923281b7df2887c4955027e280c99c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "filter-topic-french-figurative-meaning": {
+      "text": "Sujet : Sens propre et sens figuré",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sujet : Sens propre et sens figuré",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "cca0aa335847f626bb327c03f8f05ef8d36b4045dcfd81e67965405e1fc5c6af",
         "by": "Claude (transcript check delegated by the parent)",
         "date": "2026-12-07"
       }

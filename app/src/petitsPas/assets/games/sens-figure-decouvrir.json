@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-decouvrir",
-  "revision": 3,
+  "revision": 4,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Propre ou figuré ? (2)",
@@ -21,7 +21,7 @@
     {
       "prompt": "« Mon chaton ronronne. » Un vrai chat peut faire ce bruit.",
       "visualRows": [
-        "✅ Propre : les mots disent ce qui se passe.",
+        "👀 Propre : les mots disent ce qui se passe.",
         "💭 Figuré : les mots veulent dire autre chose.",
         "🐈"
       ],
@@ -44,7 +44,7 @@
     {
       "prompt": "« J’ai un chat dans la gorge. » Ma voix gratte. Il n’y a pas d’animal !",
       "visualRows": [
-        "✅ Propre : les mots disent ce qui se passe.",
+        "👀 Propre : les mots disent ce qui se passe.",
         "💭 Figuré : les mots veulent dire autre chose.",
         "🗣️"
       ],
@@ -67,7 +67,7 @@
     {
       "prompt": "« Noé remplit un verre d’eau. »",
       "visualRows": [
-        "✅ Propre : les mots disent ce qui se passe.",
+        "👀 Propre : les mots disent ce qui se passe.",
         "💭 Figuré : les mots veulent dire autre chose."
       ],
       "choices": ["Sens propre", "Sens figuré"],
@@ -89,7 +89,7 @@
     {
       "prompt": "« Elle se noie dans un verre d’eau. » Elle panique pour un tout petit problème.",
       "visualRows": [
-        "✅ Propre : les mots disent ce qui se passe.",
+        "👀 Propre : les mots disent ce qui se passe.",
         "💭 Figuré : les mots veulent dire autre chose.",
         "😰"
       ],
@@ -112,7 +112,7 @@
     {
       "prompt": "« Il lance une pierre. »",
       "visualRows": [
-        "✅ Propre : les mots disent ce qui se passe.",
+        "👀 Propre : les mots disent ce qui se passe.",
         "💭 Figuré : les mots veulent dire autre chose."
       ],
       "choices": ["Sens propre", "Sens figuré"],
@@ -134,7 +134,7 @@
     {
       "prompt": "« Il a un cœur de pierre. »",
       "visualRows": [
-        "✅ Propre : les mots disent ce qui se passe.",
+        "👀 Propre : les mots disent ce qui se passe.",
         "💭 Figuré : les mots veulent dire autre chose."
       ],
       "choices": ["Sens propre", "Sens figuré"],
