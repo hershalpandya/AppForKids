@@ -62,4 +62,5 @@ The family's Samsung Galaxy Tab A7 (SM-T500, Android 12, landscape 2000×1200 at
 - The tablet sleeps when its magnetic cover closes (`dumpsys power` shows `mLastSleepReason=cover_close`), whatever the stay-awake setting. It also reports USB charging as AC power. If screens go blank mid-test, ask for the cover to be opened.
 - `adb shell input text` types ASCII only, so use names like `Zoe`.
 - Read screens with `uiautomator dump` (add `--windows` to include the keyboard). Shrink screenshots before viewing them: `sips -Z 1000`.
-- Restore everything you changed before finishing: airplane mode, `svc power stayon false`, `screen_off_timeout` (120000), `font_scale` (1.0), the backup transport (`com.google.android.gms/.backup.BackupTransportService`) and keyboard mode. Then uninstall the coverage build. Dark mode and Eye comfort shield are the family's own settings.
+- Leave the tablet awake while charging (`svc power stayon true`), so it doesn't lock between test runs. If it is locked, ask the parent to unlock it; never draw the pattern yourself.
+- Restore everything else you changed before finishing: airplane mode, `screen_off_timeout` (120000), `font_scale` (1.0), the backup transport (`com.google.android.gms/.backup.BackupTransportService`) and keyboard mode. Then uninstall the coverage build. Dark mode and Eye comfort shield are the family's own settings.
