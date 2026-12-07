@@ -24,7 +24,9 @@ Each diagram is as exact as its question and the child's year need:
 Diagrams carry no words, numbers or labels: the prompt and choices say them, and a picture never
 names the answer. A round cake has 2 to 12 parts; a square cake has 2 (one diagonal), 4 (both
 diagonals) or 8 parts, cut like the app's `cakeDiagrams`, with thicker diagonals grouping eighths into quarters. Uranus has no ring, so it cannot be
-mistaken for Saturn.
+mistaken for Saturn. Because there is no text, the drawer bundles no font and renders with system fonts
+turned off. Each picture is drawn on a 720 px tall canvas, twice the 345 px a 230 dp picture box
+needs at 240 dpi, before the WebP is cut to the drawing.
 
 ## Request a diagram
 

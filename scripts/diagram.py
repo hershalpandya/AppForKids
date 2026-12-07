@@ -11,7 +11,6 @@ the pictures out at tablet size, beside any picture they replace.
 import argparse
 import hashlib
 import io
-import json
 import math
 import re
 import sys
@@ -22,7 +21,7 @@ from typing import Any
 
 import drawsvg as dw
 import resvg_py
-from jsonio import DataError, fields, nonempty, read_json
+from jsonio import DataError, encoded, fields, nonempty, read_json
 
 REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "app/src/main/assets/art"
@@ -357,7 +356,7 @@ def top_reach(shape: str) -> float:
     return -min(on_top(shape, corner, 0, 0)[1] for corner in SQUARE_CORNERS)
 
 
-def cake(drawing: dw.Drawing, clay: Clay, number_: int, spec: dict[str, Any], cx: float) -> None:
+def cake(drawing: dw.Drawing, clay: Clay, position: int, spec: dict[str, Any], cx: float) -> None:
     shape, parts, shaded = spec["shape"], spec["parts"], spec["highlighted"]
     r, ry = CAKE_RADIUS, CAKE_RADIUS * SQUASH
     above = top_reach(shape)
@@ -388,7 +387,7 @@ def cake(drawing: dw.Drawing, clay: Clay, number_: int, spec: dict[str, Any], cx
                 stroke_width=3,
                 stroke_opacity=0.7,
                 stroke_linejoin="round",
-                data_cake=str(number_),
+                data_cake=str(position),
                 data_part=str(index + 1),
             )
         )
@@ -957,7 +956,7 @@ def sha256(data: bytes) -> str:
 def draw(requests: list[dict[str, Any]], review: Path) -> None:
     """Write each diagram's SVG and WebP to the review folder and log its request."""
     log_path = review / "review.json"
-    log: dict[str, Any] = json.loads(log_path.read_text()) if log_path.exists() else {}
+    log: dict[str, Any] = read_json(log_path) if log_path.exists() else {}
     for request in requests:
         svg = svg_for(request)
         target = review / f"{request['path']}.webp"
@@ -971,7 +970,7 @@ def draw(requests: list[dict[str, Any]], review: Path) -> None:
         }
         print(target)
     review.mkdir(parents=True, exist_ok=True)
-    log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    log_path.write_bytes(encoded(log))
 
 
 # ---------------------------------------------------------------------------- measuring
@@ -1003,24 +1002,24 @@ def measure_cakes(request: dict[str, Any], root: ET.Element) -> list[str]:
     plain.append("</svg>")
     flat = raster("".join(plain), 2).convert("RGB")
     tally = {colour: count for count, colour in flat.getcolors(flat.width * flat.height)}
-    for number_, spec in enumerate(request["cakes"], 1):
-        own = [i for i, piece in enumerate(pieces) if piece.get("data-cake") == str(number_)]
+    for index, spec in enumerate(request["cakes"], 1):
+        own = [i for i, piece in enumerate(pieces) if piece.get("data-cake") == str(index)]
         areas = [tally.get(flat_colour(i), 0) for i in own]
         shares = [area / (sum(areas) or 1) for area in areas]
         shaded = [pieces[i].get("fill") == STRAWBERRY for i in own]
         shaded_share = sum(share for share, on in zip(shares, shaded, strict=True) if on)
         ideal = 1 / spec["parts"]
         if len(own) != spec["parts"]:
-            problems.append(f"cake {number_}: {len(own)} parts drawn, {spec['parts']} asked")
+            problems.append(f"cake {index}: {len(own)} parts drawn, {spec['parts']} asked")
         elif sum(shaded) != spec["highlighted"]:
             problems.append(
-                f"cake {number_}: {sum(shaded)} parts shaded, {spec['highlighted']} asked"
+                f"cake {index}: {sum(shaded)} parts shaded, {spec['highlighted']} asked"
             )
         elif not all(abs(share - ideal) <= 0.01 * ideal for share in shares):
-            problems.append(f"cake {number_}: parts are not equal: {shares}")
+            problems.append(f"cake {index}: parts are not equal: {shares}")
         if own:
             print(
-                f"  cake {number_}: {spec['shape']}, {len(own)} parts, each"
+                f"  cake {index}: {spec['shape']}, {len(own)} parts, each"
                 f" {min(shares):.4f}–{max(shares):.4f} of the top (ideal {ideal:.4f});"
                 f" {sum(shaded)} shaded = {shaded_share:.4f} of the top"
                 f" (ideal {spec['highlighted'] * ideal:.4f})"
@@ -1114,7 +1113,7 @@ def measure(entry: dict[str, Any], svg: str) -> list[str]:
 
 def verify(review: Path) -> None:
     """Redraw each logged diagram, check it matches the files, and measure it."""
-    log: dict[str, Any] = json.loads((review / "review.json").read_text())
+    log: dict[str, Any] = read_json(review / "review.json")
     problems: list[str] = []
     for path, entry in sorted(log.items()):
         if entry.get("drawnBy") != DRAWN_BY:
@@ -1143,7 +1142,7 @@ def sheet(review: Path, out: Path, compare: list[str]) -> None:
     from PIL import Image, ImageDraw, ImageFont
 
     replaced = dict(item.split("=", 1) for item in compare)
-    log: dict[str, Any] = json.loads((review / "review.json").read_text())
+    log: dict[str, Any] = read_json(review / "review.json")
     pairs: list[tuple[Path | None, Path]] = [
         (ART / replaced[path] if path in replaced else None, review / path) for path in sorted(log)
     ]
@@ -1210,7 +1209,7 @@ def main() -> int:
             verify(arguments.review)
         else:
             sheet(arguments.review, arguments.out, arguments.compare)
-    except (DiagramError, DataError, OSError, KeyError, json.JSONDecodeError) as error:
+    except (DiagramError, DataError, OSError, KeyError) as error:
         print(error, file=sys.stderr)
         return 1
     return 0
