@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="600" height="520" viewBox="0 0 600 520">
+<defs>
+
+<filter id="grain" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="n"/>
+  <feDiffuseLighting in="n" surfaceScale="1.6" diffuseConstant="1" lighting-color="#ffffff" result="lit">
+    <feDistantLight azimuth="225" elevation="55"/>
+  </feDiffuseLighting>
+  <feComponentTransfer in="lit" result="lit">
+    <feFuncR type="linear" slope="0.45" intercept="0.62"/>
+    <feFuncG type="linear" slope="0.45" intercept="0.62"/>
+    <feFuncB type="linear" slope="0.45" intercept="0.62"/>
+  </feComponentTransfer>
+  <feComposite in="lit" in2="SourceAlpha" operator="in" result="litm"/>
+  <feBlend in="SourceGraphic" in2="litm" mode="multiply" result="b"/>
+  <feComposite in="b" in2="SourceAlpha" operator="in"/>
+</filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+  <feGaussianBlur stdDeviation="8"/>
+</filter>
+<filter id="mottle" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="9"/>
+  <feColorMatrix type="matrix"
+     values="0 0 0 0 0.35  0 0 0 0 0.12  0 0 0 0 0.06  2.4 0 0 0 -0.95"/>
+</filter>
+
+</defs>
+<ellipse cx="318.0" cy="417.98" rx="237.60000000000002" ry="68.2" fill="#5a4a6a" fill-opacity="0.22" filter="url(#soft)" />
+<ellipse cx="300.0" cy="302.4" rx="259.59999999999997" ry="160.952" fill="#f4f1ee" stroke="#ddd6cf" stroke-width="3" />
+<g filter="url(#grain)">
+<path d="M520.0,82.0 L520.0,152.0 L520.0,424.8 L520.0,354.8 Z M520.0,354.8 L520.0,424.8 L80.0,424.8 L80.0,354.8 Z M80.0,354.8 L80.0,424.8 L80.0,152.0 L80.0,82.0 Z M80.0,82.0 L80.0,152.0 L520.0,152.0 L520.0,82.0 Z" fill="#e9b77a" stroke="#e9b77a" />
+<path d="M520.0,152.0 L520.0,424.8 L80.0,424.8 L80.0,152.0 Z" fill="#e9b77a" />
+<path d="M520.0,82.0 L520.0,125.4 L520.0,398.2 L520.0,354.8 Z M520.0,354.8 L520.0,398.2 L80.0,398.2 L80.0,354.8 Z M80.0,354.8 L80.0,398.2 L80.0,125.4 L80.0,82.0 Z M80.0,82.0 L80.0,125.4 L520.0,125.4 L520.0,82.0 Z" fill="#fff7e8" stroke="#fff7e8" />
+<path d="M520.0,125.4 L520.0,398.2 L80.0,398.2 L80.0,125.4 Z" fill="#fff7e8" />
+<path d="M520.0,82.0 L520.0,113.5 L520.0,386.3 L520.0,354.8 Z M520.0,354.8 L520.0,386.3 L80.0,386.3 L80.0,354.8 Z M80.0,354.8 L80.0,386.3 L80.0,113.5 L80.0,82.0 Z M80.0,82.0 L80.0,113.5 L520.0,113.5 L520.0,82.0 Z" fill="#e9b77a" stroke="#e9b77a" />
+<path d="M520.0,113.5 L520.0,386.3 L80.0,386.3 L80.0,113.5 Z" fill="#e9b77a" />
+</g>
+<g filter="url(#grain)">
+<path d="M520.0,82.0 L520.0,354.8 L80.0,354.8 Z" fill="#f59ab5" stroke="#8a4a3c" stroke-width="4" stroke-linejoin="round" />
+<circle cx="395.8716185768833" cy="211.36919814432338" r="7" fill="#b8a6ef" />
+<circle cx="364.38863917818423" cy="225.64711019347885" r="7" fill="#9be0c2" />
+<circle cx="349.9300551675406" cy="290.2921941078028" r="7" fill="#b8a6ef" />
+<circle cx="339.33067876586256" cy="255.881827478545" r="7" fill="#ffd86b" />
+<circle cx="384.61880403167504" cy="236.66969186475757" r="7" fill="#ffd86b" />
+<path d="M80.0,354.8 L80.0,82.0 L520.0,82.0 Z" fill="#fff1d6" stroke="#8a4a3c" stroke-width="4" stroke-linejoin="round" />
+</g>
+</svg>

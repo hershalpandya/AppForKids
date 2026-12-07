@@ -21,7 +21,7 @@ from urllib.request import Request, urlopen
 
 from gemini_credentials import api_key
 from gemini_limits import LimitError, default_rpm, record_request, wait_for_slot
-from jsonio import DataError
+from jsonio import DataError, read_json
 
 REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "app/src/main/assets/art"
@@ -335,14 +335,22 @@ def read_manifest(path: Path = MANIFEST) -> dict[str, Any]:
 
 def approve(review: Path, paths: list[str]) -> None:
     """Copy the reviewed pictures into the APK's assets and record how each was drawn."""
-    log: dict[str, Any] = json.loads((review / "review.json").read_text())
-    manifest = read_manifest()
+    log: dict[str, Any] = read_json(review / "review.json")
+    manifest = read_manifest(MANIFEST)
     for path in paths or sorted(log):
         if path not in log:
             raise ArtError(f"{path} was not drawn in {review}")
+        program = log[path].get("program")
+        if program is not None and digest(review / program) != log[path].get("programSha256"):
+            raise ArtError(f"{path}: its program changed after it was drawn")
         target = ART / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(review / path, target)
+        if program is not None:
+            # A code-drawn picture is committed with the program that draws it.
+            committed = programs_root(ART) / program
+            committed.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(review / program, committed)
         manifest[path] = {**log[path], "sha256": digest(target)}
         print(f"Approved {path}")
     MANIFEST.write_text(
@@ -350,8 +358,15 @@ def approve(review: Path, paths: list[str]) -> None:
     )
 
 
-def check(art_dir: Path = ART) -> None:
-    """Every bundled picture is in the manifest with its exact contents, and nothing else is."""
+def programs_root(art_dir: Path) -> Path:
+    """Diagram programs sit in app/src/main/diagrams, outside the assets the APK packages."""
+    return art_dir.parent.parent
+
+
+def check(art_dir: Path = ART, programs: Path | None = None) -> None:
+    """Every bundled picture is in the manifest with its exact contents, and nothing else is.
+    Given the programs' root, each code-drawn picture's program is committed there with the hash
+    it was drawn from. A release's staged copy of the art holds pictures only, so it passes none."""
     manifest = read_manifest(art_dir / "manifest.json")
     bundled = {
         path.relative_to(art_dir).as_posix() for path in art_dir.rglob("*.webp") if path.is_file()
@@ -366,9 +381,28 @@ def check(art_dir: Path = ART) -> None:
     problems += [
         f"Missing: argile/{asset}.webp" for asset in ASSETS if f"argile/{asset}.webp" not in bundled
     ]
+    if programs is not None:
+        problems += program_problems(manifest, programs)
     if problems:
         raise ArtError("\n".join(problems))
     print(f"{len(manifest)} approved pictures match the manifest")
+
+
+def program_problems(manifest: dict[str, Any], root: Path) -> list[str]:
+    programs = {
+        entry["program"]: entry.get("programSha256")
+        for entry in manifest.values()
+        if "program" in entry
+    }
+    committed = {path.relative_to(root).as_posix() for path in (root / "diagrams").glob("*.py")}
+    problems = [f"Program not approved: {path}" for path in sorted(committed - set(programs))]
+    problems += [f"Program missing: {path}" for path in sorted(set(programs) - committed)]
+    problems += [
+        f"Program changed since approval: {path}"
+        for path in sorted(set(programs) & committed)
+        if digest(root / path) != programs[path]
+    ]
+    return problems
 
 
 RPM_HELP = "requests per minute; default: 60%% of the model's stored limit (gemini_limits.py)"
@@ -416,7 +450,7 @@ def main() -> int:
         elif arguments.command == "approve":
             approve(arguments.review, arguments.paths)
         else:
-            check()
+            check(ART, programs_root(ART))
     except (ArtError, DataError, LimitError, OSError, json.JSONDecodeError) as error:
         print(error, file=sys.stderr)
         return 1

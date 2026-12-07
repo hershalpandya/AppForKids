@@ -12,6 +12,9 @@ dev = [
     "coverage==7.18.0",
     # Only scripts/game_art.py, which the maintainer runs to draw pictures.
     "pillow==13.0.0",
+    # Only scripts/diagram.py, which draws worksheet diagrams from exact values.
+    "drawsvg==2.5.1",
+    "resvg-py==0.5.0",
 ]
 
 [tool.uv]
@@ -29,6 +32,11 @@ select = ["E4", "E7", "E9", "F", "I", "B", "UP", "SIM"]
 python_version = "3.14"
 strict = true
 files = ["scripts", "tests"]
+
+[[tool.mypy.overrides]]
+# drawsvg ships no type information; scripts/diagram.py uses it through Any.
+module = ["drawsvg"]
+ignore_missing_imports = true
 
 # These tools author or package release content. The other scripts drive APK tests.
 [tool.coverage.run]
