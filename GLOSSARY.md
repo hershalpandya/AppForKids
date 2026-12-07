@@ -42,7 +42,7 @@ depends on.
 - **Speech language** — what read-aloud knows about one language: its style line, voice-instruction
   guard and transcription rules. Part of its language pack.
 - **Language** — what the tools know about one language: the names a parent may give it, its
-  typography check and its speech languages by regional locale. Found through
+  typography check, its speech languages by regional locale and its plural rule. Found through
   `scripts/languages.py`.
 - **Language pack** — one language's module in `scripts/language_packs/` (`fr.py`, `nl.py`,
   `en.py`), holding all of its **Language**. Adding a language is a new pack.
