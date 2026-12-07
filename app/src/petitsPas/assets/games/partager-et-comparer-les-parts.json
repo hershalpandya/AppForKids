@@ -572,7 +572,7 @@
       "answer": "2",
       "cakeDiagrams": [
         {
-          "description": "Gâteau carré coupé en 8 parts égales. Les diagonales plus épaisses séparent les groupes de 2 parts.",
+          "description": "Gâteau carré coupé en 8 parts égales. Les diagonales plus épaisses le coupent en 4 quarts.",
           "highlighted": 0,
           "parts": 8,
           "shape": "square"
@@ -1290,7 +1290,7 @@
       ]
     }
   ],
-  "revision": 4,
+  "revision": 5,
   "schemaVersion": 2,
   "title": "Partager et comparer les parts",
   "type": "tap-to-choose",
