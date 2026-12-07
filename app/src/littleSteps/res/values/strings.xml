@@ -131,6 +131,10 @@
         <item quantity="other">+%1$d points · Score: %2$d/%3$d</item>
     </plurals>
     <string name="score_so_far">Score: %1$d/%2$d</string>
+    <!-- What the points card shows; the words above are its accessible description. -->
+    <string name="points_gain">+%1$d</string>
+    <string name="points_none">0</string>
+    <string name="points_score">%1$d/%2$d</string>
     <string name="pick_left_word">Tap a word on the left.</string>
     <string name="chosen_word">Selected word: %1$s</string>
     <string name="matched_word">%1$s, matched</string>

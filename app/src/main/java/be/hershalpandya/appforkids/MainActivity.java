@@ -1219,10 +1219,10 @@ public final class MainActivity extends Activity {
     body(
         task,
         getString(R.string.question_progress, round.questionIndex() + 1, round.questionCount()));
-    // Shown, not read aloud: points are hard to follow at six (#92, #125).
-    body(task, pointsText(round.pointsLine(), R.plurals.question_points));
     present(heading(task, question.prompt, 34), question.presentation("prompt"));
     renderQuestionVisuals(task, question);
+
+    new PointsCard(answers).show(round.pointsLine(), R.plurals.question_points);
 
     if (!round.isAnswered()) {
       LinearLayout choices = new LinearLayout(this);
@@ -1294,7 +1294,83 @@ public final class MainActivity extends Activity {
   }
 
   /**
-   * The points line (#125), with {@code atStakePlural} naming the question's or the pair's value.
+   * The points card (#125), in its own box apart from the question: two blossoms for what the
+   * question or pair is still worth, faded once a try has cost one, « +2 » once it is won, and the
+   * score so far. Only numbers show; the words are its accessible description. It has no 🔊: points
+   * are hard to follow at six (#92).
+   */
+  private final class PointsCard {
+    private final LinearLayout card;
+    private final TextView won;
+    private final ImageView[] tokens = new ImageView[2];
+    private final TextView score;
+
+    PointsCard(LinearLayout parent) {
+      card = card(parent, c.surface());
+      card.setPadding(dp(18), dp(10), dp(18), dp(10));
+      LinearLayout row = new LinearLayout(MainActivity.this);
+      row.setOrientation(LinearLayout.HORIZONTAL);
+      row.setGravity(Gravity.CENTER_VERTICAL);
+      card.addView(row, new LinearLayout.LayoutParams(-1, -2));
+      won = bold(text("", 26, c.goodInk()));
+      LinearLayout.LayoutParams wonParams = new LinearLayout.LayoutParams(-2, -2);
+      wonParams.setMarginEnd(dp(8));
+      row.addView(won, wonParams);
+      for (int i = 0; i < tokens.length; i++) {
+        tokens[i] = token(row, 56);
+        // A ring keeps a faded blossom readable as a slot: one fewer, not nothing.
+        GradientDrawable slot = new GradientDrawable();
+        slot.setShape(GradientDrawable.OVAL);
+        slot.setStroke(dp(2), (c.ink() & 0x00FFFFFF) | 0x40000000);
+        tokens[i].setBackground(slot);
+        tokens[i].setPadding(dp(6), dp(6), dp(6), dp(6));
+        ((LinearLayout.LayoutParams) tokens[i].getLayoutParams()).setMarginEnd(dp(6));
+      }
+      row.addView(new View(MainActivity.this), new LinearLayout.LayoutParams(0, 0, 1));
+      View divider = new View(MainActivity.this);
+      divider.setBackgroundColor(c.edge());
+      LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(dp(2), dp(40));
+      dividerParams.setMarginEnd(dp(14));
+      row.addView(divider, dividerParams);
+      token(row, 44);
+      score = bold(text("", 26, c.ink()));
+      LinearLayout.LayoutParams scoreParams = new LinearLayout.LayoutParams(-2, -2);
+      scoreParams.setMarginStart(dp(6));
+      row.addView(score, scoreParams);
+      for (int i = 0; i < row.getChildCount(); i++)
+        row.getChildAt(i).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    }
+
+    private ImageView token(LinearLayout row, int size) {
+      ImageView token = new ImageView(MainActivity.this);
+      token.setImageResource(R.drawable.symbol_point);
+      row.addView(token, new LinearLayout.LayoutParams(dp(size), dp(size)));
+      return token;
+    }
+
+    private TextView bold(TextView view) {
+      view.setTypeface(Typeface.DEFAULT_BOLD);
+      return view;
+    }
+
+    void show(PointsLine line, int atStakePlural) {
+      // With no word chosen, the blossoms show what the next pair is worth.
+      int whole = line.kind() == PointsLine.Kind.SCORE ? 2 : line.points();
+      for (int i = 0; i < tokens.length; i++) tokens[i].setAlpha(i < whole ? 1f : 0.5f);
+      boolean answered = line.kind() == PointsLine.Kind.WON;
+      won.setVisibility(answered ? View.VISIBLE : View.GONE);
+      won.setText(
+          line.points() > 0
+              ? getString(R.string.points_gain, line.points())
+              : getString(R.string.points_none));
+      score.setText(getString(R.string.points_score, line.score(), line.maximum()));
+      card.setContentDescription(pointsText(line, atStakePlural));
+    }
+  }
+
+  /**
+   * The points card's words (#125), with {@code atStakePlural} naming the question's or pair's
+   * value.
    */
   private String pointsText(PointsLine line, int atStakePlural) {
     switch (line.kind()) {
@@ -1313,7 +1389,7 @@ public final class MainActivity extends Activity {
 
   private final class MatchingBoard {
     private final TextView progress;
-    private final TextView points;
+    private final PointsCard points;
     private final TextView selection;
     private final LinearLayout feedbackCard;
     private final TextView feedback;
@@ -1334,6 +1410,9 @@ public final class MainActivity extends Activity {
       // Read when it shows « Touche un mot à gauche. »; a chosen word has no clip.
       speakers.add(selection, "pick-left-word");
 
+      // Above the words, apart from the instructions: the left column would push « Terminer » off
+      // the first screen at 200% text.
+      points = new PointsCard(panes.end);
       LinearLayout board = new LinearLayout(MainActivity.this);
       board.setOrientation(LinearLayout.HORIZONTAL);
       // The French instructions refer to the physical left and right columns.
@@ -1356,9 +1435,6 @@ public final class MainActivity extends Activity {
         presentTile(rightTiles[rightIndex], rightPair.right, rightPair.presentation("right"));
       }
       keepWordsWhole(board);
-      // Under the words, where the board has room: the left column would push « Terminer » off the
-      // first screen at 200% text. Shown, not read aloud: points are hard to follow at six (#92).
-      points = body(panes.end, "");
       feedbackCard = card(status, c.surface());
       feedback = body(feedbackCard, "");
       speakers.add(
@@ -1453,7 +1529,7 @@ public final class MainActivity extends Activity {
       boolean complete = matchingRound.isComplete();
       progress.setText(
           getString(R.string.pair_progress, matchingRound.matchedCount(), leftTiles.length));
-      points.setText(pointsText(matchingRound.pointsLine(), R.plurals.pair_points));
+      points.show(matchingRound.pointsLine(), R.plurals.pair_points);
       selection.setText(
           selected == MatchingRound.NO_SELECTION
               ? getString(R.string.pick_left_word)
