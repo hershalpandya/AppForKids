@@ -1,8 +1,8 @@
 """The contract every language pack fills: what the tools know about one language.
 
 Each module in this package (`fr`, `nl`, `en`) holds everything about its language in one place
-and exports it as `LANGUAGE`: the names a parent may give it, its typography rules and its
-read-aloud voices by regional locale. `languages.py` lists the packs and is the only module other
+and exports it as `LANGUAGE`: the names a parent may give it, its typography rules, its
+read-aloud voices by regional locale and its plural rule. `languages.py` lists the packs and is the only module other
 tools ask; adding a language is one new pack plus one line there.
 """
 
@@ -32,6 +32,11 @@ class SpeechLanguage:
     comparable: Callable[[str], str]
 
 
+def one_only_for_one(count: int) -> str:
+    """Android's plural quantity for languages where only 1 is singular (« 0 points »)."""
+    return "one" if count == 1 else "other"
+
+
 @dataclass(frozen=True)
 class Language:
     code: str
@@ -40,6 +45,8 @@ class Language:
     # Findings about a game's text; None where the language has no rules a reader cannot see.
     typography: Callable[[Any], Iterator[str]] | None = None
     speech: Mapping[str, SpeechLanguage] = field(default_factory=dict)
+    # The `<plurals>` quantity Android picks for a count, for the small counts the apps show.
+    plural: Callable[[int], str] = one_only_for_one
 
     def typography_findings(self, game: Any) -> list[str]:
         return [] if self.typography is None else list(self.typography(game))

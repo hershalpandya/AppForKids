@@ -1,7 +1,7 @@
 """Everything the tools know about one language, found from an app or a parent's words.
 
 Each language lives in its own pack in `language_packs/`: the names a parent may give it, its
-typography check and its read-aloud voices by regional locale. Intake, drafting and read-aloud
+typography check, its read-aloud voices by regional locale and its plural rule. Intake, drafting and read-aloud
 ask this module, so adding a language is one new pack plus one entry in `LANGUAGES`.
 """
 

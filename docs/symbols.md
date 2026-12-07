@@ -31,6 +31,7 @@ All symbols come from OpenMoji **17.0.0**, colour set (`color/svg/<code>.svg` in
 | `symbol_subject`       | A subject filter (« Matière : … »)      | 1F4DA books            | covers → `primary`, `illustration_blue`, `illustration_green`; top cover → `primary_light` |
 | `symbol_topic`         | A topic filter (« Sujet : … »)          | 1F3F7 label            | label → `star_ink`                                                                         |
 | `symbol_listen`        | 🔊 beside a text or button (read it)    | 1F50A speaker          | body → `primary`, cone → `primary_light`, waves → `illustration_blue`, 2 → 4               |
+| `symbol_point`         | One point on the points card (#125)     | 1F338 cherry blossom   | leaf → `illustration_green`; petals and centre keep OpenMoji's pink and yellow             |
 
 In every symbol, black outlines and shapes become `text_primary` and white stays white. Skin, hair and the broom's bristles keep OpenMoji's yellows. The drawables refer to the palette in `colors.xml`, so a palette change recolours them.
 

@@ -261,6 +261,24 @@ def visible(
     )[0]
 
 
+def described(description: str, package: str = PACKAGE) -> None:
+    """Wait for a view whose accessible description is `description`, like the points card."""
+    deadline = time.monotonic() + 20
+    seen: set[str] = set()
+    while time.monotonic() < deadline:
+        hierarchy = read_hierarchy(fresh=True)
+        if hierarchy is not None:
+            seen = {
+                node.get("content-desc", "")
+                for node in hierarchy.iter("node")
+                if node.get("package") == package
+            }
+            if spaced(description) in {spaced(text) for text in seen}:
+                return
+        time.sleep(0.2)
+    raise AssertionError(f"Expected description {description!r}. Last descriptions: {seen!r}")
+
+
 def tap(text: str, package: str = PACKAGE, *, scroll_up_first: bool = False) -> None:
     node = visible(text, package, scroll_up_first=scroll_up_first, for_tap=True)
     if node.get("clickable") != "true" and node.get("test-selectable") != "true":
@@ -469,11 +487,15 @@ def play_starter() -> None:
     visible("Exemple : ★ ★ ★ = 3")
     tap(UI.text("play"))
     visible(UI.text("question_progress", 1, 3))
+    described(UI.quantity("question_points", 2, 2, 0, 6))
     tap("3")
     visible("Compte chaque étoile une fois, puis réessaie.")
+    described(UI.quantity("question_points", 1, 1, 0, 6))
     tap("4")
     visible("Bravo, il y a 4 étoiles !")
+    described(UI.quantity("points_won", 1, 1, 1, 6))
     tap(UI.text("next"))
+    described(UI.quantity("question_points", 2, 2, 1, 6))
     tap("6")
     tap(UI.text("next"))
     tap("8")
@@ -499,14 +521,18 @@ def play_starter() -> None:
     visible("Exemple : vite ↔ rapidement")
     tap(UI.text("play"))
     visible(UI.text("pair_progress", 0, 3))
+    described(UI.text("score_so_far", 0, 6))
     tap("content")
     visible(UI.text("chosen_word", "content"))
+    described(UI.quantity("pair_points", 2, 2, 0, 6))
     tap("débuter")
     visible("Sami est content de gagner. Quel mot dit aussi qu’il a de la joie ?")
     visible(UI.text("pair_progress", 0, 3))
+    described(UI.quantity("pair_points", 1, 1, 0, 6))
     tap("heureux")
     visible("Oui ! Sami est content : il est heureux.")
     visible(UI.text("pair_progress", 1, 3))
+    described(UI.quantity("points_won", 1, 1, 1, 6))
     tap("commencer")
     tap("débuter")
     tap("joli")
@@ -663,14 +689,21 @@ def shown_question(game: dict[str, Any]) -> dict[str, Any]:
 def play_choices(game: dict[str, Any]) -> None:
     """Answer each question from the bundled answers, the first one wrong once."""
     count = len(game["questions"])
+    maximum, score = 2 * count, 0
     for number in range(1, count + 1):
         visible(UI.text("question_progress", number, count))
+        described(UI.quantity("question_points", 2, 2, score, maximum))
         question = shown_question(game)
+        won = 2
         if number == 1:
             tap(next(choice for choice in question["choices"] if choice != question["answer"]))
             visible(question["retryFeedback"])
+            described(UI.quantity("question_points", 1, 1, score, maximum))
+            won = 1
         tap(question["answer"])
         visible(question["correctFeedback"])
+        score += won
+        described(UI.quantity("points_won", won, won, score, maximum))
         tap(UI.text("next" if number < count else "finish"))
     visible(UI.text("game_over"))
     visible(game["completionMessage"])
@@ -679,19 +712,27 @@ def play_choices(game: dict[str, Any]) -> None:
 def play_pairs(game: dict[str, Any]) -> None:
     """Match each pair from the bundled answers, after one wrong pair and its retry hint."""
     pairs = game["pairs"]
+    maximum, score = 2 * len(pairs), 0
     visible(UI.text("pair_progress", 0, len(pairs)))
+    described(UI.text("score_so_far", 0, maximum))
     tap(pairs[0]["left"])
     visible(UI.text("chosen_word", pairs[0]["left"]))
+    described(UI.quantity("pair_points", 2, 2, 0, maximum))
     tap(pairs[1]["right"])
     visible(pairs[0]["retryFeedback"])
     visible(UI.text("pair_progress", 0, len(pairs)))
+    described(UI.quantity("pair_points", 1, 1, 0, maximum))
     for matched, pair in enumerate(pairs, start=1):
         # A wrong pair keeps its left tile chosen, so the retry taps only the right one.
         if matched > 1:
             tap(pair["left"])
+            described(UI.quantity("pair_points", 2, 2, score, maximum))
         tap(pair["right"])
         visible(pair["correctFeedback"])
         visible(UI.text("pair_progress", matched, len(pairs)))
+        won = 1 if matched == 1 else 2
+        score += won
+        described(UI.quantity("points_won", won, won, score, maximum))
     tap(UI.text("finish"))
     visible(UI.text("game_over"))
     visible(game["completionMessage"])

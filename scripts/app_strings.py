@@ -8,10 +8,11 @@ repeating its French text.
 """
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Self
 from xml.etree import ElementTree
 
+import languages
 from app_registry import AppProfile
 from jsonio import DataError
 
@@ -47,6 +48,7 @@ def formatted(template: str, args: tuple[object, ...]) -> str:
 class AppStrings:
     app: AppProfile
     strings: dict[str, str]
+    plurals: dict[str, dict[str, str]] = field(default_factory=dict)
 
     @classmethod
     def load(cls, app: AppProfile, build_type: str | None = None) -> Self:
@@ -55,6 +57,7 @@ class AppStrings:
         if build_type is not None:
             folders.append(app.folder.with_name(app.flavor + build_type.capitalize()))
         strings: dict[str, str] = {}
+        plurals: dict[str, dict[str, str]] = {}
         for folder in folders:
             path = folder / "res/values/strings.xml"
             if folder != app.folder and not path.is_file():
@@ -65,7 +68,12 @@ class AppStrings:
                 raise DataError(f"{path}: invalid Android strings") from error
             for item in root.findall("string"):
                 strings[item.get("name", "")] = unescaped(item.text or "")
-        return cls(app, strings)
+            for plural in root.findall("plurals"):
+                plurals[plural.get("name", "")] = {
+                    item.get("quantity", ""): unescaped(item.text or "")
+                    for item in plural.findall("item")
+                }
+        return cls(app, strings, plurals)
 
     def has(self, name: str) -> bool:
         return name in self.strings
@@ -76,6 +84,17 @@ class AppStrings:
             return formatted(self.strings[name], args)
         except KeyError:
             raise DataError(f"{self.app.name} has no string {name!r}") from None
+
+    def quantity(self, name: str, count: int, *args: object) -> str:
+        """The plural called `name` for `count`, as shown on screen with these arguments.
+
+        The app's language pack says which quantity Android picks for the count.
+        """
+        try:
+            items = self.plurals[name]
+        except KeyError:
+            raise DataError(f"{self.app.name} has no plural {name!r}") from None
+        return formatted(items[languages.of_app(self.app).plural(count)], args)
 
     def pattern(self, name: str, *groups: str) -> re.Pattern[str]:
         """A regex for the string called `name`, with each placeholder replaced by its group."""

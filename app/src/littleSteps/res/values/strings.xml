@@ -116,6 +116,25 @@
     <string name="game_over">Game complete!</string>
     <string name="question_progress">Question %1$d of %2$d</string>
     <string name="pair_progress">Pairs matched: %1$d of %2$d</string>
+    <!-- The points line on a question or matching screen (#125): what the question or chosen
+      pair is still worth, what it just won, and the score so far out of the maximum. -->
+    <plurals name="question_points">
+        <item quantity="one">This question: %1$d point · Score: %2$d/%3$d</item>
+        <item quantity="other">This question: %1$d points · Score: %2$d/%3$d</item>
+    </plurals>
+    <plurals name="pair_points">
+        <item quantity="one">This pair: %1$d point · Score: %2$d/%3$d</item>
+        <item quantity="other">This pair: %1$d points · Score: %2$d/%3$d</item>
+    </plurals>
+    <plurals name="points_won">
+        <item quantity="one">+%1$d point · Score: %2$d/%3$d</item>
+        <item quantity="other">+%1$d points · Score: %2$d/%3$d</item>
+    </plurals>
+    <string name="score_so_far">Score: %1$d/%2$d</string>
+    <!-- What the points card shows; the words above are its accessible description. -->
+    <string name="points_gain">+%1$d</string>
+    <string name="points_none">0</string>
+    <string name="points_score">%1$d/%2$d</string>
     <string name="pick_left_word">Tap a word on the left.</string>
     <string name="chosen_word">Selected word: %1$s</string>
     <string name="matched_word">%1$s, matched</string>

@@ -31,6 +31,21 @@ class AppStringsTest(unittest.TestCase):
         assert match is not None
         self.assertEqual(("3", "×", "4"), match.groups())
 
+    def test_a_plural_follows_the_language_rule_for_its_count(self) -> None:
+        self.assertEqual(
+            "Cette question\u00a0: 2 points · Score\u00a0: 4/20",
+            self.petits_pas.quantity("question_points", 2, 2, 4, 20),
+        )
+        # French counts 0 as one: « 0 point ».
+        self.assertEqual(
+            "+0 point · Score\u00a0: 4/20", self.petits_pas.quantity("points_won", 0, 0, 4, 20)
+        )
+        english = AppStrings.load(registry().app("little-steps"))
+        self.assertEqual("+0 points · Score: 4/20", english.quantity("points_won", 0, 0, 4, 20))
+        self.assertEqual("+1 point · Score: 5/20", english.quantity("points_won", 1, 1, 5, 20))
+        with self.assertRaises(DataError):
+            self.petits_pas.quantity("question_progress", 1)
+
     def test_a_build_type_overrides_the_app_name(self) -> None:
         app = registry().app("kleine-stapjes")
         self.assertEqual("Kleine Stapjes", AppStrings.load(app).text("app_name"))

@@ -61,7 +61,7 @@ what drafting and review need ([Kleine Stapjes](../app/src/kleineStapjes/) is th
 - A language pack, if the language has none yet: one module in
   [`scripts/language_packs/`](../scripts/language_packs/) (copy `nl.py`) exporting `LANGUAGE`,
   with the names a parent may give it, its typography rules if it has any a reader cannot see,
-  and, before recording read-aloud clips, a `SpeechLanguage` for the app's locale. Add it to
+  a `plural` rule if its small counts don't follow English (French says « 0 point »), and, before recording read-aloud clips, a `SpeechLanguage` for the app's locale. Add it to
   `LANGUAGES` in `scripts/languages.py`. `scripts/check_typography.py --language <code>` then
   checks drafts in it.
 - A language review skill and level guidance, and a row for the app in the

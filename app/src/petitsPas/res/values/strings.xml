@@ -129,6 +129,29 @@
     <string name="game_over">Partie terminée\u202F!</string>
     <string name="question_progress">Question %1$d sur %2$d</string>
     <string name="pair_progress">Paires associées\u00A0: %1$d sur %2$d</string>
+    <!-- The points line on a question or matching screen (#125): what the question or chosen
+      pair is still worth, what it just won, and the score so far out of the maximum. -->
+    <!-- French `many` is for counts like 1 000 000; lint asks for it, so it repeats `other`. -->
+    <plurals name="question_points">
+        <item quantity="one">Cette question\u00A0: %1$d point · Score\u00A0: %2$d/%3$d</item>
+        <item quantity="many">Cette question\u00A0: %1$d points · Score\u00A0: %2$d/%3$d</item>
+        <item quantity="other">Cette question\u00A0: %1$d points · Score\u00A0: %2$d/%3$d</item>
+    </plurals>
+    <plurals name="pair_points">
+        <item quantity="one">Cette paire\u00A0: %1$d point · Score\u00A0: %2$d/%3$d</item>
+        <item quantity="many">Cette paire\u00A0: %1$d points · Score\u00A0: %2$d/%3$d</item>
+        <item quantity="other">Cette paire\u00A0: %1$d points · Score\u00A0: %2$d/%3$d</item>
+    </plurals>
+    <plurals name="points_won">
+        <item quantity="one">+%1$d point · Score\u00A0: %2$d/%3$d</item>
+        <item quantity="many">+%1$d points · Score\u00A0: %2$d/%3$d</item>
+        <item quantity="other">+%1$d points · Score\u00A0: %2$d/%3$d</item>
+    </plurals>
+    <string name="score_so_far">Score\u00A0: %1$d/%2$d</string>
+    <!-- What the points card shows; the words above are its accessible description. -->
+    <string name="points_gain">+%1$d</string>
+    <string name="points_none">0</string>
+    <string name="points_score">%1$d/%2$d</string>
     <string name="pick_left_word">Touche un mot à gauche.</string>
     <string name="chosen_word">Mot choisi\u00A0: %1$s</string>
     <string name="matched_word">%1$s, associé</string>
