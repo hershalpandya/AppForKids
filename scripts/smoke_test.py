@@ -457,6 +457,23 @@ def answer_every_question(game: dict[str, Any]) -> None:
     visible(UI.text("game_over"))
 
 
+def show_only(game: dict[str, Any]) -> None:
+    """Narrow cleared filters to the game's year, subject and first topic.
+
+    The bundled catalogue lists more games than fit on screen, further down than the walk's
+    scrolling reaches, while the starter fixture CI packages lists only the two starters."""
+    [classification, *_] = game["classification"]
+    subject = classification["subject"]
+    choose_filter(UI.text("year_filter", UI.text("all_years_short")), game["year"])
+    choose_filter(
+        UI.text("subject_filter", UI.text("all_subjects_short")), classification_label(subject)
+    )
+    choose_filter(
+        UI.text("topic_filter", UI.text("all_topics_short")),
+        classification_label(subject, classification["topics"][0]),
+    )
+
+
 def play_starter() -> None:
     stars, synonyms = (bundled_game(game_id) for game_id in PETITS_PAS_STARTERS)
     airplane_mode_is_on()
@@ -492,7 +509,6 @@ def play_starter() -> None:
     tap("Alice")
     visible(UI.text("games"))
     visible(stars["title"])
-    visible(synonyms["title"])
     choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
     choose_filter(UI.text("subject_filter", UI.text("all_subjects_short")), "Mathématiques")
     choose_filter(UI.text("topic_filter", UI.text("all_topics_short")), "Compter")
@@ -518,7 +534,7 @@ def play_starter() -> None:
     tap("P3")
     visible(UI.text("no_games_for_filter"))
     tap(UI.text("clear_filters"))
-    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P3")
+    show_only(synonyms)
     visible(synonyms["title"], absent=(stars["title"],))
     tap(synonyms["title"])
     visible(synonyms["workedExample"])
@@ -529,7 +545,9 @@ def play_starter() -> None:
     tap(UI.text("back_to_catalogue"))
     visible(UI.text("game_done"))
     visible(UI.text("best_score", 5, 6))
-    choose_filter(UI.text("year_filter", "P3"), "P1")
+    tap(UI.text("filters"), scroll_up_first=True)
+    tap(UI.text("clear_filters"))
+    choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
     tap(stars["title"])
     visible(UI.text("question_progress", 1, 3))
     first = shown_question(stars)
@@ -551,6 +569,7 @@ def play_starter() -> None:
     tap("Alice")
     tap(UI.text("filters"))
     tap(UI.text("clear_filters"))
+    show_only(synonyms)
     tap(synonyms["title"])
     visible(UI.text("pair_progress", 0, 3))
     restart_app()
@@ -609,6 +628,7 @@ def play_starter() -> None:
     visible(stars["title"], absent=(UI.text("game_done"),))
     tap(UI.text("filters"))
     tap(UI.text("clear_filters"))
+    show_only(synonyms)
     tap(synonyms["title"])
     tap(UI.text("play"))
     visible(UI.text("pair_progress", 0, 3))

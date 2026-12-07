@@ -72,6 +72,28 @@ class SmokeFormsTest(unittest.TestCase):
         self.assertGreater(len(question_forms(stars)), len(stars["questions"]))
         self.assertGreater(len(pair_sets(games["les-mots-de-meme-sens"])), 1)
 
+    def test_the_matching_starters_filters_list_only_that_game(self) -> None:
+        """show_only narrows the long bundled catalogue to a list that fits on screen."""
+        app = registry().app("petits-pas")
+        games_dir = app.assets / "games"
+        catalogue = json.loads((games_dir / "catalogue.json").read_text(encoding="utf-8"))
+        games = [
+            json.loads((games_dir / name).read_text(encoding="utf-8"))
+            for name in catalogue["games"]
+        ]
+        target = next(game for game in games if game["id"] == PETITS_PAS_STARTERS[1])
+        [wanted, *_] = target["classification"]
+        listed = [
+            game["id"]
+            for game in games
+            if game["year"] == target["year"]
+            and any(
+                entry["subject"] == wanted["subject"] and wanted["topics"][0] in entry["topics"]
+                for entry in game["classification"]
+            )
+        ]
+        self.assertEqual(listed, [target["id"]])
+
     def test_the_ci_starter_fixture_matches_the_bundled_first_forms(self) -> None:
         """CI packages the revision 1 fixture, whose spaces are plain, but the walk reads the
         bundled revision: each fixture screen must still match the bundled game's first form."""
