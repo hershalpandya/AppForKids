@@ -336,13 +336,20 @@ def read_manifest(path: Path = MANIFEST) -> dict[str, Any]:
 def approve(review: Path, paths: list[str]) -> None:
     """Copy the reviewed pictures into the APK's assets and record how each was drawn."""
     log: dict[str, Any] = json.loads((review / "review.json").read_text())
-    manifest = read_manifest()
+    manifest = read_manifest(MANIFEST)
     for path in paths or sorted(log):
         if path not in log:
             raise ArtError(f"{path} was not drawn in {review}")
         target = ART / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(review / path, target)
+        if "program" in log[path]:
+            # A code-drawn picture is committed with the program that draws it.
+            program = programs_root(ART) / log[path]["program"]
+            program.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(review / log[path]["program"], program)
+            if digest(program) != log[path]["programSha256"]:
+                raise ArtError(f"{path}: its program changed after it was drawn")
         manifest[path] = {**log[path], "sha256": digest(target)}
         print(f"Approved {path}")
     MANIFEST.write_text(
@@ -350,8 +357,14 @@ def approve(review: Path, paths: list[str]) -> None:
     )
 
 
+def programs_root(art_dir: Path) -> Path:
+    """Diagram programs sit in app/src/main/diagrams, outside the assets the APK packages."""
+    return art_dir.parent.parent
+
+
 def check(art_dir: Path = ART) -> None:
-    """Every bundled picture is in the manifest with its exact contents, and nothing else is."""
+    """Every bundled picture is in the manifest with its exact contents, and nothing else is.
+    A code-drawn picture's program is committed with the hash it was drawn from."""
     manifest = read_manifest(art_dir / "manifest.json")
     bundled = {
         path.relative_to(art_dir).as_posix() for path in art_dir.rglob("*.webp") if path.is_file()
@@ -365,6 +378,20 @@ def check(art_dir: Path = ART) -> None:
     ]
     problems += [
         f"Missing: argile/{asset}.webp" for asset in ASSETS if f"argile/{asset}.webp" not in bundled
+    ]
+    root = programs_root(art_dir)
+    programs = {
+        entry["program"]: entry.get("programSha256")
+        for entry in manifest.values()
+        if "program" in entry
+    }
+    committed = {path.relative_to(root).as_posix() for path in (root / "diagrams").glob("*.py")}
+    problems += [f"Program not approved: {path}" for path in sorted(committed - set(programs))]
+    problems += [f"Program missing: {path}" for path in sorted(set(programs) - committed)]
+    problems += [
+        f"Program changed since approval: {path}"
+        for path in sorted(set(programs) & committed)
+        if digest(root / path) != programs[path]
     ]
     if problems:
         raise ArtError("\n".join(problems))
