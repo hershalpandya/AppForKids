@@ -53,6 +53,12 @@ into `planets/`. Unlike the pastel cards, they keep each body's true colours, be
 children to recognise Mars by its red and Neptune by its deep blue. Uranus is drawn without rings so
 it cannot be mistaken for Saturn. The diagram shows the order from the Sun and the relative sizes.
 
+## Code-drawn diagrams
+
+Pictures a question measures or counts from, such as equal cake parts, an angle or the planets in
+order, are drawn by `scripts/diagram.py` instead of Gemini and approved into `diagrams/` with
+`game_art.py approve`. See [code-drawn diagrams](diagrams.md).
+
 ## Checks
 
 `scripts/game_art.py check` runs in every Android build. It fails if a bundled picture is missing
