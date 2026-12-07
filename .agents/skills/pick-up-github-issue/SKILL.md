@@ -59,9 +59,9 @@ equivalent repo workflow and report what you could verify.
 
 ## Finish
 
-Exercise the changed behavior through its normal entry point. On the family tablet, verify media
-volume is **0** before testing and restore the original settings afterward. Verify audible
-playback by transcript and offline playback with airplane mode on, keeping the volume at 0.
+Test the change with `$testing`: the deterministic checks, the emulator, the family tablet only
+when that skill calls for it, then CI. Exercise the changed behavior through its normal entry
+point.
 
 Track CI on the merge candidate. Diagnose failures, retry transient failures, and rerun checks
 affected by fixes. Record which acceptance items passed, which still need evidence, and which I

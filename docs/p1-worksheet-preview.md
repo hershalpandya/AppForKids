@@ -16,7 +16,7 @@ The agent builds and installs **Petits Pas · Aperçu** on an Android emulator, 
 
 ### Agent setup
 
-Use JDK 17 and the Android SDK from the [parent setup guide](parent-handoff.md#set-up-the-computer-once). Put the SDK's platform-tools directory on the path, start a tablet emulator and select it with `ANDROID_SERIAL` if more than one Android device is connected. Complete [review evidence](worksheet-drafts.md#review-before-each-preview) for the private draft, then run:
+Use JDK 17 and the Android SDK from the [parent setup guide](parent-handoff.md#set-up-the-computer-once). Put the SDK's platform-tools directory on the path, and prepare the emulator with `ANDROID_SERIAL=$(scripts/test-devices.sh emulator) && export ANDROID_SERIAL` (the `testing` skill). Complete [review evidence](worksheet-drafts.md#review-before-each-preview) for the private draft, then run:
 
 ```sh
 bash scripts/preview-worksheet.sh --review "/path/to/private-worksheets/review.json" --build "/path/to/private-worksheets/game-draft.json"

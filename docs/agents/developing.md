@@ -24,7 +24,7 @@ Gotchas the README and config don't state. For toolchain versions, quality gates
 ## Layout changes
 
 - Check a layout change with the [screenshot tests](../quality-practices.md#screenshot-tests). Look at the failing `_compare.png` files in `app/build/outputs/roborazzi/` (shrink them with `sips -Z 1000`). Re-record after an intended change and commit the new goldens in the same pull request.
-- Iterate on the computer, then use one tablet session per feature for what a JVM render can't show: the Samsung keyboard, real touch and the cover sleep ([ADR 0003](../adr/0003-jvm-screenshot-tests.md#limits)).
+- Iterate on the computer, then on the emulator. The `testing` skill lists what only the tablet can show, such as the Samsung keyboard, real touch and the cover sleep ([ADR 0003](../adr/0003-jvm-screenshot-tests.md#limits)), and when a tablet session is needed.
 - The first run downloads Robolectric's SDK 35 and SDK 31 jars (about 200 MB each) into `~/.m2`. After that the whole suite takes under a minute.
 - `sips` and Gradle can't write their temporary files inside the Claude Code sandbox, so run both outside it.
 
@@ -53,9 +53,9 @@ and sets `--rpm`.
 
 ## The family tablet
 
-The family's Samsung Galaxy Tab A7 (SM-T500, Android 12, landscape 2000×1200 at 240 dpi) is attached by USB with USB debugging on.
+The family's Samsung Galaxy Tab A7 (SM-T500, Android 12, landscape 2000×1200 at 240 dpi) is attached by USB with USB debugging on. Use it only when the `testing` skill calls for a tablet check.
 
-- Set the tablet's media volume to 0 and verify it before every test. If a check needs audible playback, ask the parent before turning up the volume. Restore the original volume after the session.
+- Set the tablet's media volume to 0 and verify it before every test, with `scripts/test-devices.sh tablet-mute`. If a check needs audible playback, ask the parent before turning up the volume. Restore the original volume after the session.
 - `be.hershalpandya.appforkids` on it is the family-signed release and holds the children's real profiles. Leave it exactly as it is. Test with the `coverage` build (`be.hershalpandya.appforkids.coverage`), which installs alongside it, and use synthetic names.
 - `scripts/smoke_test.py` runs on the tablet with `APPFORKIDS_PACKAGE=be.hershalpandya.appforkids.coverage` and airplane mode on (`adb shell cmd connectivity airplane-mode enable`). `review_regression.py` and `installed_suites.py` need `adb root`, so they run only on emulators and in CI.
 - The Samsung keyboard is in **floating** mode and sits over the middle of the screen. Its mode buttons are disabled in number fields; switch modes from a text field's toolbar ("Fixed keyboard" / "Floating keyboard"), and only with the user's permission.

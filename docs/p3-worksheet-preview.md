@@ -23,7 +23,7 @@ The trial correction asks for a clue that puts item B back in the context of a s
 
 ## Preview and approve the reviewed revision
 
-Use the [preview prerequisites](p1-worksheet-preview.md#agent-setup), with an Android tablet or emulator selected for `adb`. The historical fixture predates the typography rules: make a private corrected copy, review it and prepare [review evidence](worksheet-drafts.md#review-before-each-preview), then preview that copy.
+Use the [preview prerequisites](p1-worksheet-preview.md#agent-setup), with the emulator prepared as there. The historical fixture predates the typography rules: make a private corrected copy, review it and prepare [review evidence](worksheet-drafts.md#review-before-each-preview), then preview that copy.
 
 ```sh
 bash scripts/preview-worksheet.sh --review /path/to/private-review.json --build /path/to/private-corrected-game.json
