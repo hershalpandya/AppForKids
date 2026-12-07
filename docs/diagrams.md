@@ -102,8 +102,10 @@ uv run --locked scripts/diagram.py sheet "$review" --out "$review/sheet.png" \
 `draw` writes each `diagrams/<name>.svg` and `.webp` to the review folder with a copy of the
 program, and logs the program's SHA-256 in `review.json`. `verify` checks that each copy is the
 logged program, runs it again, fails if the drawing differs from the logged SVG, and measures every
-fact and label on the drawing. `sheet` shows each picture 230 dp high on a white task card, as the
-tablet does, beside the picture it replaces (`NEW=OLD`, paths under `assets/art`). A changed helper
+fact and label on the drawing. `sheet` shows each picture on a white task card as the tablet
+does: at most 230 dp high and no wider than the question's picture box, so a wide picture shows as
+small as it will be on the tablet. Keep a picture's numbers and lines large enough at that size. The
+sheet sets each picture beside the picture it replaces (`NEW=OLD`, paths under `assets/art`). A changed helper
 can't pass `verify` until its pictures are drawn again.
 
 ## Review

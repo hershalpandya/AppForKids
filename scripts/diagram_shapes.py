@@ -832,7 +832,7 @@ INK_SOFT = "#7a6a8a"
 
 # ---------------------------------------------------------------------------- rulers
 
-WOOD = ("#f4c063", "#fff0c8")
+WOOD = ("#f4c063", "#ffe3a3")
 
 
 def ruler(
@@ -886,11 +886,12 @@ def ruler(
             )
         picture.fact("parts", group=f"{group}-bands", parts=pieces, shaded=None)
     drawing.append(stick)
+    drawing.append(dw.Rectangle(x0, y, x1 - x0, thickness, fill="none", stroke=CUT, stroke_width=3))
     for value in ticks:
         x = at(value)
         long = value.denominator == 1
         half = value.denominator == 2
-        length = thickness * (0.75 if long else 0.6 if half else 0.42)
+        length = thickness * (0.85 if long else 0.66 if half else 0.42)
         drawing.append(
             dw.Line(
                 x,
@@ -898,7 +899,7 @@ def ruler(
                 x,
                 y + length,
                 stroke=INK,
-                stroke_width=8 if long else 6,
+                stroke_width=thickness * (0.1 if long else 0.08 if half else 0.06),
                 stroke_linecap="butt",
                 data_tick=group,
                 data_value=str(value),
@@ -907,7 +908,12 @@ def ruler(
     for written in labels:
         value = Fraction(written)
         picture.label(
-            at(value), y + thickness + 58, str(value), data_at=group, data_value=str(value)
+            at(value),
+            y + thickness * 1.6,
+            str(value),
+            size=thickness * 0.75,
+            data_at=group,
+            data_value=str(value),
         )
     picture.fact(
         "scale",
@@ -919,7 +925,7 @@ def ruler(
 
 # ---------------------------------------------------------------------------- strips and blocks
 
-DARK = "#4d3f5e"
+DARK = "#2e2836"
 LIGHT = "#fff4dc"
 
 

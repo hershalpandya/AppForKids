@@ -22,7 +22,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
-from clay import TABLET_HEIGHT, DiagramError, Picture, facts_of, webp
+from clay import TABLET_HEIGHT, TABLET_WIDTH, DiagramError, Picture, facts_of, webp
 from diagram_measure import measure
 from jsonio import DataError, encoded, read_json
 
@@ -171,7 +171,8 @@ def verify(review: Path | None) -> None:
 
 
 def sheet(review: Path, out: Path, compare: list[str]) -> None:
-    """Each picture as the tablet shows it (230 dp high, on the white task card), with the
+    """Each picture as the tablet shows it (at most 230 dp high and as wide as the picture box, on
+    the white task card), with the
     picture it replaces on the left when given as NEW=OLD (paths under assets/art)."""
     from PIL import Image, ImageDraw, ImageFont
 
@@ -188,7 +189,7 @@ def sheet(review: Path, out: Path, compare: list[str]) -> None:
             if source is None:
                 continue
             picture = Image.open(source).convert("RGBA")
-            picture.thumbnail((1100, TABLET_HEIGHT))
+            picture.thumbnail((TABLET_WIDTH, TABLET_HEIGHT))
             tile = Image.new("RGB", (picture.width + 40, TABLET_HEIGHT + 80), "#ffffff")
             tile.paste(picture, (20, 20 + (TABLET_HEIGHT - picture.height) // 2), picture)
             if source == old:

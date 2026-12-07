@@ -286,16 +286,16 @@ class ApprovalTest(unittest.TestCase):
                     mock.patch.object(game_art, "MANIFEST", art / "manifest.json"),
                 ):
                     game_art.approve(review, ["diagrams/quart.webp"])
-                game_art.check(art)
+                game_art.check(art, root / "app/src/main")
             program = root / "app/src/main/diagrams/quart.py"
             self.assertEqual(program.read_text(), PROGRAM.format(shaded=1))
 
             program.write_text(PROGRAM.format(shaded=2))
             with self.assertRaisesRegex(game_art.ArtError, "Program changed"):
-                game_art.check(art)
+                game_art.check(art, root / "app/src/main")
             (root / "app/src/main/diagrams/extra.py").write_text("")
             with self.assertRaisesRegex(game_art.ArtError, "Program not approved"):
-                game_art.check(art)
+                game_art.check(art, root / "app/src/main")
 
 
 if __name__ == "__main__":

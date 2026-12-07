@@ -23,6 +23,8 @@ INK = "#4a3a5a"
 # A picture in a question is 230 dp high on the tablet (240 dpi, so 345 px). Draw at twice that.
 HEIGHT = 720
 TABLET_HEIGHT = 345
+# The question's picture box is about 760 px wide on the tablet: a wide picture shrinks to fit it.
+TABLET_WIDTH = 760
 
 
 class DiagramError(Exception):
