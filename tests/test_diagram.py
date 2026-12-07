@@ -251,6 +251,13 @@ class ProgramTest(unittest.TestCase):
                 diagram.verify(review)
             self.assertIn("program differs", out.getvalue())
 
+    def test_every_example_program_draws_and_measures_clean(self) -> None:
+        examples = sorted((diagram.REPO / "scripts/diagram_examples").glob("*.py"))
+        self.assertGreaterEqual(len(examples), 6)
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            diagram.draw(examples, Path(folder))
+            diagram.verify(Path(folder))
+
     def test_the_bundled_programs_redraw_their_approved_pictures(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()):
             diagram.verify(None)

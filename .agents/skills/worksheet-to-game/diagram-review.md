@@ -2,8 +2,8 @@
 
 You review code-drawn worksheet pictures for children before they are bundled in the app. You
 have each picture's program (its `ASKS`, `YEAR` and `ANSWER`, and how it draws), the
-`scripts/diagram.py verify` output, the review folder with each SVG and WebP, and a sheet showing
-each picture at tablet size. Read [code-drawn diagrams](../../../docs/diagrams.md) for the facts
+`scripts/diagram.py verify` output, the review folder with each SVG and WebP, a sheet showing
+each picture at tablet size, and the prompt, choices and answer of each question form it sits above. Read [code-drawn diagrams](../../../docs/diagrams.md) for the facts
 and what each one measures.
 
 Judge every picture on two lenses:
@@ -18,7 +18,8 @@ Judge every picture on two lenses:
 2. **Clear and recognisable where it can be approximate.** At 230 dp on the tablet, for a child of
    that year: each thing the question names can be told apart and pointed at; cut lines, shading,
    hands, ticks and labels read at a glance; a planet can be named from its colour and surface.
-   Labels are digits or symbols only, never the answer. Nothing in the picture gives away the
+   Labels are digits or symbols only, never the answer. A wide picture is judged at the size the
+   sheet shows, since the picture box shrinks it to its width. Nothing in the picture gives away the
    answer or contradicts the prompt. It sits at home beside the Pâte à modeler pictures: soft clay
    shapes and a calm palette.
 
