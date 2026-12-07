@@ -76,7 +76,8 @@ uv run --locked scripts/diagram.py sheet "$review" --out "$review/sheet.png" \
 ```
 
 `draw` writes each `<path>.svg` and `<path>.webp` to the review folder and logs its request in
-`review.json`. `verify` redraws every logged request, fails if a file differs from the fresh
+`review.json`. The WebP is cut to what was drawn, so the app's picture box shows it as large as
+it fits. `verify` redraws every logged request, fails if a file differs from the fresh
 drawing, and measures the drawn SVG itself:
 
 - each part's share of its cake top, counted in pixels, and the number and share of shaded parts;

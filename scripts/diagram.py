@@ -933,8 +933,20 @@ def raster(svg: str, scale: float = 1.0) -> Any:
 
 
 def webp(svg: str) -> bytes:
+    """The bundled picture, cut to what was drawn with a small margin, so the app's picture box
+    shows the drawing as large as it fits."""
+    picture = raster(svg)
+    solid = picture.getchannel("A").point(lambda alpha: 255 if alpha > 8 else 0)
+    left, top, right, bottom = solid.getbbox() or (0, 0, *picture.size)
+    margin = round(0.03 * max(right - left, bottom - top))
+    box = (
+        max(0, left - margin),
+        max(0, top - margin),
+        min(picture.width, right + margin),
+        min(picture.height, bottom + margin),
+    )
     out = io.BytesIO()
-    raster(svg).save(out, "WEBP", quality=90, method=4)
+    picture.crop(box).save(out, "WEBP", quality=90, method=4)
     return out.getvalue()
 
 
