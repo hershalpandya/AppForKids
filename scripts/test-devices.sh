@@ -5,7 +5,7 @@ set -euo pipefail
 usage() {
     cat >&2 <<'EOF'
 Usage: test-devices.sh emulator         Start or reuse the test emulator, muted, offline and
-                                        at the tablet's size. Prints ANDROID_SERIAL=... last.
+                                        at the tablet's size. Prints its serial.
        test-devices.sh locked -- CMD... Run CMD while holding the emulator for this agent.
        test-devices.sh tablet           Report whether the family tablet is attached, awake,
                                         unlocked and muted. Always exits 0.
@@ -14,12 +14,12 @@ EOF
     exit 2
 }
 
+[[ $# -ge 1 ]] || usage
 sdk=${ANDROID_HOME:?Set ANDROID_HOME, as in docs/agents/developing.md}
 export PATH="$sdk/platform-tools:$PATH"
 avd=${APPFORKIDS_AVD:-petitspas-tablet}
 state_dir="$HOME/.android/appforkids-test"
 mkdir -p "$state_dir"
-emulator_lock="$state_dir/emulator.lock"
 
 # The family tablet: Galaxy Tab A7, 2000x1200 px at 240 dpi, so 1333x800 dp.
 tablet_model=SM_T500
@@ -62,7 +62,6 @@ running_emulator() {
 
 wait_for_boot() {
     local serial=$1 deadline=$((SECONDS + 480))
-    adb -s "$serial" wait-for-device
     until [[ "$(device_shell "$serial" getprop sys.boot_completed 2> /dev/null)" == 1 ]]; do
         if (( SECONDS > deadline )); then
             echo "$serial did not finish booting within 8 minutes." >&2
@@ -72,18 +71,26 @@ wait_for_boot() {
     done
 }
 
+emulator_serials() { adb devices | awk '/^emulator-[0-9]+[[:space:]]/ { print $1 }'; }
+
 start_emulator() {
-    local log="$state_dir/emulator.log" before after deadline
-    before=$(adb devices | grep -c '^emulator-' || true)
+    local log="$state_dir/emulator.log" before serial deadline
+    if ! "$sdk/emulator/emulator" -list-avds | grep -qx "$avd"; then
+        echo "No $avd AVD. Create it once with: avdmanager create avd --name $avd" \
+            "--package 'system-images;android-35;default;x86_64' --device pixel_tablet" >&2
+        exit 1
+    fi
+    before=$(emulator_serials)
     # A visible window the maintainer closes; -no-audio keeps every sound off the Mac.
     nohup "$sdk/emulator/emulator" -avd "$avd" -no-audio -no-boot-anim -no-snapshot-save \
         -no-metrics > "$log" 2>&1 < /dev/null &
     disown
     deadline=$((SECONDS + 120))
     while true; do
-        after=$(adb devices | grep -c '^emulator-' || true)
-        if (( after > before )); then
-            break
+        serial=$(emulator_serials | grep -vxF -e "$before" -e '' | head -n 1 || true)
+        if [[ -n "$serial" ]]; then
+            echo "$serial"
+            return
         fi
         if (( SECONDS > deadline )); then
             echo "The $avd emulator did not appear in adb. See $log." >&2
@@ -91,7 +98,6 @@ start_emulator() {
         fi
         sleep 2
     done
-    adb devices | awk '/^emulator-[0-9]+[[:space:]]/ { print $1 }' | tail -n 1
 }
 
 prepare_emulator() {
@@ -115,29 +121,14 @@ prepare_emulator() {
     adb -s "$serial" shell svc wifi disable
     mute_media "$serial" >&2
     echo "Emulator $serial: tablet size $tablet_size at $tablet_density dpi, offline, muted." >&2
-    echo "ANDROID_SERIAL=$serial"
+    echo "$serial"
 }
 
 # Installed-app suites clear app data, so two agents must not share the emulator at once.
-locked() {
-    local lock=$emulator_lock deadline=$((SECONDS + 1800)) holder
-    until mkdir "$lock" 2> /dev/null; do
-        holder=$(cat "$lock/pid" 2> /dev/null || true)
-        if [[ -n "$holder" ]] && ! kill -0 "$holder" 2> /dev/null; then
-            echo "Removing a stale emulator lock from process $holder." >&2
-            rm -rf "$lock"
-            continue
-        fi
-        if (( SECONDS > deadline )); then
-            echo "Another agent has held the emulator for 30 minutes ($lock)." >&2
-            exit 1
-        fi
-        echo "Waiting for another agent's emulator run (process ${holder:-unknown})." >&2
-        sleep 15
-    done
-    echo $$ > "$lock/pid"
-    trap 'rm -rf "$emulator_lock"' EXIT
-    "$@"
+# lockf releases the lock when the holder exits, however it exits.
+with_emulator_lock() {
+    echo "Taking the emulator lock; waiting up to 30 minutes for another agent's run." >&2
+    lockf -t 1800 "$state_dir/emulator.lock" "$@"
 }
 
 tablet_serial() {
@@ -187,7 +178,7 @@ case "${1:-}" in
     locked)
         [[ "${2:-}" == -- && $# -ge 3 ]] || usage
         shift 2
-        locked "$@"
+        with_emulator_lock "$@"
         ;;
     tablet) report_tablet ;;
     tablet-mute) mute_tablet ;;

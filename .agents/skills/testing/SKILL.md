@@ -1,17 +1,17 @@
 ---
 name: testing
-description: Test a change in AppForKids, from the deterministic checks through the emulator, the family tablet and CI. Use whenever you test, verify or check new work, whatever skill or prompt started the task.
+description: Test a change in AppForKids, from the deterministic checks through the emulator, the family tablet and CI. Use whenever you test new work, whatever skill or prompt started the task.
 ---
 
 # Testing a change
 
-Four gates, in order. Each starts only when the one before is green. The emulator carries the device testing, so agents can work in parallel; the tablet is for the few things only it can show; CI is the last word before merge.
+Four gates, in order. Each starts only when the one before is green. The emulator carries the device testing because agents can share it; the tablet is for the few things only it can show.
 
-Every device stays **silent**: the laptop is in a room where people must not be disturbed. The emulator runs with `-no-audio` and media volume 0, and the tablet's media volume is 0 before any test. Check sound through media state, transcripts and logs, never by playing it aloud.
+Every device stays **silent**: the laptop is in a room where people must not be disturbed. The emulator runs with `-no-audio` and media volume 0, and the tablet's media volume is 0 before any test. Check sound through media state, transcripts and logs, and offline playback with airplane mode on.
 
 ## 1. Deterministic checks
 
-Set up the worktree as in [developing](../../../docs/agents/developing.md#branches-and-commits) (`JAVA_HOME`, `ANDROID_HOME`, `uv sync`, `npm ci`), outside the Claude Code sandbox. Then run the checks the pre-commit hook runs, listed in `.husky/pre-commit` and `package.json`: Python lint and format, Java format, strict mypy, the shuffled Python suites with coverage, and Android lint. When the change touches what a screen shows, also run the [screenshot tests](../../../docs/quality-practices.md#screenshot-tests).
+Set up the worktree as in [developing](../../../docs/agents/developing.md#branches-and-commits) (`JAVA_HOME`, `ANDROID_HOME`, `uv sync`, `npm ci`), outside the Claude Code sandbox. Then run what the pre-commit hook runs (`.husky/pre-commit`): `npm run lint:python`, `lint:java`, `typecheck`, `test` (the shuffled Python suites with coverage) and `lint:android`. When the change touches what a screen shows, also run the [screenshot tests](../../../docs/quality-practices.md#screenshot-tests).
 
 Done when every command exits 0. Fix a red check before going on: a device run on top of it proves nothing.
 
@@ -22,20 +22,20 @@ Needed whenever the change can reach an APK or a device: anything under `app/`, 
 1. Prepare the emulator:
 
    ```bash
-   eval "$(scripts/test-devices.sh emulator | tail -n 1)"; export ANDROID_SERIAL
+   ANDROID_SERIAL=$(scripts/test-devices.sh emulator) && export ANDROID_SERIAL
    ```
 
-   It reuses a running emulator or starts the `petitspas-tablet` AVD (Pixel Tablet, API 35) with its window open. It sets the tablet's screen (2000×1200 at 240 dpi, so the tablet's 1333×800 dp), turns animations off, turns airplane mode on and mutes it. Done when it prints `ANDROID_SERIAL=emulator-…`.
+   It reuses a running emulator or starts the `petitspas-tablet` AVD with its window open, then gives it the tablet's screen size, airplane mode and volume 0. Done when `ANDROID_SERIAL` holds an `emulator-…` serial.
 
-2. Build and install the `coverage` build of each app the change touches, for example `APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:assemblePetitsPasCoverage` and `adb install -r app/build/outputs/apk/petitsPas/coverage/app-petitsPas-coverage.apk`. Use the `coverage` package (the app's ID plus `.coverage`) and synthetic names.
+2. Build the `coverage` build of each app the change touches, for example `APPFORKIDS_TEST_STARTERS=1 ./gradlew :app:assemblePetitsPasCoverage`. Its package is the app's ID plus `.coverage`; use synthetic names.
 
-3. Run the device work inside the emulator lock, so two agents never clear each other's app data:
+3. Install and run the device work inside the emulator lock, so agents sharing the emulator take turns:
 
    ```bash
-   scripts/test-devices.sh locked -- bash -c 'adb root && adb wait-for-device && APPFORKIDS_APP=petits-pas APPFORKIDS_PACKAGE=be.hershalpandya.appforkids.coverage python3 scripts/installed_suites.py --seed 11 "$REPORTS"'
+   scripts/test-devices.sh locked -- bash -c 'adb install -r app/build/outputs/apk/petitsPas/coverage/app-petitsPas-coverage.apk && adb root && adb wait-for-device && APPFORKIDS_APP=petits-pas APPFORKIDS_PACKAGE=be.hershalpandya.appforkids.coverage python3 scripts/installed_suites.py --seed 11 build/emulator-reports'
    ```
 
-   Run `installed_suites.py` when the change touches app code. For a narrower change, run the suite that covers it (`smoke_test.py`, `review_regression.py`, `read_aloud_suite.py`, `automatic_audio_suite.py`, `worksheet_smoke_test.py`). Then exercise the changed behaviour through its normal entry point: tap through it, and read the screens with `uiautomator dump` and `screencap` (shrink screenshots with `sips -Z 1000`).
+   Run `installed_suites.py` when the change touches app code. For a narrower change, run the `scripts/*_suite.py`, `*_test.py` or `review_regression.py` that covers it. Then exercise the changed behaviour through its normal entry point: tap through it, and read the screens with `uiautomator dump` and `screencap` (shrink screenshots with `sips -Z 1000`).
 
 Done when the suites exit 0 and you have seen the changed behaviour on the emulator's screen. Leave the emulator running and muted: the maintainer closes it when the laptop needs the memory.
 
@@ -58,7 +58,7 @@ The emulator, at the tablet's dp size, offline, running the `coverage` build, sh
 - App logic: game rounds, scoring and points, profiles, the parent check, filters, settings and saved progress across restarts.
 - Offline behaviour, with airplane mode on.
 - Installation, in-place updates, release and preview isolation, and the bundled catalogue, art, looks and audio files.
-- Layout at the tablet's 1333×800 dp in landscape at 100% and 130% text, alongside the JVM screenshots.
+- Layout at the tablet's 1333×800 dp in landscape, alongside the JVM screenshots. Set larger text with `adb shell settings put system font_scale`; Android 15 scales it as the JVM screenshots do.
 - Read-aloud and automatic audio starting, stopping and choosing the right clip, through media state and the suites.
 - Accessibility names and focus, through `uiautomator dump`.
 - Crashes, ANRs and errors in `logcat`.
