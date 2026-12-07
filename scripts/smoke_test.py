@@ -441,7 +441,24 @@ def airplane_mode_is_on() -> None:
         raise AssertionError(f"Expected Wi-Fi to be disabled, got {wifi!r}")
 
 
+# The Petits Pas walk plays these two bundled starters: a counting game and a matching game.
+PETITS_PAS_STARTERS = ("compter-les-etoiles", "les-mots-de-meme-sens")
+
+
+def answer_every_question(game: dict[str, Any]) -> None:
+    """Answer each question of the forms on screen right first time, then finish."""
+    count = len(game["questions"])
+    for number in range(1, count + 1):
+        visible(UI.text("question_progress", number, count))
+        question = shown_question(game)
+        tap(question["answer"])
+        visible(question["correctFeedback"])
+        tap(UI.text("next" if number < count else "finish"))
+    visible(UI.text("game_over"))
+
+
 def play_starter() -> None:
+    stars, synonyms = (bundled_game(game_id) for game_id in PETITS_PAS_STARTERS)
     airplane_mode_is_on()
     restart_app()
     visible(APP.name)
@@ -474,39 +491,25 @@ def play_starter() -> None:
     tap(UI.text("add"))
     tap("Alice")
     visible(UI.text("games"))
-    visible("Les étoiles à compter")
-    visible("Les mots de même sens")
+    visible(stars["title"])
+    visible(synonyms["title"])
     choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P1")
     choose_filter(UI.text("subject_filter", UI.text("all_subjects_short")), "Mathématiques")
     choose_filter(UI.text("topic_filter", UI.text("all_topics_short")), "Compter")
     visible(
-        "Compte des groupes de 1 à 10 étoiles.",
-        absent=("Les mots de même sens", UI.text("game_done")),
+        stars["objective"],
+        absent=(synonyms["title"], UI.text("game_done")),
     )
-    tap("Les étoiles à compter")
-    visible("Exemple : ★ ★ ★ = 3")
+    tap(stars["title"])
+    visible(stars["workedExample"])
     tap(UI.text("play"))
-    visible(UI.text("question_progress", 1, 3))
-    described(UI.quantity("question_points", 2, 2, 0, 6))
-    tap("3")
-    visible("Compte chaque étoile une fois, puis réessaie.")
-    described(UI.quantity("question_points", 1, 1, 0, 6))
-    tap("4")
-    visible("Bravo, il y a 4 étoiles !")
-    described(UI.quantity("points_won", 1, 1, 1, 6))
-    tap(UI.text("next"))
-    described(UI.quantity("question_points", 2, 2, 1, 6))
-    tap("6")
-    tap(UI.text("next"))
-    tap("8")
-    tap(UI.text("finish"))
-    visible(UI.text("game_over"))
+    play_choices(stars)
     tap(UI.text("replay"))
     visible(UI.text("question_progress", 1, 3))
     tap(UI.text("back_to_catalogue"))
     visible(UI.text("game_done"))
     visible(UI.text("best_score", 5, 6))
-    visible("Compte des groupes de 1 à 10 étoiles.")
+    visible(stars["objective"])
     tap(UI.text("filters"), scroll_up_first=True)
     visible(UI.text("year_filter", "P1"))
     visible(UI.text("subject_filter", "Mathématiques"))
@@ -516,53 +519,30 @@ def play_starter() -> None:
     visible(UI.text("no_games_for_filter"))
     tap(UI.text("clear_filters"))
     choose_filter(UI.text("year_filter", UI.text("all_years_short")), "P3")
-    visible("Les mots de même sens", absent=("Les étoiles à compter",))
-    tap("Les mots de même sens")
-    visible("Exemple : vite ↔ rapidement")
+    visible(synonyms["title"], absent=(stars["title"],))
+    tap(synonyms["title"])
+    visible(synonyms["workedExample"])
     tap(UI.text("play"))
-    visible(UI.text("pair_progress", 0, 3))
-    described(UI.text("score_so_far", 0, 6))
-    tap("content")
-    visible(UI.text("chosen_word", "content"))
-    described(UI.quantity("pair_points", 2, 2, 0, 6))
-    tap("débuter")
-    visible("Sami est content de gagner. Quel mot dit aussi qu’il a de la joie ?")
-    visible(UI.text("pair_progress", 0, 3))
-    described(UI.quantity("pair_points", 1, 1, 0, 6))
-    tap("heureux")
-    visible("Oui ! Sami est content : il est heureux.")
-    visible(UI.text("pair_progress", 1, 3))
-    described(UI.quantity("points_won", 1, 1, 1, 6))
-    tap("commencer")
-    tap("débuter")
-    tap("joli")
-    tap("beau")
-    visible(UI.text("pair_progress", 3, 3))
-    tap(UI.text("finish"))
-    visible(UI.text("game_over"))
+    play_pairs(synonyms)
     tap(UI.text("replay"))
     visible(UI.text("pair_progress", 0, 3))
     tap(UI.text("back_to_catalogue"))
     visible(UI.text("game_done"))
     visible(UI.text("best_score", 5, 6))
     choose_filter(UI.text("year_filter", "P3"), "P1")
-    tap("Les étoiles à compter")
+    tap(stars["title"])
     visible(UI.text("question_progress", 1, 3))
-    tap("4")
-    visible("Bravo, il y a 4 étoiles !", absent=(SWITCH_CHILD,))
+    first = shown_question(stars)
+    tap(first["answer"])
+    visible(first["correctFeedback"], absent=(SWITCH_CHILD,))
     tap(UI.text("back_to_catalogue"))
     tap(SWITCH_CHILD, scroll_up_first=True)
     tap("Bob")
-    visible("Les étoiles à compter", absent=(UI.text("game_done"),))
-    tap("Les étoiles à compter")
+    visible(stars["title"], absent=(UI.text("game_done"),))
+    tap(stars["title"])
     tap(UI.text("play"))
-    visible(UI.text("question_progress", 1, 3), absent=("Bravo, il y a 4 étoiles !",))
-    tap("4")
-    tap(UI.text("next"))
-    tap("6")
-    tap(UI.text("next"))
-    tap("8")
-    tap(UI.text("finish"))
+    visible(UI.text("question_progress", 1, 3), absent=(first["correctFeedback"],))
+    answer_every_question(stars)
     tap(UI.text("back_to_catalogue"))
     visible(UI.text("game_done"))
     visible(UI.text("best_score", 6, 6))
@@ -571,7 +551,7 @@ def play_starter() -> None:
     tap("Alice")
     tap(UI.text("filters"))
     tap(UI.text("clear_filters"))
-    tap("Les mots de même sens")
+    tap(synonyms["title"])
     visible(UI.text("pair_progress", 0, 3))
     restart_app()
     visible(UI.text("who_plays"))
@@ -598,15 +578,10 @@ def play_starter() -> None:
     tap(UI.text("reset"))
     tap(UI.text("back"))
     tap("Alice")
-    visible("Les étoiles à compter", absent=(UI.text("game_done"),))
-    tap("Les étoiles à compter")
+    visible(stars["title"], absent=(UI.text("game_done"),))
+    tap(stars["title"])
     tap(UI.text("play"))
-    tap("4")
-    tap(UI.text("next"))
-    tap("6")
-    tap(UI.text("next"))
-    tap("8")
-    tap(UI.text("finish"))
+    answer_every_question(stars)
     tap(UI.text("back_to_catalogue"))
     tap(SWITCH_CHILD, scroll_up_first=True)
     tap(UI.text("parents_area"))
@@ -631,10 +606,10 @@ def play_starter() -> None:
     enter_text("Bob")
     tap(UI.text("add"))
     tap("Bob")
-    visible("Les étoiles à compter", absent=(UI.text("game_done"),))
+    visible(stars["title"], absent=(UI.text("game_done"),))
     tap(UI.text("filters"))
     tap(UI.text("clear_filters"))
-    tap("Les mots de même sens")
+    tap(synonyms["title"])
     tap(UI.text("play"))
     visible(UI.text("pair_progress", 0, 3))
     airplane_mode_is_on()
@@ -658,32 +633,69 @@ def classification_label(subject: str, topic: str | None = None) -> str:
     return str(entry["label"] if topic is None else entry["topics"][topic])
 
 
-def shown_question(game: dict[str, Any]) -> dict[str, Any]:
-    """The question or variation on screen, told apart by its prompt, choices and text rows."""
-    forms: list[dict[str, Any]] = [
+def question_forms(game: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every question of a tap-to-choose game with its variations, as a round may ask them."""
+    return [
         form
         for question in game["questions"]
         for form in (question, *question.get("variations", ()))
     ]
+
+
+def forms_on_screen(game: dict[str, Any], labels: set[str]) -> list[dict[str, Any]]:
+    """The question forms whose prompt, choices and text rows are all among the screen's labels.
+
+    Labels are compared through spaced(), so a starter packaged with plain spaces matches the
+    bundled revision's French no-break spaces."""
+    return [
+        form
+        for form in question_forms(game)
+        if spaced(form["prompt"]) in labels
+        and {spaced(choice) for choice in form["choices"]} <= labels
+        and all(spaced(row) in labels for row in form["visualRows"] if "★" not in row)
+    ]
+
+
+def screen_labels() -> set[str]:
+    hierarchy = read_hierarchy(fresh=True)
+    if hierarchy is None:
+        return set()
+    return {spaced(node.get("text")) for node in hierarchy.iter("node")}
+
+
+def shown_question(game: dict[str, Any]) -> dict[str, Any]:
+    """The question or variation on screen, told apart by its prompt, choices and text rows."""
     deadline = time.monotonic() + 20
     while time.monotonic() < deadline:
-        hierarchy = read_hierarchy(fresh=True)
-        labels = (
-            {node.get("text", "") for node in hierarchy.iter("node")}
-            if hierarchy is not None
-            else set()
-        )
-        shown = [
-            form
-            for form in forms
-            if form["prompt"] in labels
-            and set(form["choices"]) <= labels
-            and all(row in labels for row in form["visualRows"] if "★" not in row)
-        ]
+        shown = forms_on_screen(game, screen_labels())
         if len(shown) == 1:
             return shown[0]
         time.sleep(0.2)
     raise AssertionError(f"Expected exactly one question of {game['id']} on screen")
+
+
+def pair_sets(game: dict[str, Any]) -> list[list[dict[str, Any]]]:
+    """A matching game's pairs followed by its pair variations; a round plays one set."""
+    return [game["pairs"], *game.get("pairVariations", ())]
+
+
+def pair_sets_on_screen(game: dict[str, Any], labels: set[str]) -> list[list[dict[str, Any]]]:
+    return [
+        pairs
+        for pairs in pair_sets(game)
+        if all(spaced(pair[side]) in labels for pair in pairs for side in ("left", "right"))
+    ]
+
+
+def shown_pairs(game: dict[str, Any]) -> list[dict[str, Any]]:
+    """The set of pairs on screen at the start of a round, told apart by its words."""
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        shown = pair_sets_on_screen(game, screen_labels())
+        if len(shown) == 1:
+            return shown[0]
+        time.sleep(0.2)
+    raise AssertionError(f"Expected exactly one set of pairs of {game['id']} on screen")
 
 
 def play_choices(game: dict[str, Any]) -> None:
@@ -710,8 +722,8 @@ def play_choices(game: dict[str, Any]) -> None:
 
 
 def play_pairs(game: dict[str, Any]) -> None:
-    """Match each pair from the bundled answers, after one wrong pair and its retry hint."""
-    pairs = game["pairs"]
+    """Match each pair of the set on screen, after one wrong pair and its retry hint."""
+    pairs = shown_pairs(game)
     maximum, score = 2 * len(pairs), 0
     visible(UI.text("pair_progress", 0, len(pairs)))
     described(UI.text("score_so_far", 0, maximum))
