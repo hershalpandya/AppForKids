@@ -159,29 +159,47 @@ def number(value: float) -> str:
     return "0" if text == "-0" else text
 
 
-def clay_filter(fid: str, soften: float, relief: float, seed: int, grain: float) -> dw.Raw:
+def clay_filter(
+    fid: str,
+    soften: float,
+    relief: float,
+    seed: int,
+    grain: float,
+    lumps: float,
+    shine: float,
+    mottle: float,
+) -> dw.Raw:
     """Matte modelling clay: rounded, lit edges from the shape's blurred outline, a faint lumpy
     surface from fixed noise, and a soft sheen. It shades the shape and never moves its edge.
 
-    soften is how far in from the edge the clay rounds over, relief how high it rises there and
-    grain how high the lumps are, all in pixels."""
+    soften is how far in from the edge the clay rounds over, relief how high it rises there,
+    grain how high the lumps are and lumps how wide, all in pixels; shine is the sheen's
+    strength. mottle lightens and darkens the clay by up to that share along the same lumps:
+    large lumps read better as mottling than as lit bumps, which 8-bit lighting draws as
+    contour lines."""
+    height = relief + grain
     return dw.Raw(
         f'<filter id="{fid}" x="-10%" y="-10%" width="120%" height="120%"'
         ' color-interpolation-filters="sRGB">'
         f'<feGaussianBlur in="SourceAlpha" stdDeviation="{number(soften)}" result="soft"/>'
-        '<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2"'
+        f'<feTurbulence type="fractalNoise" baseFrequency="{number(1 / lumps)}" numOctaves="3"'
         f' seed="{seed}" result="noise"/>'
         '<feColorMatrix in="noise" type="matrix"'
         ' values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="lumps"/>'
-        '<feComposite in="soft" in2="lumps" operator="arithmetic" k2="1"'
-        f' k3="{number(grain / relief)}" result="bump"/>'
-        f'<feDiffuseLighting in="bump" surfaceScale="{number(relief)}" diffuseConstant="1"'
+        # The bump map stays within 0..1, so the lumps never flatten where the clay is thickest.
+        '<feComposite in="soft" in2="lumps" operator="arithmetic"'
+        f' k2="{number(relief / height)}" k3="{number(grain / height)}" result="bump"/>'
+        f'<feDiffuseLighting in="bump" surfaceScale="{number(height)}" diffuseConstant="1"'
         ' lighting-color="#ffffff" result="light">'
         '<feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>'
-        f'<feSpecularLighting in="bump" surfaceScale="{number(relief)}" specularConstant="0.4"'
+        f'<feSpecularLighting in="bump" surfaceScale="{number(height)}" specularConstant="{number(shine)}"'
         ' specularExponent="16" lighting-color="#ffffff" result="shine">'
         '<feDistantLight azimuth="225" elevation="62"/></feSpecularLighting>'
-        '<feComposite in="SourceGraphic" in2="light" operator="arithmetic" k1="0.72" k2="0.45"'
+        '<feColorMatrix in="noise" type="matrix"'
+        ' values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1" result="grey"/>'
+        '<feComposite in="SourceGraphic" in2="grey" operator="arithmetic"'
+        f' k1="{number(2 * mottle)}" k2="{number(1 - mottle)}" result="mottled"/>'
+        '<feComposite in="mottled" in2="light" operator="arithmetic" k1="0.72" k2="0.45"'
         ' result="lit"/>'
         '<feComposite in="shine" in2="SourceAlpha" operator="in" result="sheen"/>'
         '<feComposite in="lit" in2="sheen" operator="arithmetic" k2="1" k3="0.4" result="clay"/>'
@@ -196,7 +214,7 @@ def shared_defs(drawing: dw.Drawing) -> None:
             '<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">'
             '<feGaussianBlur stdDeviation="9"/></filter>'
             '<radialGradient id="ball" cx="0.36" cy="0.3" r="0.78">'
-            '<stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>'
+            '<stop offset="0" stop-color="#ffffff" stop-opacity="0.32"/>'
             '<stop offset="0.32" stop-color="#ffffff" stop-opacity="0"/>'
             '<stop offset="0.7" stop-color="#000000" stop-opacity="0"/>'
             '<stop offset="1" stop-color="#000000" stop-opacity="0.4"/>'
@@ -213,15 +231,24 @@ class Clay:
         self.made: set[str] = set()
 
     def __call__(
-        self, soften: float, seed: int = 7, grain: float = 1.0, relief: float = 0.9
+        self,
+        soften: float,
+        seed: int = 7,
+        grain: float = 1.0,
+        relief: float = 0.9,
+        lumps: float = 22,
+        shine: float = 0.4,
+        mottle: float = 0,
     ) -> str:
         """A clay filter rounding over `soften` pixels from the edge, rising `relief` times that,
-        with lumps `grain` pixels high."""
-        key = "-".join(number(v).replace(".", "_") for v in (soften, seed, grain, relief))
-        fid = f"clay-{key}"
+        with lumps `grain` pixels high and about `lumps` pixels wide."""
+        values = (soften, seed, grain, relief, lumps, shine, mottle)
+        fid = "clay-" + "-".join(number(v).replace(".", "_") for v in values)
         if fid not in self.made:
             self.made.add(fid)
-            self.drawing.append_def(clay_filter(fid, soften, soften * relief, seed, grain))
+            self.drawing.append_def(
+                clay_filter(fid, soften, soften * relief, seed, grain, lumps, shine, mottle)
+            )
         return f"url(#{fid})"
 
 
@@ -381,7 +408,7 @@ def cake(drawing: dw.Drawing, clay: Clay, number_: int, spec: dict[str, Any], cx
             (x0, y0), (x1, y1) = on_top(shape, first, cx, cy), on_top(shape, second, cx, cy)
             groove = dw.Group(filter=clay(3, seed=6, grain=0.3))
             groove.append(
-                dw.Line(x0, y0, x1, y1, stroke=CUT, stroke_width=8, stroke_linecap="butt")
+                dw.Line(x0, y0, x1, y1, stroke=CUT, stroke_width=6, stroke_linecap="butt")
             )
             drawing.append(groove)
 
@@ -498,86 +525,104 @@ def blob(cx: float, cy: float, r: float, points: list[tuple[float, float]], colo
 
 
 def craters(
-    name: str,
-    cx: float,
-    cy: float,
-    r: float,
-    count: int,
-    base: str,
-    dark: str,
-    spread: float = 0.72,
+    name: str, cx: float, cy: float, r: float, count: int, lip: str, bowl: str
 ) -> list[Any]:
-    """Pressed-in dents: a dark bowl with a lighter lip on the side away from the light."""
+    """Pressed-in dents spread over the whole face: a dark bowl inside a raised lip. A golden-angle
+    spiral keeps them apart; the seed only varies their sizes."""
     shapes: list[Any] = []
-    for angle, distance, size in scattered(name, count):
-        d = spread * math.sqrt(distance) * r
-        x, y, cr = cx + d * math.cos(angle), cy + d * math.sin(angle), (0.07 + 0.11 * size) * r
-        shapes.append(
-            dw.Circle(x + 0.12 * cr, y + 0.12 * cr, cr * 1.08, fill="#ffffff", fill_opacity=0.28)
-        )
-        shapes.append(dw.Circle(x, y, cr, fill=dark))
-        shapes.append(
-            dw.Circle(x + 0.22 * cr, y + 0.22 * cr, cr * 0.72, fill=base, fill_opacity=0.55)
-        )
+    for index, (wobble, nudge, size) in enumerate(scattered(name, count)):
+        d = r * min(0.82, 0.8 * math.sqrt((index + 0.5) / count) + 0.12 * (nudge - 0.5))
+        angle = index * 2.39996 + len(name) + 0.4 * math.sin(wobble)
+        x, y, cr = cx + d * math.cos(angle), cy + d * math.sin(angle), (0.04 + 0.16 * size**2) * r
+        shapes.append(dw.Circle(x, y, cr, fill=bowl, stroke=lip, stroke_width=0.35 * cr))
     return shapes
 
 
 # Earth seen over Africa and Europe, with South America at the edge, in planet radii.
+LAND, DESERT = "#5fbb5b", "#a8875a"
 EARTH = (
-    (
+    (  # Africa
         [
-            (0.05, -0.15),
-            (0.3, -0.22),
-            (0.5, -0.1),
-            (0.64, 0.04),
-            (0.55, 0.2),
-            (0.46, 0.26),
-            (0.42, 0.46),
-            (0.3, 0.66),
-            (0.2, 0.7),
-            (0.13, 0.5),
-            (0.08, 0.3),
-            (-0.06, 0.16),
-            (-0.12, 0.0),
-        ],
-        "#5fbb5b",
-    ),
-    (
-        [
-            (-0.02, -0.34),
-            (0.08, -0.55),
-            (0.28, -0.64),
-            (0.5, -0.57),
-            (0.66, -0.46),
-            (0.6, -0.3),
-            (0.42, -0.27),
+            (-0.36, -0.2),
+            (-0.24, -0.3),
+            (0.05, -0.34),
             (0.22, -0.3),
+            (0.38, -0.27),
+            (0.48, -0.12),
+            (0.58, 0.0),
+            (0.7, -0.02),
+            (0.6, 0.18),
+            (0.52, 0.32),
+            (0.48, 0.5),
+            (0.36, 0.62),
+            (0.22, 0.72),
+            (0.12, 0.58),
+            (0.08, 0.36),
+            (0.02, 0.14),
+            (-0.14, 0.08),
+            (-0.32, 0.04),
+            (-0.42, -0.08),
         ],
-        "#5fbb5b",
+        LAND,
     ),
-    (
+    (  # Europe
         [
-            (-0.78, -0.08),
-            (-0.56, -0.02),
-            (-0.44, 0.14),
-            (-0.5, 0.36),
-            (-0.6, 0.56),
-            (-0.7, 0.62),
-            (-0.8, 0.42),
-            (-0.88, 0.16),
+            (-0.34, -0.42),
+            (-0.2, -0.42),
+            (-0.1, -0.5),
+            (0.04, -0.44),
+            (0.12, -0.36),
+            (0.16, -0.44),
+            (0.28, -0.42),
+            (0.46, -0.38),
+            (0.62, -0.46),
+            (0.66, -0.66),
+            (0.4, -0.8),
+            (0.14, -0.86),
+            (0.02, -0.74),
+            (-0.1, -0.64),
+            (-0.22, -0.56),
+            (-0.32, -0.52),
         ],
-        "#5fbb5b",
+        LAND,
     ),
-    ([(0.04, -0.1), (0.38, -0.14), (0.46, 0.04), (0.16, 0.06)], "#c99a5e"),
+    (  # Arabia
+        [(0.5, -0.24), (0.7, -0.22), (0.84, -0.06), (0.72, 0.02), (0.6, -0.08)],
+        DESERT,
+    ),
+    (  # South America
+        [
+            (-0.94, 0.02),
+            (-0.78, 0.04),
+            (-0.64, 0.18),
+            (-0.66, 0.36),
+            (-0.76, 0.52),
+            (-0.86, 0.66),
+            (-0.95, 0.4),
+        ],
+        LAND,
+    ),
+    (  # the Sahara
+        [
+            (-0.3, -0.18),
+            (-0.1, -0.26),
+            (0.2, -0.24),
+            (0.4, -0.18),
+            (0.34, -0.04),
+            (0.06, -0.02),
+            (-0.24, -0.04),
+        ],
+        DESERT,
+    ),
 )
 
 
 VENUS_SWIRLS = (
-    (-0.62, 0.32, "#e2c584"),
-    (-0.25, -0.3, "#fbeccb"),
-    (0.08, 0.34, "#dcbd7c"),
-    (0.42, -0.26, "#fbeccb"),
-    (0.7, 0.22, "#e2c584"),
+    (-0.64, 0.34, "#d4ad60"),
+    (-0.26, -0.32, "#fff6dc"),
+    (0.08, 0.36, "#cfa458"),
+    (0.44, -0.28, "#fff6dc"),
+    (0.72, 0.22, "#d4ad60"),
 )
 
 
@@ -585,43 +630,42 @@ def planet_surface(name: str, cx: float, cy: float, r: float) -> list[Any]:
     shapes: list[Any] = []
     if name == "mercury":
         shapes.append(dw.Circle(cx, cy, r, fill="#aaa5a9"))
-        shapes += craters(name, cx, cy, r, 12, "#aaa5a9", "#827c83")
+        shapes += craters(name, cx, cy, r, 13, "#c4bfc3", "#77717a")
     elif name == "venus":
-        shapes.append(dw.Circle(cx, cy, r, fill="#f1dca6"))
+        shapes.append(dw.Circle(cx, cy, r, fill="#ecc785"))
         # Thick clouds: curved, swirling streaks rather than straight bands.
         for k, (y, bend, colour) in enumerate(VENUS_SWIRLS):
             streak = dw.Path(
                 fill="none",
                 stroke=colour,
-                stroke_width=0.13 * r,
+                stroke_width=0.2 * r,
                 stroke_linecap="round",
-                stroke_opacity=0.9,
+                stroke_opacity=1,
             )
             x0 = cx + (-0.95 + 0.12 * (k % 2)) * r
-            streak.M(x0, cy + y * r).Q(cx, cy + (y + bend) * r, cx + 0.95 * r, cy + (y - 0.1) * r)
+            streak.M(x0, cy + y * r).C(
+                cx - 0.4 * r,
+                cy + (y + bend) * r,
+                cx + 0.3 * r,
+                cy + (y - bend) * r,
+                cx + 0.95 * r,
+                cy + (y - 0.1) * r,
+            )
             shapes.append(streak)
     elif name == "earth":
         shapes.append(dw.Circle(cx, cy, r, fill="#3b8fde"))
         for outline, colour in EARTH:
             shapes.append(blob(cx, cy, r, outline, colour))
         for x, y, w in (
-            (-0.15, -0.8, 0.4),
-            (0.62, -0.62, 0.18),
-            (-0.62, -0.4, 0.2),
-            (0.7, 0.42, 0.16),
-            (-0.25, 0.48, 0.22),
-            (0.05, 0.86, 0.34),
+            (-0.1, -0.9, 0.34),
+            (0.5, 0.82, 0.3),
+            (-0.5, -0.62, 0.2),
+            (0.82, 0.3, 0.16),
         ):
-            puff = [
-                (x - w, y + 0.02),
-                (x - 0.5 * w, y - 0.07),
-                (x, y - 0.1),
-                (x + 0.6 * w, y - 0.05),
-                (x + w, y + 0.03),
-                (x + 0.3 * w, y + 0.08),
-                (x - 0.4 * w, y + 0.07),
-            ]
-            shapes.append(blob(cx, cy, r, puff, "#ffffff"))
+            puff = dw.Group(fill="#ffffff")
+            for dx, dy, size in ((-0.6, 0.02, 0.3), (0, -0.03, 0.44), (0.6, 0.02, 0.34)):
+                puff.append(dw.Circle(cx + (x + dx * w) * r, cy + (y + dy) * r, size * w * r))
+            shapes.append(puff)
     elif name == "mars":
         shapes.append(dw.Circle(cx, cy, r, fill="#c9572f"))
         shapes.append(
@@ -633,8 +677,25 @@ def planet_surface(name: str, cx: float, cy: float, r: float) -> list[Any]:
                 "#a8401f",
             )
         )
-        shapes += craters(name, cx, cy, r, 7, "#c9572f", "#8f321a", spread=0.65)
-        shapes.append(dw.Ellipse(cx - 0.05 * r, cy - 0.8 * r, 0.22 * r, 0.085 * r, fill="#f2d9cb"))
+        shapes += craters(name, cx, cy, r, 8, "#dc7a52", "#933619")
+        # A small white polar cap, inside the ball near its top.
+        shapes.append(
+            blob(
+                cx,
+                cy - 0.74 * r,
+                r,
+                [
+                    (-0.3, 0.0),
+                    (-0.18, -0.1),
+                    (0.04, -0.13),
+                    (0.26, -0.08),
+                    (0.32, 0.03),
+                    (0.1, 0.09),
+                    (-0.16, 0.08),
+                ],
+                "#f8e8de",
+            )
+        )
     elif name == "jupiter":
         shapes.append(dw.Circle(cx, cy, r, fill="#ecd0a8"))
         bands = ("#c88654", "#f7e8cf", "#b56a43", "#f4d9b3", "#c88654", "#f7e8cf", "#d39b6b")
@@ -662,8 +723,8 @@ def planet_surface(name: str, cx: float, cy: float, r: float) -> list[Any]:
         shapes.append(dw.Ellipse(cx + 0.3 * r, cy + 0.38 * r, 0.27 * r, 0.15 * r, fill="#e9b48f"))
         shapes.append(dw.Ellipse(cx + 0.3 * r, cy + 0.38 * r, 0.21 * r, 0.1 * r, fill="#c4432a"))
     elif name == "saturn":
-        shapes.append(dw.Circle(cx, cy, r, fill="#ecd393"))
-        for k, colour in enumerate(("#dcb96e", "#f4e2b0", "#d6b064", "#dcb96e")):
+        shapes.append(dw.Circle(cx, cy, r, fill="#e8c47e"))
+        for k, colour in enumerate(("#cc9a4e", "#f4dfa8", "#c18a42", "#cc9a4e")):
             y = cy - 0.62 * r + k * 0.4 * r
             shapes.append(dw.Rectangle(cx - r, y - 0.07 * r, 2 * r, 0.14 * r, fill=colour))
     elif name == "uranus":
@@ -674,7 +735,7 @@ def planet_surface(name: str, cx: float, cy: float, r: float) -> list[Any]:
         shapes.append(dw.Circle(cx, cy, r, fill="#355ccb"))
         for k in range(3):
             y = cy - 0.45 * r + k * 0.45 * r
-            shapes.append(dw.Rectangle(cx - r, y - 0.06 * r, 2 * r, 0.12 * r, fill="#2b4cae"))
+            shapes.append(dw.Rectangle(cx - r, y - 0.06 * r, 2 * r, 0.12 * r, fill="#2e52b8"))
         shapes.append(dw.Ellipse(cx - 0.25 * r, cy + 0.22 * r, 0.24 * r, 0.13 * r, fill="#1b3484"))
         shapes.append(
             dw.Ellipse(
@@ -697,7 +758,7 @@ def ring_path(cx: float, cy: float, r: float, outer: float, inner: float, colour
     return path
 
 
-RING_BANDS = ((SATURN_RING, 1.78, "#d8bb82"), (1.74, 1.5, "#ecd9a8"), (1.46, 1.3, "#c9a76c"))
+RING_BANDS = ((SATURN_RING, 1.78, "#c49c5a"), (1.74, 1.5, "#e8d09a"), (1.46, 1.3, "#a87d42"))
 
 
 def planet(clay: Clay, name: str, cx: float, cy: float, r: float) -> dw.Group:
@@ -715,10 +776,20 @@ def planet(clay: Clay, name: str, cx: float, cy: float, r: float) -> dw.Group:
     )
     clip = dw.ClipPath()
     clip.append(dw.Circle(cx, cy, r))
-    ball = dw.Group(filter=clay(r * 0.42, seed=len(name), grain=1.4, relief=0.65))
+    ball = dw.Group(
+        filter=clay(
+            r * 0.4, seed=len(name), grain=0, relief=0.12, lumps=r * 0.12, shine=0.2, mottle=0.1
+        )
+    )
     surface = dw.Group(clip_path=clip)
-    for shape in planet_surface(name, cx, cy, r):
-        surface.append(shape)
+    base, *features = planet_surface(name, cx, cy, r)
+    surface.append(base)
+    raised = clay(max(1.5, r * 0.035), seed=5, grain=0.4, relief=1.2, shine=0.2)
+    for feature in features:
+        # Each mark is its own piece of clay pressed onto the ball, so it stands out a little.
+        piece = dw.Group(filter=raised)
+        piece.append(feature)
+        surface.append(piece)
     ball.append(surface)
     ball.append(dw.Circle(cx, cy, r, fill="url(#ball)", data_planet=name))
     if name != "saturn":
@@ -834,7 +905,7 @@ def planet_drawing(request: dict[str, Any]) -> dw.Drawing:
     elif name == "saturn":
         drawing.append(planet(clay, name, width / 2, height / 2, width * 0.44 / SATURN_RING))
     else:
-        drawing.append(planet(clay, name, width / 2, height / 2, height * 0.4))
+        drawing.append(planet(clay, name, width / 2, height / 2, height * 0.44))
     return drawing
 
 
