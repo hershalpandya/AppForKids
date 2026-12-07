@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from app_registry import registry  # noqa: E402
 from smoke_test import (  # noqa: E402
     PETITS_PAS_STARTERS,
+    UI,
     forms_on_screen,
     pair_sets,
     pair_sets_on_screen,
@@ -19,7 +20,12 @@ from smoke_test import (  # noqa: E402
 )
 
 # What every game screen shows besides the question or the words.
-CHROME = {"Question 1 sur 3", "Suivant", "Terminer", "Retour aux jeux"}
+CHROME = {
+    spaced(UI.text("question_progress", 1, 3)),
+    spaced(UI.text("next")),
+    spaced(UI.text("finish")),
+    spaced(UI.text("back_to_catalogue")),
+}
 FIXTURE = ROOT / "tests/fixtures/starter-catalogue"
 
 
@@ -102,6 +108,12 @@ class SmokeFormsTest(unittest.TestCase):
             bundled = json.loads((app.assets / f"games/{game_id}.json").read_text("utf-8"))
             fixture = json.loads((FIXTURE / f"{game_id}.json").read_text(encoding="utf-8"))
             with self.subTest(game=game_id):
+                # A revision 1 game takes its classification from the vocabulary's legacy map,
+                # which the walk's filters must find under the bundled game's labels.
+                vocabulary = json.loads((app.assets / "classification-v1.json").read_text("utf-8"))
+                legacy = vocabulary["legacy"][f"{game_id}@{fixture['revision']}"]
+                self.assertEqual(legacy, bundled["classification"])
+                self.assertEqual(fixture["year"], bundled["year"])
                 for index, form in enumerate(fixture.get("questions", ())):
                     self.assertEqual(
                         forms_on_screen(bundled, question_labels(form)),

@@ -677,21 +677,30 @@ def forms_on_screen(game: dict[str, Any], labels: set[str]) -> list[dict[str, An
 
 
 def screen_labels() -> set[str]:
+    """Every text on screen through spaced(), or none while the screen cannot be read."""
     hierarchy = read_hierarchy(fresh=True)
     if hierarchy is None:
         return set()
     return {spaced(node.get("text")) for node in hierarchy.iter("node")}
 
 
-def shown_question(game: dict[str, Any]) -> dict[str, Any]:
-    """The question or variation on screen, told apart by its prompt, choices and text rows."""
+def only_one_on_screen(matching: Callable[[set[str]], list[Any]], what: str) -> Any:
+    """Wait until exactly one candidate matches the screen's labels, and return it."""
     deadline = time.monotonic() + 20
     while time.monotonic() < deadline:
-        shown = forms_on_screen(game, screen_labels())
+        shown = matching(screen_labels())
         if len(shown) == 1:
             return shown[0]
         time.sleep(0.2)
-    raise AssertionError(f"Expected exactly one question of {game['id']} on screen")
+    raise AssertionError(f"Expected exactly one {what} on screen")
+
+
+def shown_question(game: dict[str, Any]) -> dict[str, Any]:
+    """The question or variation on screen, told apart by its prompt, choices and text rows."""
+    form: dict[str, Any] = only_one_on_screen(
+        lambda labels: forms_on_screen(game, labels), f"question of {game['id']}"
+    )
+    return form
 
 
 def pair_sets(game: dict[str, Any]) -> list[list[dict[str, Any]]]:
@@ -709,13 +718,10 @@ def pair_sets_on_screen(game: dict[str, Any], labels: set[str]) -> list[list[dic
 
 def shown_pairs(game: dict[str, Any]) -> list[dict[str, Any]]:
     """The set of pairs on screen at the start of a round, told apart by its words."""
-    deadline = time.monotonic() + 20
-    while time.monotonic() < deadline:
-        shown = pair_sets_on_screen(game, screen_labels())
-        if len(shown) == 1:
-            return shown[0]
-        time.sleep(0.2)
-    raise AssertionError(f"Expected exactly one set of pairs of {game['id']} on screen")
+    pairs: list[dict[str, Any]] = only_one_on_screen(
+        lambda labels: pair_sets_on_screen(game, labels), f"set of pairs of {game['id']}"
+    )
+    return pairs
 
 
 def play_choices(game: dict[str, Any]) -> None:
