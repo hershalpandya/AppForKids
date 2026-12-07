@@ -1081,3 +1081,123 @@ def polygon(
     )
     picture.drawing.append(piece)
     picture.fact("polygon", group=group, sides=sides, regular=True)
+
+
+# ---------------------------------------------------------------------------- charts and tables
+
+BAR_COLOURS = ("#7fd3b4", "#b9a6ee", "#ffd86e", "#f590b0", "#8ec5f0", "#f6b26b")
+
+
+def bar_chart(
+    picture: Picture,
+    left: float,
+    bottom: float,
+    values: tuple[int, ...],
+    top_value: int,
+    step: int,
+    height: float = 520,
+    bar: float = 110,
+    gap: float = 60,
+    group: str = "bars",
+) -> None:
+    """A bar chart standing on y = bottom: an upright axis from 0 to `top_value` labelled every
+    `step`, then one clay bar per value, each in its own colour. Records a `bars` fact: every bar
+    on the baseline, its height in proportion to its value, and each axis label at its height."""
+    if not values or any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in values):
+        raise DiagramError("bar values are whole numbers from 0")
+    whole(step, "step", 1, top_value)
+    if top_value % step or max(values) > top_value:
+        raise DiagramError("the axis runs in whole steps up to at least the largest bar")
+    per_unit = height / top_value
+    drawing, clay = picture.drawing, picture.clay
+    axis_x = left + 70
+    for value in range(0, top_value + 1, step):
+        y = bottom - value * per_unit
+        drawing.append(
+            dw.Line(
+                axis_x,
+                y,
+                axis_x + 30 + len(values) * (bar + gap),
+                y,
+                stroke="#e3dbe9",
+                stroke_width=3,
+            )
+        )
+        picture.label(left + 20, y, str(value), size=44, data_at=group, data_value=str(value))
+    drawing.append(
+        dw.Line(axis_x, bottom, axis_x, bottom - height - 20, stroke=INK, stroke_width=5)
+    )
+    for index, value in enumerate(values):
+        x = axis_x + 30 + index * (bar + gap)
+        piece = dw.Group(filter=clay(bar * 0.1, seed=5 + index, grain=0.5, relief=0.6))
+        piece.append(
+            dw.Rectangle(
+                x,
+                bottom - value * per_unit,
+                bar,
+                value * per_unit,
+                fill=BAR_COLOURS[index % len(BAR_COLOURS)],
+                data_bar=group,
+                data_value=str(value),
+            )
+        )
+        drawing.append(piece)
+    drawing.append(
+        dw.Line(
+            axis_x,
+            bottom,
+            axis_x + 30 + len(values) * (bar + gap),
+            bottom,
+            stroke=INK,
+            stroke_width=5,
+        )
+    )
+    picture.fact("bars", group=group, values=list(values), axis=list(range(0, top_value + 1, step)))
+
+
+def table(
+    picture: Picture,
+    left: float,
+    top: float,
+    cells: tuple[tuple[str, ...], ...],
+    width: float = 170,
+    height: float = 110,
+    group: str = "table",
+) -> None:
+    """A clay grid of equal cells, each holding the number or symbol in `cells` (empty for none).
+    Records a `parts` fact for the equal cells and a `table` fact for what each cell reads."""
+    rows = len(cells)
+    if not rows or any(len(row) != len(cells[0]) for row in cells):
+        raise DiagramError("a table's rows all have the same number of cells")
+    drawing, clay = picture.drawing, picture.clay
+    board = dw.Group(filter=clay(10, seed=7, grain=0.5, relief=0.5))
+    for r, row in enumerate(cells):
+        for c, _ in enumerate(row):
+            board.append(
+                dw.Rectangle(
+                    left + c * width,
+                    top + r * height,
+                    width,
+                    height,
+                    fill="#fff4dc" if (r + c) % 2 else "#ffeccc",
+                    stroke=CUT,
+                    stroke_width=3,
+                    data_part=group,
+                    data_shaded="0",
+                    data_cell=f"{r},{c}",
+                )
+            )
+    drawing.append(board)
+    for r, row in enumerate(cells):
+        for c, text in enumerate(row):
+            if text:
+                picture.label(
+                    left + (c + 0.5) * width,
+                    top + (r + 0.5) * height,
+                    text,
+                    size=height * 0.5,
+                    data_in=group,
+                    data_cell=f"{r},{c}",
+                )
+    picture.fact("parts", group=group, parts=rows * len(cells[0]), shaded=None)
+    picture.fact("table", group=group, cells=[list(row) for row in cells])

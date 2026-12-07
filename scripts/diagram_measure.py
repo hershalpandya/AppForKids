@@ -283,6 +283,68 @@ def measure_polygon(fact: dict[str, Any], root: ET.Element) -> Report:
     return problems
 
 
+def measure_bars(fact: dict[str, Any], root: ET.Element) -> Report:
+    """Every bar stands on one baseline, its height in proportion to its value, and each axis
+    label sits at the height of its value."""
+    group = fact["group"]
+    bars = marked(root, "data-bar", group)
+    drawn = [int(b.get("data-value", "-1")) for b in bars]
+    if drawn != fact["values"]:
+        return [f"{group}: bars drawn for {drawn}, asked {fact['values']}"]
+    tops = [float(b.get("y", 0)) for b in bars]
+    heights = [float(b.get("height", 0)) for b in bars]
+    bottoms = {round(t + h, 3) for t, h in zip(tops, heights, strict=True)}
+    problems = []
+    if len(bottoms) != 1:
+        problems.append(f"{group}: the bars do not share one baseline")
+    bottom = bottoms.pop()
+    labels = {
+        int(e.get("data-value", "-1")): float(e.get("y", 0)) for e in marked(root, "data-at", group)
+    }
+    if sorted(labels) != fact["axis"]:
+        problems.append(f"{group}: axis labels {sorted(labels)}, asked {fact['axis']}")
+    top_value = max(fact["axis"])
+    per_unit = (bottom - labels.get(top_value, bottom)) / top_value if top_value else 0
+    worst = max(
+        [abs(h - v * per_unit) for h, v in zip(heights, drawn, strict=True)]
+        + [abs(bottom - y - v * per_unit) for v, y in labels.items()]
+    )
+    print(f"  {group}: {len(bars)} bars {drawn}, {per_unit:.2f} px per unit; worst {worst:.3f} px")
+    if per_unit <= 0 or worst > 0.05:
+        problems.append(f"{group}: bar heights or axis labels are off by {worst:.3f} px")
+    return problems
+
+
+def measure_table(fact: dict[str, Any], root: ET.Element) -> Report:
+    """Each cell holds what the fact says, its label inside the cell."""
+    group = fact["group"]
+    cells = {e.get("data-cell"): e for e in marked(root, "data-part", group)}
+    labels = {e.get("data-cell"): e for e in marked(root, "data-in", group)}
+    problems = []
+    for r, row in enumerate(fact["cells"]):
+        for c, text in enumerate(row):
+            key = f"{r},{c}"
+            cell, label = cells.get(key), labels.get(key)
+            if cell is None:
+                problems.append(f"{group}: cell {key} is missing")
+                continue
+            read = "".join(label.itertext()) if label is not None else ""
+            if read != text:
+                problems.append(f"{group}: cell {key} reads {read!r}, asked {text!r}")
+            if label is not None:
+                x, y = float(label.get("x", 0)), float(label.get("y", 0))
+                cx, cy = float(cell.get("x", 0)), float(cell.get("y", 0))
+                if not (
+                    cx < x < cx + float(cell.get("width", 0))
+                    and cy < y < cy + float(cell.get("height", 0))
+                ):
+                    problems.append(f"{group}: the label of cell {key} is outside it")
+    print(
+        f"  {group}: {len(fact['cells'])} rows of {len(fact['cells'][0])} cells, contents checked"
+    )
+    return problems
+
+
 MEASURERS: dict[str, Callable[[dict[str, Any], ET.Element], Report]] = {
     "parts": measure_parts,
     "count": measure_count,
@@ -292,6 +354,8 @@ MEASURERS: dict[str, Callable[[dict[str, Any], ET.Element], Report]] = {
     "orbits": measure_orbits,
     "body": measure_body,
     "polygon": measure_polygon,
+    "bars": measure_bars,
+    "table": measure_table,
 }
 
 
@@ -300,7 +364,8 @@ def plain(text: str) -> str:
 
 
 def measure_labels(root: ET.Element, answer: str | None) -> Report:
-    """Every label is digits or simple symbols in the bundled font, and none spells the answer."""
+    """Every label is digits or simple symbols in the bundled font, and none but a scale's
+    spells the answer."""
     problems = []
     texts = [element for element in root.iter() if element.tag.split("}")[-1] == "text"]
     for text in texts:
@@ -309,7 +374,10 @@ def measure_labels(root: ET.Element, answer: str | None) -> Report:
             problems.append(f"the label {content!r} has more than digits and symbols")
         if text.get("font-family") != FONT_FAMILY:
             problems.append(f"the label {content!r} is not in the bundled font")
-        if answer is not None and plain(content) == plain(answer):
+        # A scale's labels list every value on it: reading the scale is the task, so they may
+        # include the answer. A free label never spells it.
+        on_scale = text.get("data-at") is not None
+        if answer is not None and not on_scale and plain(content) == plain(answer):
             problems.append(f"the label {content!r} gives the answer away")
     if texts:
         print(f"  labels: {', '.join(''.join(t.itertext()) for t in texts)}")

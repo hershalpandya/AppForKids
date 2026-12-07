@@ -183,6 +183,17 @@ class MeasurementTest(unittest.TestCase):
         other_font = svg.replace('font-family="Andika"', 'font-family="Arial"', 1)
         self.assertIn("bundled font", " ".join(problems(other_font)))
 
+    def test_charts_and_tables_are_measured(self) -> None:
+        chart = on(820, lambda p: shapes.bar_chart(p, 20, 660, (3, 5, 2, 4), 6, 1))
+        # An axis lists every value, so its labels may include the answer; a free label may not.
+        self.assertEqual(problems(chart, answer="5"), [])
+        taller = edited(chart, "data-bar", "bars", lambda e: e.set("height", "400"))
+        self.assertIn("off by", " ".join(problems(taller)))
+        cells = (("+", "1"), ("10", "11"))
+        grid = on(600, lambda p: shapes.table(p, 40, 200, cells))
+        self.assertEqual(problems(grid), [])
+        self.assertIn("reads '12'", " ".join(problems(grid.replace(">11<", ">12<"))))
+
     def test_a_picture_without_facts_is_caught(self) -> None:
         self.assertIn("no fact", " ".join(problems(Picture(100).svg())))
 

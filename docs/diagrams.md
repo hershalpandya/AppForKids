@@ -27,8 +27,9 @@ checkout. Each step ends on its done-condition.
 1. **Name what the child reads.** For each question form that needs a picture, write down what the
    child must read from it, in English, and which of those things are exact. Each form gets its own
    picture, or none: a variation about pizza does not show the metre of the main form. Done when
-   every exact thing maps to a fact a helper records (see [Reference](#reference)), or you know
-   which marks and fact your program adds.
+   each exact thing is written next to the fact that will measure it (see [Reference](#reference)).
+   Something exact that no fact can measure needs a new fact and measurer first
+   ([Add a helper](#add-a-helper)).
 2. **Write the program.** Copy the closest example from `scripts/diagram_examples/` to
    `$draft/diagrams/<name>.py`, named after what the picture shows, never the answer. Set `ASKS`
    (what the child reads), `YEAR` and `ANSWER`, and change `draw()`. Done when the program draws
@@ -63,8 +64,9 @@ checkout. Each step ends on its done-condition.
 6. **Play it.** Approve the pictures into your checkout without committing them (step 7 commits
    them), give each form its `picture` with a TalkBack description that never names the answer, and
    preview the draft on the emulator with `scripts/preview-worksheet.sh --build`. Play to each
-   question that has a picture, replaying until each form with a picture has shown. Done when every
-   picture shows above its own form at a readable size and TalkBack reads its description.
+   question that has a picture; rounds pick one form at random, so replay until you have seen every
+   form that has a picture. Done when you have a screenshot of each such form with its picture
+   readable, and its `uiautomator dump` holds the picture's description.
 7. **Bundle.** Approve the reviewed pictures with the game revision that uses them:
 
    ```sh
@@ -104,8 +106,9 @@ def draw() -> Picture:
   box shows it as large as it fits.
 - Keep every random choice seeded, so a program always draws the same picture.
 
-The examples in `scripts/diagram_examples/` show one picture per family, and a program that draws
-its own decoration with drawsvg. The tests draw and verify every example.
+The examples in `scripts/diagram_examples/` show every helper: counting and arrays, number lines
+and rulers, shapes and angles, clocks, charts and tables, and a program that draws its own
+decoration with drawsvg. The tests draw and verify every example.
 
 ### Helpers
 
@@ -124,6 +127,8 @@ facts:
 | `base_ten(...)`         | tens rods of ten cubes and loose ones                           | `count` of rods and cubes; `parts` for each rod |
 | `counters(...)`         | an array of counters                                            | `count`                                         |
 | `polygon(...)`          | a regular polygon                                               | `polygon`: sides, all equal                     |
+| `bar_chart(...)`        | clay bars on a baseline, with a labelled upright axis           | `bars`: heights in proportion, labels at height |
+| `table(...)`            | a grid of equal cells holding numbers or symbols                | `parts` for the cells; `table` for each cell    |
 
 ### Facts
 
@@ -141,12 +146,16 @@ A program may draw anything else with drawsvg on `picture.drawing`, in the clay 
 | `orbits`  | `data-sun`, `data-orbit`, `data-planet`                          | orbits centred on the Sun, planets on them, in order and size    |
 | `body`    | `data-sun` or `data-planet`                                      | that body, alone                                                 |
 | `polygon` | `data-polygon=group` path                                        | its corners, and equal sides when regular                        |
+| `bars`    | `data-bar=group` rects with `data-value`; axis labels `data-at`  | one baseline; heights and axis labels in proportion to values    |
+| `table`   | `data-part=group` cells and labels `data-in=group`, `data-cell`  | each cell reads its text, its label inside the cell              |
 
 ### Labels
 
 `picture.label(x, y, text)` writes digits and simple symbols (`0–9 , . / : + − × ÷ = < > ?`) in
 Andika Bold, bundled in `scripts/fonts` under the [SIL Open Font License](../scripts/fonts/OFL.txt).
-Words stay in the prompt, where they are read aloud. Rendering never uses system fonts, so a
+Words stay in the prompt, where they are read aloud. A free label never spells the
+answer; a scale's or axis's labels (marked `data-at`) list every value on it, so reading them is the
+task and they may. Rendering never uses system fonts, so a
 picture draws the same everywhere. `verify` checks every label for its characters, font and the
 answer.
 

@@ -21,7 +21,7 @@ from urllib.request import Request, urlopen
 
 from gemini_credentials import api_key
 from gemini_limits import LimitError, default_rpm, record_request, wait_for_slot
-from jsonio import DataError
+from jsonio import DataError, read_json
 
 REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "app/src/main/assets/art"
@@ -335,21 +335,22 @@ def read_manifest(path: Path = MANIFEST) -> dict[str, Any]:
 
 def approve(review: Path, paths: list[str]) -> None:
     """Copy the reviewed pictures into the APK's assets and record how each was drawn."""
-    log: dict[str, Any] = json.loads((review / "review.json").read_text())
+    log: dict[str, Any] = read_json(review / "review.json")
     manifest = read_manifest(MANIFEST)
     for path in paths or sorted(log):
         if path not in log:
             raise ArtError(f"{path} was not drawn in {review}")
+        program = log[path].get("program")
+        if program is not None and digest(review / program) != log[path].get("programSha256"):
+            raise ArtError(f"{path}: its program changed after it was drawn")
         target = ART / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(review / path, target)
-        if "program" in log[path]:
+        if program is not None:
             # A code-drawn picture is committed with the program that draws it.
-            program = programs_root(ART) / log[path]["program"]
-            program.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(review / log[path]["program"], program)
-            if digest(program) != log[path]["programSha256"]:
-                raise ArtError(f"{path}: its program changed after it was drawn")
+            committed = programs_root(ART) / program
+            committed.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(review / program, committed)
         manifest[path] = {**log[path], "sha256": digest(target)}
         print(f"Approved {path}")
     MANIFEST.write_text(

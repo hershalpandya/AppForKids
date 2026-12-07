@@ -24,12 +24,11 @@ from typing import Any
 
 from clay import TABLET_HEIGHT, TABLET_WIDTH, DiagramError, Picture, facts_of, webp
 from diagram_measure import measure
+from game_art import programs_root
 from jsonio import DataError, encoded, read_json
 
 REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "app/src/main/assets/art"
-# Bundled programs live outside assets, so the APK never packages them.
-PROGRAMS = REPO / "app/src/main"
 DRAWN_BY = "scripts/diagram.py"
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
@@ -129,7 +128,8 @@ def check_one(path: str, entry: dict[str, Any], program_file: Path) -> list[str]
     if not program_file.exists():
         return [f"{path}: its program {entry.get('program')} is missing"]
     if sha256(program_file.read_bytes()) != entry.get("programSha256"):
-        found.append(f"{path}: the program differs from the one logged")
+        # Run only the program that was reviewed.
+        return [f"{path}: the program differs from the one logged"]
     program = load(program_file)
     svg = program.draw()
     if sha256(svg.encode()) != entry.get("svgSha256"):
@@ -142,7 +142,7 @@ def verify(review: Path | None) -> None:
     """Redraw every program in the review folder, or every bundled one, and measure it."""
     if review is None:
         log: dict[str, Any] = read_json(ART / "manifest.json")
-        root = PROGRAMS
+        root = programs_root(ART)
     else:
         log = read_json(review / "review.json")
         root = review
@@ -178,6 +178,8 @@ def sheet(review: Path, out: Path, compare: list[str]) -> None:
 
     replaced = dict(item.split("=", 1) for item in compare)
     log: dict[str, Any] = read_json(review / "review.json")
+    if not log:
+        raise DiagramError(f"{review} has no drawn pictures")
     pairs: list[tuple[Path | None, Path]] = [
         (ART / replaced[path] if path in replaced else None, review / path) for path in sorted(log)
     ]
