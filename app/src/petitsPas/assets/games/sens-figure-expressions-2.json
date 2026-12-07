@@ -1,0 +1,291 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "sens-figure-expressions-2",
+  "revision": 3,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Les animaux qui parlent (4)",
+  "objective": "Comprendre et compléter les expressions des mots croisés.",
+  "instructions": "Lis la petite histoire. L’image montre le sens propre, pour rire. Touche la bonne réponse.",
+  "workedExample": "Exemple : « Il pleut des cordes » veut dire « il pleut très fort ».",
+  "completionMessage": "Bravo, tu as appris les expressions des mots croisés.",
+  "vocabularyVersion": 5,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["figurative-meaning"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "En classe, Mila rêve et n’écoute pas. Que veut dire « avoir la tête dans les nuages » ?",
+      "visualRows": [],
+      "choices": [
+        "être très grand",
+        "ne pas faire attention",
+        "prendre l’avion"
+      ],
+      "answer": "ne pas faire attention",
+      "correctFeedback": "Oui ! « avoir la tête dans les nuages » veut dire « ne pas faire attention ».",
+      "retryFeedback": "Relis la petite histoire.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-1"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-1"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-1"
+        }
+      },
+      "picture": {
+        "art": "games/sf-nuages",
+        "description": "La tête d’un enfant est entourée d’un nuage."
+      }
+    },
+    {
+      "prompt": "Noé est calme et gentil avec tout le monde. Que veut dire « être doux comme un agneau » ?",
+      "visualRows": [],
+      "choices": ["être très gentil", "être très sale", "être en colère"],
+      "answer": "être très gentil",
+      "correctFeedback": "Oui ! « être doux comme un agneau » veut dire « être très gentil ».",
+      "retryFeedback": "Relis la petite histoire.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-2"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-2"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-2"
+        }
+      },
+      "picture": {
+        "art": "games/sf-agneau",
+        "description": "Un petit animal tout frisé."
+      }
+    },
+    {
+      "prompt": "Ana parle de son vélo, et hop ! elle parle de la soupe. Que veut dire « passer du coq à l’âne » ?",
+      "visualRows": [],
+      "choices": [
+        "visiter une ferme",
+        "marcher lentement",
+        "parler tout à coup d’autre chose"
+      ],
+      "answer": "parler tout à coup d’autre chose",
+      "correctFeedback": "Oui ! « passer du coq à l’âne » veut dire « parler tout à coup d’autre chose ».",
+      "retryFeedback": "Relis la petite histoire.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-3"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-3"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-3"
+        }
+      },
+      "picture": {
+        "art": "games/sf-coq-ane",
+        "description": "Une enfant saute d’un coq vers un âne."
+      }
+    },
+    {
+      "prompt": "Quel grand désordre ! C’est difficile, mais Jules commence à ranger. Que veut dire « prendre le taureau par les cornes » ?",
+      "visualRows": [],
+      "choices": ["agir avec courage", "avoir peur", "jouer avec un animal"],
+      "answer": "agir avec courage",
+      "correctFeedback": "Oui ! « prendre le taureau par les cornes » veut dire « agir avec courage ».",
+      "retryFeedback": "Relis la petite histoire.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-4"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-4"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-4"
+        }
+      },
+      "picture": {
+        "art": "games/sf-taureau-cornes",
+        "description": "Un enfant tient les deux cornes d’un taureau."
+      }
+    },
+    {
+      "prompt": "Eva porte les sacs avec son papa. Que veut dire « donner un coup de main » ?",
+      "visualRows": [],
+      "choices": ["taper", "dire bonjour", "aider"],
+      "answer": "aider",
+      "correctFeedback": "Oui ! « donner un coup de main » veut dire « aider ».",
+      "retryFeedback": "Relis la petite histoire.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-5"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-5"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-5"
+        }
+      },
+      "picture": {
+        "art": "games/sf-main",
+        "description": "Une main géante aide à porter une boite."
+      }
+    },
+    {
+      "prompt": "Avoir la tête dans les …",
+      "visualRows": [],
+      "choices": ["arbres", "nuages", "souliers"],
+      "answer": "nuages",
+      "correctFeedback": "Oui ! Tu as complété avec « nuages ».",
+      "retryFeedback": "Pense à Mila qui rêve.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-6"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-6"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-6"
+        }
+      }
+    },
+    {
+      "prompt": "Il est doux comme un …",
+      "visualRows": [],
+      "choices": ["loup", "agneau", "cactus"],
+      "answer": "agneau",
+      "correctFeedback": "Oui ! Tu as complété avec « agneau ».",
+      "retryFeedback": "Pense au petit animal tout doux.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-7"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-7"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-7"
+        }
+      }
+    },
+    {
+      "prompt": "Passer du coq à l’…",
+      "visualRows": [],
+      "choices": ["âne", "ours", "oie"],
+      "answer": "âne",
+      "correctFeedback": "Oui ! Tu as complété avec « âne ».",
+      "retryFeedback": "Pense à l’histoire d’Ana. L’expression commence avec le coq.",
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-8"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-8"
+        }
+      }
+    },
+    {
+      "prompt": "Prendre le … par les cornes.",
+      "visualRows": [],
+      "choices": ["lapin", "poisson", "taureau"],
+      "answer": "taureau",
+      "correctFeedback": "Oui ! Tu as complété avec « taureau ».",
+      "retryFeedback": "Pense à l’histoire de Jules.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-9"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-9"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-9"
+        }
+      }
+    },
+    {
+      "prompt": "Eva aide son papa. Elle lui donne un coup de …",
+      "visualRows": [],
+      "choices": ["main", "pied", "balai"],
+      "answer": "main",
+      "correctFeedback": "Oui ! Tu as complété avec « main ».",
+      "retryFeedback": "Pense à Eva et à son papa.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-10"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-10"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-10"
+        }
+      }
+    },
+    {
+      "prompt": "Tim aide son ami à ranger. Quelle expression va avec l’histoire ?",
+      "visualRows": [],
+      "choices": [
+        "passer du coq à l’âne",
+        "avoir la tête dans les nuages",
+        "donner un coup de main"
+      ],
+      "answer": "donner un coup de main",
+      "correctFeedback": "Oui ! Tu as choisi « donner un coup de main ».",
+      "retryFeedback": "Que fait Tim pour son ami ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-11"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-11"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-11"
+        }
+      }
+    },
+    {
+      "prompt": "Lou oublie tout et rêve souvent. Quelle expression va avec l’histoire ?",
+      "visualRows": [],
+      "choices": [
+        "donner un coup de main",
+        "avoir la tête dans les nuages",
+        "prendre le taureau par les cornes"
+      ],
+      "answer": "avoir la tête dans les nuages",
+      "correctFeedback": "Oui ! Tu as choisi « avoir la tête dans les nuages ».",
+      "retryFeedback": "Où sont les idées de Lou ?",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-expressions-2-prompt-12"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-2-correct-12"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-expressions-2-retry-12"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-sens-figure-expressions-2-completion"
+    },
+    "workedExample": {
+      "clip": "game-sens-figure-expressions-2-worked-example"
+    }
+  }
+}

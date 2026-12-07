@@ -1,0 +1,269 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "sens-figure-je-me-teste",
+  "revision": 2,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "Je me teste ! (5)",
+  "objective": "Vérifier ce que tu as appris, sans aide.",
+  "instructions": "Touche la bonne réponse. Cette fois, il n’y a pas d’aide.",
+  "workedExample": "Exemple : « Il pleut des cordes. » est au sens figuré.",
+  "completionMessage": "Bravo, tu as fini le test sans aide.",
+  "vocabularyVersion": 5,
+  "classification": [
+    {
+      "subject": "french",
+      "topics": ["figurative-meaning"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Quelle phrase est au sens figuré ?",
+      "visualRows": [],
+      "choices": ["Il lance une pierre.", "Il a un cœur de pierre."],
+      "answer": "Il a un cœur de pierre.",
+      "correctFeedback": "Oui ! Tu as trouvé « Il a un cœur de pierre. »",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-1"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-1"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-1"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle phrase est au sens propre ?",
+      "visualRows": [],
+      "choices": ["Je me lave les mains.", "Je te donne un coup de main."],
+      "answer": "Je me lave les mains.",
+      "correctFeedback": "Oui ! Tu as trouvé « Je me lave les mains. »",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-2"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-2"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-2"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle phrase est au sens figuré ?",
+      "visualRows": [],
+      "choices": [
+        "J’ai une montagne de devoirs.",
+        "Nous grimpons sur la montagne."
+      ],
+      "answer": "J’ai une montagne de devoirs.",
+      "correctFeedback": "Oui ! Tu as trouvé « J’ai une montagne de devoirs. »",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-3"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-3"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-3"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle phrase est au sens propre ?",
+      "visualRows": [],
+      "choices": ["Je dévore ce livre.", "Le lion dévore la viande."],
+      "answer": "Le lion dévore la viande.",
+      "correctFeedback": "Oui ! Tu as trouvé « Le lion dévore la viande. »",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-4"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-4"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-4"
+        }
+      }
+    },
+    {
+      "prompt": "Quelle phrase est au sens figuré ?",
+      "visualRows": [],
+      "choices": ["Le chat boit du lait.", "J’ai un chat dans la gorge."],
+      "answer": "J’ai un chat dans la gorge.",
+      "correctFeedback": "Oui ! Tu as trouvé « J’ai un chat dans la gorge. »",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-5"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-5"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-5"
+        }
+      }
+    },
+    {
+      "prompt": "Que veut dire « avoir la pêche » ?",
+      "visualRows": [],
+      "choices": ["avoir faim", "être en forme", "aller pêcher"],
+      "answer": "être en forme",
+      "correctFeedback": "Oui ! Tu as trouvé « être en forme ».",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-6"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-6"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-6"
+        }
+      }
+    },
+    {
+      "prompt": "Que veut dire « être haut comme trois pommes » ?",
+      "visualRows": [],
+      "choices": ["être petit", "être grand", "aimer les fruits"],
+      "answer": "être petit",
+      "correctFeedback": "Oui ! Tu as trouvé « être petit ».",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-7"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-7"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-7"
+        }
+      }
+    },
+    {
+      "prompt": "Que veut dire « raconter des salades » ?",
+      "visualRows": [],
+      "choices": ["cuisiner", "jardiner", "mentir"],
+      "answer": "mentir",
+      "correctFeedback": "Oui ! Tu as trouvé « mentir ».",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-8"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-8"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-8"
+        }
+      }
+    },
+    {
+      "prompt": "Que veut dire « être vache » ?",
+      "visualRows": [],
+      "choices": ["être méchant", "être lent", "aimer le lait"],
+      "answer": "être méchant",
+      "correctFeedback": "Oui ! Tu as trouvé « être méchant ».",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-9"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-9"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-9"
+        }
+      }
+    },
+    {
+      "prompt": "Que veut dire « passer du coq à l’âne » ?",
+      "visualRows": [],
+      "choices": [
+        "visiter une ferme",
+        "marcher lentement",
+        "parler tout à coup d’autre chose"
+      ],
+      "answer": "parler tout à coup d’autre chose",
+      "correctFeedback": "Oui ! Tu as trouvé « parler tout à coup d’autre chose ».",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-10"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-10"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-10"
+        }
+      }
+    },
+    {
+      "prompt": "Que veut dire « avoir un poil dans la main » ?",
+      "visualRows": [],
+      "choices": ["être sale", "être paresseux", "être très rapide"],
+      "answer": "être paresseux",
+      "correctFeedback": "Oui ! Tu as trouvé « être paresseux ».",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-11"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-11"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-11"
+        }
+      }
+    },
+    {
+      "prompt": "Que veut dire « se noyer dans un verre d’eau » ?",
+      "visualRows": [],
+      "choices": [
+        "avoir très soif",
+        "paniquer pour un petit problème",
+        "bien nager"
+      ],
+      "answer": "paniquer pour un petit problème",
+      "correctFeedback": "Oui ! Tu as trouvé « paniquer pour un petit problème ».",
+      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "presentation": {
+        "prompt": {
+          "clip": "game-sens-figure-je-me-teste-prompt-12"
+        },
+        "correctFeedback": {
+          "clip": "game-sens-figure-je-me-teste-correct-12"
+        },
+        "retryFeedback": {
+          "clip": "game-sens-figure-je-me-teste-retry-12"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-sens-figure-je-me-teste-completion"
+    },
+    "workedExample": {
+      "clip": "game-sens-figure-je-me-teste-worked-example"
+    }
+  }
+}

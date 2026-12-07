@@ -33822,6 +33822,4583 @@
         "date": "2026-12-05",
         "sha256": "58747208f65a8a7e79191fb2471b5458b9957d9ff3c83fd8ec9692107eebfbc4"
       }
+    },
+    "game-sens-figure-decouvrir-title": {
+      "text": "Propre ou figuré ? (2)",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Propre ou figuré ? (2)",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "83198e80c57c9cea3666fcbbbeb9dabf0302b07bb208392031526df54a1f348c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-instructions": {
+      "text": "Lis l’aide. Imagine la scène. Touche la bonne réponse.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis l’aide. Imagine la scène. Touche la bonne réponse.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "14b613096c9792229f791e11c2f038c441ebc6d37c68bc32284f978ecf91f619",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-worked-example": {
+      "text": "Sens propre : les mots disent ce qui se passe. Sens figuré : les mots veulent dire autre chose. « Je mange une pomme. » est au sens propre. « Il est haut comme trois pommes. » est au sens figuré.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sens propre : les mots disent ce qui se passe. Sens figuré : les mots veulent dire autre chose. « Je mange une pomme. » est au sens propre. « Il est haut comme trois pommes. » est au sens figuré.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "87d98b8a65d83019ebdf25439dc7e4a818bdfec280773341dbf9e18bcc0c388c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-completion": {
+      "text": "Bravo, tu as appris à reconnaitre les deux sens.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo, tu as appris à reconnaitre les deux sens.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "866bd59da38908431891efb749e4ab6cceb4ca8d2964b8a862d7504604c89fa3",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-1": {
+      "text": "« Mon chaton ronronne. » Un vrai chat peut faire ce bruit.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Mon chaton ronronne. » Un vrai chat peut faire ce bruit.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "3ef636983e3b9a58c276fa8bfef0eeb04937ad9bd0c8bd723d0ac49355e76eee",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-1": {
+      "text": "Oui ! Tu as vu que cela arrive pour de vrai.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu que cela arrive pour de vrai.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f5d5bf86535c948f335e8005a2b95cecdca1569be533d7b3d07afe04acc67b87",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-1": {
+      "text": "Peux-tu voir et entendre cela chez toi ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Peux-tu voir et entendre cela chez toi ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "84ef6160dedf98082b3f85d5d22c8d6b0ec3094d85be981327c2b82e65586eae",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-2": {
+      "text": "« J’ai un chat dans la gorge. » Ma voix gratte. Il n’y a pas d’animal !",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« J’ai un chat dans la gorge. » Ma voix gratte. Il n’y a pas d’animal !",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "e42c572f198b2a0b4bf3d60094c28cec1d879442b22f4129958803342dcaa2e9",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-2": {
+      "text": "Oui ! Tu as vu que le chat est une image.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu que le chat est une image.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "6096a5c90f5d135faebe852cac1d38f09aa7fac77c43a06f6e04af239cc810c8",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-2": {
+      "text": "Lis l’aide : y a-t-il un animal ?",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis l’aide : y a-t-il un animal ?",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "2b087299e0c0e0255f19ad1e1be90a7be1e184014fbf7badba0d7ab1725d585b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-3": {
+      "text": "« Noé remplit un verre d’eau. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Noé remplit un verre d’eau. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "a5394cee61cdab684105c360f07d601a3732f4d4a2e158d23c82cf5884aeab02",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-3": {
+      "text": "Oui ! Tu as vu que Noé le fait pour de vrai.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu que Noé le fait pour de vrai.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "13bc11c30d6536f0c5da0da23244cbd26fe09d17763b2bdb4695a8c2a8c2c849",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-3": {
+      "text": "Imagine Noé. Peux-tu faire la même chose ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine Noé. Peux-tu faire la même chose ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "61f438da36693be9764de914a89d6e7d3de6d4f2ba155173a0918c91a07750d8",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-4": {
+      "text": "« Elle se noie dans un verre d’eau. » Elle panique pour un tout petit problème.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Elle se noie dans un verre d’eau. » Elle panique pour un tout petit problème.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "b7885d2bad4c776ac353b8d3097de09a663b1a6370cc54059003650128e09846",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-4": {
+      "text": "Oui ! Tu as vu que c’est une image.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu que c’est une image.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "49ad74ab0c71148e9e31ac8925b6260af7ab67cffad5ba9797e1b9829c9eb17c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-4": {
+      "text": "Un verre est petit. Peut-on nager dedans ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Un verre est petit. Peut-on nager dedans ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fd91a4e1d365e4443959fc8119c796ef505031b1c706de5dda25d02bb1aec8c8",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-5": {
+      "text": "« Il lance une pierre. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Il lance une pierre. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "491058ff10b31cf15a097714c2e0ba13406a2df50b67bb299be2a7f76c8e60d0",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-5": {
+      "text": "Oui ! Tu as vu une vraie pierre.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu une vraie pierre.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0f687d6113c4cb9f15d4ee67cb8d9a5c35815a15aa9b47362923e7715fc4a85f",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-5": {
+      "text": "Peux-tu toucher cette pierre ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Peux-tu toucher cette pierre ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "1f9b17870e15f5c93a7d3b7680c97a4e12d1e3fab4c7acc5a38066932628a9b4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-6": {
+      "text": "« Il a un cœur de pierre. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Il a un cœur de pierre. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fcbaf8ccacec1f16caf28b48d3b4bd068d658144f6d9d28291752c65a859139c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-6": {
+      "text": "Oui ! Tu as vu qu’un cœur n’est pas en pierre.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu qu’un cœur n’est pas en pierre.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f527da3582d9ee03e8a9bcf80d37b7c98a0605f9aa764160d2257fc17f77a392",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-6": {
+      "text": "Imagine son cœur. Est-ce vraiment un caillou ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine son cœur. Est-ce vraiment un caillou ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "a77d1a23fd7b9b45947b16fbadabb070f6b98a4af1380655ab4993d08c60ccc9",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-7": {
+      "text": "« Maman porte une pierre précieuse. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Maman porte une pierre précieuse. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "059f405737a132369b0d10e510fc3e5849618f532dc0fae33a6e4bd42e8db8da",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-7": {
+      "text": "Oui ! Tu as vu que c’est une vraie pierre.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu que c’est une vraie pierre.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "5b85bef316faa1dd12099c6cf17d3d8ed839c4d33ddda1c5d684bc9f56081704",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-7": {
+      "text": "Peut-on ranger cette pierre dans une boite ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Peut-on ranger cette pierre dans une boite ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "52378b0de99a9366f31dce748e0a16181232a05b782f178e5a23e50d048225a6",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-8": {
+      "text": "« Papa porte un sac à dos. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Papa porte un sac à dos. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "e56aea21cc70dff9564a75ca296b759d76219cd7d8d6e557142be7ff06f9ecad",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-8": {
+      "text": "Oui ! Tu as vu que c’est un vrai sac.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu que c’est un vrai sac.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "ab259fc89505e636de64494e883cead1bf3582137716270e412658b7d0978f4d",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-8": {
+      "text": "Peux-tu porter cet objet ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Peux-tu porter cet objet ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "6822932e9b011f7498684ef1eb8b0314d78124879459d88419e0f18c5ff89509",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-9": {
+      "text": "« Léa ne veut jamais aider : elle a un poil dans la main. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Léa ne veut jamais aider : elle a un poil dans la main. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f7805a0cf900f9b4d0933f01b44516f37ab478cbac76d6a94b9eb50e22b88b70",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-9": {
+      "text": "Oui ! Tu as vu que c’est une image : elle est paresseuse.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu que c’est une image : elle est paresseuse.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "c1a955c70dc6d70e93e0b0ab769b83c7ba84fd5ea9933e0d908baa2c573e582b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-9": {
+      "text": "Imagine Léa. Pourquoi ne veut-elle pas aider ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine Léa. Pourquoi ne veut-elle pas aider ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "382f7447e82f29ac5106a9eb962b201f2c9bd330b9c3c0002ff169ffb42da396",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-10": {
+      "text": "« L’avion vole dans les nuages. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« L’avion vole dans les nuages. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "78732d598848a578f6d5f93f25985e4d0b065857a13d28ab5ab8a6f037751806",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-10": {
+      "text": "Oui ! Tu as vu qu’un avion vole dans le ciel.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu qu’un avion vole dans le ciel.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "5978c585ec4c2aca5f4a5c88808c74a46e541540316d78503c831637f2347423",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-10": {
+      "text": "Un avion peut-il vraiment aller là ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Un avion peut-il vraiment aller là ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "9acdc713e590c78cc2421d1e91bd8bdbe723fd148b7b0ca0f0cd976fd8d780fe",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-11": {
+      "text": "« Mon frère a la tête dans les nuages. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Mon frère a la tête dans les nuages. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "6d12845ddd665847e38ed688fa14db4d4d54181a193d0d19d9b3906a9609cc1b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-11": {
+      "text": "Oui ! Tu as vu que c’est une image : il rêve.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu que c’est une image : il rêve.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "bbdfd99587ce5162d918911a5a4cfe2ae3a370d97145d2e5203d32620311e0f1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-11": {
+      "text": "Sa tête est-elle vraiment dans le ciel ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sa tête est-elle vraiment dans le ciel ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "948b3315e241f3f31aab1daecc367ade0beb487217174214539abd1f516a021a",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-prompt-12": {
+      "text": "« Zoé dévore son livre. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Zoé dévore son livre. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "13bb03bbaf5534e7b45ee39e7a49fc01cc2627dae516caee07272c58b2a1d63f",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-correct-12": {
+      "text": "Oui ! Tu as vu que Zoé ne mange pas le livre.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as vu que Zoé ne mange pas le livre.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "98c0a7b9f73efb0a85d7e19e45c158f92cc9f578fd63021f6d04ccfdee4d2f0c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-decouvrir-retry-12": {
+      "text": "Est-ce que Zoé mange du papier ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Est-ce que Zoé mange du papier ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "a497cef40fee139538526dbf7f446af2bd42d251796ac89168ea970fceed93c8",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-title": {
+      "text": "Les images qui parlent (3)",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les images qui parlent (3)",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "b7785f6b16ea3703e3123c75dac7d516d4684e1fa215fe16ab7d923a401a87c2",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-instructions": {
+      "text": "Lis la petite histoire. L’image montre le sens propre, pour rire. Touche la bonne réponse.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis la petite histoire. L’image montre le sens propre, pour rire. Touche la bonne réponse.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "beacc23749eba88a109533a3f3da07eb5b73dd7779e99d07206ce9c1a3078a74",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-instructions": {
+      "text": "Lis la petite histoire. L’image montre le sens propre, pour rire. Touche la bonne réponse.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis la petite histoire. L’image montre le sens propre, pour rire. Touche la bonne réponse.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "9f8badb975904bf54d853242ec2321398857d1fa5c51044c928bc57b955bf39d",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-worked-example": {
+      "text": "Exemple : « Donner un coup de main » veut dire « aider ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Exemple : « Donner un coup de main » veut dire « aider ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "e44f0f2fa463bc23076f53531c631d7c24ad06c3131fabb8bc662ff36c5eb333",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-completion": {
+      "text": "Bravo, tu as compris de nouvelles expressions.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo, tu as compris de nouvelles expressions.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "d86341d7f97f3c4ab446de6443541c6bb93431c17fa9a9ce06bdcf7cf691e01f",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-1": {
+      "text": "Lili est à peine plus grande que trois pommes. Que veut dire « haut comme trois pommes » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lili est à peine plus grande que trois pommes. Que veut dire « haut comme trois pommes » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "eb389b5b673f586ac17d4091b52b1c28e76e16833208c03ca2b6db1e1abff921",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-1": {
+      "text": "Oui ! « haut comme trois pommes » veut dire « tout petit ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « haut comme trois pommes » veut dire « tout petit ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "2e0a44a37686f669d6efbf41499a5a07e5e94168310164499caec92dcc9f2124",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-1": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-2": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-3": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-4": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-7": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-8": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-9": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-10": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-1": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-2": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-3": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-4": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-5": {
+      "text": "Relis la petite histoire.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis la petite histoire.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0434fe8756bf6c1e8894fcd8d1cedb2002628fdf569e2d061a3f011c7f2373d1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-2": {
+      "text": "Lina saute et chante dès le matin. Que veut dire « avoir la pêche » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lina saute et chante dès le matin. Que veut dire « avoir la pêche » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "638a8bea623da1ee1b4ee9e0a38b74998c58fb0881cf83eb52a6604619cc5355",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-2": {
+      "text": "Oui ! « avoir la pêche » veut dire « être en forme ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « avoir la pêche » veut dire « être en forme ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fb7665c6d8e53bad6683c8d7d79dd1ee989be33601da5d784f8c0f775063c75e",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-3": {
+      "text": "Max dit qu’il a vu un dragon. Ce n’est pas vrai ! Que veut dire « raconter des salades » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Max dit qu’il a vu un dragon. Ce n’est pas vrai ! Que veut dire « raconter des salades » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fb60a2ac88e40affa650327553794c361ce2e9b2de8ab51630fc85e89dd3a70b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-3": {
+      "text": "Oui ! « raconter des salades » veut dire « mentir ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « raconter des salades » veut dire « mentir ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "80a91399251afedcbe8f64b40e088a204781f997c690a349406bbcd1b54dd640",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-4": {
+      "text": "Léo casse exprès le dessin de sa sœur. Que veut dire « être vache » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Léo casse exprès le dessin de sa sœur. Que veut dire « être vache » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0afa6d3f932d079c10fc4472db6b30729174756cd88f9952862252b3398a0197",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-4": {
+      "text": "Oui ! « être vache » veut dire « être méchant ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « être vache » veut dire « être méchant ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "5e36323bbd422158615033da2331031e0e07451b1af536ab2463322c40021c28",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-5": {
+      "text": "Sami court partout. Il se sent très bien. Quelle expression va avec l’histoire ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Sami court partout. Il se sent très bien. Quelle expression va avec l’histoire ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "56490caf08e24246e634b6db7ad201a68a4d3ab4c51b2bf0c032420f71d79351",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-5": {
+      "text": "Oui ! Tu as choisi « avoir la pêche ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as choisi « avoir la pêche ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "6afb3075f5b4faed4fd19e5663b55db90671111d70a0c3f3d57db2629cad3e41",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-5": {
+      "text": "Comment se sent Sami ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Comment se sent Sami ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "5c8f28d5acb15c4f797c86a2261f081277483bce0b73aff5adf7afa951e51d61",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-6": {
+      "text": "Nina dit des choses fausses. Quelle expression va avec l’histoire ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Nina dit des choses fausses. Quelle expression va avec l’histoire ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f91aca4a5d3595c0135516fc8491fbe0414169a94361bb8aadc2f43fdca8caa8",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-6": {
+      "text": "Oui ! Tu as choisi « raconter des salades ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as choisi « raconter des salades ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "4b4a5a7f2cd783e7cb2f5a0ebd6b3dc2264d49027d278fe34c9f4b9a7d1355c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-6": {
+      "text": "Est-ce que Nina dit la vérité ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Est-ce que Nina dit la vérité ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "102ab155157feb1fc984f32d3da747b61e815842cc44a5b09961fe7d7c780cee",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-7": {
+      "text": "Papi tousse. Sa voix est bizarre. Que veut dire « avoir un chat dans la gorge » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Papi tousse. Sa voix est bizarre. Que veut dire « avoir un chat dans la gorge » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "81b99f26b3e0241a5af690fb254a199bea84db648c42aa1d2d6be98d2e0efa12",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-7": {
+      "text": "Oui ! « avoir un chat dans la gorge » veut dire « avoir la voix qui gratte ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « avoir un chat dans la gorge » veut dire « avoir la voix qui gratte ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "707444ed09ecc0290053903081e8ad063405d3a7578b597119e10e3df376b46e",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-8": {
+      "text": "Zoé pleure parce qu’elle ne trouve pas sa gomme. Que veut dire « se noyer dans un verre d’eau » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Zoé pleure parce qu’elle ne trouve pas sa gomme. Que veut dire « se noyer dans un verre d’eau » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "e03b2632c6f385e444ced568bf1f45f77b30b26c33894749aaaea6644206b5bc",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-8": {
+      "text": "Oui ! « se noyer dans un verre d’eau » veut dire « paniquer pour un petit problème ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « se noyer dans un verre d’eau » veut dire « paniquer pour un petit problème ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "4f40c0095b877384792a05c996cd9efd73b57934b5ead8b1942f2eef35a03c0f",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-9": {
+      "text": "Un petit chien pleure. Le géant le voit, mais cela ne lui fait rien. Il ne l’aide pas. Que veut dire « avoir un cœur de pierre » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Un petit chien pleure. Le géant le voit, mais cela ne lui fait rien. Il ne l’aide pas. Que veut dire « avoir un cœur de pierre » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "1b484ee137ad1b85e0ffa47a4d6f260065ce64628adf0354235378b00df229d4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-9": {
+      "text": "Oui ! « avoir un cœur de pierre » veut dire « ne pas avoir de pitié ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « avoir un cœur de pierre » veut dire « ne pas avoir de pitié ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "df56c47fe437509a4b27057ccbbe4bb7e4dcf9857e9120c465a8138df901e1e1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-10": {
+      "text": "Paul ne veut jamais ranger. Il reste assis. Que veut dire « avoir un poil dans la main » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Paul ne veut jamais ranger. Il reste assis. Que veut dire « avoir un poil dans la main » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "c00878a6efd705777f29881a89870be53ad123ec68e91dfac0f616a176055809",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-10": {
+      "text": "Oui ! « avoir un poil dans la main » veut dire « être paresseux ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « avoir un poil dans la main » veut dire « être paresseux ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "640cd33920a3f58d166bf991440151f62d05b0a5c1a0aedacb7603cb5ec1cf6c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-11": {
+      "text": "Maman a la voix qui gratte et parle tout bas. Quelle expression va avec l’histoire ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Maman a la voix qui gratte et parle tout bas. Quelle expression va avec l’histoire ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "8d2ba8738f2ec146576a5d5dfeafbc198c52191b14b7d9d27d52490a77622529",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-11": {
+      "text": "Oui ! Tu as choisi « avoir un chat dans la gorge ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as choisi « avoir un chat dans la gorge ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "7d4c549ff19c14c5c926b9d2370f63ef48159c1706fc43fc58980cdb89d9a967",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-11": {
+      "text": "Pense à la voix.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pense à la voix.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "c61ad9185feaefb7b72b4c9b53fbcb40b165e9f1632eb90e2d5d0757bb97fe8d",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-prompt-12": {
+      "text": "Hugo ne veut faire aucun travail. Quelle expression va avec l’histoire ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Hugo ne veut faire aucun travail. Quelle expression va avec l’histoire ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "3cce3255278f961f356e0803be5335d929f1d861c81d079c304756f5217bdd95",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-correct-12": {
+      "text": "Oui ! Tu as choisi « avoir un poil dans la main ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as choisi « avoir un poil dans la main ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fb7dd0054e6d1b9809e82bad5dec5d33f442f8408b9758fcbc43c559f4fb752c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-1-retry-12": {
+      "text": "Hugo aime-t-il travailler ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Hugo aime-t-il travailler ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "3b0c3d6dae6ced5cc0dc5092dd3d7923d2bea933ca0de533d4f0c2a6fec06efa",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-title": {
+      "text": "Les animaux qui parlent (4)",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les animaux qui parlent (4)",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "aadb509e7f8b87960b1866cf1025e92c1b80782e2700731ca060304c68865f63",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-worked-example": {
+      "text": "Exemple : « Il pleut des cordes » veut dire « il pleut très fort ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Exemple : « Il pleut des cordes » veut dire « il pleut très fort ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "69005830b0df66e1603d0ad9ad95344f09a822c1695d54c0e2ab6ac06f758553",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-completion": {
+      "text": "Bravo, tu as appris les expressions des mots croisés.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo, tu as appris les expressions des mots croisés.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fc4792347a0bed1ec7bc6da305e59f8e88e42fe5fc540a1e45b8b97231c0489c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-1": {
+      "text": "En classe, Mila rêve et n’écoute pas. Que veut dire « avoir la tête dans les nuages » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "En classe, Mila rêve et n’écoute pas. Que veut dire « avoir la tête dans les nuages » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "eb5efbcf26815a817006e78395b862deb2a16a16095e9efd8217b40b93aaccf2",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-1": {
+      "text": "Oui ! « avoir la tête dans les nuages » veut dire « ne pas faire attention ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « avoir la tête dans les nuages » veut dire « ne pas faire attention ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "367b07898b77088c1a57a1a89c3963aca50e129de078e2a5e1961220a7899770",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-2": {
+      "text": "Noé est calme et gentil avec tout le monde. Que veut dire « être doux comme un agneau » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Noé est calme et gentil avec tout le monde. Que veut dire « être doux comme un agneau » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "12784709fe7ecf609f898aa70d8f68de55698d844379a26eea9c8426d8787e78",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-2": {
+      "text": "Oui ! « être doux comme un agneau » veut dire « être très gentil ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « être doux comme un agneau » veut dire « être très gentil ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "757e2f8350d0729f0c868b1b0c78b751d84d935d66dd88edfd878c88d514c4be",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-3": {
+      "text": "Ana parle de son vélo, et hop ! elle parle de la soupe. Que veut dire « passer du coq à l’âne » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ana parle de son vélo, et hop ! elle parle de la soupe. Que veut dire « passer du coq à l’âne » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "b8db62c324ec6c306378d495a21625ad281d6285e632e065db5934265932a890",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-3": {
+      "text": "Oui ! « passer du coq à l’âne » veut dire « parler tout à coup d’autre chose ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « passer du coq à l’âne » veut dire « parler tout à coup d’autre chose ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fb2fd878e7d9d6798b9e949a17195eb7a7f224c61721db72791ff36aa536da4c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-4": {
+      "text": "Quel grand désordre ! C’est difficile, mais Jules commence à ranger. Que veut dire « prendre le taureau par les cornes » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quel grand désordre ! C’est difficile, mais Jules commence à ranger. Que veut dire « prendre le taureau par les cornes » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "a0e6ef0d5decba79ac61ea2fe3a4ae17adae90547543d8e3ff89bdd431ac44ec",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-4": {
+      "text": "Oui ! « prendre le taureau par les cornes » veut dire « agir avec courage ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « prendre le taureau par les cornes » veut dire « agir avec courage ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "c3e746618e352a76b3b35938bd5c9d002a2eb70abc5d02d46b0f1b1fa8cf618f",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-5": {
+      "text": "Eva porte les sacs avec son papa. Que veut dire « donner un coup de main » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Eva porte les sacs avec son papa. Que veut dire « donner un coup de main » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "a8f22d1df378fb827b31d60ad3fdd22384d755b8624ef18724cfa2568d6d16a9",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-5": {
+      "text": "Oui ! « donner un coup de main » veut dire « aider ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! « donner un coup de main » veut dire « aider ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "b89f1c3cecb5eaf63d6d3f0f3b92e7866ceffeaaa390b4f2ff0db7c9e5542a37",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-6": {
+      "text": "Avoir la tête dans les …",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Avoir la tête dans les …",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "74e0355f71786510f7eef882fceb461b35265b83e82b839170eec6887f58aa5b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-6": {
+      "text": "Oui ! Tu as complété avec « nuages ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as complété avec « nuages ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "831a08d46168f4515e7d2068a2bcb7baa0d677b5498c96e8c5bada89cf9e80a1",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-6": {
+      "text": "Pense à Mila qui rêve.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pense à Mila qui rêve.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "5daf8f7f2f463a76e80e2e0047c804bbe1d0eb1bb2bac0a9c4d3893dca9f365d",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-7": {
+      "text": "Il est doux comme un …",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Il est doux comme un …",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "dfa88ebbd1e56508a8a6694c36c6aa6a13d2bd945093d886fdbadd1875e542f0",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-7": {
+      "text": "Oui ! Tu as complété avec « agneau ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as complété avec « agneau ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "07ed791eefb11209dc231f565064059bb4b2b521baf51f7c1e5e9f066f01149b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-7": {
+      "text": "Pense au petit animal tout doux.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pense au petit animal tout doux.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "6b493eb857835101356e73bfde95f1db1264652004448dd104181177d745f54f",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-8": {
+      "text": "Oui ! Tu as complété avec « âne ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as complété avec « âne ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "b0825756a64a388b1098c72d2dd60493f2f5445435010898d7b4f7612bdf5732",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-8": {
+      "text": "Pense à l’histoire d’Ana. L’expression commence avec le coq.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pense à l’histoire d’Ana. L’expression commence avec le coq.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0af9a16a81324ac1e8f6605c4e353aed940b9f1b8413716118f4803d8d3b45bd",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-9": {
+      "text": "Prendre le … par les cornes.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Prendre le … par les cornes.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fafcd0d380e2fc70fed05d4883410e72dd2d4b33987bb69cc907a6f652e4b012",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-9": {
+      "text": "Oui ! Tu as complété avec « taureau ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as complété avec « taureau ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "a48d190af057bdbdaec7038866cf31a623ef6eca01da9a3287fa933b41da8d36",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-9": {
+      "text": "Pense à l’histoire de Jules.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pense à l’histoire de Jules.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "d92d2ff93aafb66eb585217458a9f62b66b1a352e160eeab8f9b96721728e542",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-10": {
+      "text": "Eva aide son papa. Elle lui donne un coup de …",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Eva aide son papa. Elle lui donne un coup de …",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "1876a9b9fbb2efebc3ba56fbbd4076a41172d3bdc056f8089d756edc416f2ddc",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-10": {
+      "text": "Oui ! Tu as complété avec « main ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as complété avec « main ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "11de54fd521cac1d8bc431a070c4a21d5467437463c41cbb0477a8a2b7117358",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-10": {
+      "text": "Pense à Eva et à son papa.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pense à Eva et à son papa.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "6d1ff2c422436a397f6ff2b453b18bfd4693d50d65ae70f49ab5d10fb2056a45",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-11": {
+      "text": "Tim aide son ami à ranger. Quelle expression va avec l’histoire ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Tim aide son ami à ranger. Quelle expression va avec l’histoire ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "c9f3458a7aaeeabf79c5aed594fc8265e29aaddd21989d240b08881bc9ada0ba",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-11": {
+      "text": "Oui ! Tu as choisi « donner un coup de main ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as choisi « donner un coup de main ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "3de9b11110fdda16f1181d73391d9709215ae061497d108cd0af4d8f8c197135",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-11": {
+      "text": "Que fait Tim pour son ami ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Que fait Tim pour son ami ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "9a1682e8bbe18599041d13d80df009204f93c5bb786b6e143be65dc0ad17018b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-prompt-12": {
+      "text": "Lou oublie tout et rêve souvent. Quelle expression va avec l’histoire ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lou oublie tout et rêve souvent. Quelle expression va avec l’histoire ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "daad271cbf074dc85d92bc09752c60bcd3ed7aaff96aa29eb0f05b3b56219b71",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-correct-12": {
+      "text": "Oui ! Tu as choisi « avoir la tête dans les nuages ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as choisi « avoir la tête dans les nuages ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "16201671a3ee4b84da409dde7769eca2c7c8e258878f6e084a0ea697b04b8d48",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-expressions-2-retry-12": {
+      "text": "Où sont les idées de Lou ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Où sont les idées de Lou ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "c0cfcaa0c56fd61da052399ac733d4c678b71f70586cb9a51f1d87039dba2511",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-title": {
+      "text": "Je me teste ! (5)",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Je me teste ! (5)",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "539cf3c1313f7112d2af8875e0f14f849ed15333d8a81b0cd42ed2192d50956e",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-instructions": {
+      "text": "Touche la bonne réponse. Cette fois, il n’y a pas d’aide.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Touche la bonne réponse. Cette fois, il n’y a pas d’aide.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "d7058de5ca5705f76fbb4c0a2f5b64657fd034a40aee49482f76004054fd66f9",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-worked-example": {
+      "text": "Exemple : « Il pleut des cordes. » est au sens figuré.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Exemple : « Il pleut des cordes. » est au sens figuré.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0bd1fb404b36168cb40a4a4227e4bf5cc0c489451aae498e9ac6371fa30ba4bd",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-completion": {
+      "text": "Bravo, tu as fini le test sans aide.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo, tu as fini le test sans aide.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "ad5b2ddf4ab372a5f8b78e286ab4780e315741782a1ecb15a04c2e19dc2c39e0",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-1": {
+      "text": "Quelle phrase est au sens figuré ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle phrase est au sens figuré ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f2eca957f5d9a8f3385c5ba56d90c14005eb13019e3b7773d45575cf70642218",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-3": {
+      "text": "Quelle phrase est au sens figuré ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle phrase est au sens figuré ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f2eca957f5d9a8f3385c5ba56d90c14005eb13019e3b7773d45575cf70642218",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-5": {
+      "text": "Quelle phrase est au sens figuré ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle phrase est au sens figuré ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f2eca957f5d9a8f3385c5ba56d90c14005eb13019e3b7773d45575cf70642218",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-1": {
+      "text": "Oui ! Tu as trouvé « Il a un cœur de pierre. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « Il a un cœur de pierre. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0eee25ad8fef54489eb00748ab3e199aeef6913c59b12724fa9aa1169a42cf8f",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-1": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-2": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-3": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-4": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-5": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-6": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-7": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-8": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-9": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-10": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-11": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-retry-12": {
+      "text": "Imagine la scène, puis réessaie.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Imagine la scène, puis réessaie.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fed807d675a87a2d560dd8bfe8207526f29ebcc2be1b30c87dd6915a9cb365c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-2": {
+      "text": "Quelle phrase est au sens propre ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle phrase est au sens propre ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "da0daaffd5165e6f610d07c1d359e436f391627da029c01e3bd8b61123c9197c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-4": {
+      "text": "Quelle phrase est au sens propre ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quelle phrase est au sens propre ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "da0daaffd5165e6f610d07c1d359e436f391627da029c01e3bd8b61123c9197c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-2": {
+      "text": "Oui ! Tu as trouvé « Je me lave les mains. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « Je me lave les mains. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f908155e24eb25cbe8e5e06210028b02feec94ad8fbecb990d5f5dd17024c73f",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-3": {
+      "text": "Oui ! Tu as trouvé « J’ai une montagne de devoirs. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « J’ai une montagne de devoirs. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "82eabea2a9007f72d754d6600e6cd920ccedd4c842705818cdfacec1ffabc17e",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-4": {
+      "text": "Oui ! Tu as trouvé « Le lion dévore la viande. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « Le lion dévore la viande. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "7c43341e45899bcb8adcb012e1fa84346f9cafd38c886ede0a54f9a55f6be717",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-5": {
+      "text": "Oui ! Tu as trouvé « J’ai un chat dans la gorge. »",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « J’ai un chat dans la gorge. »",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "06b2de470280aa28f35f545001ec7f627025da2e83cc884241b94b4c71059793",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-6": {
+      "text": "Que veut dire « avoir la pêche » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Que veut dire « avoir la pêche » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "a4407a3ba57959072b2ec945b8400e08556c6e9d24dddc58a4be68e52cc513bd",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-6": {
+      "text": "Oui ! Tu as trouvé « être en forme ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « être en forme ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "74e6b1e8ab06042da0910f3e7fe492e452594d57da4271c5f6413f8e80790922",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-7": {
+      "text": "Que veut dire « être haut comme trois pommes » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Que veut dire « être haut comme trois pommes » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "69d3c778ecfaf2f7c15a9e2ea4046343f6057b104984cbd0c4455c765db433d7",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-7": {
+      "text": "Oui ! Tu as trouvé « être petit ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « être petit ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "094f832b7d92409a0abd1802839a17591106fd86b54f037b7578602dfb40c0dc",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-8": {
+      "text": "Que veut dire « raconter des salades » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Que veut dire « raconter des salades » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "a0b8f94acf98a5cbd086c608388380de5ce0363ba8d7b8fe9c53be17d39f6708",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-8": {
+      "text": "Oui ! Tu as trouvé « mentir ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « mentir ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "b03d69ebd12d2130f10c5a151f5768ff25e67a84ec10e7cbe7b3b204e8c1f97c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-9": {
+      "text": "Que veut dire « être vache » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Que veut dire « être vache » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "6ed5346805f83ac2577e4f89bd1bca9a3cfe13f5b3dafb3cfddc221866f766bd",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-9": {
+      "text": "Oui ! Tu as trouvé « être méchant ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « être méchant ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "9ff55e638b9055537e217da3d634280c61720316051c578b2c6083249a7cff63",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-10": {
+      "text": "Que veut dire « passer du coq à l’âne » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Que veut dire « passer du coq à l’âne » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "3047dd3e01a04d90fd93d8e606a2deba02554f2d3f567364dc413d4c3df0aa44",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-10": {
+      "text": "Oui ! Tu as trouvé « parler tout à coup d’autre chose ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « parler tout à coup d’autre chose ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "e2e2529a9c2cf257270aebddec4546c1bb61cae7b51d4d0b317faca055e090d6",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-11": {
+      "text": "Que veut dire « avoir un poil dans la main » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Que veut dire « avoir un poil dans la main » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "539b41fa2c71647b5882e3a27f93927eaeb81beea8d54f37f8f4e29822f271fd",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-11": {
+      "text": "Oui ! Tu as trouvé « être paresseux ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « être paresseux ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "abea97e9f3fa38eecd24c17800bb895f8a937c3e624a1d3eda7b6a36f79ecc66",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-prompt-12": {
+      "text": "Que veut dire « se noyer dans un verre d’eau » ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Que veut dire « se noyer dans un verre d’eau » ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "ff8f5bc4362e9fcd7359dd2681936f10cc5534fad3b590d5e21ba8353aa9f4df",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-je-me-teste-correct-12": {
+      "text": "Oui ! Tu as trouvé « paniquer pour un petit problème ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as trouvé « paniquer pour un petit problème ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f021f9117456ce8d0cd9479b4d94cfa8be63462d08fe414e59c2ba28cf7b94ef",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-title": {
+      "text": "Les mots nouveaux (1)",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Les mots nouveaux (1)",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "b1e2cb4335e1cca8afb99e5371deac87d5d5dead90e7c5888a70e38086e2986e",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-instructions": {
+      "text": "Lis l’explication. Puis touche la bonne réponse.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Lis l’explication. Puis touche la bonne réponse.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "51ac69345b51640174df7a3f80dd0cdc4c52288da6990b20386642edf641bd9d",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-worked-example": {
+      "text": "Exemple : un agneau, c’est le petit du mouton.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Exemple : un agneau, c’est le petit du mouton.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "088d77b8b7a754d491ad8e3082fa8e89db85a65eb25c958d3480ed4cfc358231",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-completion": {
+      "text": "Bravo, tu as appris des mots nouveaux.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Bravo, tu as appris des mots nouveaux.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "bf0543ae01706827fb72a4e599bbc018d4404062716e0c3e0372b79e343440be",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-1": {
+      "text": "Un agneau : le petit du mouton. Un agneau est le petit…",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Un agneau : le petit du mouton. Un agneau est le petit…",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "5644528143563cdc37f802b8a1a3d34a583cf1c8d75aa420db3abf7a85acfbd3",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-1": {
+      "text": "Oui ! Tu as compris le mot « un agneau ».",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as compris le mot « un agneau ».",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f1c80ce6c725ce77dfd2ae3691999cee7197df4e712a98170639ec62d2429313",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-1": {
+      "text": "Relis l’explication du mot « un agneau ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis l’explication du mot « un agneau ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "23b95781bcf94e519c569dde7ed1b1551e9d8bff318b50dd48156414f06544af",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-2": {
+      "text": "Un taureau : le papa du veau, avec des cornes. Qu’est-ce qu’un taureau a sur la tête ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Un taureau : le papa du veau, avec des cornes. Qu’est-ce qu’un taureau a sur la tête ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "07bfd3051d2d333f0f3b47e0d7b85258bedcc2cbead019b6537b381a12ff37f5",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-2": {
+      "text": "Oui ! Tu as compris le mot « un taureau ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as compris le mot « un taureau ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "bc27b4f37e4b7e28c625a04ac4f8b955cfe9fda3554730f88d13ae4bb7d0bda2",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-2": {
+      "text": "Relis l’explication du mot « un taureau ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis l’explication du mot « un taureau ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "630c5b7ca6ebe6eae900da8be623f35fb89bddcde228856ebed311cdfe2550d8",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-3": {
+      "text": "Un âne : un animal gris avec de grandes oreilles. Qu’est-ce qu’un âne a de grand ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Un âne : un animal gris avec de grandes oreilles. Qu’est-ce qu’un âne a de grand ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "abc682cd02d91ebb82955e27d15aa9a6f1e4373277173cafec38e46620ad9498",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-3": {
+      "text": "Oui ! Tu as compris le mot « un âne ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as compris le mot « un âne ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "781d0cf6fefded43baf13725d6b42bd71900265e26ce8e3e496b444323fdad1b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-3": {
+      "text": "Relis l’explication du mot « un âne ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis l’explication du mot « un âne ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "147d7524ddd54b6a6bfabf3e11a0f8df98b02192030523bf4c0c09493ce1a16e",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-4": {
+      "text": "La gorge : l’intérieur du cou, où passe la voix. Où est la gorge ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "La gorge : l’intérieur du cou, où passe la voix. Où est la gorge ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "376b1c57fc6c159a4088b4b14d50f4ddd490f865dde2c54695bc99645f2810c4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-4": {
+      "text": "Oui ! Tu as compris le mot « la gorge ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as compris le mot « la gorge ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "b990dc0de25ddf935953679cdfadaace891770f120dfe58f3486be2a5068c170",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-4": {
+      "text": "Relis l’explication du mot « la gorge ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis l’explication du mot « la gorge ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "9134fe4ffc4f128f3919baeef8008b0ca5b3c5ecdc944bb5232fac6031ea54d4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-5": {
+      "text": "Quel est le petit du mouton ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Quel est le petit du mouton ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "1e07a61e3d5137d2c0a84007d1b9d827c340ef3eee4b8470515adcdc15bf2edd",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-5": {
+      "text": "Oui ! Tu as retrouvé le mot « agneau ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as retrouvé le mot « agneau ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "9d93b94278efa4c2f62985d4d8bc1371da8feb9b0f605b90fa7ccb33d1b9f2d4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-5": {
+      "text": "Pense à un animal tout jeune et tout doux.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pense à un animal tout jeune et tout doux.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "e0ca9290e11fab77666ec64cd72296cdd640a51d50c118ebb7878c49ab007286",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-6": {
+      "text": "Ronronner : faire « rrr » comme un chat content. Qui ronronne ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Ronronner : faire « rrr » comme un chat content. Qui ronronne ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fa7e8379bd102f7b7b9bbbebcd45822d03e812d846084aa186ae39c967357e44",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-6": {
+      "text": "Oui ! Tu as compris le mot « ronronner ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as compris le mot « ronronner ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "ce8f5d36ddff4029921e6544443623f89eee5de19511398535898bbea8fc4c37",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-6": {
+      "text": "Relis l’explication du mot « ronronner ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis l’explication du mot « ronronner ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0196318002370986201138825fa0355c7f12cb0c663415ee61643a173ef27fac",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-7": {
+      "text": "Se noyer : ne plus pouvoir respirer sous l’eau. Où peut-on se noyer ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Se noyer : ne plus pouvoir respirer sous l’eau. Où peut-on se noyer ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "0da150243d1df713f566c86ce7b34bc8eb26399c23719fa4c950632bbb39bcff",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-7": {
+      "text": "Oui ! Tu as compris le mot « se noyer ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as compris le mot « se noyer ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "f355200926e3f4c9eda83f86a05f7c3dafc703bf46861571e1026bdbabdfe6eb",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-7": {
+      "text": "Relis l’explication du mot « se noyer ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis l’explication du mot « se noyer ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "38ebca6fcf299282c492b309cba873c23247ac23b84f710a46adf5f7367a412b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-8": {
+      "text": "Paresseux : qui ne veut pas travailler. Que fait un enfant paresseux ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Paresseux : qui ne veut pas travailler. Que fait un enfant paresseux ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "5094c1bcb8742eadf9a53ee924e80eb0ef800c018277b64bafd4e92ed8cb750f",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-8": {
+      "text": "Oui ! Tu as compris le mot « paresseux ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as compris le mot « paresseux ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "e5ffa88dc1acc720dc1f9e1a64acf8a0b2fd49814fca353a385a709d194ec3e3",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-8": {
+      "text": "Relis l’explication du mot « paresseux ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis l’explication du mot « paresseux ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "fe1707d45e5d1a712e47f95ebc60108178520df7d2b7cffdd6992360d3cb963b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-9": {
+      "text": "Précieux : qui vaut beaucoup d’argent. Quelle chose est précieuse ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Précieux : qui vaut beaucoup d’argent. Quelle chose est précieuse ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "1fa7db0ff3eb2f539d13048ecf397b78890ce15178a6b94344e823091d83e4db",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-9": {
+      "text": "Oui ! Tu as compris le mot « précieux ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as compris le mot « précieux ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "cfc08a3a6a709466044219b8af14c4a384445201be7e7fcb49796c07bb51b36b",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-9": {
+      "text": "Relis l’explication du mot « précieux ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis l’explication du mot « précieux ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "73391eb2c94839408b7867145f2ee829162e6ccf33d0f8b85c18e4212fa572ea",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-10": {
+      "text": "« Il est paresseux. » Cela veut dire qu’il…",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "« Il est paresseux. » Cela veut dire qu’il…",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "2ff950a4292933b6cacd27fb678a0254196c85a0e7d4a0463ac0d23a2e69a334",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-10": {
+      "text": "Oui ! Tu as retrouvé le mot « paresseux ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as retrouvé le mot « paresseux ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "4dbf5bb5ea60c35980ed7c5ced27c91a3f4641a169c6e64595e83b6c019134d6",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-10": {
+      "text": "Pense à quelqu’un qui reste dans le fauteuil.",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Pense à quelqu’un qui reste dans le fauteuil.",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "03b94cbc7781c2521ea363e71a22a69fc7940fa8bf9cbcb768687cb7521c0586",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-11": {
+      "text": "Collectionner : garder beaucoup d’objets de la même sorte. Que peut-on collectionner ?",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Collectionner : garder beaucoup d’objets de la même sorte. Que peut-on collectionner ?",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "d9f69857d8401ca0a3c10e082178f8cb70e132d75d12215af73d3629b444dd1a",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-11": {
+      "text": "Oui ! Tu as compris le mot « collectionner ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as compris le mot « collectionner ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "27e6b029cf31da4fcf62d370563e0c127facf13f6f61e1304d3f2b95c4bfc2e0",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-11": {
+      "text": "Relis l’explication du mot « collectionner ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis l’explication du mot « collectionner ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "e8bd51b9acfa263d52d83e7a737613eafe15d02637a63af82b4626ebaaf0b0b7",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-prompt-12": {
+      "text": "Paniquer : avoir très peur et ne plus savoir quoi faire. Quand on panique, on…",
+      "settings": {
+        "model": "gemini-3.8-flash-tts",
+        "voice": "Kore",
+        "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Paniquer : avoir très peur et ne plus savoir quoi faire. Quand on panique, on…",
+        "settings": {
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "style": "Parle doucement et distinctement, en bon français, à un enfant de six ans.",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "e4fbf78614b700e9d45a0d1533eef731e711f7e72fb057f38db702bb02a97679",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-correct-12": {
+      "text": "Oui ! Tu as compris le mot « paniquer ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Oui ! Tu as compris le mot « paniquer ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "d4db364943b5ad7acfefd85205dfadd44f1e47ec0d2c0885de3ce0be32d7823c",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
+    },
+    "game-sens-figure-mots-retry-12": {
+      "text": "Relis l’explication du mot « paniquer ».",
+      "settings": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "voice": "Kore",
+        "style": "",
+        "audioformat": "mp3",
+        "audiobitrate": "48"
+      },
+      "approval": {
+        "text": "Relis l’explication du mot « paniquer ».",
+        "settings": {
+          "model": "gemini-3.8-flash-lite-tts",
+          "voice": "Kore",
+          "style": "",
+          "audioformat": "mp3",
+          "audiobitrate": "48"
+        },
+        "sha256": "7477e8e11a702cc9f81cad0902d3d966a8819dfef873258cc7e04a16aa12bbb4",
+        "by": "Claude (transcript check delegated by the parent)",
+        "date": "2026-12-07"
+      }
     }
   }
 }
