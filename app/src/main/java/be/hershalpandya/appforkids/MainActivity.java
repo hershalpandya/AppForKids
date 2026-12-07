@@ -1359,6 +1359,8 @@ public final class MainActivity extends Activity {
       for (int i = 0; i < tokens.length; i++) tokens[i].setAlpha(i < whole ? 1f : 0.5f);
       boolean answered = line.kind() == PointsLine.Kind.WON;
       won.setVisibility(answered ? View.VISIBLE : View.GONE);
+      // A win in green; a zero is plain, since nothing was won.
+      won.setTextColor(line.points() > 0 ? c.goodInk() : c.ink());
       won.setText(
           line.points() > 0
               ? getString(R.string.points_gain, line.points())
