@@ -162,6 +162,18 @@ build_signed "$family_keystore" "$family_alias" \
 
 The build checks the Android app ID, signing certificate and version code. Keep the APK for each installed release and record which game revisions it contains. If validation or building fails, keep using the last good APK, fix the error shown in the terminal and build again. To restore content older than the bundled revisions, build from the earlier release's source with a version code higher than the installed one.
 
+## Or download a published APK
+
+CI also builds all three apps with the family key and publishes them for anyone to download ([why](adr/0009-publish-signed-apks.md)). [`latest`](https://github.com/hershalpandya/AppForKids/releases/tag/latest) follows `main`. To keep a version, push a `v` tag on `main`, such as `v3`.
+
+Set this up once, from the AppForKids folder. The script asks for the signing password in your terminal; keep it out of the chat.
+
+```bash
+bash scripts/setup-release-signing.sh
+```
+
+Download the app's APK from the release, keep it with your other release records and [install it](#transfer-and-install-on-the-tablet). It contains only the games in the repository: if you installed a privately approved game, keep building by hand, or that game disappears. After installing a published APK, a hand-built update needs a higher version code than the published one.
+
 ## Transfer and install on the tablet
 
 1. Connect the unlocked tablet to the computer with a data-capable USB cable. If Android asks what to do with USB, select **File transfer**. With a computer that can browse the tablet, copy the APK to **Downloads**. You can also use a USB-C drive if the tablet supports it.
