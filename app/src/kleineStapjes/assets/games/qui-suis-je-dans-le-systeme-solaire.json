@@ -1,0 +1,914 @@
+{
+  "classification": [
+    {
+      "subject": "science",
+      "topics": ["solar-system"]
+    }
+  ],
+  "completionMessage": "Knap, je hebt alle raadsels opgelost!",
+  "id": "qui-suis-je-dans-le-systeme-solaire",
+  "instructions": "Luister naar het raadsel. Kijk naar het zonnestelsel. Tik op de juiste naam.",
+  "objective": "De Zon en de planeten herkennen aan wat hen bijzonder maakt.",
+  "picture": {
+    "art": "planets/systeme-solaire",
+    "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+  },
+  "questionOrder": "shuffled",
+  "questions": [
+    {
+      "answer": "de Zon",
+      "choices": ["de Zon", "de Aarde", "Mars"],
+      "correctFeedback": "Ja, je hebt de Zon gevonden. Het is een ster.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+      },
+      "prompt": "Ik ben een ster. Ik verwarm en ik geef licht. Wie ben ik?",
+      "retryFeedback": "Zoek helemaal links op de prent: wat geeft licht en warmte?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Ik ben een ster. De planeten draaien rond mij. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["de Aarde", "de Zon", "Jupiter"],
+          "answer": "de Zon",
+          "correctFeedback": "Ja, je hebt de Zon gevonden, de ster van het zonnestelsel.",
+          "retryFeedback": "Zoek helemaal links op de prent: rond wie draaien de planeten?",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-1-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-soleil"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-1"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-2"
+            }
+          }
+        },
+        {
+          "prompt": "Ik ben de ster die de planeten verwarmt en verlicht. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Mars", "Venus", "de Zon"],
+          "answer": "de Zon",
+          "correctFeedback": "Ja, je hebt de Zon gevonden, die warmte en licht geeft.",
+          "retryFeedback": "Zoek wat schijnt en verwarmt, helemaal links op de prent.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-1-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-soleil"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-3"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-soleil"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-1"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-1"
+        }
+      }
+    },
+    {
+      "answer": "de Aarde",
+      "choices": ["Venus", "Mars", "de Aarde"],
+      "correctFeedback": "Ja, je hebt de Aarde gevonden, met haar zeeën en haar leven.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+      },
+      "prompt": "Ik ben de planeet waarop je woont. Ik heb zeeën en levende wezens. Wie ben ik?",
+      "retryFeedback": "Zoek de blauwe en groene planeet: dat is jouw thuis.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Ik ben de blauwe en groene planeet waarop je woont. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Mercurius", "de Aarde", "Neptunus"],
+          "answer": "de Aarde",
+          "correctFeedback": "Ja, je hebt de Aarde gevonden, de planeet waarop je woont.",
+          "retryFeedback": "Zoek de blauwe en groene planeet: denk aan de plek waar je woont.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-5"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-6"
+            }
+          }
+        },
+        {
+          "prompt": "Op mij zijn er zeeën en levende wezens. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Jupiter", "de Aarde", "Mars"],
+          "answer": "de Aarde",
+          "correctFeedback": "Ja, je hebt de Aarde gevonden, met haar zeeën en levende wezens.",
+          "retryFeedback": "Zoek de planeet met zeeën en levende wezens: dat is jouw thuis.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-7"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-8"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-2"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-2"
+        }
+      }
+    },
+    {
+      "answer": "Mars",
+      "choices": ["Mercurius", "Mars", "Jupiter"],
+      "correctFeedback": "Ja, je hebt Mars gevonden, de rode planeet.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+      },
+      "prompt": "Ik ben de rode planeet. Wie ben ik?",
+      "retryFeedback": "Zoek de rode kleur op de prent.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Ik ben een planeet. Mijn kleur is rood. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Mars", "Saturnus", "de Aarde"],
+          "answer": "Mars",
+          "correctFeedback": "Ja, je hebt Mars gevonden, de planeet met de rode kleur.",
+          "retryFeedback": "Zoek op de prent een planeet met een rode kleur.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-3-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-9"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-10"
+            }
+          }
+        },
+        {
+          "prompt": "Ze noemen mij de rode planeet. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Mars", "Neptunus", "Venus"],
+          "answer": "Mars",
+          "correctFeedback": "Ja, je hebt Mars gevonden, de rode planeet.",
+          "retryFeedback": "Kijk naar de kleuren op de prent. Welke is rood?",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-3-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-3"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-11"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-3"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-3"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-3"
+        }
+      }
+    },
+    {
+      "answer": "Jupiter",
+      "choices": ["Jupiter", "Mercurius", "de Aarde"],
+      "correctFeedback": "Ja, je hebt Jupiter gevonden, de grootste planeet.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+      },
+      "prompt": "Ik ben de grootste planeet. Wie ben ik?",
+      "retryFeedback": "Vergelijk hoe groot de planeten op de prent zijn.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Geen enkele planeet is groter dan ik. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Jupiter", "Mars", "Saturnus"],
+          "answer": "Jupiter",
+          "correctFeedback": "Ja, je hebt Jupiter gevonden, de grootste planeet.",
+          "retryFeedback": "Vergelijk de planeten op de prent. Welke is de grootste?",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-4-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-4"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-12"
+            }
+          }
+        },
+        {
+          "prompt": "Ik ben groter dan alle andere planeten. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Uranus", "Venus", "Jupiter"],
+          "answer": "Jupiter",
+          "correctFeedback": "Ja, je hebt Jupiter gevonden, groter dan alle andere.",
+          "retryFeedback": "Kijk hoe groot elke planeet is en zoek dan de grootste.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-4-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-13"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-14"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-4"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-4"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-4"
+        }
+      }
+    },
+    {
+      "answer": "Saturnus",
+      "choices": ["Neptunus", "Venus", "Saturnus"],
+      "correctFeedback": "Ja, je hebt Saturnus en zijn grote ringen gevonden.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+      },
+      "prompt": "Ik heb grote ringen die je goed ziet. Wie ben ik?",
+      "retryFeedback": "Zoek de planeet met grote ringen die je goed ziet.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Rond mij zijn er grote ringen die je goed ziet. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Saturnus", "Mercurius", "Mars"],
+          "answer": "Saturnus",
+          "correctFeedback": "Ja, je hebt Saturnus gevonden, met de grote ringen die je goed ziet.",
+          "retryFeedback": "Kijk rond de planeten. Zoek grote ringen die je goed ziet.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-5-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-15"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-16"
+            }
+          }
+        },
+        {
+          "prompt": "Mijn grote ringen zie je heel goed. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Venus", "de Aarde", "Saturnus"],
+          "answer": "Saturnus",
+          "correctFeedback": "Ja, je hebt Saturnus gevonden, met zijn grote ringen.",
+          "retryFeedback": "Zoek de planeet waarvan je de grote ringen heel goed ziet.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-5-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-17"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-18"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-5"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-5"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-5"
+        }
+      }
+    },
+    {
+      "answer": "Mercurius",
+      "choices": ["Jupiter", "Mercurius", "Neptunus"],
+      "correctFeedback": "Ja, je hebt Mercurius gevonden, vlak bij de Zon.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+      },
+      "prompt": "Ik ben de kleinste planeet en sta het dichtst bij de Zon. Wie ben ik?",
+      "retryFeedback": "Zoek de planeet vlak naast de Zon.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Ik ben de kleinste planeet. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Mercurius", "Saturnus", "de Aarde"],
+          "answer": "Mercurius",
+          "correctFeedback": "Ja, je hebt Mercurius gevonden, de kleinste planeet.",
+          "retryFeedback": "Vergelijk hoe groot de planeten op de prent zijn. Welke is de kleinste?",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-6-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-19"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-20"
+            }
+          }
+        },
+        {
+          "prompt": "Ik ben de planeet het dichtst bij de Zon. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Mars", "Neptunus", "Mercurius"],
+          "answer": "Mercurius",
+          "correctFeedback": "Ja, je hebt Mercurius gevonden, het dichtst bij de Zon.",
+          "retryFeedback": "Begin bij de Zon. Welke planeet is de eerste?",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-6-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-21"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-29"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-6"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-6"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-6"
+        }
+      }
+    },
+    {
+      "answer": "Venus",
+      "choices": ["Venus", "Uranus", "Neptunus"],
+      "correctFeedback": "Ja, je hebt Venus gevonden: de dikke lucht houdt daar de warmte vast.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+      },
+      "prompt": "Onder mijn wolken ben ik de warmste planeet. Wie ben ik?",
+      "retryFeedback": "Zoek de planeet verstopt onder dikke wolken, dicht bij de Zon.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Dikke wolken verstoppen mij. Ik ben de warmste planeet. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Venus", "Mars", "Jupiter"],
+          "answer": "Venus",
+          "correctFeedback": "Ja, je hebt Venus gevonden, verstopt onder dikke wolken.",
+          "retryFeedback": "Zoek de planeet verstopt achter dikke wolken, de warmste.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-7-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-22"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-23"
+            }
+          }
+        },
+        {
+          "prompt": "Mijn dikke lucht houdt de warmte vast. Ik ben de warmste planeet. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Saturnus", "Uranus", "Venus"],
+          "answer": "Venus",
+          "correctFeedback": "Ja, je hebt Venus gevonden: de dikke lucht houdt daar de warmte vast.",
+          "retryFeedback": "Zoek de warmste planeet, met dikke lucht en wolken.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-7-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-7"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-24"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-7"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-7"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-7"
+        }
+      }
+    },
+    {
+      "answer": "Uranus",
+      "choices": ["Mars", "Mercurius", "Uranus"],
+      "correctFeedback": "Ja, je hebt Uranus gevonden, die op zijn zij ligt.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+      },
+      "prompt": "Ik ben een blauwgroene planeet. Ik draai liggend op mijn zij. Wie ben ik?",
+      "retryFeedback": "Zoek een blauwgroene planeet die helemaal op haar zij ligt.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Ik draai liggend op mijn zij. Ik ben een blauwgroene planeet. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Uranus", "Mars", "Saturnus"],
+          "answer": "Uranus",
+          "correctFeedback": "Ja, je hebt Uranus gevonden, die op zijn zij ligt.",
+          "retryFeedback": "Zoek een blauwgroene planeet die helemaal op haar zij ligt.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-8-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-8"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-8"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            }
+          }
+        },
+        {
+          "prompt": "Ik lig op mijn zij en mijn kleur is lichtblauwgroen. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["de Aarde", "Jupiter", "Uranus"],
+          "answer": "Uranus",
+          "correctFeedback": "Ja, je hebt Uranus gevonden, de lichtblauwgroene planeet.",
+          "retryFeedback": "Zoek de lichtblauwgroene planeet die op zijn zij ligt.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-8-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-25"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-30"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-8"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-8"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-8"
+        }
+      }
+    },
+    {
+      "answer": "Neptunus",
+      "choices": ["de Aarde", "Neptunus", "Mercurius"],
+      "correctFeedback": "Ja, je hebt Neptunus gevonden, het verst van de Zon.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+      },
+      "prompt": "Ik ben de laatste planeet, het verst van de Zon. Wie ben ik?",
+      "retryFeedback": "Begin bij de Zon en ga tot het einde van de prent.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Geen enkele planeet staat verder van de Zon dan ik. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Neptunus", "Mercurius", "de Aarde"],
+          "answer": "Neptunus",
+          "correctFeedback": "Ja, je hebt Neptunus gevonden, het verst van de Zon.",
+          "retryFeedback": "Begin bij de Zon en zoek de planeet op het einde van de prent.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-9-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-9"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-26"
+            }
+          }
+        },
+        {
+          "prompt": "Ik sta van alle planeten het verst van de Zon. Wie ben ik?",
+          "visualRows": [],
+          "choices": ["Venus", "Jupiter", "Neptunus"],
+          "answer": "Neptunus",
+          "correctFeedback": "Ja, je hebt Neptunus gevonden, de laatste planeet.",
+          "retryFeedback": "Begin bij de Zon, links op de prent: zoek de planeet helemaal rechts.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-9-form-1-t2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-27"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-28"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-9"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-9"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-9"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "Wie ben ik in het zonnestelsel?",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Voorbeeld: ik draai rond de Aarde. Ik ben de Maan.",
+  "year": "Leerjaar 1",
+  "app": "kleine-stapjes",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-qui-suis-je-dans-le-systeme-solaire-completion"
+    }
+  }
+}

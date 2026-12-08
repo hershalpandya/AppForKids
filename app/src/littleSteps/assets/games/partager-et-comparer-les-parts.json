@@ -1,0 +1,1309 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["fractions"]
+    }
+  ],
+  "completionMessage": "Well done, you made equal shares and compared parts.",
+  "id": "partager-et-comparer-les-parts",
+  "instructions": "Look at the picture or read the story. Tap your answer.",
+  "objective": "Share into equal parts and compare parts.",
+  "questions": [
+    {
+      "answer": "1/2",
+      "cakeDiagrams": [
+        {
+          "description": "A square cake cut into 2 along a diagonal. One part has pink icing.",
+          "highlighted": 1,
+          "parts": 2,
+          "shape": "square"
+        }
+      ],
+      "choices": ["1/2", "1/4", "2/2"],
+      "correctFeedback": "You spotted one half of the square cake.",
+      "prompt": "The square cake is cut along a diagonal. What fraction is the pink part?",
+      "retryFeedback": "Check that the diagonal gives two pieces of the same size.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "The round cake is cut into 2 equal parts. What fraction is the pink part?",
+          "visualRows": [],
+          "choices": ["2/2", "1/4", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "You spotted one half of the round cake.",
+          "retryFeedback": "Count the parts of the same size, then compare with the pink part.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 2,
+              "highlighted": 1,
+              "description": "A round cake cut into 2 equal parts. One part has pink icing."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-87"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-88"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-89"
+            }
+          }
+        },
+        {
+          "prompt": "The square cake is cut along both diagonals. What fraction is the pink part?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "You counted 4 equal parts, one of them pink. It is one quarter.",
+          "retryFeedback": "Count all the parts of the same size, then look at the pink part.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 4,
+              "highlighted": 1,
+              "description": "A square cake cut along its 2 diagonals. One of the 4 parts has pink icing."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-90"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-91"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-92"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q1-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "cakeDiagrams": [
+        {
+          "description": "First cake, cut into 2 equal parts. One part has pink icing.",
+          "highlighted": 1,
+          "parts": 2,
+          "shape": "round"
+        },
+        {
+          "description": "Second cake, of the same size, cut into 4 equal parts. One part has pink icing.",
+          "highlighted": 1,
+          "parts": 4,
+          "shape": "round"
+        },
+        {
+          "description": "Third cake, of the same size, cut into 8 equal parts. One part has pink icing.",
+          "highlighted": 1,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "You found the half. On cakes of the same size, it is the biggest of these parts.",
+      "prompt": "These cakes are the same size. Which pink part is the biggest?",
+      "retryFeedback": "Compare the areas with pink icing.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "These cakes are the same size. Which pink part is the smallest?",
+          "visualRows": [],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/8",
+          "correctFeedback": "You found the eighth. On cakes of the same size, it is the smallest of these parts.",
+          "retryFeedback": "Compare the areas with pink icing.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 2,
+              "highlighted": 1,
+              "description": "First cake, cut into 2 equal parts. One part has pink icing."
+            },
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 1,
+              "description": "Second cake, of the same size, cut into 4 equal parts. One part has pink icing."
+            },
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 1,
+              "description": "Third cake, of the same size, cut into 8 equal parts. One part has pink icing."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q2-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-11"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-93"
+            }
+          }
+        },
+        {
+          "prompt": "These square cakes are the same size. Which pink part is the biggest?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "You found the half. On square cakes of the same size, it is the biggest of these parts.",
+          "retryFeedback": "Compare the areas with pink icing.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 2,
+              "highlighted": 1,
+              "description": "First square cake, cut into 2 equal parts along a diagonal. One part has pink icing."
+            },
+            {
+              "shape": "square",
+              "parts": 4,
+              "highlighted": 1,
+              "description": "Second square cake, of the same size, cut into 4 equal parts along its 2 diagonals. One part has pink icing."
+            },
+            {
+              "shape": "square",
+              "parts": 8,
+              "highlighted": 1,
+              "description": "Third square cake, of the same size, cut into 8 equal parts. One part has pink icing."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q2-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-13"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-181"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q2-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "You found one quarter of the sugarcane.",
+      "prompt": "You cut a stick of sugarcane into 4 pieces of the same length. What fraction is one piece?",
+      "retryFeedback": "Think of just one piece out of all the pieces of sugarcane.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You cut a ribbon into 8 pieces of the same length. What fraction is one piece?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/8",
+          "correctFeedback": "You found one eighth of the ribbon.",
+          "retryFeedback": "Think of just one piece out of all the pieces of ribbon.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-94"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-95"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-96"
+            }
+          }
+        },
+        {
+          "prompt": "You cut a pizza into 2 equal parts. What fraction is one part?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "You found one half of the pizza.",
+          "retryFeedback": "Think of just one part out of all the parts of the pizza.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-97"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-98"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-99"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q3-retry"
+        }
+      }
+    },
+    {
+      "answer": "The one in 8 pieces",
+      "choices": [
+        "The one in 2 pieces",
+        "The one in 8 pieces",
+        "The one in 4 pieces"
+      ],
+      "correctFeedback": "You chose the string cut into 8. Its equal parts are the shortest.",
+      "prompt": "Three strings have the same length. You cut one into 2, one into 4 and one into 8 equal pieces. Which one gives the shortest pieces?",
+      "retryFeedback": "Imagine the same length divided into more pieces.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Three ribbons have the same length. You cut one into 2, one into 4 and one into 8 equal pieces. Which one gives the longest pieces?",
+          "visualRows": [],
+          "choices": [
+            "The one cut into 8",
+            "The one cut into 4",
+            "The one cut into 2"
+          ],
+          "answer": "The one cut into 2",
+          "correctFeedback": "You chose the ribbon cut into 2. Its equal parts are the longest.",
+          "retryFeedback": "Imagine the same length divided into fewer pieces.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-100"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-101"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-102"
+            }
+          }
+        },
+        {
+          "prompt": "Rohan and Meera have two ropes of the same length. Rohan cuts his into 4 equal pieces. Meera cuts hers into 8 equal pieces. Who has the shorter pieces?",
+          "visualRows": [],
+          "choices": ["Meera", "Rohan", "Both the same"],
+          "answer": "Meera",
+          "correctFeedback": "You compared the pieces. With 8 pieces, each one is shorter.",
+          "retryFeedback": "Imagine the two ropes of the same length. Compare one of Rohan’s pieces with one of Meera’s.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-103"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-104"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-105"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q4-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q4-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/8", "1/4", "1/2"],
+      "correctFeedback": "You gave one eighth to each friend.",
+      "prompt": "Eight friends share a roti equally. What fraction does each friend get?",
+      "retryFeedback": "Imagine one part for each friend. Count how many are needed.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Four friends share a pizza equally. What fraction does each friend get?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "You gave one quarter to each friend.",
+          "retryFeedback": "Imagine one part for each friend. Count how many are needed.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q5-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-33"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-106"
+            }
+          }
+        },
+        {
+          "prompt": "Two friends share a cake equally. What fraction does each friend get?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "You gave one half to each friend.",
+          "retryFeedback": "Imagine one part for each friend. Count how many are needed.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q5-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-35"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-107"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q5-retry"
+        }
+      }
+    },
+    {
+      "answer": "Noor",
+      "choices": ["Rohan", "Both equal", "Noor"],
+      "correctFeedback": "You compared the amounts. Half a litre is more than a quarter litre.",
+      "prompt": "Rohan drinks 1/4 litre. Noor drinks 1/2 litre. Who drinks more?",
+      "retryFeedback": "Imagine two one-litre bottles. Compare the half and the quarter.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Isha drinks 1/8 litre. Dev drinks 1/4 litre. Who drinks more?",
+          "visualRows": [],
+          "choices": ["Dev", "Isha", "Both equal"],
+          "answer": "Dev",
+          "correctFeedback": "You compared the amounts. A quarter litre is more than an eighth of a litre.",
+          "retryFeedback": "Imagine two one-litre bottles. Compare dividing into 4 and dividing into 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-108"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-109"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-110"
+            }
+          }
+        },
+        {
+          "prompt": "Manav eats 1/2 of a pizza. Anaya eats 1/8 of the same pizza. Who eats less?",
+          "visualRows": [],
+          "choices": ["Manav", "Both equal", "Anaya"],
+          "answer": "Anaya",
+          "correctFeedback": "You compared the pizza parts. An eighth is smaller than a half.",
+          "retryFeedback": "Imagine two pizzas that are just alike. Compare the half and the eighth.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-111"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-112"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-113"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q6-retry"
+        }
+      }
+    },
+    {
+      "answer": "8",
+      "choices": ["4", "6", "8"],
+      "correctFeedback": "You counted 4 groups of 2 parts. That makes 8.",
+      "prompt": "Neha cuts a pie into 4 equal parts, then cuts each part into two. How many parts are there?",
+      "retryFeedback": "Count in twos, once for each part you started with.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Zoya cuts a pizza into 2 equal parts, then cuts each part into two. How many parts are there?",
+          "visualRows": [],
+          "choices": ["4", "2", "8"],
+          "answer": "4",
+          "correctFeedback": "You counted 2 groups of 2 parts. That makes 4.",
+          "retryFeedback": "Count in twos, once for each part you started with.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q7-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-114"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-115"
+            }
+          }
+        },
+        {
+          "prompt": "A ribbon is cut into 4 equal pieces. Each piece is then cut into two. How many small pieces are there?",
+          "visualRows": [],
+          "choices": ["8", "4", "6"],
+          "answer": "8",
+          "correctFeedback": "You counted 4 groups of 2 pieces. That makes 8.",
+          "retryFeedback": "Count in twos, once for each piece you started with.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-116"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-117"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-118"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q7-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/2", "1/8", "1/4"],
+      "correctFeedback": "You spotted the eighth. You need two eighths to make a quarter.",
+      "prompt": "Which piece of a slab is smaller than 1/4 of that slab?",
+      "retryFeedback": "Compare one piece when the slab is divided into 4, then into 8.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Which piece of a slab is bigger than 1/4 of that slab?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/2",
+          "correctFeedback": "You spotted the half. It is equal to two quarters.",
+          "retryFeedback": "Compare one piece when the slab is divided into 2, then into 4.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-57"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-119"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-120"
+            }
+          }
+        },
+        {
+          "prompt": "Which piece of a chocolate bar is smaller than 1/2 of that bar?",
+          "visualRows": [],
+          "choices": ["2/2", "1/2", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "You spotted the quarter. You need two quarters to make a half.",
+          "retryFeedback": "Compare one piece when the chocolate bar is divided into 2, then into 4.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-60"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-121"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-122"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q8-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "cakeDiagrams": [
+        {
+          "description": "A square cake cut into 8 equal parts. The thicker diagonals cut it into 4 quarters.",
+          "highlighted": 0,
+          "parts": 8,
+          "shape": "square"
+        }
+      ],
+      "choices": ["2", "4", "8"],
+      "correctFeedback": "You found 2 small parts in a quarter.",
+      "prompt": "Here is the cake cut into 8. How many small parts come from one quarter?",
+      "retryFeedback": "Look at one section between two thick lines. Count its small parts.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Here is a cake cut into 8 equal parts. A half of the cake is one of two equal shares. How many small parts make a half?",
+          "visualRows": [],
+          "choices": ["2", "8", "4"],
+          "answer": "4",
+          "correctFeedback": "You found 4 small parts in a half.",
+          "retryFeedback": "A half is one of two equal shares of the cake. Split the 8 parts into two equal groups, then count one group.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 0,
+              "description": "A round cake cut into 8 equal parts."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-123"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-124"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-125"
+            }
+          }
+        },
+        {
+          "prompt": "A cake is cut into 8 equal parts. How many small parts make a quarter of the cake?",
+          "visualRows": [],
+          "choices": ["4", "8", "2"],
+          "answer": "2",
+          "correctFeedback": "You found 2 small parts in a quarter.",
+          "retryFeedback": "Imagine the cake in 4 groups of the same size. Count the parts in one group.",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q9-correct"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-126"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-127"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q9-retry"
+        }
+      }
+    },
+    {
+      "answer": "3/8",
+      "choices": ["3/8", "2/8", "Both equal"],
+      "correctFeedback": "You compared the numbers of same-sized parts. Three parts are more than two parts.",
+      "prompt": "You paint 3/8 of a poster in the morning and 2/8 in the afternoon. Which fraction is bigger?",
+      "retryFeedback": "The parts are the same size. Count how many there are in each amount.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You paint 5/8 of a wall on Monday and 3/8 of the same wall on Tuesday. Which fraction is bigger?",
+          "visualRows": [],
+          "choices": ["3/8", "Both equal", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "You compared the numbers of same-sized parts. Five parts are more than three parts.",
+          "retryFeedback": "The parts are the same size. Count how many there are in each amount.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-128"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-129"
+            }
+          }
+        },
+        {
+          "prompt": "You fill 3/4 of one bucket and 1/4 of another bucket of the same size. Which fraction is bigger?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "Both equal"],
+          "answer": "3/4",
+          "correctFeedback": "You compared the numbers of same-sized parts. Three parts are more than one part.",
+          "retryFeedback": "The parts are the same size. Count how many there are in each amount.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-131"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q10-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q10-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q10-retry"
+        }
+      }
+    },
+    {
+      "answer": "Equal parts",
+      "choices": ["Unequal parts", "Whole sandwich", "Equal parts"],
+      "correctFeedback": "You chose two equal parts. Each one gets a half.",
+      "prompt": "Two children share a sandwich. Which way of sharing gives a half to each?",
+      "retryFeedback": "Both children must get the same amount.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Two friends share a pizza. Which way of sharing gives a half to each?",
+          "visualRows": [],
+          "choices": ["Whole pizza", "Equal parts", "Unequal parts"],
+          "answer": "Equal parts",
+          "correctFeedback": "You chose two equal parts. Each one gets a half.",
+          "retryFeedback": "Both friends must get the same amount.",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q11-correct"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-75"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-132"
+            }
+          }
+        },
+        {
+          "prompt": "Four children share a cake. Which way of sharing gives a quarter to each?",
+          "visualRows": [],
+          "choices": ["Equal parts", "Whole cake", "Unequal parts"],
+          "answer": "Equal parts",
+          "correctFeedback": "You chose four equal parts. Each one gets a quarter.",
+          "retryFeedback": "All four children must get the same amount.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-133"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-134"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-135"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q11-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["3/4", "1/4", "4/4"],
+      "correctFeedback": "You saw that one quarter is smaller than three or four quarters.",
+      "prompt": "You weigh 1/4, 3/4 and 4/4 of a packet of dough. Which amount is the smallest?",
+      "retryFeedback": "All the parts are the same size. Compare the numbers before the line.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You weigh 1/8, 3/8 and 5/8 of a bag of flour. Which amount is the smallest?",
+          "visualRows": [],
+          "choices": ["5/8", "3/8", "1/8"],
+          "answer": "1/8",
+          "correctFeedback": "You saw that one eighth is smaller than three or five eighths.",
+          "retryFeedback": "All the parts are the same size. Compare the numbers before the line.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q12-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-136"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-137"
+            }
+          }
+        },
+        {
+          "prompt": "You pour 1/4, 2/4 and 3/4 of a bottle of water. Which amount is the biggest?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "2/4"],
+          "answer": "3/4",
+          "correctFeedback": "You saw that three quarters is bigger than one or two quarters.",
+          "retryFeedback": "All the parts are the same size. Compare the numbers before the line.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q12-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-86"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-138"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q12-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["1", "2", "4"],
+      "correctFeedback": "You shared 8 squares into 4 groups of 2.",
+      "prompt": "A chocolate bar has 8 equal squares. You share them equally among 4 children. How many does each child get?",
+      "retryFeedback": "Give one square to each child, then go round again if any are left.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You share 8 grapes equally between 2 children. How many does each child get?",
+          "visualRows": [],
+          "choices": ["2", "4", "8"],
+          "answer": "4",
+          "correctFeedback": "You shared 8 grapes into 2 groups of 4.",
+          "retryFeedback": "Give one grape to each child, then go round again if any are left.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-139"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-141"
+            }
+          }
+        },
+        {
+          "prompt": "You share 12 pens equally among 4 children. How many does each child get?",
+          "visualRows": [],
+          "choices": ["3", "4", "6"],
+          "answer": "3",
+          "correctFeedback": "You shared 12 pens into 4 groups of 3.",
+          "retryFeedback": "Give one pen to each child, then go round again if any are left.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-142"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-143"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-144"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q13-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q13-retry"
+        }
+      }
+    },
+    {
+      "answer": "7/8",
+      "choices": ["7/8", "3/8", "5/8"],
+      "correctFeedback": "You spotted the box with the most biscuits. It has 7 biscuits out of 8.",
+      "prompt": "Three boxes each hold 8 biscuits. They have 5, 7 and 3 biscuits left. Which fraction shows the fullest box?",
+      "retryFeedback": "The boxes hold the same number. Compare how many biscuits are left.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Three boxes each hold 4 chocolates. They have 1, 3 and 2 chocolates left. Which fraction shows the fullest box?",
+          "visualRows": [],
+          "choices": ["1/4", "2/4", "3/4"],
+          "answer": "3/4",
+          "correctFeedback": "You spotted the box with the most chocolates. It has 3 chocolates out of 4.",
+          "retryFeedback": "The boxes hold the same number. Compare how many chocolates are left.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-145"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-146"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-182"
+            }
+          }
+        },
+        {
+          "prompt": "Three bottles of the same size are 2/8, 6/8 and 4/8 full. Which fraction shows the fullest bottle?",
+          "visualRows": [],
+          "choices": ["2/8", "6/8", "4/8"],
+          "answer": "6/8",
+          "correctFeedback": "You compared the filled parts of the same size. The bottle with six parts out of eight is the fullest.",
+          "retryFeedback": "The bottles hold the same amount. Compare the number of filled parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-147"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-148"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-149"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q14-retry"
+        }
+      }
+    },
+    {
+      "answer": "4",
+      "choices": ["2", "8", "4"],
+      "correctFeedback": "You counted 2 pieces in each half. That makes 4.",
+      "prompt": "You cut each half of a ribbon into two. How many pieces of the same length do you get?",
+      "retryFeedback": "Imagine 2 pieces on the left and 2 on the right.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You cut each quarter of a ribbon into two. How many pieces of the same length do you get?",
+          "visualRows": [],
+          "choices": ["4", "8", "2"],
+          "answer": "8",
+          "correctFeedback": "You counted 2 pieces in each of the 4 quarters. That makes 8.",
+          "retryFeedback": "Imagine 2 pieces in each quarter.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-150"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-151"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-152"
+            }
+          }
+        },
+        {
+          "prompt": "You cut each half of a cake into two. How many parts of the same size do you get?",
+          "visualRows": [],
+          "choices": ["4", "2", "8"],
+          "answer": "4",
+          "correctFeedback": "You counted 2 parts in each half. That makes 4.",
+          "retryFeedback": "Imagine 2 parts on the left and 2 parts on the right.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-153"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-154"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-155"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q15-retry"
+        }
+      }
+    },
+    {
+      "answer": "Basket B",
+      "choices": ["Basket A", "Same space", "Basket B"],
+      "correctFeedback": "You compared the empty space. Two quarters are empty in B.",
+      "prompt": "Two baskets are the same size. A is 3/4 full. B is 2/4 full. Which one has more empty space?",
+      "retryFeedback": "Imagine both baskets divided into quarters. Compare only the empty parts.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Two bottles are the same size. A is 1/4 full. B is 3/4 full. Which one has more empty space?",
+          "visualRows": [],
+          "choices": ["Bottle B", "Same space", "Bottle A"],
+          "answer": "Bottle A",
+          "correctFeedback": "You compared the empty space. Three quarters are empty in A.",
+          "retryFeedback": "Imagine both bottles divided into quarters. Compare only the empty parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-156"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-157"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-158"
+            }
+          }
+        },
+        {
+          "prompt": "Two bags are the same size. Bag X is 5/8 full. Bag Y is 7/8 full. Which one has more empty space?",
+          "visualRows": [],
+          "choices": ["Bag X", "Bag Y", "Same space"],
+          "answer": "Bag X",
+          "correctFeedback": "You compared the empty space. Three eighths are empty in X.",
+          "retryFeedback": "Imagine both bags divided into eighths. Compare only the empty parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-159"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-160"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-161"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q16-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "You found an eighth of a litre in each cup.",
+      "prompt": "You pour 1 litre of juice equally into 8 cups that are just alike. What fraction of the litre does one cup get?",
+      "retryFeedback": "Count one cup for each part of the litre.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You pour 1 litre of milk equally into 4 glasses that are just alike. What fraction of the litre does one glass get?",
+          "visualRows": [],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "You found a quarter of a litre in each glass.",
+          "retryFeedback": "Count one glass for each part of the litre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-162"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-163"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-164"
+            }
+          }
+        },
+        {
+          "prompt": "You pour 1 litre of sherbet equally into 2 bottles that are just alike. What fraction of the litre does one bottle get?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "You found half a litre in each bottle.",
+          "retryFeedback": "Count one bottle for each part of the litre.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-165"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-166"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-167"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q17-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q17-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q17-retry"
+        }
+      }
+    },
+    {
+      "answer": "Strip A",
+      "choices": ["Strip A", "Strip B", "Same size"],
+      "correctFeedback": "You compared the boxes. Dividing the strip into 4 gives longer boxes.",
+      "prompt": "Strip A has 4 equal boxes. Strip B, of the same length, has 8. In which strip is one box longer?",
+      "retryFeedback": "Imagine the two strips side by side and compare just one box.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Strip A has 8 equal boxes. Strip B, of the same length, has 2. In which strip is one box longer?",
+          "visualRows": [],
+          "choices": ["Strip A", "Same size", "Strip B"],
+          "answer": "Strip B",
+          "correctFeedback": "You compared the boxes. Dividing the strip into 2 gives longer boxes.",
+          "retryFeedback": "Imagine the two strips side by side and compare just one box.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q18-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-168"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-169"
+            }
+          }
+        },
+        {
+          "prompt": "Strip A has 2 equal boxes. Strip B, of the same length, has 4. In which strip is one box shorter?",
+          "visualRows": [],
+          "choices": ["Same size", "Strip B", "Strip A"],
+          "answer": "Strip B",
+          "correctFeedback": "You compared the boxes. Dividing the strip into 4 gives shorter boxes.",
+          "retryFeedback": "Imagine the two strips side by side and compare just one box.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q18-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-170"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-171"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q18-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["2", "4", "8"],
+      "correctFeedback": "You shared the 16 marbles into 8 groups of 2.",
+      "prompt": "You share 16 marbles equally into 8 small bags. How many marbles do you put in one bag?",
+      "retryFeedback": "Put one marble in each bag on every round.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You share 12 marbles equally into 4 small bags. How many marbles do you put in one bag?",
+          "visualRows": [],
+          "choices": ["4", "6", "3"],
+          "answer": "3",
+          "correctFeedback": "You shared the 12 marbles into 4 groups of 3.",
+          "retryFeedback": "Put one marble in each bag on every round.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-172"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-173"
+            }
+          }
+        },
+        {
+          "prompt": "You share 20 pencils equally into 4 pencil boxes. How many pencils do you put in one box?",
+          "visualRows": [],
+          "choices": ["10", "5", "4"],
+          "answer": "5",
+          "correctFeedback": "You shared the 20 pencils into 4 groups of 5.",
+          "retryFeedback": "Put one pencil in each box on every round.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-174"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-175"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-176"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q19-retry"
+        }
+      }
+    },
+    {
+      "answer": "Imran",
+      "choices": ["Sana", "Same time", "Imran"],
+      "correctFeedback": "You compared the times. An eighth of an hour is shorter than a quarter.",
+      "prompt": "Sana runs for 1/4 of an hour. Imran runs for 1/8 of an hour. Who runs for less time?",
+      "retryFeedback": "The whole is the same: one hour. Compare dividing into 4 and into 8.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tarun walks for half an hour. Rita walks for 1/4 of an hour. Who walks for less time?",
+          "visualRows": [],
+          "choices": ["Rita", "Tarun", "Same time"],
+          "answer": "Rita",
+          "correctFeedback": "You compared the times. A quarter of an hour is shorter than half an hour.",
+          "retryFeedback": "The whole is the same: one hour. Compare dividing into 2 and into 4.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-177"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-178"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-183"
+            }
+          }
+        },
+        {
+          "prompt": "Yash reads for 1/8 of an hour. Esha reads for half an hour. Who reads for longer?",
+          "visualRows": [],
+          "choices": ["Yash", "Same time", "Esha"],
+          "answer": "Esha",
+          "correctFeedback": "You compared the times. Half an hour is longer than an eighth of an hour.",
+          "retryFeedback": "The whole is the same: one hour. Compare dividing into 2 and into 8.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-179"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-180"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-184"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q20-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q20-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q20-retry"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "Sharing and comparing parts",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Two pies are the same size. You cut the first into 8 equal parts and the second into 4 equal parts. The eighths are smaller.",
+  "year": "Class 3",
+  "app": "little-steps",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-partager-et-comparer-les-parts-completion"
+    }
+  }
+}

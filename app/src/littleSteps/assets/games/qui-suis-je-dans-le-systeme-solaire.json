@@ -1,0 +1,914 @@
+{
+  "classification": [
+    {
+      "subject": "science",
+      "topics": ["solar-system"]
+    }
+  ],
+  "completionMessage": "Well done, you solved all the riddles!",
+  "id": "qui-suis-je-dans-le-systeme-solaire",
+  "instructions": "Read the riddle. Look at the solar system. Tap the correct name.",
+  "objective": "Recognise the Sun and the planets by what makes them special.",
+  "picture": {
+    "art": "planets/systeme-solaire",
+    "description": "A big glowing ball on the left, then eight planets in a line to its right."
+  },
+  "questionOrder": "shuffled",
+  "questions": [
+    {
+      "answer": "The Sun",
+      "choices": ["The Sun", "The Earth", "Mars"],
+      "correctFeedback": "Yes, you found the Sun. It is a star.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "A big glowing ball on the left, then eight planets in a line to its right."
+      },
+      "prompt": "I am a star. I give heat and light. Who am I?",
+      "retryFeedback": "Look at the start of the picture: what shines and gives heat?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "I am a star. The planets go round me. Who am I?",
+          "visualRows": [],
+          "choices": ["The Earth", "The Sun", "Jupiter"],
+          "answer": "The Sun",
+          "correctFeedback": "Yes, you found the Sun, the star of the solar system.",
+          "retryFeedback": "Look at the far left of the picture: what do the planets go round?",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-1-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-soleil"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-1"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-2"
+            }
+          }
+        },
+        {
+          "prompt": "I am the star that warms and lights the planets. Who am I?",
+          "visualRows": [],
+          "choices": ["Mars", "Venus", "The Sun"],
+          "answer": "The Sun",
+          "correctFeedback": "Yes, you found the Sun, which gives heat and light.",
+          "retryFeedback": "Find what shines and gives heat, at the far left of the picture.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-1-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-soleil"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-3"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-4"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-soleil"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-1"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-1"
+        }
+      }
+    },
+    {
+      "answer": "The Earth",
+      "choices": ["Venus", "Mars", "The Earth"],
+      "correctFeedback": "Yes, you found the Earth, with its seas and living things.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "A big glowing ball on the left, then eight planets in a line to its right."
+      },
+      "prompt": "I am the planet you live on. I have seas and living things. Who am I?",
+      "retryFeedback": "Find the blue and green planet: it is your home.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "I am the blue and green planet you live on. Who am I?",
+          "visualRows": [],
+          "choices": ["Mercury", "The Earth", "Neptune"],
+          "answer": "The Earth",
+          "correctFeedback": "Yes, you found the Earth, the planet you live on.",
+          "retryFeedback": "Find the blue and green planet: think of the place where you live.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-5"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-6"
+            }
+          }
+        },
+        {
+          "prompt": "I have seas and living things on me. Who am I?",
+          "visualRows": [],
+          "choices": ["Jupiter", "The Earth", "Mars"],
+          "answer": "The Earth",
+          "correctFeedback": "Yes, you found the Earth, with its seas and living things.",
+          "retryFeedback": "Find the planet with seas and living things: it is your home.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-7"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-8"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-2"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-2"
+        }
+      }
+    },
+    {
+      "answer": "Mars",
+      "choices": ["Mercury", "Mars", "Jupiter"],
+      "correctFeedback": "Yes, you found Mars, the red planet.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "A big glowing ball on the left, then eight planets in a line to its right."
+      },
+      "prompt": "I am the red planet. Who am I?",
+      "retryFeedback": "Look for the colour red in the picture.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "I am a planet. My colour is red. Who am I?",
+          "visualRows": [],
+          "choices": ["Mars", "Saturn", "The Earth"],
+          "answer": "Mars",
+          "correctFeedback": "Yes, you found Mars, the planet that is red.",
+          "retryFeedback": "Look for a red planet in the picture.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-3-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-9"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-10"
+            }
+          }
+        },
+        {
+          "prompt": "People call me the red planet. Who am I?",
+          "visualRows": [],
+          "choices": ["Mars", "Neptune", "Venus"],
+          "answer": "Mars",
+          "correctFeedback": "Yes, you found Mars, the red planet.",
+          "retryFeedback": "Look at the colours in the picture. Which one is red?",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-3-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-3"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-11"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-3"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-3"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-3"
+        }
+      }
+    },
+    {
+      "answer": "Jupiter",
+      "choices": ["Jupiter", "Mercury", "The Earth"],
+      "correctFeedback": "Yes, you found Jupiter, the biggest planet.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "A big glowing ball on the left, then eight planets in a line to its right."
+      },
+      "prompt": "I am the biggest planet. Who am I?",
+      "retryFeedback": "Compare the sizes of the planets in the picture.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "No planet is bigger than me. Who am I?",
+          "visualRows": [],
+          "choices": ["Jupiter", "Mars", "Saturn"],
+          "answer": "Jupiter",
+          "correctFeedback": "Yes, you found Jupiter, the biggest planet.",
+          "retryFeedback": "Compare the planets in the picture. Which one is the biggest?",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-4-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-4"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-12"
+            }
+          }
+        },
+        {
+          "prompt": "I am bigger than all the other planets. Who am I?",
+          "visualRows": [],
+          "choices": ["Uranus", "Venus", "Jupiter"],
+          "answer": "Jupiter",
+          "correctFeedback": "Yes, you found Jupiter, bigger than all the others.",
+          "retryFeedback": "Look at the size of each planet, then find the biggest one.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-4-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-13"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-14"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-4"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-4"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-4"
+        }
+      }
+    },
+    {
+      "answer": "Saturn",
+      "choices": ["Neptune", "Venus", "Saturn"],
+      "correctFeedback": "Yes, you found Saturn and its big rings.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "A big glowing ball on the left, then eight planets in a line to its right."
+      },
+      "prompt": "I have big rings that are easy to see. Who am I?",
+      "retryFeedback": "Find the planet with big rings that are easy to see.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "There are big rings around me that are easy to see. Who am I?",
+          "visualRows": [],
+          "choices": ["Saturn", "Mercury", "Mars"],
+          "answer": "Saturn",
+          "correctFeedback": "Yes, you found Saturn, with big rings that are easy to see.",
+          "retryFeedback": "Look around the planets. Find big rings that are easy to see.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-5-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-15"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-16"
+            }
+          }
+        },
+        {
+          "prompt": "My big rings can be seen very clearly. Who am I?",
+          "visualRows": [],
+          "choices": ["Venus", "The Earth", "Saturn"],
+          "answer": "Saturn",
+          "correctFeedback": "Yes, you found Saturn, with its big rings.",
+          "retryFeedback": "Find the planet whose big rings can be seen very clearly.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-5-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-17"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-18"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-5"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-5"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-5"
+        }
+      }
+    },
+    {
+      "answer": "Mercury",
+      "choices": ["Jupiter", "Mercury", "Neptune"],
+      "correctFeedback": "Yes, you found Mercury, very close to the Sun.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "A big glowing ball on the left, then eight planets in a line to its right."
+      },
+      "prompt": "I am the smallest planet and the closest to the Sun. Who am I?",
+      "retryFeedback": "Find the planet right next to the Sun.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "I am the smallest planet. Who am I?",
+          "visualRows": [],
+          "choices": ["Mercury", "Saturn", "The Earth"],
+          "answer": "Mercury",
+          "correctFeedback": "Yes, you found Mercury, the smallest planet.",
+          "retryFeedback": "Compare the sizes of the planets in the picture. Which one is the smallest?",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-6-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-19"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-20"
+            }
+          }
+        },
+        {
+          "prompt": "I am the planet closest to the Sun. Who am I?",
+          "visualRows": [],
+          "choices": ["Mars", "Neptune", "Mercury"],
+          "answer": "Mercury",
+          "correctFeedback": "Yes, you found Mercury, the closest to the Sun.",
+          "retryFeedback": "Start at the Sun. Which planet comes first?",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-6-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-21"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-29"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-6"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-6"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-6"
+        }
+      }
+    },
+    {
+      "answer": "Venus",
+      "choices": ["Venus", "Uranus", "Neptune"],
+      "correctFeedback": "Yes, you found Venus: its thick air traps the heat.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "A big glowing ball on the left, then eight planets in a line to its right."
+      },
+      "prompt": "I am covered in clouds. I am the hottest planet. Who am I?",
+      "retryFeedback": "Find the planet hidden under thick clouds, near the Sun.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Thick clouds hide me. I am the hottest planet. Who am I?",
+          "visualRows": [],
+          "choices": ["Venus", "Mars", "Jupiter"],
+          "answer": "Venus",
+          "correctFeedback": "Yes, you found Venus, hidden under thick clouds.",
+          "retryFeedback": "Find the planet hidden by thick clouds, the hottest one.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-7-form-1"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-22"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-23"
+            }
+          }
+        },
+        {
+          "prompt": "My thick air traps the heat. I am the hottest planet. Who am I?",
+          "visualRows": [],
+          "choices": ["Saturn", "Uranus", "Venus"],
+          "answer": "Venus",
+          "correctFeedback": "Yes, you found Venus: its thick air traps the heat.",
+          "retryFeedback": "Find the hottest planet, with thick air and clouds.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-7-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-7"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-24"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-7"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-7"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-7"
+        }
+      }
+    },
+    {
+      "answer": "Uranus",
+      "choices": ["Mars", "Mercury", "Uranus"],
+      "correctFeedback": "Yes, you found Uranus, tipped on its side.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "A big glowing ball on the left, then eight planets in a line to its right."
+      },
+      "prompt": "I am a blue-green planet. I spin tipped on my side. Who am I?",
+      "retryFeedback": "Find a blue-green planet tipped right over on its side.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "I spin tipped on my side. I am a blue-green planet. Who am I?",
+          "visualRows": [],
+          "choices": ["Uranus", "Mars", "Saturn"],
+          "answer": "Uranus",
+          "correctFeedback": "Yes, you found Uranus, tipped on its side.",
+          "retryFeedback": "Find a blue-green planet tipped right over on its side.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-8-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-8"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-8"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-saturne"
+            }
+          }
+        },
+        {
+          "prompt": "I am tipped on my side and my colour is pale blue-green. Who am I?",
+          "visualRows": [],
+          "choices": ["The Earth", "Jupiter", "Uranus"],
+          "answer": "Uranus",
+          "correctFeedback": "Yes, you found Uranus, the pale blue-green planet.",
+          "retryFeedback": "Find the pale blue-green planet that is tipped on its side.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-8-form-2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-25"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-30"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mars"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-8"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-8"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-8"
+        }
+      }
+    },
+    {
+      "answer": "Neptune",
+      "choices": ["The Earth", "Neptune", "Mercury"],
+      "correctFeedback": "Yes, you found Neptune, the farthest from the Sun.",
+      "picture": {
+        "art": "planets/systeme-solaire",
+        "description": "A big glowing ball on the left, then eight planets in a line to its right."
+      },
+      "prompt": "I am the last planet, the farthest from the Sun. Who am I?",
+      "retryFeedback": "Start at the Sun and go to the end of the picture.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "No planet is farther from the Sun than me. Who am I?",
+          "visualRows": [],
+          "choices": ["Neptune", "Mercury", "The Earth"],
+          "answer": "Neptune",
+          "correctFeedback": "Yes, you found Neptune, the farthest from the Sun.",
+          "retryFeedback": "Start at the Sun and find the planet at the end of the picture.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-9-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-9"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-26"
+            }
+          }
+        },
+        {
+          "prompt": "I am at the far end, the farthest from the Sun. Who am I?",
+          "visualRows": [],
+          "choices": ["Venus", "Jupiter", "Neptune"],
+          "answer": "Neptune",
+          "correctFeedback": "Yes, you found Neptune, the last planet.",
+          "retryFeedback": "Start at the Sun, on the left: find the planet right at the end, on the right.",
+          "picture": {
+            "art": "planets/systeme-solaire",
+            "description": "A big glowing ball on the left, then eight planets in a line to its right."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-r3-prompt-9-form-1-t2"
+            },
+            "choice-1": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-27"
+            },
+            "correctFeedback": {
+              "clip": "game-qui-suis-je-dans-le-systeme-solaire-variation-audio-28"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-name-mercure"
+        },
+        "correctFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-correct-9"
+        },
+        "prompt": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-prompt-9"
+        },
+        "retryFeedback": {
+          "clip": "game-qui-suis-je-dans-le-systeme-solaire-retry-9"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "Who am I in the solar system?",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Example: I go round the Earth. I am the Moon.",
+  "year": "Class 1",
+  "app": "little-steps",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-qui-suis-je-dans-le-systeme-solaire-completion"
+    }
+  }
+}

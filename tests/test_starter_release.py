@@ -13,6 +13,17 @@ REPO = Path(__file__).resolve().parents[1]
 COMMAND = REPO / "scripts/release.py"
 PETITS_PAS = REPO / "app/src/petitsPas/assets/games"
 
+# The planet and fraction games adapted from Petits Pas, under the same IDs and card pictures.
+ADAPTED = {
+    "ecrire-et-decouper-les-fractions.json",
+    "l-atelier-des-fractions.json",
+    "les-fractions-autour-de-moi.json",
+    "les-planetes.json",
+    "les-syllabes-des-planetes.json",
+    "partager-et-comparer-les-parts.json",
+    "qui-suis-je-dans-le-systeme-solaire.json",
+}
+
 
 class StarterRelease(unittest.TestCase):
     """The checks every non-Petits Pas app with starters must pass; subclasses name the app."""
@@ -62,14 +73,14 @@ class StarterRelease(unittest.TestCase):
 
         starter = self.workspace / "games"
         shutil.copytree(self.games, starter)
-        planets = PETITS_PAS / "les-planetes.json"
-        shutil.copyfile(planets, starter / planets.name)
+        stars = PETITS_PAS / "compter-les-etoiles.json"
+        shutil.copyfile(stars, starter / stars.name)
         catalogue = json.loads((starter / "catalogue.json").read_text(encoding="utf-8"))
         (starter / "catalogue.json").write_text(
-            json.dumps({"games": [*catalogue["games"], planets.name]}), encoding="utf-8"
+            json.dumps({"games": [*catalogue["games"], stars.name]}), encoding="utf-8"
         )
         approvals = json.loads((REPO / f"app/src/{self.flavor}/starter-approvals.json").read_text())
-        approvals["les-planetes"] = receipt(json.loads(planets.read_text()))["sha256"]
+        approvals["compter-les-etoiles"] = receipt(json.loads(stars.read_text()))["sha256"]
         (starter / "approvals.json").write_text(json.dumps(approvals), encoding="utf-8")
         with self.assertRaisesRegex(ReleaseError, "different app"):
             starter_games(context_for(self.app, starter))
@@ -106,7 +117,7 @@ class StarterRelease(unittest.TestCase):
 class KleineStapjesReleaseTest(StarterRelease):
     app = "kleine-stapjes"
     flavor = "kleineStapjes"
-    starters = {"splitsen-en-optellen-tot-10.json", "tel-en-koppel.json"}
+    starters = {"splitsen-en-optellen-tot-10.json", "tel-en-koppel.json", *ADAPTED}
     matching = "tel-en-koppel.json"
 
     def test_the_starters_bring_their_dutch_clips_and_card_picture(self) -> None:
@@ -121,15 +132,16 @@ class KleineStapjesReleaseTest(StarterRelease):
 class LittleStepsReleaseTest(StarterRelease):
     app = "little-steps"
     flavor = "littleSteps"
-    starters = {"tens-and-ones.json", "opposite-words.json"}
+    starters = {"tens-and-ones.json", "opposite-words.json", *ADAPTED}
     matching = "opposite-words.json"
 
-    def test_the_text_only_starters_bring_no_clips(self) -> None:
+    def test_the_adapted_games_bring_their_english_clips(self) -> None:
         self.assertEqual(self.package("--with-media").returncode, 0)
-        manifest = json.loads(
-            (self.workspace / "out/audio/manifest.json").read_text(encoding="utf-8")
-        )
-        self.assertEqual(manifest["clips"], {})
+        out = self.workspace / "out"
+        manifest = json.loads((out / "audio/manifest.json").read_text(encoding="utf-8"))
+        self.assertIn("game-les-planetes-instructions", manifest["clips"])
+        self.assertTrue((out / "audio/game-les-planetes-instructions.mp3").is_file())
+        self.assertTrue((out / "art/games/les-planetes.webp").is_file())
 
 
 # The shared checks run only through the apps above.

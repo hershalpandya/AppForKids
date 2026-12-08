@@ -1,0 +1,1172 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["fractions"]
+    }
+  ],
+  "completionMessage": "Well done, you spotted fractions in pictures and stories.",
+  "id": "les-fractions-autour-de-moi",
+  "instructions": "Look at the picture or read the story. Tap your answer.",
+  "objective": "Spot fractions in pictures and stories.",
+  "questions": [
+    {
+      "answer": "1/2",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "You spotted one half: 1 player out of 2.",
+      "prompt": "In the team, one out of every two players wears a red shirt. What fraction of the players wear a red shirt?",
+      "retryFeedback": "Make groups of 2 players. How many wear red in each group?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "At the pool, one out of every two children wears a blue cap. What fraction of the children wear a blue cap?",
+          "visualRows": [],
+          "choices": ["1/4", "1/2", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "You spotted one half: 1 child out of 2.",
+          "retryFeedback": "Make groups of 2 children. How many wear a blue cap in each group?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-97"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-98"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-99"
+            }
+          }
+        },
+        {
+          "prompt": "In the choir, one out of every two singers wears a hat. What fraction of the singers wear a hat?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "You spotted one half: 1 singer out of 2.",
+          "retryFeedback": "Make groups of 2 singers. How many wear a hat in each group?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-100"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-101"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-102"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q1-retry"
+        }
+      }
+    },
+    {
+      "answer": "3/8",
+      "cakeDiagrams": [
+        {
+          "description": "A round cake cut into equal parts. Some parts have pink icing.",
+          "highlighted": 3,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "choices": ["5/8", "3/4", "3/8"],
+      "correctFeedback": "You spotted 3 pink parts out of 8. That is 3/8.",
+      "prompt": "What fraction of the cake has pink icing?",
+      "retryFeedback": "Count all the parts, then those with pink icing.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What fraction of the square cake has pink icing?",
+          "visualRows": [],
+          "choices": ["3/8", "5/8", "5/4"],
+          "answer": "5/8",
+          "correctFeedback": "You spotted 5 pink parts out of 8. That is 5/8.",
+          "retryFeedback": "Count all the parts, then those with pink icing.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 8,
+              "highlighted": 5,
+              "description": "A square cake cut into equal parts. Some parts have pink icing."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-10"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q2-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-103"
+            }
+          }
+        },
+        {
+          "prompt": "What part of this cake is covered with pink icing?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "3/8"],
+          "answer": "3/4",
+          "correctFeedback": "You spotted 3 pink parts out of 4. That is 3/4.",
+          "retryFeedback": "Count all the parts, then count the pink ones.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 3,
+              "description": "A round cake cut into equal parts. Some parts are covered with pink icing."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-15"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-104"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-105"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q2-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "You spotted a quarter of an hour: 1/4 of an hour.",
+      "prompt": "We waited for the bus for a quarter of an hour. What fraction of an hour is that?",
+      "retryFeedback": "The word quarter tells you how many equal parts the hour is cut into.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Diya reads a book for a quarter of an hour. What fraction of an hour is that?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "You spotted a quarter of an hour: 1/4 of an hour.",
+          "retryFeedback": "The word quarter tells you how many equal parts the hour is cut into.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q3-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q3-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-19"
+            }
+          }
+        },
+        {
+          "prompt": "Papa takes a break for a quarter of an hour. What fraction of an hour is that?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "You spotted a quarter of an hour: 1/4 of an hour.",
+          "retryFeedback": "Think of the word quarter: into how many parts is the hour cut?",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q3-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-106"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-107"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q3-retry"
+        }
+      }
+    },
+    {
+      "answer": "4/8",
+      "choices": ["1/8", "4/8", "4/4"],
+      "correctFeedback": "You counted 4 coloured counters out of 8. That is 4/8.",
+      "prompt": "What fraction of the counters is coloured?",
+      "retryFeedback": "First count the coloured counters. Then count all the counters.",
+      "visualRows": ["● ○ ● ○", "● ○ ● ○"],
+      "variations": [
+        {
+          "prompt": "What fraction of the dots is coloured?",
+          "visualRows": ["● ○ ○ ●", "○ ● ○ ○"],
+          "choices": ["5/8", "3/8", "3/4"],
+          "answer": "3/8",
+          "correctFeedback": "You counted 3 coloured dots out of 8. That is 3/8.",
+          "retryFeedback": "First count the coloured dots. Then count all the dots.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-22"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-108"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-109"
+            }
+          }
+        },
+        {
+          "prompt": "What fraction of the buttons is coloured?",
+          "visualRows": ["● ● ● ○", "● ● ● ○"],
+          "choices": ["2/8", "6/6", "6/8"],
+          "answer": "6/8",
+          "correctFeedback": "You counted 6 coloured buttons out of 8. That is 6/8.",
+          "retryFeedback": "Count the coloured buttons in each row. Then count all the buttons.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-25"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-110"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-111"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q4-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q4-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q4-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/8", "1/2", "1/4"],
+      "correctFeedback": "You spotted one eighth: 1 strip out of 8.",
+      "prompt": "Meera folds a band of paper into 8 equal strips. She colours one. What fraction of the band does she colour?",
+      "retryFeedback": "Count all the small strips. Meera colours only one.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Rohan folds a sheet into 4 equal parts. He colours one. What fraction of the sheet does he colour?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "You spotted one quarter: 1 part out of 4.",
+          "retryFeedback": "Count all the small parts. Rohan colours only one.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-112"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-113"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-114"
+            }
+          }
+        },
+        {
+          "prompt": "Ali divides a sheet into 2 equal parts. He colours one. What fraction of the sheet does he colour?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/2",
+          "correctFeedback": "You spotted one half: 1 part out of 2.",
+          "retryFeedback": "Count all the parts of the sheet. Ali colours only one.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-115"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-116"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-117"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q5-retry"
+        }
+      }
+    },
+    {
+      "answer": "2/4",
+      "choices": ["1/4", "4/4", "2/4"],
+      "correctFeedback": "You counted the 2 boxes without colour out of 4. That is 2/4.",
+      "prompt": "What fraction of this strip is not coloured?",
+      "retryFeedback": "Think of the boxes without colour and count them. Count all the boxes too.",
+      "visualRows": ["□ ■ ■ □"],
+      "variations": [
+        {
+          "prompt": "What fraction of this bar is not coloured?",
+          "visualRows": ["■ □ □ □"],
+          "choices": ["3/4", "1/4", "4/4"],
+          "answer": "3/4",
+          "correctFeedback": "You counted the 3 boxes without colour out of 4. That is 3/4.",
+          "retryFeedback": "Think of the boxes without colour and count them. Count all the boxes too.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-37"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q6-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-118"
+            }
+          }
+        },
+        {
+          "prompt": "What fraction of this ribbon is not coloured?",
+          "visualRows": ["■ □ ■ ■ ■ □ ■ ■"],
+          "choices": ["6/8", "2/8", "1/8"],
+          "answer": "2/8",
+          "correctFeedback": "You counted the 2 boxes without colour out of 8. That is 2/8.",
+          "retryFeedback": "Count only the boxes without colour. Count all the boxes too.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-40"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-119"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-120"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q6-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/4", "1/2", "1/8"],
+      "correctFeedback": "You counted 1 coloured marble out of 8 marbles.",
+      "prompt": "What fraction of the marbles is coloured?",
+      "retryFeedback": "Count all the marbles, then the coloured marbles.",
+      "visualRows": ["● ○ ○ ○ ○ ○ ○ ○"],
+      "variations": [
+        {
+          "prompt": "What fraction of the cubes is coloured?",
+          "visualRows": ["□ □ ■ □"],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "You counted 1 coloured cube out of 4 cubes. That is 1/4.",
+          "retryFeedback": "Count all the cubes, then the coloured cubes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-121"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-122"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-123"
+            }
+          }
+        },
+        {
+          "prompt": "What fraction of the counters is coloured?",
+          "visualRows": ["● ○ ○ ○ ● ○ ○ ○"],
+          "choices": ["2/8", "1/8", "2/2"],
+          "answer": "2/8",
+          "correctFeedback": "You counted 2 coloured counters out of 8 counters. That is 2/8.",
+          "retryFeedback": "Count all the counters, then the coloured counters.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-q4-prompt"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-124"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-125"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q7-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["3/4", "1/4", "1/8"],
+      "correctFeedback": "You found 1 filled star among 4 stars. That is 1/4.",
+      "prompt": "In this group, what fraction of the stars is filled?",
+      "retryFeedback": "Also count the stars where you see only the outline.",
+      "visualRows": ["★ ☆ ☆ ☆"],
+      "variations": [
+        {
+          "prompt": "In this row, what fraction of the stars is filled?",
+          "visualRows": ["★ ★ ★ ☆"],
+          "choices": ["1/4", "3/4", "3/8"],
+          "answer": "3/4",
+          "correctFeedback": "You found 3 filled stars among 4 stars. That is 3/4.",
+          "retryFeedback": "Count all the stars, then the filled ones.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-49"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-126"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-127"
+            }
+          }
+        },
+        {
+          "prompt": "Among these stars, what fraction is filled?",
+          "visualRows": ["☆ ☆ ★ ★"],
+          "choices": ["1/4", "3/4", "2/4"],
+          "answer": "2/4",
+          "correctFeedback": "You found 2 filled stars among 4 stars. That is 2/4.",
+          "retryFeedback": "Also count the stars where you see only the outline.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-52"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q8-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-128"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q8-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/4", "1/2", "1/8"],
+      "correctFeedback": "You spotted one quarter: 1 child out of 4.",
+      "prompt": "In our class, one out of every four children has a cat. What fraction of the children have a cat?",
+      "retryFeedback": "Make groups of 4 children. How many have a cat in each group?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "In the school, one out of every four pupils comes by cycle. What fraction of the pupils come by cycle?",
+          "visualRows": [],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "You spotted one quarter: 1 pupil out of 4.",
+          "retryFeedback": "Make groups of 4 pupils. How many come by cycle in each group?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-55"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-129"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-130"
+            }
+          }
+        },
+        {
+          "prompt": "At the club, one out of every four children plays football. What fraction of the children play football?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "You spotted one quarter: 1 child out of 4.",
+          "retryFeedback": "Make groups of 4 children. How many play football in each group?",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q9-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-58"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-131"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q9-retry"
+        }
+      }
+    },
+    {
+      "answer": "5/8",
+      "choices": ["5/8", "3/8", "5/4"],
+      "correctFeedback": "You counted 5 coloured tiles out of 8. That is 5/8.",
+      "prompt": "What fraction of the mosaic is coloured?",
+      "retryFeedback": "Count the tiles row by row. Count the coloured tiles and all the tiles.",
+      "visualRows": ["■ ■ ■ ■", "■ □ □ □"],
+      "variations": [
+        {
+          "prompt": "What fraction of the floor tiles is coloured?",
+          "visualRows": ["■ □ □ □", "■ ■ □ □"],
+          "choices": ["3/8", "5/8", "3/4"],
+          "answer": "3/8",
+          "correctFeedback": "You counted 3 coloured tiles out of 8. That is 3/8.",
+          "retryFeedback": "Count the tiles row by row. Count the coloured tiles and all the tiles.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-132"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-133"
+            }
+          }
+        },
+        {
+          "prompt": "What fraction of the stained-glass window is coloured?",
+          "visualRows": ["■ ■ ■ ■", "■ ■ □ □"],
+          "choices": ["6/6", "2/8", "6/8"],
+          "answer": "6/8",
+          "correctFeedback": "You counted 6 coloured pieces out of 8. That is 6/8.",
+          "retryFeedback": "Count the pieces row by row. Count the coloured pieces and all the pieces.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-62"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-134"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-135"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q10-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q10-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q10-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "You spotted one half of the flag.",
+      "prompt": "The flag is divided into 2 equal parts. What fraction is coloured?",
+      "retryFeedback": "Count the parts of the flag. Only one is coloured.",
+      "visualRows": ["■ □"],
+      "variations": [
+        {
+          "prompt": "The bar is divided into 4 equal parts. What fraction is coloured?",
+          "visualRows": ["□ □ ■ □"],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "You spotted one quarter of the bar.",
+          "retryFeedback": "Count the parts of the bar. Only one is coloured.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-136"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-137"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-138"
+            }
+          }
+        },
+        {
+          "prompt": "The mat is divided into 2 equal parts. What fraction is coloured?",
+          "visualRows": ["□ ■"],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "You spotted one half of the mat.",
+          "retryFeedback": "Count the parts of the mat. Only one is coloured.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-139"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-141"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q11-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/4", "1/8", "7/8"],
+      "correctFeedback": "You spotted 1 coloured square out of 8. That is 1/8.",
+      "prompt": "What fraction of the grid is the coloured square?",
+      "retryFeedback": "Count the squares in both rows.",
+      "visualRows": ["□ □ □ ■", "□ □ □ □"],
+      "variations": [
+        {
+          "prompt": "What fraction of the square board is the coloured square?",
+          "visualRows": ["□ □", "□ ■"],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "You spotted 1 coloured square out of 4. That is 1/4.",
+          "retryFeedback": "Count the squares in both rows.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-71"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q12-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-142"
+            }
+          }
+        },
+        {
+          "prompt": "What fraction of the grid do the coloured squares take up?",
+          "visualRows": ["■ □ □ □", "□ □ □ ■"],
+          "choices": ["2/8", "2/4", "6/8"],
+          "answer": "2/8",
+          "correctFeedback": "You spotted 2 coloured squares out of 8. That is 2/8.",
+          "retryFeedback": "Count the coloured squares, then all the squares in both rows.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-143"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-144"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-145"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q12-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "You counted 4 pieces with the knots between them. One piece is a quarter.",
+      "prompt": "Three knots divide a rope into equal pieces. What fraction of the rope is one piece?",
+      "retryFeedback": "Draw the rope and its three knots. Then count the pieces.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "One knot divides a rope into equal pieces. What fraction of the rope is one piece?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "You counted one piece on each side of the knot, 2 in all. One piece is a half.",
+          "retryFeedback": "Draw the rope and its knot. Then count the pieces.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-146"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-147"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-148"
+            }
+          }
+        },
+        {
+          "prompt": "Seven knots divide a string into equal pieces. What fraction of the string is one piece?",
+          "visualRows": [],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/8",
+          "correctFeedback": "You counted 8 pieces with the knots between them. One piece is an eighth.",
+          "retryFeedback": "Draw the string and its seven knots. Then count the pieces.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-149"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-150"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-151"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q13-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q13-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q13-retry"
+        }
+      }
+    },
+    {
+      "answer": "7/8",
+      "choices": ["7/8", "1/8", "7/4"],
+      "correctFeedback": "You counted 7 coloured beads among the 8 beads. That is 7/8.",
+      "prompt": "What fraction of the beads is coloured?",
+      "retryFeedback": "Count the coloured beads in each row, then check the total.",
+      "visualRows": ["● ● ● ○", "● ● ● ●"],
+      "variations": [
+        {
+          "prompt": "What fraction of the flowers is coloured?",
+          "visualRows": ["● ● ● ● ● ● ○ ●"],
+          "choices": ["7/8", "1/8", "7/7"],
+          "answer": "7/8",
+          "correctFeedback": "You counted 7 coloured flowers among the 8 flowers. That is 7/8.",
+          "retryFeedback": "Count the coloured flowers, then check the total.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-82"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-152"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-153"
+            }
+          }
+        },
+        {
+          "prompt": "What fraction of the toffees is coloured?",
+          "visualRows": ["● ● ● ○", "● ○ ● ○"],
+          "choices": ["3/8", "5/4", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "You counted 5 coloured toffees among the 8 toffees. That is 5/8.",
+          "retryFeedback": "Count the coloured toffees in each row, then check the total.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-87"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-154"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-155"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q14-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "You spotted half an hour: 1/2 hour.",
+      "prompt": "The break lasts half an hour. What fraction of an hour is that?",
+      "retryFeedback": "The word half tells you how many parts the hour is cut into.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "The train ride lasts half an hour. What fraction of an hour is that?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "You spotted half an hour: 1/2 hour.",
+          "retryFeedback": "Think of the word half: into how many parts is the hour cut?",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q15-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-156"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-157"
+            }
+          }
+        },
+        {
+          "prompt": "Dev plays outside for half an hour. What fraction of an hour is that?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/2",
+          "correctFeedback": "You spotted half an hour: 1/2 hour.",
+          "retryFeedback": "The word half tells you how many parts the hour is cut into.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q15-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q15-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-158"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q15-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "2/2", "1/2"],
+      "correctFeedback": "You spotted one half without colour. It is 1 part out of 2.",
+      "prompt": "What fraction of the card has no colour?",
+      "retryFeedback": "Look at the two areas of the same size. Count those without colour.",
+      "visualRows": ["■ □"],
+      "variations": [
+        {
+          "prompt": "What fraction of the flag has no colour?",
+          "visualRows": ["■ ■ ■ □"],
+          "choices": ["3/4", "1/4", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "You spotted 1 part without colour out of 4. It is 1/4.",
+          "retryFeedback": "Look at all the parts of the same size. Count those without colour.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-93"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-159"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-160"
+            }
+          }
+        },
+        {
+          "prompt": "What fraction of the strip has no colour?",
+          "visualRows": ["■ ■ ■ ■ ■ □ ■ ■"],
+          "choices": ["1/8", "7/8", "1/4"],
+          "answer": "1/8",
+          "correctFeedback": "You spotted 1 box without colour out of 8. It is 1/8.",
+          "retryFeedback": "Look at all the boxes of the same size. Count those without colour.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-96"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-161"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-162"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q16-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "You counted 1 coloured coin out of 4 coins.",
+      "prompt": "Two purses have 2 coins each. Only one coin is coloured. What fraction of the coins is that?",
+      "retryFeedback": "Count the coins in both purses together.",
+      "visualRows": ["● ○ ○ ○"],
+      "variations": [
+        {
+          "prompt": "Two boxes have 4 eggs each. Only one egg is coloured. What fraction of the eggs is that?",
+          "visualRows": ["● ○ ○ ○", "○ ○ ○ ○"],
+          "choices": ["1/4", "1/2", "1/8"],
+          "answer": "1/8",
+          "correctFeedback": "You counted 1 coloured egg out of 8 eggs.",
+          "retryFeedback": "Count the eggs in both boxes together.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-163"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-164"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-165"
+            }
+          }
+        },
+        {
+          "prompt": "Two bags have 2 balls each. Only one ball is coloured. What fraction of the balls is that?",
+          "visualRows": ["○ ● ○ ○"],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "You counted 1 coloured ball out of 4 balls.",
+          "retryFeedback": "Count the balls in both bags together.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-166"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-167"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-168"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q17-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q17-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q17-retry"
+        }
+      }
+    },
+    {
+      "answer": "6/8",
+      "choices": ["6/8", "2/8", "6/6"],
+      "correctFeedback": "You counted 6 filled levels out of 8. That is 6/8.",
+      "prompt": "The gauge is divided into 8 equal levels. Water fills the bottom 6 levels. What fraction is filled?",
+      "retryFeedback": "Start at the bottom of the gauge. Count the filled levels, then all the levels.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "The gauge is divided into 4 equal levels. Water fills the bottom 3 levels. What fraction is filled?",
+          "visualRows": [],
+          "choices": ["3/4", "1/4", "3/3"],
+          "answer": "3/4",
+          "correctFeedback": "You counted 3 filled levels out of 4. That is 3/4.",
+          "retryFeedback": "Start at the bottom of the gauge. Count the filled levels, then all the levels.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q18-retry"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-169"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-170"
+            }
+          }
+        },
+        {
+          "prompt": "The thermometer is divided into 8 equal levels. The red liquid fills the bottom 5 levels. What fraction is filled?",
+          "visualRows": [],
+          "choices": ["3/8", "5/8", "5/5"],
+          "answer": "5/8",
+          "correctFeedback": "You counted 5 filled levels out of 8. That is 5/8.",
+          "retryFeedback": "Start at the bottom of the thermometer. Count the filled levels, then all the levels.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-171"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-172"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-173"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q18-retry"
+        }
+      }
+    },
+    {
+      "answer": "3/4",
+      "choices": ["3/4", "1/4", "4/4"],
+      "correctFeedback": "You found the 3 rows left out of the 4 at the start.",
+      "prompt": "A chocolate bar has 4 equal rows. Only the last row was eaten. What fraction is left?",
+      "retryFeedback": "Imagine the whole bar. Take away the row that was eaten.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "A slab of chocolate has 8 equal squares. Only 2 squares were eaten. What fraction is left?",
+          "visualRows": [],
+          "choices": ["2/8", "6/8", "6/6"],
+          "answer": "6/8",
+          "correctFeedback": "You found the 6 squares left out of the 8 at the start.",
+          "retryFeedback": "Imagine the whole slab. Take away the squares that were eaten.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-174"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-175"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-176"
+            }
+          }
+        },
+        {
+          "prompt": "A pizza is cut into 8 equal parts. Only 3 parts were eaten. What fraction is left?",
+          "visualRows": [],
+          "choices": ["3/8", "5/4", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "You found the 5 parts left out of the 8 at the start.",
+          "retryFeedback": "Imagine the whole pizza. Take away the parts that were eaten.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-177"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-178"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-179"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q19-retry"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "Fractions around me",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "An orange has 8 equal segments. You eat 1. You have eaten one eighth (1/8).",
+  "year": "Class 3",
+  "app": "little-steps",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-les-fractions-autour-de-moi-completion"
+    }
+  }
+}

@@ -1,0 +1,1249 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["fractions"]
+    }
+  ],
+  "completionMessage": "Well done, you found equal fractions and made the whole again.",
+  "id": "l-atelier-des-fractions",
+  "instructions": "Look at the picture or read the story. Tap your answer.",
+  "objective": "Find equal fractions and make the whole again.",
+  "questions": [
+    {
+      "answer": "1/2",
+      "cakeDiagrams": [
+        {
+          "description": "A square cake cut along its 2 diagonals. Two of the 4 parts have pink icing.",
+          "highlighted": 2,
+          "parts": 4,
+          "shape": "square"
+        }
+      ],
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "You saw that the two pink quarters cover one half.",
+      "prompt": "Here is a cake cut into quarters. What other fraction are the two pink parts equal to?",
+      "retryFeedback": "Put the pink areas together in your mind. Compare them with the whole cake.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Here is a round cake cut into quarters. What other fraction are the two pink parts equal to?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "You saw that the two pink quarters cover one half.",
+          "retryFeedback": "Put the pink areas together in your mind. Compare them with the whole cake.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 2,
+              "description": "A round cake cut into 4 equal parts. Two of the 4 parts have pink icing."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q1-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-q1-correct"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-1"
+            }
+          }
+        },
+        {
+          "prompt": "Here is a cake cut into eighths. What other fraction are the two pink parts equal to?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "You saw that the two pink eighths cover one quarter.",
+          "retryFeedback": "Put the pink areas together in your mind. Compare them with the whole cake.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 2,
+              "description": "A round cake cut into 8 equal parts. Two of the 8 parts have pink icing."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q1-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-5"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-73"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q1-retry"
+        }
+      }
+    },
+    {
+      "answer": "1",
+      "choices": ["2", "3", "1"],
+      "correctFeedback": "You found the missing quarter to finish the board.",
+      "prompt": "A board is made of 4 quarters. You have placed 3. How many quarters are missing?",
+      "retryFeedback": "Start at three quarters and count up to the whole.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "A puzzle is made of 8 eighths. You have placed 6. How many eighths are missing?",
+          "visualRows": [],
+          "choices": ["4", "2", "6"],
+          "answer": "2",
+          "correctFeedback": "You found the 2 missing eighths to finish the puzzle.",
+          "retryFeedback": "Start at six eighths and count up to the whole.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-74"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-75"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-165"
+            }
+          }
+        },
+        {
+          "prompt": "A border strip is made of 4 quarters. You have placed 1. How many quarters are missing?",
+          "visualRows": [],
+          "choices": ["3", "1", "2"],
+          "answer": "3",
+          "correctFeedback": "You found the 3 missing quarters to finish the border strip.",
+          "retryFeedback": "Start at one quarter and count up to the whole.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-76"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-77"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-78"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q2-retry"
+        }
+      }
+    },
+    {
+      "answer": "2/8",
+      "choices": ["1/8", "2/8", "4/8"],
+      "correctFeedback": "You counted 2 black boxes out of 8.",
+      "prompt": "On the strip, two small boxes make a quarter. What fraction in eighths shows the black part?",
+      "retryFeedback": "To write the fraction in eighths, count the small black boxes.",
+      "visualRows": ["■ ■ □ □ □ □ □ □"],
+      "variations": [
+        {
+          "prompt": "On the strip, four small boxes make a half. What fraction in eighths shows the black part?",
+          "visualRows": ["■ ■ ■ ■ □ □ □ □"],
+          "choices": ["8/8", "2/8", "4/8"],
+          "answer": "4/8",
+          "correctFeedback": "You counted 4 black boxes out of 8.",
+          "retryFeedback": "To write the fraction in eighths, count the small black boxes.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q3-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-79"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-80"
+            }
+          }
+        },
+        {
+          "prompt": "On the strip, each small box is one eighth. What fraction in eighths shows the black part?",
+          "visualRows": ["■ ■ ■ ■ ■ ■ □ □"],
+          "choices": ["2/8", "6/8", "8/8"],
+          "answer": "6/8",
+          "correctFeedback": "You counted 6 black boxes out of 8.",
+          "retryFeedback": "To write the fraction in eighths, count the small black boxes.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q3-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-81"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-82"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q3-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "1/2", "1/8"],
+      "correctFeedback": "You found the other half of the cup.",
+      "prompt": "The cup is half full. What fraction of the cup must still be poured to fill it?",
+      "retryFeedback": "Imagine the cup split into two halves that hold the same amount.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "The glass is three quarters full. What fraction of the glass must still be poured to fill it?",
+          "visualRows": [],
+          "choices": ["1/2", "3/4", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "You found the missing quarter to fill the glass.",
+          "retryFeedback": "Imagine the glass split into four equal amounts. Count the empty ones.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-26"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-83"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-84"
+            }
+          }
+        },
+        {
+          "prompt": "The jar is 4/8 full. What fraction of the jar must still be poured to fill it?",
+          "visualRows": [],
+          "choices": ["4/8", "1/8", "8/8"],
+          "answer": "4/8",
+          "correctFeedback": "You found the 4 missing eighths to fill the jar.",
+          "retryFeedback": "Imagine the jar split into eight equal amounts. Count the empty ones.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-30"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-85"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-86"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q4-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q4-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q4-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "You saw that the 4 red cards are half of the 8 cards.",
+      "prompt": "Out of 8 cards, 4 are red. Which other fraction says the same thing?",
+      "retryFeedback": "Imagine two piles of the same size. How many piles are red?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Out of 8 cards, 2 are red. Which other fraction says the same thing?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "You saw that the 2 red cards are a quarter of the 8 cards.",
+          "retryFeedback": "Imagine four piles of the same size. How many piles are red?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-87"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-88"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-89"
+            }
+          }
+        },
+        {
+          "prompt": "Out of 4 counters, 2 are blue. What fraction of the counters is blue?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "You saw that the 2 blue counters are half of the 4 counters.",
+          "retryFeedback": "Imagine two piles of the same size. How many piles are blue?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-90"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-91"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-92"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q5-retry"
+        }
+      }
+    },
+    {
+      "answer": "3",
+      "choices": ["5", "8", "3"],
+      "correctFeedback": "You completed the 5 parts with 3 more parts.",
+      "prompt": "You have stitched 5 eighths of a flag. How many eighths are left to finish it?",
+      "retryFeedback": "Count the parts still needed to reach 8.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You have painted 3 eighths of a wall. How many eighths are left to finish it?",
+          "visualRows": [],
+          "choices": ["3", "5", "8"],
+          "answer": "5",
+          "correctFeedback": "You completed the 3 parts with 5 more parts.",
+          "retryFeedback": "Count the parts still needed to reach 8.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q6-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-93"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-94"
+            }
+          }
+        },
+        {
+          "prompt": "You have knitted 2 eighths of a scarf. How many eighths are left to finish it?",
+          "visualRows": [],
+          "choices": ["6", "2", "8"],
+          "answer": "6",
+          "correctFeedback": "You completed the 2 parts with 6 more parts.",
+          "retryFeedback": "Count the parts still needed to reach 8.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q6-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-95"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-166"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q6-retry"
+        }
+      }
+    },
+    {
+      "answer": "6",
+      "choices": ["3", "8", "6"],
+      "correctFeedback": "You matched 2 small pieces to each of the 3 quarters. That makes 6.",
+      "prompt": "Each quarter of a melon is cut into 2 small pieces. How many small pieces make 3 quarters?",
+      "retryFeedback": "Count in twos for each of the three quarters.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Each quarter of a pie is cut into 2 small parts. How many small parts make 2 quarters?",
+          "visualRows": [],
+          "choices": ["6", "2", "4"],
+          "answer": "4",
+          "correctFeedback": "You matched 2 small parts to each of the 2 quarters. That makes 4.",
+          "retryFeedback": "Count in twos for each of the two quarters.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-96"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-97"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-98"
+            }
+          }
+        },
+        {
+          "prompt": "Each quarter of a cake is cut into 2 small parts. How many small parts make 4 quarters?",
+          "visualRows": [],
+          "choices": ["8", "6", "4"],
+          "answer": "8",
+          "correctFeedback": "You matched 2 small parts to each of the 4 quarters. That makes 8.",
+          "retryFeedback": "Count in twos for each of the four quarters.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-99"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-100"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-101"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q7-retry"
+        }
+      }
+    },
+    {
+      "answer": "8/8",
+      "cakeDiagrams": [
+        {
+          "description": "A round cake cut into 8 equal parts. All the parts have pink icing.",
+          "highlighted": 8,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "choices": ["7/8", "8/8", "1/8"],
+      "correctFeedback": "You saw the whole cake in the 8 pink parts.",
+      "prompt": "Which fraction shows all the pink parts of this cake?",
+      "retryFeedback": "Count all the pink parts and compare with the total number of parts.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Here is a round cake cut into quarters. Which fraction shows all the pink parts?",
+          "visualRows": [],
+          "choices": ["1/4", "4/4", "3/4"],
+          "answer": "4/4",
+          "correctFeedback": "You saw the whole cake in the 4 pink parts.",
+          "retryFeedback": "Count all the pink parts and compare with the total number of parts.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 4,
+              "description": "A round cake cut into 4 equal parts. All the parts have pink icing."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q8-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-51"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-102"
+            }
+          }
+        },
+        {
+          "prompt": "Which fraction shows all the pink parts of this square cake?",
+          "visualRows": [],
+          "choices": ["2/2", "1/2", "2/4"],
+          "answer": "2/2",
+          "correctFeedback": "You saw the whole cake in the 2 pink parts.",
+          "retryFeedback": "Count all the pink parts and compare with the total number of parts.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 2,
+              "highlighted": 2,
+              "description": "A square cake cut into 2 equal parts along a diagonal. Both parts have pink icing."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q8-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-103"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-104"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q8-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["2", "1", "4"],
+      "correctFeedback": "You grouped the quarters in twos. They make two halves.",
+      "prompt": "4 quarter-metres make how many half-metres?",
+      "retryFeedback": "Group the quarters in twos to make halves.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "2 quarters of a pizza make how many halves?",
+          "visualRows": [],
+          "choices": ["2", "4", "1"],
+          "answer": "1",
+          "correctFeedback": "You grouped 2 quarters. They make one half.",
+          "retryFeedback": "Group the quarters in twos to make halves.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q9-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-105"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-106"
+            }
+          }
+        },
+        {
+          "prompt": "4 eighths of a litre make how many quarters of a litre?",
+          "visualRows": [],
+          "choices": ["4", "2", "1"],
+          "answer": "2",
+          "correctFeedback": "You grouped the eighths in twos. They make two quarters.",
+          "retryFeedback": "Group the eighths in twos to make quarters.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-107"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-108"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-109"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q9-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/4", "1/2", "3/4"],
+      "correctFeedback": "You found the quarter that completes the litre.",
+      "prompt": "You already have three quarters of a litre. What fraction of a litre is needed to reach one litre?",
+      "retryFeedback": "Imagine four glasses, each holding a quarter litre. Find what is left to pour.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You already have seven eighths of a litre. What fraction of a litre is needed to reach one litre?",
+          "visualRows": [],
+          "choices": ["7/8", "1/4", "1/8"],
+          "answer": "1/8",
+          "correctFeedback": "You found the eighth that completes the litre.",
+          "retryFeedback": "Imagine eight glasses, each holding an eighth of a litre. Find what is left to pour.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-110"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-111"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-112"
+            }
+          }
+        },
+        {
+          "prompt": "You already have a quarter of a litre. What fraction of a litre is needed to reach one litre?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "1/2"],
+          "answer": "3/4",
+          "correctFeedback": "You found the three quarters that complete the litre.",
+          "retryFeedback": "Imagine four glasses, each holding a quarter litre. Find what is left to pour.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-67"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-167"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q10-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q10-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q10-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["1", "4", "2"],
+      "correctFeedback": "You put 2 quarters together. They make one half.",
+      "prompt": "How many quarters make half a bottle?",
+      "retryFeedback": "Imagine each half cut into 2 equal parts. Then look at just one half.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "How many eighths make a quarter of a pizza?",
+          "visualRows": [],
+          "choices": ["1", "2", "4"],
+          "answer": "2",
+          "correctFeedback": "You put 2 eighths together. They make one quarter.",
+          "retryFeedback": "Imagine each quarter cut into 2 equal parts. Then look at just one quarter.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-69"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-113"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-114"
+            }
+          }
+        },
+        {
+          "prompt": "How many eighths make half a chocolate bar?",
+          "visualRows": [],
+          "choices": ["2", "8", "4"],
+          "answer": "4",
+          "correctFeedback": "You put 4 eighths together. They make one half.",
+          "retryFeedback": "Imagine each half cut into 4 equal parts. Then look at just one half.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-72"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-115"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-116"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q11-retry"
+        }
+      }
+    },
+    {
+      "answer": "4",
+      "choices": ["2", "4", "8"],
+      "correctFeedback": "You put 4 quarter-hours together. They make one whole hour.",
+      "prompt": "How many quarter-hours do you need to make one whole hour?",
+      "retryFeedback": "Imagine the clock face divided into quarters. Count the parts.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "How many half-hours do you need to make one whole hour?",
+          "visualRows": [],
+          "choices": ["4", "1", "2"],
+          "answer": "2",
+          "correctFeedback": "You put 2 half-hours together. They make one whole hour.",
+          "retryFeedback": "Imagine the clock face divided into halves. Count the parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-117"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-118"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-119"
+            }
+          }
+        },
+        {
+          "prompt": "How many quarter-litres do you need to make one whole litre?",
+          "visualRows": [],
+          "choices": ["4", "2", "8"],
+          "answer": "4",
+          "correctFeedback": "You put 4 quarter-litres together. They make one whole litre.",
+          "retryFeedback": "Imagine the litre divided into quarters. Count the parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-120"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-121"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-122"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q12-retry"
+        }
+      }
+    },
+    {
+      "answer": "2/4",
+      "choices": ["1/4", "2/4", "4/4"],
+      "correctFeedback": "You grouped the eighths in twos. The same area is 2/4.",
+      "prompt": "You take 4 of the 8 same-sized pieces of a rectangle. Which fraction in quarters gives the same area?",
+      "retryFeedback": "Group all the pieces in twos. Count the groups taken.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You take 2 of the 8 same-sized pieces of a slab. Which fraction in quarters gives the same area?",
+          "visualRows": [],
+          "choices": ["1/4", "2/4", "4/4"],
+          "answer": "1/4",
+          "correctFeedback": "You grouped the eighths in twos. The same area is 1/4.",
+          "retryFeedback": "Group all the pieces in twos. Count the groups taken.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q13-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-123"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-124"
+            }
+          }
+        },
+        {
+          "prompt": "You take 6 of the 8 same-sized pieces of a rectangular pie. Which fraction in quarters gives the same area?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "2/4"],
+          "answer": "3/4",
+          "correctFeedback": "You grouped the eighths in twos. The same area is 3/4.",
+          "retryFeedback": "Group all the pieces in twos. Count the groups taken.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q13-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-125"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-126"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q13-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q13-retry"
+        }
+      }
+    },
+    {
+      "answer": "6/8",
+      "choices": ["6/8", "2/8", "8/8"],
+      "correctFeedback": "You found the 6 parts eaten out of the 8 at the start.",
+      "prompt": "2 eighths of a chocolate bar are left. What fraction was eaten?",
+      "retryFeedback": "Imagine 8 parts. Keep aside the 2 that are left.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "3 eighths of a pizza are left. What fraction was eaten?",
+          "visualRows": [],
+          "choices": ["3/8", "8/8", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "You found the 5 parts eaten out of the 8 at the start.",
+          "retryFeedback": "Imagine 8 parts. Keep aside the 3 that are left.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-127"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-128"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-129"
+            }
+          }
+        },
+        {
+          "prompt": "1 quarter of a cake is left. What fraction was eaten?",
+          "visualRows": [],
+          "choices": ["3/4", "1/4", "4/4"],
+          "answer": "3/4",
+          "correctFeedback": "You found the 3 parts eaten out of the 4 at the start.",
+          "retryFeedback": "Imagine 4 parts. Keep aside the one that is left.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-131"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-168"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q14-retry"
+        }
+      }
+    },
+    {
+      "answer": "2/2",
+      "choices": ["1/2", "2/4", "2/2"],
+      "correctFeedback": "You saw that the water bottle is full. Two halves fill it too.",
+      "prompt": "A water bottle is 4/4 full. Which other fraction shows the same amount?",
+      "retryFeedback": "Ask yourself if the water bottle is full. Find the same amount in halves.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "A bottle is 2/2 full. Which other fraction shows the same amount?",
+          "visualRows": [],
+          "choices": ["2/4", "4/4", "1/2"],
+          "answer": "4/4",
+          "correctFeedback": "You saw that the bottle is full. Four quarters fill it too.",
+          "retryFeedback": "Ask yourself if the bottle is full. Find the same amount in quarters.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-132"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-133"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-134"
+            }
+          }
+        },
+        {
+          "prompt": "A bucket is 8/8 full. Which other fraction shows the same amount?",
+          "visualRows": [],
+          "choices": ["2/2", "4/8", "1/8"],
+          "answer": "2/2",
+          "correctFeedback": "You saw that the bucket is full. Two halves fill it too.",
+          "retryFeedback": "Ask yourself if the bucket is full. Find the same amount in halves.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-135"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-136"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-137"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q15-retry"
+        }
+      }
+    },
+    {
+      "answer": "5/8",
+      "choices": ["3/8", "7/8", "5/8"],
+      "correctFeedback": "You counted the 5 parts left out of the 8 at the start.",
+      "prompt": "Asha takes 1/8 of a pack of cards. Kabir takes 2/8 of the same pack. What fraction is left for the others?",
+      "retryFeedback": "Imagine 8 parts. Keep aside Asha’s, then Kabir’s.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Meera takes 2/8 of a cake. Rohan takes 3/8 of the same cake. What fraction is left for the others?",
+          "visualRows": [],
+          "choices": ["5/8", "3/8", "1/8"],
+          "answer": "3/8",
+          "correctFeedback": "You counted the 3 parts left out of the 8 at the start.",
+          "retryFeedback": "Imagine 8 parts. Keep aside Meera’s, then Rohan’s.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-138"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-139"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-140"
+            }
+          }
+        },
+        {
+          "prompt": "Diya takes 1/4 of a pie. Arjun also takes 1/4 of the same pie. What fraction is left for the others?",
+          "visualRows": [],
+          "choices": ["2/4", "1/4", "3/4"],
+          "answer": "2/4",
+          "correctFeedback": "You counted the 2 parts left out of the 4 at the start.",
+          "retryFeedback": "Imagine 4 parts. Keep aside Diya’s, then Arjun’s.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-141"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-142"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-143"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q16-retry"
+        }
+      }
+    },
+    {
+      "answer": "4",
+      "choices": ["2", "4", "8"],
+      "correctFeedback": "You found 4 levels out of 8. That is half the height.",
+      "prompt": "Water reaches half the height of a fish tank. Imagine 8 levels of equal height. How many are filled?",
+      "retryFeedback": "Split the levels into two groups of the same size.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Water reaches half the height of a bucket. Imagine 4 levels of equal height. How many are filled?",
+          "visualRows": [],
+          "choices": ["4", "1", "2"],
+          "answer": "2",
+          "correctFeedback": "You found 2 levels out of 4. That is half the height.",
+          "retryFeedback": "Split the levels into two groups of the same size.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q17-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-144"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-145"
+            }
+          }
+        },
+        {
+          "prompt": "Water reaches a quarter of the height of a glass. Imagine 8 levels of equal height. How many are filled?",
+          "visualRows": [],
+          "choices": ["8", "2", "4"],
+          "answer": "2",
+          "correctFeedback": "You found 2 levels out of 8. That is a quarter of the height.",
+          "retryFeedback": "Split the levels into four groups of the same size.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-146"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-147"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-148"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q17-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q17-retry"
+        }
+      }
+    },
+    {
+      "answer": "4/4",
+      "choices": ["4/4", "3/4", "2/4"],
+      "correctFeedback": "You put together two red quarters, one blue and one green. That makes 4/4.",
+      "prompt": "A paper garland is one half red and one quarter blue. The last quarter is green. What fraction in quarters shows the whole garland?",
+      "retryFeedback": "Imagine the red half cut into two quarters, then add the other quarters.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "A flag is one half blue and one quarter white. What fraction in quarters shows the blue and white parts together?",
+          "visualRows": [],
+          "choices": ["4/4", "3/4", "1/4"],
+          "answer": "3/4",
+          "correctFeedback": "You put together two blue quarters and one white. That makes 3/4.",
+          "retryFeedback": "Imagine the blue half cut into two quarters, then add the white quarter.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-149"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-150"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-151"
+            }
+          }
+        },
+        {
+          "prompt": "A mat is one half green and two quarters yellow. What fraction in quarters shows the whole mat?",
+          "visualRows": [],
+          "choices": ["2/4", "3/4", "4/4"],
+          "answer": "4/4",
+          "correctFeedback": "You put together two green quarters and two yellow. That makes 4/4.",
+          "retryFeedback": "Imagine the green half cut into two quarters, then add the yellow quarters.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-152"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-153"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-154"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q18-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4 litre",
+      "choices": ["1/4 litre", "1/2 litre", "1/8 litre"],
+      "correctFeedback": "You chose a quarter litre, which is equal to two eighths.",
+      "prompt": "A recipe needs two eighths of a litre. Which cup measures exactly this much?",
+      "retryFeedback": "Imagine the litre divided into eighths. Group these parts in twos to make quarters.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "A recipe needs four eighths of a litre. Which cup measures exactly this much?",
+          "visualRows": [],
+          "choices": ["1/4 litre", "1/8 litre", "1/2 litre"],
+          "answer": "1/2 litre",
+          "correctFeedback": "You chose half a litre, which is equal to four eighths.",
+          "retryFeedback": "Imagine the litre divided into eighths. Group these parts in fours to make halves.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-155"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-156"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-169"
+            }
+          }
+        },
+        {
+          "prompt": "A recipe needs six eighths of a litre. Which cup measures exactly this much?",
+          "visualRows": [],
+          "choices": ["1/2 litre", "3/4 litre", "1/4 litre"],
+          "answer": "3/4 litre",
+          "correctFeedback": "You chose three quarters of a litre, which is equal to six eighths.",
+          "retryFeedback": "Imagine the litre divided into eighths. Group these parts in twos to make quarters.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-157"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-158"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q19-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4 metre",
+      "choices": ["1/2 metre", "1/8 metre", "1/4 metre"],
+      "correctFeedback": "You found the last quarter of a metre.",
+      "prompt": "You have half a metre of ribbon. You add a quarter of a metre. What length is needed to make one metre?",
+      "retryFeedback": "Count your half metre in quarters, then add the quarter you put on.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You have a quarter of a metre of thread. You add a quarter of a metre. What length is needed to make one metre?",
+          "visualRows": [],
+          "choices": ["1/4 metre", "1/8 metre", "1/2 metre"],
+          "answer": "1/2 metre",
+          "correctFeedback": "You found the two missing quarter-metres. They make half a metre.",
+          "retryFeedback": "Count your two quarter-metres, then find what is needed to reach four quarters.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-159"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-160"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-161"
+            }
+          }
+        },
+        {
+          "prompt": "You have half a litre of juice. You add a quarter of a litre. How much more is needed to make one litre?",
+          "visualRows": [],
+          "choices": ["1/2 litre", "1/4 litre", "1/8 litre"],
+          "answer": "1/4 litre",
+          "correctFeedback": "You found the last quarter of a litre.",
+          "retryFeedback": "Count your half litre in quarters, then add the quarter you poured in.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-162"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-163"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-164"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q20-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q20-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q20-retry"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "The fraction workshop",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "An apple is cut into 4 equal parts. The 4 quarters (4/4) make the whole apple again.",
+  "year": "Class 3",
+  "app": "little-steps",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-l-atelier-des-fractions-completion"
+    }
+  }
+}

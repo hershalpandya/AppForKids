@@ -1,0 +1,1249 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["fractions"]
+    }
+  ],
+  "completionMessage": "Knap, je hebt gelijke breuken gevonden en weer het geheel gemaakt.",
+  "id": "l-atelier-des-fractions",
+  "instructions": "Kijk naar de tekening of lees het verhaaltje. Tik op je antwoord.",
+  "objective": "Zoek gelijke breuken en maak weer het geheel.",
+  "questions": [
+    {
+      "answer": "1/2",
+      "cakeDiagrams": [
+        {
+          "description": "Vierkante taart, gesneden langs de 2 diagonalen. Twee van de 4 delen hebben roze glazuur.",
+          "highlighted": 2,
+          "parts": 4,
+          "shape": "square"
+        }
+      ],
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Je hebt gezien dat de twee roze vierden samen een half zijn.",
+      "prompt": "Deze taart is in vierden gesneden. Welke andere breuk is even groot als de twee roze delen?",
+      "retryFeedback": "Leg de roze delen in je hoofd samen. Vergelijk ze met de hele taart.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Deze ronde taart is in vierden gesneden. Welke andere breuk is even groot als de twee roze delen?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt gezien dat de twee roze vierden samen een half zijn.",
+          "retryFeedback": "Leg de roze delen in je hoofd samen. Vergelijk ze met de hele taart.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 2,
+              "description": "Ronde taart in 4 gelijke delen. Twee van de 4 delen hebben roze glazuur."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q1-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-q1-correct"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-1"
+            }
+          }
+        },
+        {
+          "prompt": "Deze taart is in achtsten gesneden. Welke andere breuk is even groot als de twee roze delen?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt gezien dat de twee roze achtsten samen een vierde zijn.",
+          "retryFeedback": "Leg de roze delen in je hoofd samen. Vergelijk ze met de hele taart.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 2,
+              "description": "Ronde taart in 8 gelijke delen. Twee van de 8 delen hebben roze glazuur."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q1-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-5"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-73"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q1-retry"
+        }
+      }
+    },
+    {
+      "answer": "1",
+      "choices": ["2", "3", "1"],
+      "correctFeedback": "Je hebt het vierde gevonden dat ontbreekt om de plank af te maken.",
+      "prompt": "Een plank bestaat uit 4 vierden. Je hebt er al 3 gelegd. Hoeveel vierden ontbreken?",
+      "retryFeedback": "Begin bij drie vierden en tel tot het geheel.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Een puzzel bestaat uit 8 achtsten. Je hebt er al 6 gelegd. Hoeveel achtsten ontbreken?",
+          "visualRows": [],
+          "choices": ["4", "2", "6"],
+          "answer": "2",
+          "correctFeedback": "Je hebt de 2 achtsten gevonden die ontbreken om de puzzel af te maken.",
+          "retryFeedback": "Begin bij zes achtsten en tel tot het geheel.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-74"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-75"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-165"
+            }
+          }
+        },
+        {
+          "prompt": "Een sierrand bestaat uit 4 vierden. Je hebt er al 1 gelegd. Hoeveel vierden ontbreken?",
+          "visualRows": [],
+          "choices": ["3", "1", "2"],
+          "answer": "3",
+          "correctFeedback": "Je hebt de 3 vierden gevonden die ontbreken om de sierrand af te maken.",
+          "retryFeedback": "Begin bij een vierde en tel tot het geheel.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-76"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-77"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-78"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q2-retry"
+        }
+      }
+    },
+    {
+      "answer": "2/8",
+      "choices": ["1/8", "2/8", "4/8"],
+      "correctFeedback": "Je hebt 2 zwarte vakjes van de 8 geteld.",
+      "prompt": "Op de strook zijn twee kleine vakjes een vierde. Welke breuk in achtsten toont het zwarte deel?",
+      "retryFeedback": "Tel de kleine zwarte vakjes om de breuk in achtsten te schrijven.",
+      "visualRows": ["■ ■ □ □ □ □ □ □"],
+      "variations": [
+        {
+          "prompt": "Op de strook zijn vier kleine vakjes een half. Welke breuk in achtsten toont het zwarte deel?",
+          "visualRows": ["■ ■ ■ ■ □ □ □ □"],
+          "choices": ["8/8", "2/8", "4/8"],
+          "answer": "4/8",
+          "correctFeedback": "Je hebt 4 zwarte vakjes van de 8 geteld.",
+          "retryFeedback": "Tel de kleine zwarte vakjes om de breuk in achtsten te schrijven.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q3-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-79"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-80"
+            }
+          }
+        },
+        {
+          "prompt": "Op de strook is elk klein vakje een achtste. Welke breuk in achtsten toont het zwarte deel?",
+          "visualRows": ["■ ■ ■ ■ ■ ■ □ □"],
+          "choices": ["2/8", "6/8", "8/8"],
+          "answer": "6/8",
+          "correctFeedback": "Je hebt 6 zwarte vakjes van de 8 geteld.",
+          "retryFeedback": "Tel de kleine zwarte vakjes om de breuk in achtsten te schrijven.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q3-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-81"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-82"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q3-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "1/2", "1/8"],
+      "correctFeedback": "Je hebt de andere helft van de tas gevonden.",
+      "prompt": "De tas is half vol. Welke breuk van de tas moet je nog bijgieten?",
+      "retryFeedback": "Stel je de tas voor in twee helften waar evenveel in kan.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Het glas is voor drie vierden vol. Welke breuk van het glas moet je nog bijgieten?",
+          "visualRows": [],
+          "choices": ["1/2", "3/4", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt het vierde gevonden dat ontbreekt om het glas te vullen.",
+          "retryFeedback": "Stel je het glas voor in vier delen waar evenveel in kan. Tel de lege delen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-26"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-83"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-84"
+            }
+          }
+        },
+        {
+          "prompt": "De pot is voor 4/8 gevuld. Welke breuk van de pot moet je nog bijgieten?",
+          "visualRows": [],
+          "choices": ["4/8", "1/8", "8/8"],
+          "answer": "4/8",
+          "correctFeedback": "Je hebt de 4 achtsten gevonden die ontbreken om de pot te vullen.",
+          "retryFeedback": "Stel je de pot voor in acht delen waar evenveel in kan. Tel de lege delen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-30"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-85"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-86"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q4-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q4-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q4-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Je hebt gezien dat de 4 rode kaarten de helft van de 8 kaarten zijn.",
+      "prompt": "Van 8 kaarten zijn er 4 rood. Welke andere breuk zegt hetzelfde?",
+      "retryFeedback": "Stel je twee even grote stapels voor. Hoeveel stapels zijn rood?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Van 8 kaarten zijn er 2 rood. Welke andere breuk zegt hetzelfde?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt gezien dat de 2 rode kaarten een vierde van de 8 kaarten zijn.",
+          "retryFeedback": "Stel je vier even grote stapels voor. Hoeveel stapels zijn rood?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-87"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-88"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-89"
+            }
+          }
+        },
+        {
+          "prompt": "Van 4 fiches zijn er 2 blauw. Welke breuk van de fiches is blauw?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt gezien dat de 2 blauwe fiches de helft van de 4 fiches zijn.",
+          "retryFeedback": "Stel je twee even grote stapels voor. Hoeveel stapels zijn blauw?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-90"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-91"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-92"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q5-retry"
+        }
+      }
+    },
+    {
+      "answer": "3",
+      "choices": ["5", "8", "3"],
+      "correctFeedback": "Je hebt de 5 delen aangevuld met 3 andere delen.",
+      "prompt": "Je hebt 5 achtsten van een vlag genaaid. Hoeveel achtsten ontbreken nog?",
+      "retryFeedback": "Tel de delen die ontbreken om aan 8 te komen.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je hebt 3 achtsten van een muur geverfd. Hoeveel achtsten ontbreken nog?",
+          "visualRows": [],
+          "choices": ["3", "5", "8"],
+          "answer": "5",
+          "correctFeedback": "Je hebt de 3 delen aangevuld met 5 andere delen.",
+          "retryFeedback": "Tel de delen die ontbreken om aan 8 te komen.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q6-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-93"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-94"
+            }
+          }
+        },
+        {
+          "prompt": "Je hebt 2 achtsten van een sjaal gebreid. Hoeveel achtsten ontbreken nog?",
+          "visualRows": [],
+          "choices": ["6", "2", "8"],
+          "answer": "6",
+          "correctFeedback": "Je hebt de 2 delen aangevuld met 6 andere delen.",
+          "retryFeedback": "Tel de delen die ontbreken om aan 8 te komen.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q6-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-95"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-166"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q6-retry"
+        }
+      }
+    },
+    {
+      "answer": "6",
+      "choices": ["3", "8", "6"],
+      "correctFeedback": "Je hebt bij elk van de 3 vierden 2 stukjes geteld. Dat is 6.",
+      "prompt": "Elk vierde van een meloen is in 2 stukjes gesneden. Hoeveel stukjes zijn 3 vierden?",
+      "retryFeedback": "Tel per 2 voor elk van de drie vierden.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Elk vierde van een taart is in 2 kleine delen gesneden. Hoeveel kleine delen zijn 2 vierden?",
+          "visualRows": [],
+          "choices": ["6", "2", "4"],
+          "answer": "4",
+          "correctFeedback": "Je hebt bij elk van de 2 vierden 2 kleine delen geteld. Dat is 4.",
+          "retryFeedback": "Tel per 2 voor elk van de twee vierden.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-96"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-97"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-98"
+            }
+          }
+        },
+        {
+          "prompt": "Elk vierde van een cake is in 2 kleine delen gesneden. Hoeveel kleine delen zijn 4 vierden?",
+          "visualRows": [],
+          "choices": ["8", "6", "4"],
+          "answer": "8",
+          "correctFeedback": "Je hebt bij elk van de 4 vierden 2 kleine delen geteld. Dat is 8.",
+          "retryFeedback": "Tel per 2 voor elk van de vier vierden.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-99"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-100"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-101"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q7-retry"
+        }
+      }
+    },
+    {
+      "answer": "8/8",
+      "cakeDiagrams": [
+        {
+          "description": "Ronde taart in gelijke delen. Alle delen hebben roze glazuur.",
+          "highlighted": 8,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "choices": ["7/8", "8/8", "1/8"],
+      "correctFeedback": "Je hebt de hele taart herkend in de 8 roze delen.",
+      "prompt": "Welke breuk toont alle roze delen van deze taart?",
+      "retryFeedback": "Tel alle roze delen en vergelijk met het totaal aantal delen.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Deze ronde taart is in vierden gesneden. Welke breuk toont alle roze delen?",
+          "visualRows": [],
+          "choices": ["1/4", "4/4", "3/4"],
+          "answer": "4/4",
+          "correctFeedback": "Je hebt de hele taart herkend in de 4 roze delen.",
+          "retryFeedback": "Tel alle roze delen en vergelijk met het totaal aantal delen.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 4,
+              "description": "Ronde taart in gelijke delen. Alle delen hebben roze glazuur."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q8-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-51"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-102"
+            }
+          }
+        },
+        {
+          "prompt": "Welke breuk toont alle roze delen van deze vierkante taart?",
+          "visualRows": [],
+          "choices": ["2/2", "1/2", "2/4"],
+          "answer": "2/2",
+          "correctFeedback": "Je hebt de hele taart herkend in de 2 roze delen.",
+          "retryFeedback": "Tel alle roze delen en vergelijk met het totaal aantal delen.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 2,
+              "highlighted": 2,
+              "description": "Vierkante taart in gelijke delen. Alle delen hebben roze glazuur."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q8-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-103"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-104"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q8-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["2", "1", "4"],
+      "correctFeedback": "Je hebt de vierden per twee samengenomen. Het zijn twee halven.",
+      "prompt": "Hoeveel halve meters zijn 4 vierden van een meter?",
+      "retryFeedback": "Neem de vierden per twee om halven te maken.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoeveel halven zijn 2 vierden van een pizza?",
+          "visualRows": [],
+          "choices": ["2", "4", "1"],
+          "answer": "1",
+          "correctFeedback": "Je hebt 2 vierden samengenomen. Het is een half.",
+          "retryFeedback": "Neem de vierden per twee om halven te maken.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q9-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-105"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-106"
+            }
+          }
+        },
+        {
+          "prompt": "Hoeveel vierden van een liter zijn 4 achtsten van een liter?",
+          "visualRows": [],
+          "choices": ["4", "2", "1"],
+          "answer": "2",
+          "correctFeedback": "Je hebt de achtsten per twee samengenomen. Het zijn twee vierden.",
+          "retryFeedback": "Neem de achtsten per twee om vierden te maken.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-107"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-108"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-109"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q9-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/4", "1/2", "3/4"],
+      "correctFeedback": "Je hebt het vierde gevonden dat de liter vol maakt.",
+      "prompt": "Je hebt al drie vierden van een liter. Welke breuk van de liter ontbreekt om een liter te hebben?",
+      "retryFeedback": "Stel je vier glazen voor met elk een vierde liter. Zoek wat je nog moet gieten.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je hebt al zeven achtsten van een liter. Welke breuk van de liter ontbreekt om een liter te hebben?",
+          "visualRows": [],
+          "choices": ["7/8", "1/4", "1/8"],
+          "answer": "1/8",
+          "correctFeedback": "Je hebt het achtste gevonden dat de liter vol maakt.",
+          "retryFeedback": "Stel je acht glazen voor met elk een achtste liter. Zoek wat je nog moet gieten.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-110"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-111"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-112"
+            }
+          }
+        },
+        {
+          "prompt": "Je hebt al een vierde van een liter. Welke breuk van de liter ontbreekt om een liter te hebben?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "1/2"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt de drie vierden gevonden die de liter vol maken.",
+          "retryFeedback": "Stel je vier glazen voor met elk een vierde liter. Zoek wat je nog moet gieten.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-67"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-167"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q10-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q10-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q10-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["1", "4", "2"],
+      "correctFeedback": "Je hebt 2 vierden samengelegd. Ze zijn een half.",
+      "prompt": "Hoeveel vierden zijn de helft van een fles?",
+      "retryFeedback": "Stel je voor dat je elke helft nog eens in twee verdeelt.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoeveel achtsten zijn een vierde van een pizza?",
+          "visualRows": [],
+          "choices": ["1", "2", "4"],
+          "answer": "2",
+          "correctFeedback": "Je hebt 2 achtsten samengelegd. Ze zijn een vierde.",
+          "retryFeedback": "Stel je voor dat je elk vierde nog eens in twee verdeelt.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-69"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-113"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-114"
+            }
+          }
+        },
+        {
+          "prompt": "Hoeveel achtsten zijn de helft van een reep chocolade?",
+          "visualRows": [],
+          "choices": ["2", "8", "4"],
+          "answer": "4",
+          "correctFeedback": "Je hebt 4 achtsten samengelegd. Ze zijn een half.",
+          "retryFeedback": "Stel je voor dat je elke helft nog eens in vier verdeelt.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-72"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-115"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-116"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q11-retry"
+        }
+      }
+    },
+    {
+      "answer": "4",
+      "choices": ["2", "4", "8"],
+      "correctFeedback": "Je hebt 4 kwartieren samengelegd. Samen zijn ze een heel uur.",
+      "prompt": "Hoeveel kwartieren heb je nodig voor een heel uur?",
+      "retryFeedback": "Stel je de wijzerplaat voor in kwartieren. Tel de stukken van de wijzerplaat.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoeveel halve uren heb je nodig voor een heel uur?",
+          "visualRows": [],
+          "choices": ["4", "1", "2"],
+          "answer": "2",
+          "correctFeedback": "Je hebt 2 halve uren samengelegd. Samen zijn ze een heel uur.",
+          "retryFeedback": "Stel je de wijzerplaat voor in helften. Tel de stukken van de wijzerplaat.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-117"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-118"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-119"
+            }
+          }
+        },
+        {
+          "prompt": "Hoeveel vierden van een liter heb je nodig voor een hele liter?",
+          "visualRows": [],
+          "choices": ["4", "2", "8"],
+          "answer": "4",
+          "correctFeedback": "Je hebt 4 vierden van een liter samengelegd. Samen zijn ze een hele liter.",
+          "retryFeedback": "Stel je de liter voor in vierden. Tel de delen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-120"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-121"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-122"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q12-retry"
+        }
+      }
+    },
+    {
+      "answer": "2/4",
+      "choices": ["1/4", "2/4", "4/4"],
+      "correctFeedback": "Je hebt de achtsten per twee samengenomen. Dezelfde oppervlakte is 2/4.",
+      "prompt": "Je neemt 4 van de 8 even grote stukken van een rechthoek. Welke breuk in vierden is even groot?",
+      "retryFeedback": "Neem de stukken die je hebt per twee samen. Tel dan je groepjes.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je neemt 2 van de 8 even grote stukken van een plaat. Welke breuk in vierden is even groot?",
+          "visualRows": [],
+          "choices": ["1/4", "2/4", "4/4"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt de achtsten per twee samengenomen. Dezelfde oppervlakte is 1/4.",
+          "retryFeedback": "Neem de stukken die je hebt per twee samen. Tel dan je groepjes.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q13-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-123"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-124"
+            }
+          }
+        },
+        {
+          "prompt": "Je neemt 6 van de 8 even grote stukken van een rechthoekige taart. Welke breuk in vierden is even groot?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "2/4"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt de achtsten per twee samengenomen. Dezelfde oppervlakte is 3/4.",
+          "retryFeedback": "Neem de stukken die je hebt per twee samen. Tel dan je groepjes.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q13-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-125"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-126"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q13-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q13-retry"
+        }
+      }
+    },
+    {
+      "answer": "6/8",
+      "choices": ["6/8", "2/8", "8/8"],
+      "correctFeedback": "Je hebt de 6 opgegeten delen van de 8 gevonden.",
+      "prompt": "Er blijven 2 achtsten van een reep chocolade over. Welke breuk is opgegeten?",
+      "retryFeedback": "Stel je 8 delen voor. Leg de 2 die overblijven opzij.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Er blijven 3 achtsten van een pizza over. Welke breuk is opgegeten?",
+          "visualRows": [],
+          "choices": ["3/8", "8/8", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "Je hebt de 5 opgegeten delen van de 8 gevonden.",
+          "retryFeedback": "Stel je 8 delen voor. Leg de 3 die overblijven opzij.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-127"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-128"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-129"
+            }
+          }
+        },
+        {
+          "prompt": "Er blijft 1 vierde van een cake over. Welke breuk is opgegeten?",
+          "visualRows": [],
+          "choices": ["3/4", "1/4", "4/4"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt de 3 opgegeten delen van de 4 gevonden.",
+          "retryFeedback": "Stel je 4 delen voor. Leg het deel dat overblijft opzij.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-131"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-168"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q14-retry"
+        }
+      }
+    },
+    {
+      "answer": "2/2",
+      "choices": ["1/2", "2/4", "2/2"],
+      "correctFeedback": "Je hebt een volle drinkbus herkend. Twee halven vullen die ook.",
+      "prompt": "Een drinkbus is voor 4/4 gevuld. Welke andere breuk is evenveel?",
+      "retryFeedback": "Vraag je af of de drinkbus vol is. Zoek evenveel in halven.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Een fles is voor 2/2 gevuld. Welke andere breuk is evenveel?",
+          "visualRows": [],
+          "choices": ["2/4", "4/4", "1/2"],
+          "answer": "4/4",
+          "correctFeedback": "Je hebt een volle fles herkend. Vier vierden vullen die ook.",
+          "retryFeedback": "Vraag je af of de fles vol is. Zoek evenveel in vierden.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-132"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-133"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-134"
+            }
+          }
+        },
+        {
+          "prompt": "Een emmer is voor 8/8 gevuld. Welke andere breuk is evenveel?",
+          "visualRows": [],
+          "choices": ["2/2", "4/8", "1/8"],
+          "answer": "2/2",
+          "correctFeedback": "Je hebt een volle emmer herkend. Twee halven vullen die ook.",
+          "retryFeedback": "Vraag je af of de emmer vol is. Zoek evenveel in halven.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-135"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-136"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-137"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q15-retry"
+        }
+      }
+    },
+    {
+      "answer": "5/8",
+      "choices": ["3/8", "7/8", "5/8"],
+      "correctFeedback": "Je hebt de 5 delen geteld die van de 8 overblijven.",
+      "prompt": "Fien neemt 1/8 van een pak kaarten. Seppe neemt 2/8 van hetzelfde pak. Welke breuk blijft over voor de anderen?",
+      "retryFeedback": "Stel je 8 delen voor. Leg die van Fien opzij en dan die van Seppe.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Lotte neemt 2/8 van een taart. Tom neemt 3/8 van dezelfde taart. Welke breuk blijft over voor de anderen?",
+          "visualRows": [],
+          "choices": ["5/8", "3/8", "1/8"],
+          "answer": "3/8",
+          "correctFeedback": "Je hebt de 3 delen geteld die van de 8 overblijven.",
+          "retryFeedback": "Stel je 8 delen voor. Leg die van Lotte opzij en dan die van Tom.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-138"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-139"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-140"
+            }
+          }
+        },
+        {
+          "prompt": "Mila neemt 1/4 van een taart. Wout neemt ook 1/4 van dezelfde taart. Welke breuk blijft over voor de anderen?",
+          "visualRows": [],
+          "choices": ["2/4", "1/4", "3/4"],
+          "answer": "2/4",
+          "correctFeedback": "Je hebt de 2 delen geteld die van de 4 overblijven.",
+          "retryFeedback": "Stel je 4 delen voor. Leg dat van Mila opzij en dan dat van Wout.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-141"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-142"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-143"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q16-retry"
+        }
+      }
+    },
+    {
+      "answer": "4",
+      "choices": ["2", "4", "8"],
+      "correctFeedback": "Je hebt 4 niveaus van de 8 gevonden. Dat is de helft van de hoogte.",
+      "prompt": "Het water komt tot de helft van de hoogte van een aquarium. Stel je 8 even hoge niveaus voor. Hoeveel zijn er gevuld?",
+      "retryFeedback": "Verdeel de niveaus in twee even grote groepen.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Het water komt tot de helft van de hoogte van een emmer. Stel je 4 even hoge niveaus voor. Hoeveel zijn er gevuld?",
+          "visualRows": [],
+          "choices": ["4", "1", "2"],
+          "answer": "2",
+          "correctFeedback": "Je hebt 2 niveaus van de 4 gevonden. Dat is de helft van de hoogte.",
+          "retryFeedback": "Verdeel de niveaus in twee even grote groepen.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q17-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-144"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-145"
+            }
+          }
+        },
+        {
+          "prompt": "Het water komt tot een vierde van de hoogte van een glas. Stel je 8 even hoge niveaus voor. Hoeveel zijn er gevuld?",
+          "visualRows": [],
+          "choices": ["8", "2", "4"],
+          "answer": "2",
+          "correctFeedback": "Je hebt 2 niveaus van de 8 gevonden. Dat is een vierde van de hoogte.",
+          "retryFeedback": "Verdeel de niveaus in vier even grote groepen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-146"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-147"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-148"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q17-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q17-retry"
+        }
+      }
+    },
+    {
+      "answer": "4/4",
+      "choices": ["4/4", "3/4", "2/4"],
+      "correctFeedback": "Je hebt twee rode vierden, een blauw en een groen samengelegd. Dat is 4/4.",
+      "prompt": "Een slinger is voor de helft rood en voor een vierde blauw. Het laatste vierde is groen. Welke breuk in vierden is de hele slinger?",
+      "retryFeedback": "Stel je de rode helft voor in twee vierden en tel dan de andere vierden erbij.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Een vlag is voor de helft blauw en voor een vierde wit. Welke breuk in vierden is het blauwe en witte deel samen?",
+          "visualRows": [],
+          "choices": ["4/4", "3/4", "1/4"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt twee blauwe vierden en een wit samengelegd. Dat is 3/4.",
+          "retryFeedback": "Stel je de blauwe helft voor in twee vierden en tel dan het witte vierde erbij.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-149"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-150"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-151"
+            }
+          }
+        },
+        {
+          "prompt": "Een tapijt is voor de helft groen en voor twee vierden geel. Welke breuk in vierden is het hele tapijt?",
+          "visualRows": [],
+          "choices": ["2/4", "3/4", "4/4"],
+          "answer": "4/4",
+          "correctFeedback": "Je hebt twee groene en twee gele vierden samengelegd. Dat is 4/4.",
+          "retryFeedback": "Stel je de groene helft voor in twee vierden en tel dan de gele vierden erbij.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-152"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-153"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-154"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q18-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4 liter",
+      "choices": ["1/4 liter", "1/2 liter", "1/8 liter"],
+      "correctFeedback": "Je hebt een vierde liter gekozen. Dat is evenveel als twee achtsten.",
+      "prompt": "Voor een recept heb je twee achtsten van een liter nodig. In welk glas kan precies evenveel?",
+      "retryFeedback": "Stel je de liter voor in achtsten. Neem die delen per twee om vierden te maken.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Voor een recept heb je vier achtsten van een liter nodig. In welk glas kan precies evenveel?",
+          "visualRows": [],
+          "choices": ["1/4 liter", "1/8 liter", "1/2 liter"],
+          "answer": "1/2 liter",
+          "correctFeedback": "Je hebt een halve liter gekozen. Dat is evenveel als vier achtsten.",
+          "retryFeedback": "Stel je de liter voor in achtsten. Neem die delen per vier om halven te maken.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-155"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-156"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-169"
+            }
+          }
+        },
+        {
+          "prompt": "Voor een recept heb je zes achtsten van een liter nodig. In welk glas kan precies evenveel?",
+          "visualRows": [],
+          "choices": ["1/2 liter", "3/4 liter", "1/4 liter"],
+          "answer": "3/4 liter",
+          "correctFeedback": "Je hebt drie vierden van een liter gekozen. Dat is evenveel als zes achtsten.",
+          "retryFeedback": "Stel je de liter voor in achtsten. Neem die delen per twee om vierden te maken.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-157"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-158"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q19-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4 meter",
+      "choices": ["1/2 meter", "1/8 meter", "1/4 meter"],
+      "correctFeedback": "Je hebt het laatste vierde van de meter gevonden.",
+      "prompt": "Je hebt al een halve meter lint. Je doet er een vierde meter bij. Hoeveel ontbreekt er voor een meter?",
+      "retryFeedback": "Verdeel je halve meter in vierden. Tel er dan het vierde bij dat je al hebt gelegd.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je hebt al een vierde meter draad. Je doet er een vierde meter bij. Hoeveel ontbreekt er voor een meter?",
+          "visualRows": [],
+          "choices": ["1/4 meter", "1/8 meter", "1/2 meter"],
+          "answer": "1/2 meter",
+          "correctFeedback": "Je hebt de twee ontbrekende vierden van de meter gevonden. Samen zijn ze een halve meter.",
+          "retryFeedback": "Tel je twee vierden van een meter en zoek wat ontbreekt om aan vier vierden te komen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-159"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-160"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-161"
+            }
+          }
+        },
+        {
+          "prompt": "Je hebt al een halve liter sap. Je giet er een vierde liter bij. Hoeveel ontbreekt er voor een liter?",
+          "visualRows": [],
+          "choices": ["1/2 liter", "1/4 liter", "1/8 liter"],
+          "answer": "1/4 liter",
+          "correctFeedback": "Je hebt het laatste vierde van de liter gevonden.",
+          "retryFeedback": "Verdeel je halve liter in vierden. Tel er dan het vierde bij dat je al hebt gegoten.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-162"
+            },
+            "retryFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-163"
+            },
+            "correctFeedback": {
+              "clip": "game-l-atelier-des-fractions-variation-audio-164"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-l-atelier-des-fractions-q20-correct"
+        },
+        "prompt": {
+          "clip": "game-l-atelier-des-fractions-q20-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-l-atelier-des-fractions-q20-retry"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "De breukenwerkplaats",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Een appel is in 4 gelijke delen gesneden. De 4 vierden (4/4) zijn samen weer de hele appel.",
+  "year": "Leerjaar 3",
+  "app": "kleine-stapjes",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-l-atelier-des-fractions-completion"
+    }
+  }
+}

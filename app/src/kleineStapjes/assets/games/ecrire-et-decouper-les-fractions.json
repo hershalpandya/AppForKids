@@ -1,0 +1,1261 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["fractions"]
+    }
+  ],
+  "completionMessage": "Knap, je hebt breuken gelezen en elke verdeling gevolgd.",
+  "id": "ecrire-et-decouper-les-fractions",
+  "instructions": "Kijk naar de tekening of lees het verhaaltje. Tik op je antwoord.",
+  "objective": "Een breuk lezen en het geheel in gelijke delen verdelen.",
+  "questions": [
+    {
+      "answer": "5",
+      "choices": ["5", "8", "3"],
+      "correctFeedback": "Je hebt de 5 gevonden. Dat is de teller.",
+      "prompt": "Welk getal in 5/8 zegt hoeveel delen je neemt?",
+      "retryFeedback": "Kijk naar het getal vóór de breukstreep.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Welk getal in 3/4 zegt hoeveel delen je neemt?",
+          "visualRows": [],
+          "choices": ["4", "3", "1"],
+          "answer": "3",
+          "correctFeedback": "Je hebt de 3 gevonden. Dat is de teller.",
+          "retryFeedback": "Kijk naar het getal vóór de breukstreep.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-1"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-127"
+            }
+          }
+        },
+        {
+          "prompt": "Welk getal in 2/8 zegt hoeveel delen genomen zijn?",
+          "visualRows": [],
+          "choices": ["2", "8", "6"],
+          "answer": "2",
+          "correctFeedback": "Je hebt de 2 gevonden. Dat is de teller.",
+          "retryFeedback": "Kijk naar het getal vóór de breukstreep.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-6"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-128"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
+        }
+      }
+    },
+    {
+      "answer": "Gelijk",
+      "choices": ["Verschillend", "Zomaar", "Gelijk"],
+      "correctFeedback": "Je hebt het belangrijkste onthouden: de delen van een breuk zijn gelijk.",
+      "prompt": "Een breuk toont delen van een geheel. Hoe zijn die delen?",
+      "retryFeedback": "Denk aan een taart die vrienden delen. Iedereen moet evenveel krijgen.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je verdeelt een pizza in vierden. Hoe moeten de delen zijn?",
+          "visualRows": [],
+          "choices": ["Gelijk", "Heel klein", "Verschillend"],
+          "answer": "Gelijk",
+          "correctFeedback": "Je hebt het belangrijkste onthouden: vierden zijn gelijke delen.",
+          "retryFeedback": "Denk aan vrienden die een pizza delen. Iedereen moet evenveel krijgen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-129"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-131"
+            }
+          }
+        },
+        {
+          "prompt": "Een breuk verdeelt het geheel. Wat weet je over de grootte van de delen?",
+          "visualRows": [],
+          "choices": [
+            "Ze zijn verschillend groot",
+            "Ze zijn even groot",
+            "Ze zijn zomaar gekozen"
+          ],
+          "answer": "Ze zijn even groot",
+          "correctFeedback": "Je hebt het belangrijkste onthouden: de delen van een breuk zijn even groot.",
+          "retryFeedback": "Denk aan chocolade die broers en zussen delen. Iedereen wil evenveel.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-17"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-132"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-133"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q2-retry"
+        }
+      }
+    },
+    {
+      "answer": "4",
+      "choices": ["3", "4", "8"],
+      "correctFeedback": "Je hebt 4 gekozen. De noemer telt alle gelijke delen.",
+      "prompt": "Je knipt een touw in 4 gelijke delen en gebruikt er 3. Welke noemer schrijf je?",
+      "retryFeedback": "Zoek in hoeveel delen het hele touw verdeeld is.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je knipt een lint in 8 gelijke delen en gebruikt er 5. Welke noemer schrijf je?",
+          "visualRows": [],
+          "choices": ["8", "5", "3"],
+          "answer": "8",
+          "correctFeedback": "Je hebt 8 gekozen. De noemer telt alle gelijke delen.",
+          "retryFeedback": "Zoek in hoeveel delen het hele lint verdeeld is.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-134"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-135"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-136"
+            }
+          }
+        },
+        {
+          "prompt": "Je verdeelt een brood in 2 gelijke delen en eet er 1 op. Welke noemer schrijf je?",
+          "visualRows": [],
+          "choices": ["1", "4", "2"],
+          "answer": "2",
+          "correctFeedback": "Je hebt 2 gekozen. De noemer telt alle gelijke delen.",
+          "retryFeedback": "Zoek in hoeveel delen het hele brood verdeeld is.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-137"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-138"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-139"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q3-retry"
+        }
+      }
+    },
+    {
+      "answer": "4 gelijke delen",
+      "choices": ["Ongelijke delen", "4 gelijke delen", "2 gelijke delen"],
+      "correctFeedback": "Je hebt 4 gelijke delen gekozen. Elk deel is een vierde.",
+      "prompt": "Welke verdeling toont vierden van een taart?",
+      "retryFeedback": "Voor vierden heb je 4 delen nodig die even groot zijn.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Welke verdeling toont achtsten van een pizza?",
+          "visualRows": [],
+          "choices": [
+            "8 gelijke delen",
+            "8 ongelijke delen",
+            "4 gelijke delen"
+          ],
+          "answer": "8 gelijke delen",
+          "correctFeedback": "Je hebt 8 gelijke delen gekozen. Elk deel is een achtste.",
+          "retryFeedback": "Voor achtsten heb je 8 delen nodig die even groot zijn.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-30"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-141"
+            }
+          }
+        },
+        {
+          "prompt": "Welke verdeling toont halven van een blad?",
+          "visualRows": [],
+          "choices": [
+            "2 ongelijke delen",
+            "4 gelijke delen",
+            "2 gelijke delen"
+          ],
+          "answer": "2 gelijke delen",
+          "correctFeedback": "Je hebt 2 gelijke delen gekozen. Elk deel is een half.",
+          "retryFeedback": "Voor halven heb je 2 delen nodig die even groot zijn.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-36"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-142"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-143"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q4-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q4-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q4-retry"
+        }
+      }
+    },
+    {
+      "answer": "8",
+      "choices": ["8", "7", "1"],
+      "correctFeedback": "Je hebt de 8 gevonden. Die staat na de breukstreep.",
+      "prompt": "Welk getal in 7/8 is de noemer?",
+      "retryFeedback": "Zoek het getal dat alle gelijke delen telt.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Welk getal in 3/4 is de noemer?",
+          "visualRows": [],
+          "choices": ["3", "4", "1"],
+          "answer": "4",
+          "correctFeedback": "Je hebt de 4 gevonden. Die staat na de breukstreep.",
+          "retryFeedback": "Zoek het getal dat alle gelijke delen telt.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-41"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-144"
+            }
+          }
+        },
+        {
+          "prompt": "Welk getal in 1/2 is de noemer?",
+          "visualRows": [],
+          "choices": ["2", "1", "3"],
+          "answer": "2",
+          "correctFeedback": "Je hebt de 2 gevonden. Die staat na de breukstreep.",
+          "retryFeedback": "Zoek het getal dat alle gelijke delen telt.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-145"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-146"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
+        }
+      }
+    },
+    {
+      "answer": "4",
+      "cakeDiagrams": [
+        {
+          "description": "Ronde taart in gelijke delen. Geen enkel deel heeft roze glazuur.",
+          "highlighted": 0,
+          "parts": 4,
+          "shape": "round"
+        }
+      ],
+      "choices": ["2", "8", "4"],
+      "correctFeedback": "Je hebt 4 gelijke delen geteld. Elk deel is een vierde.",
+      "prompt": "In hoeveel gelijke delen is deze taart gesneden?",
+      "retryFeedback": "Volg de snijlijnen en tel de delen.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoeveel gelijke delen zie je in deze ronde taart?",
+          "visualRows": [],
+          "choices": ["8", "4", "6"],
+          "answer": "8",
+          "correctFeedback": "Je hebt 8 gelijke delen geteld. Elk deel is een achtste.",
+          "retryFeedback": "Volg de snijlijnen en tel de delen.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 0,
+              "description": "Ronde taart in gelijke delen. Geen enkel deel heeft roze glazuur."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-45"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q6-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q8-correct"
+            }
+          }
+        },
+        {
+          "prompt": "In hoeveel gelijke delen is deze vierkante taart verdeeld?",
+          "visualRows": [],
+          "choices": ["4", "8", "2"],
+          "answer": "4",
+          "correctFeedback": "Je hebt 4 gelijke delen geteld. Elk deel is een vierde.",
+          "retryFeedback": "Tel de delen een voor een en volg de lijnen.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 4,
+              "highlighted": 0,
+              "description": "Vierkante taart in gelijke delen. Geen enkel deel heeft roze glazuur."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-46"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-147"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q6-retry"
+        }
+      }
+    },
+    {
+      "answer": "/",
+      "choices": ["2", "4", "/"],
+      "correctFeedback": "Je hebt de streep tussen de teller en de noemer gevonden.",
+      "prompt": "Welk teken in 2/4 is de breukstreep?",
+      "retryFeedback": "Kijk naar het teken tussen de twee getallen.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Welk teken in 3/8 is de breukstreep?",
+          "visualRows": [],
+          "choices": ["/", "3", "8"],
+          "answer": "/",
+          "correctFeedback": "Je hebt de streep tussen de teller en de noemer gevonden.",
+          "retryFeedback": "Kijk naar het teken tussen de twee getallen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-48"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q7-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q7-correct"
+            }
+          }
+        },
+        {
+          "prompt": "Welk teken in 1/2 staat tussen de twee getallen van de breuk?",
+          "visualRows": [],
+          "choices": ["1", "/", "2"],
+          "answer": "/",
+          "correctFeedback": "Je hebt de streep tussen de teller en de noemer gevonden.",
+          "retryFeedback": "Kijk naar het teken dat geen getal is.",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q7-correct"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-148"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-149"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q7-retry"
+        }
+      }
+    },
+    {
+      "answer": "8",
+      "cakeDiagrams": [
+        {
+          "description": "Vierkante taart in gelijke delen. Geen enkel deel heeft roze glazuur.",
+          "highlighted": 0,
+          "parts": 8,
+          "shape": "square"
+        }
+      ],
+      "choices": ["4", "8", "6"],
+      "correctFeedback": "Je hebt 8 gelijke delen geteld. Elk deel is een achtste.",
+      "prompt": "In hoeveel gelijke delen is deze vierkante taart gesneden?",
+      "retryFeedback": "Tel de delen een voor een, rond het midden.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoeveel gelijke delen zijn er in deze ronde taart?",
+          "visualRows": [],
+          "choices": ["4", "8", "2"],
+          "answer": "2",
+          "correctFeedback": "Je hebt 2 gelijke delen geteld. Elk deel is een half.",
+          "retryFeedback": "Volg de snijlijnen en tel de delen.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 2,
+              "highlighted": 0,
+              "description": "Ronde taart in gelijke delen. Geen enkel deel heeft roze glazuur."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-52"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q6-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q20-correct"
+            }
+          }
+        },
+        {
+          "prompt": "Hoeveel gelijke delen heeft deze ronde taart?",
+          "visualRows": [],
+          "choices": ["8", "2", "4"],
+          "answer": "4",
+          "correctFeedback": "Je hebt 4 gelijke delen geteld. Elk deel is een vierde.",
+          "retryFeedback": "Tel de delen een voor een, rond het midden.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 0,
+              "description": "Ronde taart in gelijke delen. Geen enkel deel heeft roze glazuur."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-53"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q8-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q8-retry"
+        }
+      }
+    },
+    {
+      "answer": "3",
+      "choices": ["3", "8", "1"],
+      "correctFeedback": "Je hebt de 3 vooraan gezet. Dat is het aantal genomen delen.",
+      "prompt": "Je schrijft drie achtsten. Wat zet je vóór de breukstreep?",
+      "retryFeedback": "Lees het eerste woord. Het zegt hoeveel delen je neemt.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je schrijft vijf achtsten. Wat zet je vóór de breukstreep?",
+          "visualRows": [],
+          "choices": ["8", "5", "1"],
+          "answer": "5",
+          "correctFeedback": "Je hebt de 5 vooraan gezet. Dat is het aantal genomen delen.",
+          "retryFeedback": "Lees het eerste woord. Het zegt hoeveel delen je neemt.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q9-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-150"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-151"
+            }
+          }
+        },
+        {
+          "prompt": "Je schrijft twee vierden. Welk getal zet je vóór de breukstreep?",
+          "visualRows": [],
+          "choices": ["2", "4", "1"],
+          "answer": "2",
+          "correctFeedback": "Je hebt de 2 vooraan gezet. Dat is het aantal genomen delen.",
+          "retryFeedback": "Lees het eerste woord. Het zegt hoeveel delen je neemt.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q9-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-152"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-153"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q9-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "Je hebt een half door 2 gedeeld: je krijgt een vierde.",
+      "prompt": "Je snijdt een half in 2 gelijke delen. Welke breuk van het geheel is elk klein deel?",
+      "retryFeedback": "Stel je voor dat je elk deel van het geheel in 2 gelijke delen snijdt. Hoeveel kleine delen zijn er dan samen?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je snijdt een vierde in 2 gelijke delen. Welke breuk van het geheel is elk klein deel?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/8",
+          "correctFeedback": "Je hebt een vierde door 2 gedeeld: je krijgt een achtste.",
+          "retryFeedback": "Stel je voor dat je elk deel van het geheel in 2 gelijke delen snijdt. Hoeveel kleine delen zijn er dan samen?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-154"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-155"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-156"
+            }
+          }
+        },
+        {
+          "prompt": "Een taart is in 2 gelijke delen gesneden. Je snijdt elk deel in 2 gelijke delen. Welke breuk van de taart is elk klein deel?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt elke helft in 2 gelijke delen gesneden: je krijgt vierden.",
+          "retryFeedback": "Stel je voor dat je elk deel van het geheel in 2 gelijke delen snijdt. Hoeveel kleine delen zijn er dan samen?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-157"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-155"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-158"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q10-correct"
+        }
+      }
+    },
+    {
+      "answer": "achtste",
+      "choices": ["vierde", "half", "achtste"],
+      "correctFeedback": "Je hebt een achtste gekozen: 1 deel van 8 gelijke delen.",
+      "prompt": "Een geheel is in 8 gelijke delen verdeeld. Welk woord past bij ‘een …’ voor één deel?",
+      "retryFeedback": "Denk aan het aantal gelijke delen. Welke naam hoort daarbij?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Een geheel is in 4 gelijke delen verdeeld. Welk woord past bij ‘een …’ voor één deel?",
+          "visualRows": [],
+          "choices": ["achtste", "vierde", "half"],
+          "answer": "vierde",
+          "correctFeedback": "Je hebt een vierde gekozen: 1 deel van 4 gelijke delen.",
+          "retryFeedback": "Denk aan het aantal gelijke delen. Welke naam hoort daarbij?",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-159"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-160"
+            }
+          }
+        },
+        {
+          "prompt": "Een geheel is in 2 gelijke delen verdeeld. Welk woord past bij ‘een …’ voor één deel?",
+          "visualRows": [],
+          "choices": ["vierde", "achtste", "half"],
+          "answer": "half",
+          "correctFeedback": "Je hebt een half gekozen: 1 deel van 2 gelijke delen.",
+          "retryFeedback": "Denk aan het aantal gelijke delen. Welke naam hoort daarbij?",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-161"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-162"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["4", "2", "8"],
+      "correctFeedback": "Gevonden: een vierde gedeeld door 2 is een achtste.",
+      "prompt": "Door hoeveel deel je om van een vierde naar een achtste te gaan?",
+      "retryFeedback": "Hoeveel achtsten heb je nodig voor een vierde?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Door hoeveel deel je om van een half naar een vierde te gaan?",
+          "visualRows": [],
+          "choices": ["8", "2", "4"],
+          "answer": "2",
+          "correctFeedback": "Gevonden: een half gedeeld door 2 is een vierde.",
+          "retryFeedback": "Hoeveel vierden heb je nodig voor een half?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-73"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-163"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-164"
+            }
+          }
+        },
+        {
+          "prompt": "Hoeveel achtsten heb je nodig voor een vierde?",
+          "visualRows": [],
+          "choices": ["4", "8", "2"],
+          "answer": "2",
+          "correctFeedback": "Gevonden: 2 achtsten zijn samen een vierde.",
+          "retryFeedback": "Teken een vierde en verdeel het in achtsten. Tel de kleine delen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q12-retry"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-165"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-166"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q12-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["8", "2", "6"],
+      "correctFeedback": "Je hebt 2 gekozen. Er zijn twee stukken gebruikt.",
+      "prompt": "Een lint is in 8 gelijke stukken verdeeld. Je gebruikt er 2. Wat is de teller?",
+      "retryFeedback": "Zoek hoeveel stukken gebruikt zijn.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Een plank is in 4 gelijke stukken gezaagd. Je verft er 3. Wat is de teller?",
+          "visualRows": [],
+          "choices": ["4", "1", "3"],
+          "answer": "3",
+          "correctFeedback": "Je hebt 3 gekozen. Er zijn drie stukken geverfd.",
+          "retryFeedback": "Zoek hoeveel stukken geverfd zijn.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-167"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-168"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-169"
+            }
+          }
+        },
+        {
+          "prompt": "Een weg is in 8 gelijke delen verdeeld. Je legt er 5 af. Wat is de teller?",
+          "visualRows": [],
+          "choices": ["5", "8", "3"],
+          "answer": "5",
+          "correctFeedback": "Je hebt 5 gekozen. Er zijn vijf delen afgelegd.",
+          "retryFeedback": "Zoek hoeveel delen afgelegd zijn.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-170"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-171"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-172"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q13-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q13-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q13-retry"
+        }
+      }
+    },
+    {
+      "answer": "8",
+      "choices": ["8", "2", "4"],
+      "correctFeedback": "Gevonden: 1 gedeeld door 8 is een achtste.",
+      "prompt": "Je verdeelt het geheel in één keer in achtsten. Door hoeveel deel je?",
+      "retryFeedback": "Hoeveel gelijke delen wil je krijgen in het geheel?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je verdeelt het geheel in één keer in vierden. Door hoeveel deel je?",
+          "visualRows": [],
+          "choices": ["2", "8", "4"],
+          "answer": "4",
+          "correctFeedback": "Gevonden: 1 gedeeld door 4 is een vierde.",
+          "retryFeedback": "Hoeveel gelijke delen wil je krijgen in het geheel?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-84"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-173"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-174"
+            }
+          }
+        },
+        {
+          "prompt": "Je verdeelt het geheel in één keer in halven. Door hoeveel deel je?",
+          "visualRows": [],
+          "choices": ["4", "2", "8"],
+          "answer": "2",
+          "correctFeedback": "Gevonden: 1 gedeeld door 2 is een half.",
+          "retryFeedback": "Hoeveel gelijke delen wil je krijgen in het geheel?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-175"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-173"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-176"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q14-retry"
+        }
+      }
+    },
+    {
+      "answer": "2/4",
+      "choices": ["4/2", "2/8", "2/4"],
+      "correctFeedback": "Je hebt 2/4 geschreven. Je neemt 2 van de 4 delen.",
+      "prompt": "Een verdeling geeft twee vierden. Hoe schrijf je die breuk?",
+      "retryFeedback": "Schrijf eerst hoeveel delen je neemt, dan hoeveel er in totaal zijn.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Een verdeling geeft vijf achtsten. Hoe schrijf je die breuk?",
+          "visualRows": [],
+          "choices": ["5/8", "8/5", "5/4"],
+          "answer": "5/8",
+          "correctFeedback": "Je hebt 5/8 geschreven. Je neemt 5 van de 8 delen.",
+          "retryFeedback": "Schrijf eerst hoeveel delen je neemt, dan hoeveel er in totaal zijn.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-89"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-177"
+            }
+          }
+        },
+        {
+          "prompt": "Een verdeling geeft zeven achtsten. Hoe schrijf je die breuk?",
+          "visualRows": [],
+          "choices": ["7/4", "7/8", "8/7"],
+          "answer": "7/8",
+          "correctFeedback": "Je hebt 7/8 geschreven. Je neemt 7 van de 8 delen.",
+          "retryFeedback": "Schrijf eerst hoeveel delen je neemt, dan hoeveel er in totaal zijn.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-178"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-179"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
+        }
+      }
+    },
+    {
+      "answer": "8",
+      "choices": ["4", "2", "8"],
+      "correctFeedback": "Je hebt de 8 achtsten genomen. Samen zijn ze weer het geheel.",
+      "prompt": "Hoeveel achtsten heb je nodig om weer het geheel te maken?",
+      "retryFeedback": "Voor het geheel moet je alle stukken nemen.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoeveel vierden heb je nodig om weer een heel lint te maken?",
+          "visualRows": [],
+          "choices": ["8", "4", "2"],
+          "answer": "4",
+          "correctFeedback": "Je hebt de 4 vierden genomen. Samen zijn ze weer het hele lint.",
+          "retryFeedback": "Voor het hele lint moet je alle stukken nemen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-180"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-181"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-182"
+            }
+          }
+        },
+        {
+          "prompt": "Hoeveel achtsten heb je nodig om weer een hele pizza te maken?",
+          "visualRows": [],
+          "choices": ["2", "8", "4"],
+          "answer": "8",
+          "correctFeedback": "Je hebt de 8 achtsten genomen. Samen zijn ze weer de hele pizza.",
+          "retryFeedback": "Voor de hele pizza moet je alle stukken nemen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-102"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-183"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-184"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q16-retry"
+        }
+      }
+    },
+    {
+      "answer": "De teller",
+      "choices": ["De noemer", "De teller", "De grootte van een deel"],
+      "correctFeedback": "Je hebt gezien dat de teller gelijk is. Beide breuken gaan over één deel.",
+      "prompt": "Wat is hetzelfde in 1/2 en 1/4?",
+      "retryFeedback": "Vergelijk eerst de getallen vóór de streep en dan die erna.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is hetzelfde in 1/8 en 1/4?",
+          "visualRows": [],
+          "choices": ["De teller", "De noemer", "De grootte van een deel"],
+          "answer": "De teller",
+          "correctFeedback": "Je hebt gezien dat de teller gelijk is. Beide breuken gaan over één deel.",
+          "retryFeedback": "Vergelijk eerst de getallen vóór de streep en dan die erna.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-105"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q17-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q17-correct"
+            }
+          }
+        },
+        {
+          "prompt": "Wat is hetzelfde in 3/4 en 3/8?",
+          "visualRows": [],
+          "choices": ["De grootte van een deel", "De noemer", "De teller"],
+          "answer": "De teller",
+          "correctFeedback": "Je hebt gezien dat de teller gelijk is. Beide breuken nemen 3 delen.",
+          "retryFeedback": "Vergelijk eerst de getallen vóór de streep en dan die erna.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-109"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q17-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-185"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q17-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q17-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q17-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["2", "4", "1"],
+      "correctFeedback": "Je hebt de 2 halven genomen. Samen zijn ze weer de hele taart.",
+      "prompt": "Hoeveel halven heb je nodig om weer een taart te maken?",
+      "retryFeedback": "Een taart in 2 gesneden: neem alle stukken.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoeveel halven heb je nodig om weer een hele pizza te maken?",
+          "visualRows": [],
+          "choices": ["1", "2", "4"],
+          "answer": "2",
+          "correctFeedback": "Je hebt de 2 halven genomen. Samen zijn ze weer de hele pizza.",
+          "retryFeedback": "Een pizza in 2 gesneden: neem alle stukken.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-111"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-186"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-187"
+            }
+          }
+        },
+        {
+          "prompt": "Hoeveel halven heb je nodig om weer een hele strook papier te maken?",
+          "visualRows": [],
+          "choices": ["4", "1", "2"],
+          "answer": "2",
+          "correctFeedback": "Je hebt de 2 halven genomen. Samen zijn ze weer de hele strook.",
+          "retryFeedback": "Een strook in 2 geknipt: neem alle stukken.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-114"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-188"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-189"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q18-retry"
+        }
+      }
+    },
+    {
+      "answer": "3/4",
+      "choices": ["3/4", "4/3", "3/8"],
+      "correctFeedback": "Je hebt 3 genomen delen van 4 gelijke delen geschreven.",
+      "prompt": "Welke breuk lees je als ‘drie vierden’?",
+      "retryFeedback": "Het eerste woord telt de genomen delen. Het laatste woord zegt hoeveel delen het geheel heeft.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Welke breuk lees je als ‘vijf achtsten’?",
+          "visualRows": [],
+          "choices": ["8/5", "5/8", "5/4"],
+          "answer": "5/8",
+          "correctFeedback": "Je hebt 5 genomen delen van 8 gelijke delen geschreven.",
+          "retryFeedback": "Het eerste woord telt de genomen delen. Het laatste woord zegt hoeveel delen het geheel heeft.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-190"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-191"
+            }
+          }
+        },
+        {
+          "prompt": "Welke breuk lees je als ‘twee achtsten’?",
+          "visualRows": [],
+          "choices": ["8/2", "2/8", "2/4"],
+          "answer": "2/8",
+          "correctFeedback": "Je hebt 2 genomen delen van 8 gelijke delen geschreven.",
+          "retryFeedback": "Het eerste woord telt de genomen delen. Het laatste woord zegt hoeveel delen het geheel heeft.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-192"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-193"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["4", "8", "2"],
+      "correctFeedback": "Je hebt 2 gelijke delen geteld. Elk deel is een half.",
+      "prompt": "In hoeveel gelijke delen is deze reep verdeeld?",
+      "retryFeedback": "Tel de vakjes van de reep.",
+      "visualRows": ["□ □"],
+      "variations": [
+        {
+          "prompt": "In hoeveel gelijke delen is deze balk verdeeld?",
+          "visualRows": ["□ □ □ □"],
+          "choices": ["8", "4", "2"],
+          "answer": "4",
+          "correctFeedback": "Je hebt 4 gelijke delen geteld. Elk deel is een vierde.",
+          "retryFeedback": "Tel de vakjes van de balk.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-124"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-194"
+            }
+          }
+        },
+        {
+          "prompt": "Hoeveel gelijke delen zie je samen in deze plaat?",
+          "visualRows": ["□ □ □ □", "□ □ □ □"],
+          "choices": ["4", "8", "6"],
+          "answer": "8",
+          "correctFeedback": "Je hebt 8 gelijke delen geteld. Elk deel is een achtste.",
+          "retryFeedback": "Tel de vakjes van elke rij en tel ze dan op.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-126"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q8-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-195"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q20-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q20-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q20-retry"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "Breuken schrijven en verdelen",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "In 3/8 zegt de 8 in hoeveel gelijke delen je verdeelt. De 3 zegt hoeveel delen je neemt.",
+  "year": "Leerjaar 3",
+  "app": "kleine-stapjes",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-ecrire-et-decouper-les-fractions-completion"
+    }
+  }
+}
