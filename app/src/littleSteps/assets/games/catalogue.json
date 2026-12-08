@@ -1,3 +1,13 @@
 {
-  "games": ["opposite-words.json", "tens-and-ones.json"]
+  "games": [
+    "opposite-words.json",
+    "tens-and-ones.json",
+    "les-planetes.json",
+    "qui-suis-je-dans-le-systeme-solaire.json",
+    "ecrire-et-decouper-les-fractions.json",
+    "l-atelier-des-fractions.json",
+    "les-fractions-autour-de-moi.json",
+    "partager-et-comparer-les-parts.json",
+    "les-syllabes-des-planetes.json"
+  ]
 }

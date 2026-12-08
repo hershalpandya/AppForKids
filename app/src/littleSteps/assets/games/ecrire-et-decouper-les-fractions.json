@@ -1,0 +1,1253 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["fractions"]
+    }
+  ],
+  "completionMessage": "Well done, you read fractions and followed every cut.",
+  "id": "ecrire-et-decouper-les-fractions",
+  "instructions": "Look at the picture or read the story. Tap your answer.",
+  "objective": "Read a written fraction and cut one whole into equal parts.",
+  "questions": [
+    {
+      "answer": "5",
+      "choices": ["5", "8", "3"],
+      "correctFeedback": "You spotted the 5. It is the numerator.",
+      "prompt": "In 5/8, which number shows how many parts we take?",
+      "retryFeedback": "Look at the number written before the line.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "In 3/4, which number shows how many parts we take?",
+          "visualRows": [],
+          "choices": ["4", "3", "1"],
+          "answer": "3",
+          "correctFeedback": "You spotted the 3. It is the numerator.",
+          "retryFeedback": "Look at the number written before the line.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-1"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-127"
+            }
+          }
+        },
+        {
+          "prompt": "In 2/8, which number tells how many parts are taken?",
+          "visualRows": [],
+          "choices": ["2", "8", "6"],
+          "answer": "2",
+          "correctFeedback": "You spotted the 2. It is the numerator.",
+          "retryFeedback": "Look at the number written before the line.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-6"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-128"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q1-retry"
+        }
+      }
+    },
+    {
+      "answer": "Equal",
+      "choices": ["Different", "Any size", "Equal"],
+      "correctFeedback": "You remembered the key idea: the parts in a fraction are equal.",
+      "prompt": "A fraction shows parts of a whole. What are these parts like?",
+      "retryFeedback": "Think of a cake shared by friends. Each must get the same share.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "To cut a pizza into quarters, what must the parts be like?",
+          "visualRows": [],
+          "choices": ["Equal", "Very small", "Different"],
+          "answer": "Equal",
+          "correctFeedback": "You remembered the key idea: quarters are equal parts.",
+          "retryFeedback": "Think of friends sharing a pizza. Each must get the same share.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-129"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-131"
+            }
+          }
+        },
+        {
+          "prompt": "A fraction divides a whole. What must be true about the size of the parts?",
+          "visualRows": [],
+          "choices": [
+            "They are of different sizes",
+            "They are the same size",
+            "They are of any size"
+          ],
+          "answer": "They are the same size",
+          "correctFeedback": "You remembered the key idea: the parts in a fraction are the same size.",
+          "retryFeedback": "Think of brothers and sisters sharing chocolate. Each wants the same share.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-17"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-132"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-133"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q2-retry"
+        }
+      }
+    },
+    {
+      "answer": "4",
+      "choices": ["3", "4", "8"],
+      "correctFeedback": "You chose 4. The denominator counts all the equal parts.",
+      "prompt": "A string is cut into 4 equal parts and 3 are used. What denominator should you write?",
+      "retryFeedback": "Find the number of parts in the whole string.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "A ribbon is cut into 8 equal parts and 5 are used. What denominator should you write?",
+          "visualRows": [],
+          "choices": ["8", "5", "3"],
+          "answer": "8",
+          "correctFeedback": "You chose 8. The denominator counts all the equal parts.",
+          "retryFeedback": "Find the number of parts in the whole ribbon.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-134"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-135"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-136"
+            }
+          }
+        },
+        {
+          "prompt": "A loaf is cut into 2 equal parts and 1 is eaten. What denominator should you write?",
+          "visualRows": [],
+          "choices": ["1", "4", "2"],
+          "answer": "2",
+          "correctFeedback": "You chose 2. The denominator counts all the equal parts.",
+          "retryFeedback": "Find the number of parts in the whole loaf.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-137"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-138"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-139"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q3-retry"
+        }
+      }
+    },
+    {
+      "answer": "4 equal parts",
+      "choices": ["Unequal parts", "4 equal parts", "2 equal parts"],
+      "correctFeedback": "You chose 4 equal parts. Each one is a quarter.",
+      "prompt": "Which way of cutting a pie shows quarters?",
+      "retryFeedback": "For quarters, you need 4 parts and they must be the same size.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Which way of cutting a pizza shows eighths?",
+          "visualRows": [],
+          "choices": ["8 equal parts", "8 unequal parts", "4 equal parts"],
+          "answer": "8 equal parts",
+          "correctFeedback": "You chose 8 equal parts. Each one is an eighth.",
+          "retryFeedback": "For eighths, you need 8 parts and they must be the same size.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-30"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-141"
+            }
+          }
+        },
+        {
+          "prompt": "Which way of cutting a sheet of paper shows halves?",
+          "visualRows": [],
+          "choices": ["2 unequal parts", "4 equal parts", "2 equal parts"],
+          "answer": "2 equal parts",
+          "correctFeedback": "You chose 2 equal parts. Each one is a half.",
+          "retryFeedback": "For halves, you need 2 parts and they must be the same size.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-36"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-142"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-143"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q4-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q4-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q4-retry"
+        }
+      }
+    },
+    {
+      "answer": "8",
+      "choices": ["8", "7", "1"],
+      "correctFeedback": "You spotted the 8. It comes after the fraction line.",
+      "prompt": "In 7/8, which number is the denominator?",
+      "retryFeedback": "Find the number that counts all the equal parts.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "In 3/4, which number is the denominator?",
+          "visualRows": [],
+          "choices": ["3", "4", "1"],
+          "answer": "4",
+          "correctFeedback": "You spotted the 4. It comes after the fraction line.",
+          "retryFeedback": "Find the number that counts all the equal parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-41"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-144"
+            }
+          }
+        },
+        {
+          "prompt": "In 1/2, which number is the denominator?",
+          "visualRows": [],
+          "choices": ["2", "1", "3"],
+          "answer": "2",
+          "correctFeedback": "You spotted the 2. It comes after the fraction line.",
+          "retryFeedback": "Find the number that counts all the equal parts.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-145"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-146"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q5-retry"
+        }
+      }
+    },
+    {
+      "answer": "4",
+      "cakeDiagrams": [
+        {
+          "description": "A round cake cut into equal parts. No part has pink icing.",
+          "highlighted": 0,
+          "parts": 4,
+          "shape": "round"
+        }
+      ],
+      "choices": ["2", "8", "4"],
+      "correctFeedback": "You counted 4 equal parts. Each part is a quarter.",
+      "prompt": "How many equal parts is this cake cut into?",
+      "retryFeedback": "Follow the cutting lines and count the parts.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "How many equal parts do you see in this round cake?",
+          "visualRows": [],
+          "choices": ["8", "4", "6"],
+          "answer": "8",
+          "correctFeedback": "You counted 8 equal parts. Each part is an eighth.",
+          "retryFeedback": "Follow the cutting lines and count the parts.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 0,
+              "description": "A round cake cut into equal parts. No part has pink icing."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-45"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q6-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q8-correct"
+            }
+          }
+        },
+        {
+          "prompt": "How many equal parts is this square cake divided into?",
+          "visualRows": [],
+          "choices": ["4", "8", "2"],
+          "answer": "4",
+          "correctFeedback": "You counted 4 equal parts. Each part is a quarter.",
+          "retryFeedback": "Count the parts one by one, following the lines.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 4,
+              "highlighted": 0,
+              "description": "A square cake cut into equal parts. No part has pink icing."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-46"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-147"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q6-retry"
+        }
+      }
+    },
+    {
+      "answer": "/",
+      "choices": ["2", "4", "/"],
+      "correctFeedback": "You spotted the line between the numerator and the denominator.",
+      "prompt": "In 2/4, which sign is the fraction line?",
+      "retryFeedback": "Look at the sign between the two numbers.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "In 3/8, which sign is the fraction line?",
+          "visualRows": [],
+          "choices": ["/", "3", "8"],
+          "answer": "/",
+          "correctFeedback": "You spotted the line between the numerator and the denominator.",
+          "retryFeedback": "Look at the sign between the two numbers.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-48"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q7-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q7-correct"
+            }
+          }
+        },
+        {
+          "prompt": "In 1/2, which sign separates the two numbers of the fraction?",
+          "visualRows": [],
+          "choices": ["1", "/", "2"],
+          "answer": "/",
+          "correctFeedback": "You spotted the line between the numerator and the denominator.",
+          "retryFeedback": "Look for the sign that is not a number.",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q7-correct"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-148"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-149"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q7-retry"
+        }
+      }
+    },
+    {
+      "answer": "8",
+      "cakeDiagrams": [
+        {
+          "description": "A square cake cut into equal parts. No part has pink icing.",
+          "highlighted": 0,
+          "parts": 8,
+          "shape": "square"
+        }
+      ],
+      "choices": ["4", "8", "6"],
+      "correctFeedback": "You counted 8 equal parts. Each part is an eighth.",
+      "prompt": "How many equal parts is this square cake cut into?",
+      "retryFeedback": "Count the parts one by one, going round the centre.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "How many equal parts are there in this round cake?",
+          "visualRows": [],
+          "choices": ["4", "8", "2"],
+          "answer": "2",
+          "correctFeedback": "You counted 2 equal parts. Each part is a half.",
+          "retryFeedback": "Follow the cutting lines and count the parts.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 2,
+              "highlighted": 0,
+              "description": "A round cake cut into equal parts. No part has pink icing."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-52"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q6-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q20-correct"
+            }
+          }
+        },
+        {
+          "prompt": "What is the number of equal parts in this round cake?",
+          "visualRows": [],
+          "choices": ["8", "2", "4"],
+          "answer": "4",
+          "correctFeedback": "You counted 4 equal parts. Each part is a quarter.",
+          "retryFeedback": "Count the parts one by one, going round the centre.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 0,
+              "description": "A round cake cut into equal parts. No part has pink icing."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-53"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q8-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q8-retry"
+        }
+      }
+    },
+    {
+      "answer": "3",
+      "choices": ["3", "8", "1"],
+      "correctFeedback": "You put 3 first. It is the number of parts taken.",
+      "prompt": "To write three eighths, what do you put before the line?",
+      "retryFeedback": "Read the first word. It says how many parts you take.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "To write five eighths, what do you put before the line?",
+          "visualRows": [],
+          "choices": ["8", "5", "1"],
+          "answer": "5",
+          "correctFeedback": "You put 5 first. It is the number of parts taken.",
+          "retryFeedback": "Read the first word. It says how many parts you take.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q9-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-150"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-151"
+            }
+          }
+        },
+        {
+          "prompt": "To write two quarters, which number do you put before the line?",
+          "visualRows": [],
+          "choices": ["2", "4", "1"],
+          "answer": "2",
+          "correctFeedback": "You put 2 first. It is the number of parts taken.",
+          "retryFeedback": "Read the first word. It says how many parts you take.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q9-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-152"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-153"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q9-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "You divided a half by 2: you get a quarter.",
+      "prompt": "You cut a half into 2 equal parts. What fraction of the whole is each small part?",
+      "retryFeedback": "Imagine the other half cut in the same way. How many small parts would there be in all?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "You cut a quarter into 2 equal parts. What fraction of the whole is each small part?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/8",
+          "correctFeedback": "You divided a quarter by 2: you get an eighth.",
+          "retryFeedback": "Imagine every quarter cut in the same way. How many small parts would there be in all?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-154"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-155"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-156"
+            }
+          }
+        },
+        {
+          "prompt": "A pie is cut into 2 equal parts. You cut each part into 2 equal parts. What fraction of the pie is each small part?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "You cut each half into 2 equal parts: you get quarters.",
+          "retryFeedback": "Imagine each part of the whole cut into 2 equal parts. How many small parts would there be in all?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-157"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-155-t2"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-158"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q10-correct"
+        }
+      }
+    },
+    {
+      "answer": "eighth",
+      "choices": ["quarter", "half", "eighth"],
+      "correctFeedback": "You read one eighth: 1 part out of 8 equal parts.",
+      "prompt": "A fraction has 1 before the line and 8 after it. Which word comes after “one” when you read it?",
+      "retryFeedback": "Look at the number after the line and think of the name of the parts.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "A fraction has 1 before the line and 4 after it. Which word comes after “one” when you read it?",
+          "visualRows": [],
+          "choices": ["eighth", "quarter", "half"],
+          "answer": "quarter",
+          "correctFeedback": "You read one quarter: 1 part out of 4 equal parts.",
+          "retryFeedback": "Look at the number after the line and think of the name of the parts.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-159"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-160"
+            }
+          }
+        },
+        {
+          "prompt": "A fraction has 1 before the line and 2 after it. Which word comes after “one” when you read it?",
+          "visualRows": [],
+          "choices": ["quarter", "eighth", "half"],
+          "answer": "half",
+          "correctFeedback": "You read one half: 1 part out of 2 equal parts.",
+          "retryFeedback": "Look at the number after the line and think of the name of the parts.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-161"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-162"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q11-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["4", "2", "8"],
+      "correctFeedback": "You found it: a quarter divided by 2 gives an eighth.",
+      "prompt": "To go from a quarter to an eighth, what do you divide by?",
+      "retryFeedback": "How many eighths make one quarter?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "To go from a half to a quarter, what do you divide by?",
+          "visualRows": [],
+          "choices": ["8", "2", "4"],
+          "answer": "2",
+          "correctFeedback": "You found it: a half divided by 2 gives a quarter.",
+          "retryFeedback": "How many quarters make one half?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-73"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-163"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-164"
+            }
+          }
+        },
+        {
+          "prompt": "How many eighths make one quarter?",
+          "visualRows": [],
+          "choices": ["4", "8", "2"],
+          "answer": "2",
+          "correctFeedback": "You found it: 2 eighths make a quarter.",
+          "retryFeedback": "Draw a quarter and divide it into eighths. Count the small parts.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q12-retry"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-165"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-166"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q12-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["8", "2", "6"],
+      "correctFeedback": "You chose 2. Two lengths are used.",
+      "prompt": "A ribbon is divided into 8 equal lengths. 2 are used. What is the numerator?",
+      "retryFeedback": "Find how many lengths are used.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "A plank is cut into 4 equal pieces. 3 are painted. What is the numerator?",
+          "visualRows": [],
+          "choices": ["4", "1", "3"],
+          "answer": "3",
+          "correctFeedback": "You chose 3. Three pieces are painted.",
+          "retryFeedback": "Find how many pieces are painted.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-167"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-168"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-169"
+            }
+          }
+        },
+        {
+          "prompt": "A path is divided into 8 equal parts. We walk along 5. What is the numerator?",
+          "visualRows": [],
+          "choices": ["5", "8", "3"],
+          "answer": "5",
+          "correctFeedback": "You chose 5. Five parts are walked.",
+          "retryFeedback": "Find how many parts are walked.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-170"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-171"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-172"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q13-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q13-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q13-retry"
+        }
+      }
+    },
+    {
+      "answer": "8",
+      "choices": ["8", "2", "4"],
+      "correctFeedback": "You found it: 1 divided by 8 gives one eighth.",
+      "prompt": "To cut one whole into eighths in one go, what do you divide by?",
+      "retryFeedback": "Cutting in 2, three times over, gives how many parts?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "To cut one whole into quarters in one go, what do you divide by?",
+          "visualRows": [],
+          "choices": ["2", "8", "4"],
+          "answer": "4",
+          "correctFeedback": "You found it: 1 divided by 4 gives one quarter.",
+          "retryFeedback": "How many equal parts do you want to get from the whole?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-84"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-173"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-174"
+            }
+          }
+        },
+        {
+          "prompt": "To cut one whole into halves in one go, what do you divide by?",
+          "visualRows": [],
+          "choices": ["4", "2", "8"],
+          "answer": "2",
+          "correctFeedback": "You found it: 1 divided by 2 gives one half.",
+          "retryFeedback": "How many equal parts do you want to get from the whole?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-175"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-173"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-176"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q14-retry"
+        }
+      }
+    },
+    {
+      "answer": "2/4",
+      "choices": ["4/2", "2/8", "2/4"],
+      "correctFeedback": "You wrote 2/4. You take 2 parts out of 4.",
+      "prompt": "After sharing, you get two quarters. How do you write this fraction?",
+      "retryFeedback": "First write how many parts are taken, then how many there are in all.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "After sharing, you get five eighths. How do you write this fraction?",
+          "visualRows": [],
+          "choices": ["5/8", "8/5", "5/4"],
+          "answer": "5/8",
+          "correctFeedback": "You wrote 5/8. You take 5 parts out of 8.",
+          "retryFeedback": "First write how many parts are taken, then how many there are in all.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-89"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-177"
+            }
+          }
+        },
+        {
+          "prompt": "After sharing, you get seven eighths. How do you write this fraction?",
+          "visualRows": [],
+          "choices": ["7/4", "7/8", "8/7"],
+          "answer": "7/8",
+          "correctFeedback": "You wrote 7/8. You take 7 parts out of 8.",
+          "retryFeedback": "First write how many parts are taken, then how many there are in all.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-178"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-179"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q15-retry"
+        }
+      }
+    },
+    {
+      "answer": "8",
+      "choices": ["4", "2", "8"],
+      "correctFeedback": "You took all 8 eighths. They make the whole again.",
+      "prompt": "How many eighths do you need to make one whole?",
+      "retryFeedback": "To make the whole again, you must take all the pieces.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "How many quarters do you need to make a whole ribbon?",
+          "visualRows": [],
+          "choices": ["8", "4", "2"],
+          "answer": "4",
+          "correctFeedback": "You took all 4 quarters. They make the whole ribbon again.",
+          "retryFeedback": "To make the ribbon again, you must take all the pieces.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-180"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-181"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-182"
+            }
+          }
+        },
+        {
+          "prompt": "How many eighths do you need to make a whole pizza?",
+          "visualRows": [],
+          "choices": ["2", "8", "4"],
+          "answer": "8",
+          "correctFeedback": "You took all 8 eighths. They make the whole pizza again.",
+          "retryFeedback": "To make the pizza again, you must take all the pieces.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-102"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-183"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-184"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q16-retry"
+        }
+      }
+    },
+    {
+      "answer": "Numerator",
+      "choices": ["Denominator", "Numerator", "Size of a part"],
+      "correctFeedback": "You spotted the same numerator. Both fractions talk about just one part.",
+      "prompt": "In 1/2 and 1/4, what is the same?",
+      "retryFeedback": "First compare the numbers before the line, then those after the line.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "In 1/8 and 1/4, what is the same?",
+          "visualRows": [],
+          "choices": ["Numerator", "Denominator", "Size of a part"],
+          "answer": "Numerator",
+          "correctFeedback": "You spotted the same numerator. Both fractions talk about just one part.",
+          "retryFeedback": "First compare the numbers before the line, then those after the line.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-105"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q17-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q17-correct"
+            }
+          }
+        },
+        {
+          "prompt": "In 3/4 and 3/8, what is the same?",
+          "visualRows": [],
+          "choices": ["Size of a part", "Denominator", "Numerator"],
+          "answer": "Numerator",
+          "correctFeedback": "You spotted the same numerator. Both fractions take 3 parts.",
+          "retryFeedback": "First compare the numbers before the line, then those after the line.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-109"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q17-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-185"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q17-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q17-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q17-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["2", "4", "1"],
+      "correctFeedback": "You took both halves. They make the whole pie again.",
+      "prompt": "How many halves do you need to make a whole pie?",
+      "retryFeedback": "A pie cut into 2: take all the pieces.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "How many halves do you need to make a whole pizza again?",
+          "visualRows": [],
+          "choices": ["1", "2", "4"],
+          "answer": "2",
+          "correctFeedback": "You took both halves. They make the whole pizza again.",
+          "retryFeedback": "A pizza cut into 2: take all the pieces.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-111"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-186"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-187"
+            }
+          }
+        },
+        {
+          "prompt": "How many halves do you need to make a whole paper strip?",
+          "visualRows": [],
+          "choices": ["4", "1", "2"],
+          "answer": "2",
+          "correctFeedback": "You took both halves. They make the whole strip again.",
+          "retryFeedback": "A strip cut into 2: take all the pieces.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-114"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-188"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-189"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q18-retry"
+        }
+      }
+    },
+    {
+      "answer": "3/4",
+      "choices": ["3/4", "4/3", "3/8"],
+      "correctFeedback": "You wrote 3 parts taken out of 4 equal parts.",
+      "prompt": "Which fraction is read as “three quarters”?",
+      "retryFeedback": "The first word counts the parts taken. The last word tells how many parts are in the whole.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Which fraction is read as “five eighths”?",
+          "visualRows": [],
+          "choices": ["8/5", "5/8", "5/4"],
+          "answer": "5/8",
+          "correctFeedback": "You wrote 5 parts taken out of 8 equal parts.",
+          "retryFeedback": "The first word counts the parts taken. The last word tells how many parts are in the whole.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-190"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-191"
+            }
+          }
+        },
+        {
+          "prompt": "Which fraction is read as “two eighths”?",
+          "visualRows": [],
+          "choices": ["8/2", "2/8", "2/4"],
+          "answer": "2/8",
+          "correctFeedback": "You wrote 2 parts taken out of 8 equal parts.",
+          "retryFeedback": "The first word counts the parts taken. The last word tells how many parts are in the whole.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-192"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-193"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q19-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["4", "8", "2"],
+      "correctFeedback": "You counted 2 equal parts. Each part is a half.",
+      "prompt": "How many equal parts is this chocolate bar cut into?",
+      "retryFeedback": "Count the squares of the chocolate bar.",
+      "visualRows": ["□ □"],
+      "variations": [
+        {
+          "prompt": "How many equal parts is this bar cut into?",
+          "visualRows": ["□ □ □ □"],
+          "choices": ["8", "4", "2"],
+          "answer": "4",
+          "correctFeedback": "You counted 4 equal parts. Each part is a quarter.",
+          "retryFeedback": "Count the boxes in the bar.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-124"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q6-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-194"
+            }
+          }
+        },
+        {
+          "prompt": "How many equal parts do you see in all in this slab?",
+          "visualRows": ["□ □ □ □", "□ □ □ □"],
+          "choices": ["4", "8", "6"],
+          "answer": "8",
+          "correctFeedback": "You counted 8 equal parts. Each part is an eighth.",
+          "retryFeedback": "Count the boxes in each row, then add.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-126"
+            },
+            "correctFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-q8-correct"
+            },
+            "retryFeedback": {
+              "clip": "game-ecrire-et-decouper-les-fractions-variation-audio-195"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q20-correct"
+        },
+        "prompt": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q20-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-ecrire-et-decouper-les-fractions-q20-retry"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "Writing and cutting fractions",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "In 3/8, the 8 tells how many equal parts we cut. The 3 tells how many parts we take.",
+  "year": "Class 3",
+  "app": "little-steps",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-ecrire-et-decouper-les-fractions-completion"
+    }
+  }
+}

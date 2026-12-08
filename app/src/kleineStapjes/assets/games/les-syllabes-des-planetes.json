@@ -1,0 +1,659 @@
+{
+  "classification": [
+    {
+      "subject": "language",
+      "topics": ["reading"]
+    }
+  ],
+  "completionMessage": "Knap, je hebt de lettergrepen van alle namen gelezen!",
+  "id": "les-syllabes-des-planetes",
+  "instructions": "Kijk naar de prent. Lees en tik op het juiste antwoord.",
+  "objective": "De lettergrepen lezen in de namen van de Zon en de planeten.",
+  "picture": {
+    "art": "planets/systeme-solaire",
+    "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+  },
+  "questionOrder": "shuffled",
+  "questions": [
+    {
+      "answer": "Aar",
+      "choices": ["Aar", "Ju", "Nep"],
+      "correctFeedback": "Ja, je hebt Aar gelezen: de eerste lettergreep van Aar-de.",
+      "picture": {
+        "art": "planets/terre",
+        "description": "Een blauwe en groene planeet met witte wolken"
+      },
+      "prompt": "Kijk naar de naam. Welke lettergreep staat vooraan?",
+      "retryFeedback": "Leg je vinger vóór het streepje. Lees het eerste stukje van de naam.",
+      "visualRows": ["Aar-de"],
+      "variations": [
+        {
+          "prompt": "Kijk naar de naam. Welke lettergreep staat vooraan?",
+          "visualRows": ["Aar-de"],
+          "choices": ["Mer", "Sa", "Aar"],
+          "answer": "Aar",
+          "correctFeedback": "Ja, je hebt Aar gelezen: de eerste lettergreep van Aar-de.",
+          "retryFeedback": "Leg je vinger vóór het streepje. Lees het eerste stukje van de naam.",
+          "picture": {
+            "art": "planets/terre",
+            "description": "Een planeet met blauwe zeeën, groen land en witte wolken"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-1-form-0"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-2"
+            }
+          }
+        },
+        {
+          "prompt": "Kijk naar de naam. Welke lettergreep staat vooraan?",
+          "visualRows": ["Aar-de"],
+          "choices": ["U", "Ve", "Aar"],
+          "answer": "Aar",
+          "correctFeedback": "Ja, je hebt Aar gelezen: de eerste lettergreep van Aar-de.",
+          "retryFeedback": "Leg je vinger vóór het streepje. Lees het eerste stukje van de naam.",
+          "picture": {
+            "art": "planets/terre",
+            "description": "Een blauwe en groene planeet met witte wolken eromheen"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-1-form-0"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-2"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-r3-prompt-1-form-0"
+        }
+      }
+    },
+    {
+      "answer": "Ju-pi-ter",
+      "choices": ["U-ra-nus", "Sa-tur-nus", "Ju-pi-ter"],
+      "correctFeedback": "Ja, je hebt Ju-pi-ter gelezen, de grootste planeet.",
+      "picture": {
+        "art": "planets/jupiter",
+        "description": "Een heel grote planeet met strepen en een rode vlek"
+      },
+      "prompt": "Lees de lettergrepen. Wat is de naam?",
+      "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de naam van de planeet met strepen.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoe heet deze planeet? Lees de lettergrepen goed.",
+          "visualRows": [],
+          "choices": ["Aar-de", "Ju-pi-ter", "Nep-tu-nus"],
+          "answer": "Ju-pi-ter",
+          "correctFeedback": "Ja, je hebt Ju-pi-ter gelezen, de planeet met strepen.",
+          "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de naam van de planeet met strepen en een rode vlek.",
+          "picture": {
+            "art": "planets/jupiter",
+            "description": "Een reusachtige gestreepte planeet met een rode vlek"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-3"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-4"
+            }
+          }
+        },
+        {
+          "prompt": "Lees elke lettergreep. Hoe heet deze planeet?",
+          "visualRows": [],
+          "choices": ["Ve-nus", "Mer-cu-ri-us", "Ju-pi-ter"],
+          "answer": "Ju-pi-ter",
+          "correctFeedback": "Ja, je hebt Ju-pi-ter gelezen, de grootste planeet.",
+          "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de naam van de grootste planeet.",
+          "picture": {
+            "art": "planets/jupiter",
+            "description": "Een reuzenplaneet met strepen en een grote rode vlek"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-correct-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-5"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-2"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-2"
+        }
+      }
+    },
+    {
+      "answer": "Sa",
+      "choices": ["Ve", "Sa", "Aar"],
+      "correctFeedback": "Ja, je hebt Sa gelezen: Sa-tur-nus begint met Sa.",
+      "picture": {
+        "art": "planets/saturne",
+        "description": "Een planeet met grote ringen"
+      },
+      "prompt": "Met welke lettergreep begint de naam?",
+      "retryFeedback": "Zeg de naam van de planeet met de grote ringen en klap bij elke lettergreep. Welke komt eerst?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de eerste lettergreep van de naam?",
+          "visualRows": [],
+          "choices": ["Sa", "Ju", "Aar"],
+          "answer": "Sa",
+          "correctFeedback": "Ja, je hebt Sa gelezen: Sa-tur-nus begint met Sa.",
+          "retryFeedback": "Zeg de naam van de planeet met de grote ringen en klap bij elke lettergreep. Welke komt eerst?",
+          "picture": {
+            "art": "planets/saturne",
+            "description": "Een planeet met grote ringen eromheen"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-retry-3"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-6"
+            }
+          }
+        },
+        {
+          "prompt": "Met welke lettergreep begint de naam van deze planeet?",
+          "visualRows": [],
+          "choices": ["U", "Nep", "Sa"],
+          "answer": "Sa",
+          "correctFeedback": "Ja, je hebt Sa gelezen: Sa-tur-nus begint met Sa.",
+          "retryFeedback": "Zeg de naam van de planeet met ringen en klap bij elke lettergreep. Welke komt eerst?",
+          "picture": {
+            "art": "planets/saturne",
+            "description": "Een planeet met grote ringen rondom"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-7"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-6"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-3"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-3"
+        }
+      }
+    },
+    {
+      "answer": "Mer-cu-ri-us",
+      "choices": ["Mer-cu-ri-us", "Nep-tu-nus", "Ve-nus"],
+      "correctFeedback": "Ja, je hebt Mer-cu-ri-us gelezen, de kleinste planeet.",
+      "picture": {
+        "art": "planets/mercure",
+        "description": "Een kleine grijze planeet met kraters"
+      },
+      "prompt": "Lees de lettergrepen. Wat is de naam?",
+      "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de naam van de kleine grijze planeet.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoe heet deze planeet? Lees de lettergrepen goed.",
+          "visualRows": [],
+          "choices": ["Sa-tur-nus", "Mer-cu-ri-us", "Aar-de"],
+          "answer": "Mer-cu-ri-us",
+          "correctFeedback": "Ja, je hebt Mer-cu-ri-us gelezen, de kleine grijze planeet.",
+          "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de naam van de kleine grijze planeet.",
+          "picture": {
+            "art": "planets/mercure",
+            "description": "Een kleine grijze bol met kraters"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-8"
+            }
+          }
+        },
+        {
+          "prompt": "Lees elke lettergreep. Hoe heet deze planeet?",
+          "visualRows": [],
+          "choices": ["Ju-pi-ter", "Mer-cu-ri-us", "U-ra-nus"],
+          "answer": "Mer-cu-ri-us",
+          "correctFeedback": "Ja, je hebt Mer-cu-ri-us gelezen, de kleinste planeet.",
+          "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de naam van de kleinste planeet.",
+          "picture": {
+            "art": "planets/mercure",
+            "description": "Een kleine grijze planeet vol kraters"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-correct-4"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-9"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-4"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-4"
+        }
+      }
+    },
+    {
+      "answer": "Zon",
+      "choices": ["Mars", "Maan", "Zon"],
+      "correctFeedback": "Ja, je hebt Zon gelezen: die naam heeft maar één lettergreep!",
+      "picture": {
+        "art": "planets/soleil",
+        "description": "Een grote, gele, schitterende bol"
+      },
+      "prompt": "Welke naam met één lettergreep hoort bij deze prent?",
+      "retryFeedback": "Kijk goed naar de prent. Lees elke naam en zeg ze hardop.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Welke korte naam hoort bij deze prent?",
+          "visualRows": [],
+          "choices": ["Mars", "Maan", "Zon"],
+          "answer": "Zon",
+          "correctFeedback": "Ja, je hebt Zon gelezen: die naam heeft maar één lettergreep!",
+          "retryFeedback": "Kijk goed naar de prent. Lees elke naam en zeg ze hardop.",
+          "picture": {
+            "art": "planets/soleil",
+            "description": "Een gele bol die heel fel schijnt"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-1-t2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-retry-5"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-10"
+            }
+          }
+        },
+        {
+          "prompt": "Welke naam met één lettergreep hoort bij deze ster?",
+          "visualRows": [],
+          "choices": ["Maan", "Zon", "Mars"],
+          "answer": "Zon",
+          "correctFeedback": "Ja, je hebt Zon gelezen: die naam heeft maar één lettergreep!",
+          "retryFeedback": "Kijk goed naar de prent. Lees elke naam en zeg ze hardop.",
+          "picture": {
+            "art": "planets/soleil",
+            "description": "Een grote, gele, lichtgevende bol"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-5-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-11"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-10"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-5"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-1-t2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-5"
+        }
+      }
+    },
+    {
+      "answer": "Nep-tu-nus",
+      "choices": ["Aar-de", "Nep-tu-nus", "Mer-cu-ri-us"],
+      "correctFeedback": "Ja, je hebt Nep-tu-nus gelezen. Die planeet staat het verst van de Zon.",
+      "picture": {
+        "art": "planets/neptune",
+        "description": "Op deze tekening is een planeet donkerblauw."
+      },
+      "prompt": "Lees de lettergrepen. Wat is de naam?",
+      "retryFeedback": "Lees elke naam. Zoek de planeet die het verst van de Zon staat.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoe heet deze planeet? Lees de lettergrepen goed.",
+          "visualRows": [],
+          "choices": ["Nep-tu-nus", "U-ra-nus", "Ju-pi-ter"],
+          "answer": "Nep-tu-nus",
+          "correctFeedback": "Ja, je hebt Nep-tu-nus gelezen, de laatste planeet.",
+          "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de naam van de laatste planeet.",
+          "picture": {
+            "art": "planets/neptune",
+            "description": "Op deze tekening is een planeet donkerblauw."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-12"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-13"
+            }
+          }
+        },
+        {
+          "prompt": "Lees elke lettergreep. Hoe heet deze planeet?",
+          "visualRows": [],
+          "choices": ["Sa-tur-nus", "Ve-nus", "Nep-tu-nus"],
+          "answer": "Nep-tu-nus",
+          "correctFeedback": "Ja, je hebt Nep-tu-nus gelezen, het verst van de Zon.",
+          "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de planeet die het verst van de Zon staat.",
+          "picture": {
+            "art": "planets/neptune",
+            "description": "Op deze tekening is een planeet donkerblauw."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-14"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-15"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-2"
+        }
+      }
+    },
+    {
+      "answer": "Ve",
+      "choices": ["Ve", "U", "Mer"],
+      "correctFeedback": "Ja, je hebt Ve gelezen: Ve-nus begint met Ve.",
+      "picture": {
+        "art": "planets/venus",
+        "description": "Een lichtgele planeet vol wolken"
+      },
+      "prompt": "Met welke lettergreep begint de naam?",
+      "retryFeedback": "Zeg de naam van de planeet onder de wolken en klap bij elke lettergreep. Welke komt eerst?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de eerste lettergreep van de naam?",
+          "visualRows": [],
+          "choices": ["Aar", "Sa", "Ve"],
+          "answer": "Ve",
+          "correctFeedback": "Ja, je hebt Ve gelezen: Ve-nus begint met Ve.",
+          "retryFeedback": "Zeg de naam van de planeet onder de wolken en klap bij elke lettergreep. Welke komt eerst?",
+          "picture": {
+            "art": "planets/venus",
+            "description": "Een lichtgele planeet verstopt achter wolken"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-16"
+            }
+          }
+        },
+        {
+          "prompt": "Met welke lettergreep begint de naam van deze planeet?",
+          "visualRows": [],
+          "choices": ["Nep", "Ve", "Ju"],
+          "answer": "Ve",
+          "correctFeedback": "Ja, je hebt Ve gelezen: Ve-nus begint met Ve.",
+          "retryFeedback": "Zeg de naam van de planeet met dikke wolken en klap bij elke lettergreep. Welke komt eerst?",
+          "picture": {
+            "art": "planets/venus",
+            "description": "Een planeet met dikke lichtgele wolken"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-17"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-16"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-7"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-7"
+        }
+      }
+    },
+    {
+      "answer": "U-ra-nus",
+      "choices": ["Ju-pi-ter", "Ve-nus", "U-ra-nus"],
+      "correctFeedback": "Ja, je hebt U-ra-nus gelezen, de planeet die op zijn zij ligt.",
+      "picture": {
+        "art": "planets/uranus",
+        "description": "Een lichtblauwgroene planeet"
+      },
+      "prompt": "Lees de lettergrepen. Wat is de naam?",
+      "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de naam van de planeet die op haar zij ligt.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Hoe heet deze planeet? Lees de lettergrepen goed.",
+          "visualRows": [],
+          "choices": ["U-ra-nus", "Aar-de", "Nep-tu-nus"],
+          "answer": "U-ra-nus",
+          "correctFeedback": "Ja, je hebt U-ra-nus gelezen, de lichtblauwgroene planeet.",
+          "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de naam van de lichtblauwgroene planeet.",
+          "picture": {
+            "art": "planets/uranus",
+            "description": "Een lichtblauwgroene bol"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-18"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-23"
+            }
+          }
+        },
+        {
+          "prompt": "Lees elke lettergreep. Hoe heet deze planeet?",
+          "visualRows": [],
+          "choices": ["Mer-cu-ri-us", "U-ra-nus", "Sa-tur-nus"],
+          "answer": "U-ra-nus",
+          "correctFeedback": "Ja, je hebt U-ra-nus gelezen, de planeet die op zijn zij ligt.",
+          "retryFeedback": "Lees elke lettergreep met je vinger. Zoek de naam van de planeet die op haar zij ligt.",
+          "picture": {
+            "art": "planets/uranus",
+            "description": "Een heel lichtblauwgroene planeet"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-retry-8"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-19"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-8"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-8"
+        }
+      }
+    },
+    {
+      "answer": "1",
+      "choices": ["3", "1", "2"],
+      "correctFeedback": "Ja, Mars heeft maar één lettergreep!",
+      "picture": {
+        "art": "planets/mars",
+        "description": "Een rode planeet"
+      },
+      "prompt": "Hoeveel lettergrepen heeft de naam?",
+      "retryFeedback": "Zeg de naam van de rode planeet en klap bij elke lettergreep. Tel je klappen.",
+      "visualRows": ["Mars"],
+      "variations": [
+        {
+          "prompt": "Hoeveel lettergrepen hoor je in de naam?",
+          "visualRows": ["Mars"],
+          "choices": ["3", "1", "2"],
+          "answer": "1",
+          "correctFeedback": "Ja, Mars heeft maar één lettergreep!",
+          "retryFeedback": "Zeg de naam van de rode planeet en klap bij elke lettergreep. Tel je klappen.",
+          "picture": {
+            "art": "planets/mars",
+            "description": "Een helemaal rode planeet"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-1-t3"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-correct-9"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-20"
+            }
+          }
+        },
+        {
+          "prompt": "Hoeveel lettergrepen heeft de naam van deze planeet?",
+          "visualRows": ["Mars"],
+          "choices": ["3", "2", "1"],
+          "answer": "1",
+          "correctFeedback": "Ja, Mars heeft maar één lettergreep!",
+          "retryFeedback": "Zeg de naam van de rode planeet en klap bij elke lettergreep. Tel je klappen.",
+          "picture": {
+            "art": "planets/mars",
+            "description": "Een planeet met een rode kleur"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-2-t2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-21"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-22"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-9"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-1-t3"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-9"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "Lettergrepen in de ruimte",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Voorbeeld: Ko-meet begint met Ko.",
+  "year": "Leerjaar 1",
+  "app": "kleine-stapjes",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-les-syllabes-des-planetes-completion"
+    }
+  }
+}

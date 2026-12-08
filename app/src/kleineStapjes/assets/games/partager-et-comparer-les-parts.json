@@ -1,0 +1,1301 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["fractions"]
+    }
+  ],
+  "completionMessage": "Knap, je hebt in gelijke delen verdeeld en delen vergeleken.",
+  "id": "partager-et-comparer-les-parts",
+  "instructions": "Kijk naar de tekening of lees het verhaaltje. Tik op je antwoord.",
+  "objective": "Verdeel in gelijke delen en vergelijk delen.",
+  "questions": [
+    {
+      "answer": "1/2",
+      "cakeDiagrams": [
+        {
+          "description": "Vierkante taart in gelijke delen. Eén deel heeft roze glazuur.",
+          "highlighted": 1,
+          "parts": 2,
+          "shape": "square"
+        }
+      ],
+      "choices": ["1/2", "1/4", "2/2"],
+      "correctFeedback": "Je hebt een half van de vierkante taart herkend.",
+      "prompt": "De vierkante taart is langs een diagonaal gesneden. Welke breuk is het roze deel?",
+      "retryFeedback": "Kijk na of de diagonaal twee even grote stukken geeft.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "De ronde taart is in 2 gelijke delen gesneden. Welke breuk is het roze deel?",
+          "visualRows": [],
+          "choices": ["2/2", "1/4", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt een half van de ronde taart herkend.",
+          "retryFeedback": "Tel de even grote delen en vergelijk met het roze deel.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 2,
+              "highlighted": 1,
+              "description": "Ronde taart in gelijke delen. Eén deel heeft roze glazuur."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-87"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-88"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-89"
+            }
+          }
+        },
+        {
+          "prompt": "De vierkante taart is langs de twee diagonalen gesneden. Welke breuk is het roze deel?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt 4 gelijke delen geteld, waarvan één roze. Dat is een vierde.",
+          "retryFeedback": "Tel alle even grote delen en kijk dan naar het roze deel.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 4,
+              "highlighted": 1,
+              "description": "Vierkante taart in gelijke delen. Eén deel heeft roze glazuur."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-90"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-91"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-92"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q1-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "cakeDiagrams": [
+        {
+          "description": "Eerste taart, in 2 gelijke delen gesneden. Eén deel heeft roze glazuur.",
+          "highlighted": 1,
+          "parts": 2,
+          "shape": "round"
+        },
+        {
+          "description": "Tweede taart, even groot, in 4 gelijke delen gesneden. Eén deel heeft roze glazuur.",
+          "highlighted": 1,
+          "parts": 4,
+          "shape": "round"
+        },
+        {
+          "description": "Derde taart, even groot, in 8 gelijke delen gesneden. Eén deel heeft roze glazuur.",
+          "highlighted": 1,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "Je hebt de helft gevonden. Bij dezelfde taart is dat het grootste van deze delen.",
+      "prompt": "Deze taarten zijn even groot. Welk roze deel is het grootste?",
+      "retryFeedback": "Vergelijk de stukken met roze glazuur.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Deze taarten zijn even groot. Welk roze deel is het kleinste?",
+          "visualRows": [],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/8",
+          "correctFeedback": "Je hebt het achtste gevonden. Bij dezelfde taart is dat het kleinste van deze delen.",
+          "retryFeedback": "Vergelijk de stukken met roze glazuur.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 2,
+              "highlighted": 1,
+              "description": "Eerste taart, in 2 gelijke delen gesneden. Eén deel heeft roze glazuur."
+            },
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 1,
+              "description": "Tweede taart, even groot, in 4 gelijke delen gesneden. Eén deel heeft roze glazuur."
+            },
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 1,
+              "description": "Derde taart, even groot, in 8 gelijke delen gesneden. Eén deel heeft roze glazuur."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q2-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-11"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-93"
+            }
+          }
+        },
+        {
+          "prompt": "Deze vierkante taarten zijn even groot. Welk roze deel is het grootste?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt de helft gevonden. Bij dezelfde vierkante taart is dat het grootste van deze delen.",
+          "retryFeedback": "Vergelijk de stukken met roze glazuur.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 2,
+              "highlighted": 1,
+              "description": "Eerste vierkante taart, door een diagonaal in 2 gelijke delen gesneden. Eén deel heeft roze glazuur."
+            },
+            {
+              "shape": "square",
+              "parts": 4,
+              "highlighted": 1,
+              "description": "Tweede vierkante taart, even groot, langs de 2 diagonalen in 4 gelijke delen gesneden. Eén deel heeft roze glazuur."
+            },
+            {
+              "shape": "square",
+              "parts": 8,
+              "highlighted": 1,
+              "description": "Derde vierkante taart, even groot, in 8 gelijke delen gesneden. Eén deel heeft roze glazuur."
+            }
+          ],
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q2-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-13"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-181"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q2-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Je hebt een vierde van het stokbrood gevonden.",
+      "prompt": "Je verdeelt een stokbrood in 4 even lange stukken. Welke breuk is één stuk?",
+      "retryFeedback": "Denk aan maar één stuk van alle stukken van het stokbrood.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je knipt een lint in 8 even lange stukken. Welke breuk is één stuk?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/8",
+          "correctFeedback": "Je hebt een achtste van het lint gevonden.",
+          "retryFeedback": "Denk aan maar één stuk van alle stukken van het lint.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-94"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-95"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-96"
+            }
+          }
+        },
+        {
+          "prompt": "Je verdeelt een pizza in 2 gelijke delen. Welke breuk is één deel?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt een half van de pizza gevonden.",
+          "retryFeedback": "Denk aan maar één deel van alle delen van de pizza.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-97"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-98"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-99"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q3-retry"
+        }
+      }
+    },
+    {
+      "answer": "In 8",
+      "choices": ["In 2", "In 8", "In 4"],
+      "correctFeedback": "Je hebt het touwtje in 8 gekozen. Zijn gelijke delen zijn het kortst.",
+      "prompt": "Drie touwtjes zijn even lang. Je knipt het eerste in 2, het tweede in 4 en het derde in 8 gelijke stukken. Welk touwtje geeft de kortste stukken?",
+      "retryFeedback": "Stel je dezelfde lengte voor, in meer stukken verdeeld.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Drie linten zijn even lang. Je knipt het eerste in 2, het tweede in 4 en het derde in 8 gelijke stukken. Welk lint geeft de langste stukken?",
+          "visualRows": [],
+          "choices": ["In 8", "In 4", "In 2"],
+          "answer": "In 2",
+          "correctFeedback": "Je hebt het lint in 2 gekozen. Zijn gelijke delen zijn het langst.",
+          "retryFeedback": "Stel je dezelfde lengte voor, in minder stukken verdeeld.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-100"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-101"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-102"
+            }
+          }
+        },
+        {
+          "prompt": "Tom en Lotte hebben twee even lange touwen. Tom knipt zijn touw in 4 gelijke stukken. Lotte knipt haar touw in 8 gelijke stukken. Wie heeft de kortste stukken?",
+          "visualRows": [],
+          "choices": ["Lotte", "Tom", "Even lang"],
+          "answer": "Lotte",
+          "correctFeedback": "Je hebt de stukken vergeleken. Met 8 stukken is elk stuk korter.",
+          "retryFeedback": "Stel je de twee even lange touwen voor. Vergelijk een stuk van Tom met een stuk van Lotte.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-103"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-104"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-105"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q4-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q4-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/8", "1/4", "1/2"],
+      "correctFeedback": "Je hebt elke vriend een achtste gegeven.",
+      "prompt": "Acht vrienden delen een pannenkoek in gelijke delen. Welke breuk krijgt elke vriend?",
+      "retryFeedback": "Stel je één deel per vriend voor. Tel hoeveel er nodig zijn.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Vier vrienden delen een pizza in gelijke delen. Welke breuk krijgt elke vriend?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt elke vriend een vierde gegeven.",
+          "retryFeedback": "Stel je één deel per vriend voor. Tel hoeveel er nodig zijn.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q5-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-33"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-106"
+            }
+          }
+        },
+        {
+          "prompt": "Twee vrienden delen een taart in gelijke delen. Welke breuk krijgt elke vriend?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt elke vriend een half gegeven.",
+          "retryFeedback": "Stel je één deel per vriend voor. Tel hoeveel er nodig zijn.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q5-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-35"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-107"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q5-retry"
+        }
+      }
+    },
+    {
+      "answer": "Noor",
+      "choices": ["Tom", "Evenveel", "Noor"],
+      "correctFeedback": "Je hebt de hoeveelheden vergeleken. Een halve liter is meer dan een vierde liter.",
+      "prompt": "Tom drinkt 1/4 liter. Noor drinkt 1/2 liter. Wie drinkt het meest?",
+      "retryFeedback": "Stel je twee flessen van een liter voor. Vergelijk de helft en het vierde.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Ines drinkt 1/8 liter. Lowie drinkt 1/4 liter. Wie drinkt het meest?",
+          "visualRows": [],
+          "choices": ["Lowie", "Ines", "Evenveel"],
+          "answer": "Lowie",
+          "correctFeedback": "Je hebt de hoeveelheden vergeleken. Een vierde liter is meer dan een achtste liter.",
+          "retryFeedback": "Stel je twee flessen van een liter voor. Vergelijk verdelen in 4 en verdelen in 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-108"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-109"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-110"
+            }
+          }
+        },
+        {
+          "prompt": "Max eet 1/2 van een pizza. Anna eet 1/8 van dezelfde pizza. Wie eet het minst?",
+          "visualRows": [],
+          "choices": ["Max", "Evenveel", "Anna"],
+          "answer": "Anna",
+          "correctFeedback": "Je hebt de stukken pizza vergeleken. Een achtste is kleiner dan een half.",
+          "retryFeedback": "Stel je twee dezelfde pizza’s voor. Vergelijk de helft en het achtste.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-111"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-112"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-113"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q6-retry"
+        }
+      }
+    },
+    {
+      "answer": "8",
+      "choices": ["4", "6", "8"],
+      "correctFeedback": "Je hebt 4 groepjes van 2 delen geteld. Dat is 8.",
+      "prompt": "Lina snijdt een taart in 4 gelijke delen en snijdt dan elk deel in twee. Hoeveel delen zijn er?",
+      "retryFeedback": "Tel per 2, één keer voor elk deel van het begin.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Zoë snijdt een pizza in 2 gelijke delen en snijdt dan elk deel in twee. Hoeveel delen zijn er?",
+          "visualRows": [],
+          "choices": ["4", "2", "8"],
+          "answer": "4",
+          "correctFeedback": "Je hebt 2 groepjes van 2 delen geteld. Dat is 4.",
+          "retryFeedback": "Tel per 2, één keer voor elk deel van het begin.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q7-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-114"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-115"
+            }
+          }
+        },
+        {
+          "prompt": "Een lint is in 4 gelijke stukken geknipt. Dan wordt elk stuk in twee geknipt. Hoeveel kleine stukken zijn er?",
+          "visualRows": [],
+          "choices": ["8", "4", "6"],
+          "answer": "8",
+          "correctFeedback": "Je hebt 4 groepjes van 2 stukken geteld. Dat is 8.",
+          "retryFeedback": "Tel per 2, één keer voor elk stuk van het begin.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-116"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-117"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-118"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q7-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/2", "1/8", "1/4"],
+      "correctFeedback": "Je hebt het achtste gevonden. Je hebt twee achtsten nodig voor een vierde.",
+      "prompt": "Welk stuk van dezelfde plaat is kleiner dan 1/4?",
+      "retryFeedback": "Vergelijk een stuk van een plaat in 4 met een stuk van een plaat in 8.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Welk stuk van dezelfde plaat is groter dan 1/4?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt de helft gevonden. Die is evenveel als twee vierden.",
+          "retryFeedback": "Vergelijk een stuk van een plaat in 2 met een stuk van een plaat in 4.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-57"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-119"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-120"
+            }
+          }
+        },
+        {
+          "prompt": "Welk stuk van dezelfde reep is kleiner dan 1/2?",
+          "visualRows": [],
+          "choices": ["2/2", "1/2", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt het vierde gevonden. Je hebt twee vierden nodig voor een half.",
+          "retryFeedback": "Vergelijk een stuk van een reep in 2 met een stuk van een reep in 4.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-60"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-121"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-122"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q8-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "cakeDiagrams": [
+        {
+          "description": "Vierkante taart in 8 gelijke delen. De dikkere diagonalen verdelen ze in 4 vierden.",
+          "highlighted": 0,
+          "parts": 8,
+          "shape": "square"
+        }
+      ],
+      "choices": ["2", "4", "8"],
+      "correctFeedback": "Je hebt 2 kleine delen in een vierde gevonden.",
+      "prompt": "Deze taart is in 8 gesneden. Hoeveel kleine delen zitten er in een vierde?",
+      "retryFeedback": "Kijk naar één vierde tussen de dikkere lijnen. Tel de delen ervan.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Deze taart is in 8 gelijke delen gesneden. Een half is de helft van de taart. Hoeveel kleine delen zijn een half?",
+          "visualRows": [],
+          "choices": ["2", "8", "4"],
+          "answer": "4",
+          "correctFeedback": "Je hebt 4 kleine delen in een half gevonden.",
+          "retryFeedback": "Een half is de helft van de taart. Verdeel de 8 delen in twee gelijke groepen en tel één groep.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 8,
+              "highlighted": 0,
+              "description": "Ronde taart in 8 gelijke delen."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-123"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-124"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-125"
+            }
+          }
+        },
+        {
+          "prompt": "Een taart is in 8 gelijke delen gesneden. Hoeveel kleine delen zijn een vierde van de taart?",
+          "visualRows": [],
+          "choices": ["4", "8", "2"],
+          "answer": "2",
+          "correctFeedback": "Je hebt 2 kleine delen in een vierde gevonden.",
+          "retryFeedback": "Stel je de taart voor in 4 even grote groepen. Tel de delen van één groep.",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q9-correct"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-126"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-127"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q9-retry"
+        }
+      }
+    },
+    {
+      "answer": "3/8",
+      "choices": ["3/8", "2/8", "Evenveel"],
+      "correctFeedback": "Je hebt het aantal even grote delen vergeleken. Drie delen is meer dan twee delen.",
+      "prompt": "Je verft 3/8 van een affiche in de voormiddag en 2/8 in de namiddag. Welke breuk is het grootst?",
+      "retryFeedback": "De delen zijn even groot. Tel hoeveel er in elke hoeveelheid zitten.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je verft op maandag 5/8 van een muur en op dinsdag 3/8 van dezelfde muur. Welke breuk is het grootst?",
+          "visualRows": [],
+          "choices": ["3/8", "Evenveel", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "Je hebt het aantal even grote delen vergeleken. Vijf delen is meer dan drie delen.",
+          "retryFeedback": "De delen zijn even groot. Tel hoeveel er in elke hoeveelheid zitten.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-128"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-129"
+            }
+          }
+        },
+        {
+          "prompt": "Je vult 3/4 van een emmer en 1/4 van een andere, even grote emmer. Welke breuk is het grootst?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "Evenveel"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt het aantal even grote delen vergeleken. Drie delen is meer dan één deel.",
+          "retryFeedback": "De delen zijn even groot. Tel hoeveel er in elke hoeveelheid zitten.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-130"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-131"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q10-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q10-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q10-retry"
+        }
+      }
+    },
+    {
+      "answer": "Gelijke delen",
+      "choices": ["Ongelijke delen", "Heel brood", "Gelijke delen"],
+      "correctFeedback": "Je hebt twee gelijke delen gekozen. Elk kind krijgt een half.",
+      "prompt": "Twee kinderen delen een broodje. Bij welke verdeling krijgt elk een half?",
+      "retryFeedback": "De twee kinderen moeten evenveel krijgen.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Twee vrienden delen een pizza. Bij welke verdeling krijgt elk een half?",
+          "visualRows": [],
+          "choices": ["Hele pizza", "Gelijke delen", "Ongelijke delen"],
+          "answer": "Gelijke delen",
+          "correctFeedback": "Je hebt twee gelijke delen gekozen. Elke vriend krijgt een half.",
+          "retryFeedback": "De twee vrienden moeten evenveel krijgen.",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q11-correct-t2"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-75"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-132"
+            }
+          }
+        },
+        {
+          "prompt": "Vier kinderen delen een cake. Bij welke verdeling krijgt elk een vierde?",
+          "visualRows": [],
+          "choices": ["Gelijke delen", "Hele cake", "Ongelijke delen"],
+          "answer": "Gelijke delen",
+          "correctFeedback": "Je hebt vier gelijke delen gekozen. Elk kind krijgt een vierde.",
+          "retryFeedback": "De vier kinderen moeten evenveel krijgen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-133"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-134"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-135"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q11-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["3/4", "1/4", "4/4"],
+      "correctFeedback": "Je hebt gezien dat een vierde kleiner is dan drie of vier vierden.",
+      "prompt": "Drie recepten vragen 1/4, 3/4 en 4/4 van een pak deeg. Welke hoeveelheid is het kleinst?",
+      "retryFeedback": "De delen zijn allemaal even groot. Vergelijk de getallen vóór de breukstreep.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Drie recepten vragen 1/8, 3/8 en 5/8 van een zak bloem. Welke hoeveelheid is het kleinst?",
+          "visualRows": [],
+          "choices": ["5/8", "3/8", "1/8"],
+          "answer": "1/8",
+          "correctFeedback": "Je hebt gezien dat een achtste kleiner is dan drie of vijf achtsten.",
+          "retryFeedback": "De delen zijn allemaal even groot. Vergelijk de getallen vóór de breukstreep.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q12-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-136"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-137"
+            }
+          }
+        },
+        {
+          "prompt": "Drie even grote flessen water zijn voor 1/4, 2/4 en 3/4 gevuld. Welke hoeveelheid is het grootst?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "2/4"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt gezien dat drie vierden groter is dan één of twee vierden.",
+          "retryFeedback": "De delen zijn allemaal even groot. Vergelijk de getallen vóór de breukstreep.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q12-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-86"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-138"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q12-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["1", "2", "4"],
+      "correctFeedback": "Je hebt 8 blokjes in 4 groepjes van 2 verdeeld.",
+      "prompt": "Een reep chocolade heeft 8 gelijke blokjes. Je verdeelt ze eerlijk onder 4 kinderen. Hoeveel krijgt elk kind?",
+      "retryFeedback": "Geef elk kind een blokje en begin opnieuw als er nog blokjes over zijn.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je verdeelt 8 druiven eerlijk onder 2 kinderen. Hoeveel krijgt elk kind?",
+          "visualRows": [],
+          "choices": ["2", "4", "8"],
+          "answer": "4",
+          "correctFeedback": "Je hebt 8 druiven in 2 groepjes van 4 verdeeld.",
+          "retryFeedback": "Geef elk kind een druif en begin opnieuw als er nog druiven over zijn.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-139"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-141"
+            }
+          }
+        },
+        {
+          "prompt": "Je verdeelt 12 stiften eerlijk onder 4 kinderen. Hoeveel krijgt elk kind?",
+          "visualRows": [],
+          "choices": ["3", "4", "6"],
+          "answer": "3",
+          "correctFeedback": "Je hebt 12 stiften in 4 groepjes van 3 verdeeld.",
+          "retryFeedback": "Geef elk kind een stift en begin opnieuw als er nog stiften over zijn.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-142"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-143"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-144"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q13-correct"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q13-retry"
+        }
+      }
+    },
+    {
+      "answer": "7/8",
+      "choices": ["7/8", "3/8", "5/8"],
+      "correctFeedback": "Je hebt de doos met de meeste koekjes gevonden. Er zitten 7 van de 8 koekjes in.",
+      "prompt": "In drie dozen voor 8 koekjes blijven er 5, 7 en 3 koekjes over. Welke breuk hoort bij de volste doos?",
+      "retryFeedback": "In elke doos kan evenveel. Vergelijk het aantal koekjes dat overblijft.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "In drie dozen voor 4 pralines blijven er 1, 3 en 2 pralines over. Welke breuk hoort bij de volste doos?",
+          "visualRows": [],
+          "choices": ["1/4", "2/4", "3/4"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt de doos met de meeste pralines gevonden. Er zitten 3 van de 4 pralines in.",
+          "retryFeedback": "In elke doos kan evenveel. Vergelijk het aantal pralines dat overblijft.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-145"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-146"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-182"
+            }
+          }
+        },
+        {
+          "prompt": "Drie even grote flessen zijn voor 2/8, 6/8 en 4/8 gevuld. Welke breuk hoort bij de volste fles?",
+          "visualRows": [],
+          "choices": ["2/8", "6/8", "4/8"],
+          "answer": "6/8",
+          "correctFeedback": "Je hebt de even grote gevulde delen vergeleken. De fles met zes van de acht delen is het volst.",
+          "retryFeedback": "In elke fles kan evenveel. Vergelijk het aantal gevulde delen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-147"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-148"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-149"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q14-retry"
+        }
+      }
+    },
+    {
+      "answer": "4",
+      "choices": ["2", "8", "4"],
+      "correctFeedback": "Je hebt 2 stukken in elke helft geteld. Dat is 4.",
+      "prompt": "Je knipt elke helft van een lint in twee. Hoeveel even lange stukken krijg je?",
+      "retryFeedback": "Stel je 2 stukken links en 2 rechts voor.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je knipt elk vierde van een lint in twee. Hoeveel even lange stukken krijg je?",
+          "visualRows": [],
+          "choices": ["4", "8", "2"],
+          "answer": "8",
+          "correctFeedback": "Je hebt 2 stukken in elk van de 4 vierden geteld. Dat is 8.",
+          "retryFeedback": "Stel je 2 stukken in elk vierde voor.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-150"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-151"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-152"
+            }
+          }
+        },
+        {
+          "prompt": "Je snijdt elke helft van een taart in twee. Hoeveel even grote delen krijg je?",
+          "visualRows": [],
+          "choices": ["4", "2", "8"],
+          "answer": "4",
+          "correctFeedback": "Je hebt 2 delen in elke helft geteld. Dat is 4.",
+          "retryFeedback": "Stel je 2 delen links en 2 delen rechts voor.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-153"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-154"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-155"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q15-retry"
+        }
+      }
+    },
+    {
+      "answer": "Mand B",
+      "choices": ["Mand A", "Evenveel plaats", "Mand B"],
+      "correctFeedback": "Je hebt vergeleken wat leeg blijft. In B zijn twee vierden leeg.",
+      "prompt": "Twee manden zijn even groot. A is voor 3/4 gevuld. B is voor 2/4 gevuld. Welke mand heeft de meeste plaats over?",
+      "retryFeedback": "Stel je de twee manden voor in vierden. Vergelijk alleen de lege plaatsen.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Twee flessen zijn even groot. A is voor 1/4 gevuld. B is voor 3/4 gevuld. Welke fles heeft de meeste plaats over?",
+          "visualRows": [],
+          "choices": ["Fles B", "Evenveel plaats", "Fles A"],
+          "answer": "Fles A",
+          "correctFeedback": "Je hebt vergeleken wat leeg blijft. In A zijn drie vierden leeg.",
+          "retryFeedback": "Stel je de twee flessen voor in vierden. Vergelijk alleen de lege plaatsen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-156"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-157"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-158"
+            }
+          }
+        },
+        {
+          "prompt": "Twee zakken zijn even groot. Zak X is voor 5/8 gevuld. Zak Y is voor 7/8 gevuld. Welke zak heeft de meeste plaats over?",
+          "visualRows": [],
+          "choices": ["Zak X", "Zak Y", "Evenveel plaats"],
+          "answer": "Zak X",
+          "correctFeedback": "Je hebt vergeleken wat leeg blijft. In X zijn drie achtsten leeg.",
+          "retryFeedback": "Stel je de twee zakken voor in achtsten. Vergelijk alleen de lege plaatsen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-159"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-160"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-161"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q16-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "Je hebt een achtste liter per beker gevonden.",
+      "prompt": "Je verdeelt 1 liter sap eerlijk over 8 dezelfde bekers. Welke breuk van de liter krijgt één beker?",
+      "retryFeedback": "Tel één beker voor elk deel van de liter.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je verdeelt 1 liter melk eerlijk over 4 dezelfde glazen. Welke breuk van de liter krijgt één glas?",
+          "visualRows": [],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt een vierde liter per glas gevonden.",
+          "retryFeedback": "Tel één glas voor elk deel van de liter.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-162"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-163"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-164"
+            }
+          }
+        },
+        {
+          "prompt": "Je verdeelt 1 liter siroop eerlijk over 2 dezelfde flessen. Welke breuk van de liter krijgt één fles?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt een halve liter per fles gevonden.",
+          "retryFeedback": "Tel één fles voor elk deel van de liter.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-165"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-166"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-167"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q17-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q17-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q17-retry"
+        }
+      }
+    },
+    {
+      "answer": "Strook A",
+      "choices": ["Strook A", "Strook B", "Even lang"],
+      "correctFeedback": "Je hebt de vakjes vergeleken. De strook in 4 verdelen geeft langere vakjes.",
+      "prompt": "Strook A heeft 4 gelijke vakjes. Strook B is even lang en heeft er 8. In welke strook is een vakje het langst?",
+      "retryFeedback": "Stel je de twee stroken naast elkaar voor en vergelijk één enkel vakje.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Strook A heeft 8 gelijke vakjes. Strook B is even lang en heeft er 2. In welke strook is een vakje het langst?",
+          "visualRows": [],
+          "choices": ["Strook A", "Even lang", "Strook B"],
+          "answer": "Strook B",
+          "correctFeedback": "Je hebt de vakjes vergeleken. De strook in 2 verdelen geeft langere vakjes.",
+          "retryFeedback": "Stel je de twee stroken naast elkaar voor en vergelijk één enkel vakje.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q18-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-168"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-169"
+            }
+          }
+        },
+        {
+          "prompt": "Strook A heeft 2 gelijke vakjes. Strook B is even lang en heeft er 4. In welke strook is een vakje het kortst?",
+          "visualRows": [],
+          "choices": ["Even lang", "Strook B", "Strook A"],
+          "answer": "Strook B",
+          "correctFeedback": "Je hebt de vakjes vergeleken. De strook in 4 verdelen geeft kortere vakjes.",
+          "retryFeedback": "Stel je de twee stroken naast elkaar voor en vergelijk één enkel vakje.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q18-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-170"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-171"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q18-retry"
+        }
+      }
+    },
+    {
+      "answer": "2",
+      "choices": ["2", "4", "8"],
+      "correctFeedback": "Je hebt de 16 knikkers in 8 groepjes van 2 verdeeld.",
+      "prompt": "Je verdeelt 16 knikkers over 8 zakjes, met evenveel knikkers per zakje. Hoeveel knikkers doe je in één zakje?",
+      "retryFeedback": "Leg bij elke ronde één knikker in elk zakje.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Je verdeelt 12 knikkers over 4 zakjes, met evenveel knikkers per zakje. Hoeveel knikkers doe je in één zakje?",
+          "visualRows": [],
+          "choices": ["4", "6", "3"],
+          "answer": "3",
+          "correctFeedback": "Je hebt de 12 knikkers in 4 groepjes van 3 verdeeld.",
+          "retryFeedback": "Leg bij elke ronde één knikker in elk zakje.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-q19-retry"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-172"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-173"
+            }
+          }
+        },
+        {
+          "prompt": "Je verdeelt 20 potloden over 4 pennenzakken, met evenveel potloden per pennenzak. Hoeveel potloden doe je in één pennenzak?",
+          "visualRows": [],
+          "choices": ["10", "5", "4"],
+          "answer": "5",
+          "correctFeedback": "Je hebt de 20 potloden in 4 groepjes van 5 verdeeld.",
+          "retryFeedback": "Leg bij elke ronde één potlood in elke pennenzak.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-174"
+            },
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-175"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-176"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q19-retry"
+        }
+      }
+    },
+    {
+      "answer": "Milan",
+      "choices": ["Sofia", "Even lang", "Milan"],
+      "correctFeedback": "Je hebt de tijden vergeleken. Een achtste uur duurt minder lang dan een kwartier.",
+      "prompt": "Sofia loopt 1/4 uur. Milan loopt 1/8 uur. Wie loopt het minst lang?",
+      "retryFeedback": "Het geheel is telkens een uur. Vergelijk verdelen in 4 en verdelen in 8.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Stan wandelt 1/2 uur. Lien wandelt 1/4 uur. Wie wandelt het minst lang?",
+          "visualRows": [],
+          "choices": ["Lien", "Stan", "Even lang"],
+          "answer": "Lien",
+          "correctFeedback": "Je hebt de tijden vergeleken. Een kwartier duurt minder lang dan een half uur.",
+          "retryFeedback": "Het geheel is telkens een uur. Vergelijk verdelen in 2 en verdelen in 4.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-177"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-178"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-183"
+            }
+          }
+        },
+        {
+          "prompt": "Jasper leest 1/8 uur. Emma leest 1/2 uur. Wie leest het langst?",
+          "visualRows": [],
+          "choices": ["Jasper", "Even lang", "Emma"],
+          "answer": "Emma",
+          "correctFeedback": "Je hebt de tijden vergeleken. Een half uur duurt langer dan een achtste uur.",
+          "retryFeedback": "Het geheel is telkens een uur. Vergelijk verdelen in 2 en verdelen in 8.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-179"
+            },
+            "correctFeedback": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-180"
+            },
+            "prompt": {
+              "clip": "game-partager-et-comparer-les-parts-variation-audio-184"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q20-correct"
+        },
+        "prompt": {
+          "clip": "game-partager-et-comparer-les-parts-q20-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-partager-et-comparer-les-parts-q20-retry"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "Verdelen en vergelijken",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Twee taarten zijn even groot. Je snijdt de eerste in 8 gelijke delen en de tweede in 4 gelijke delen. De achtsten zijn kleiner.",
+  "year": "Leerjaar 3",
+  "app": "kleine-stapjes",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-partager-et-comparer-les-parts-completion"
+    }
+  }
+}

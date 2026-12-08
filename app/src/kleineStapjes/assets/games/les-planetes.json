@@ -1,0 +1,908 @@
+{
+  "classification": [
+    {
+      "subject": "science",
+      "topics": ["solar-system"]
+    }
+  ],
+  "completionMessage": "Knap, je hebt de Zon en de acht planeten herkend!",
+  "id": "les-planetes",
+  "instructions": "Kijk naar de prent. Tik op de juiste naam.",
+  "objective": "De Zon en de acht planeten herkennen op een prent.",
+  "picture": {
+    "art": "planets/systeme-solaire",
+    "description": "Links een grote lichtgevende bol, met rechts ervan acht planeten op een rij."
+  },
+  "questionOrder": "shuffled",
+  "questions": [
+    {
+      "answer": "de Zon",
+      "choices": ["de Zon", "de Aarde", "Jupiter"],
+      "correctFeedback": "Ja, je hebt de Zon herkend. Ze geeft licht en warmte!",
+      "picture": {
+        "art": "planets/soleil",
+        "description": "Een grote, gele, schitterende bol"
+      },
+      "prompt": "Hoe heet deze ster?",
+      "retryFeedback": "Kijk: deze ster is geel en schijnt fel. Wie verwarmt ons?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de naam van deze ster?",
+          "visualRows": [],
+          "choices": ["Mars", "de Zon", "Neptunus"],
+          "answer": "de Zon",
+          "correctFeedback": "Ja, je hebt de Zon gevonden. Het is de ster die ons verwarmt.",
+          "retryFeedback": "Kijk naar de gele bol die fel schijnt. Welke ster verwarmt ons?",
+          "picture": {
+            "art": "planets/soleil",
+            "description": "Een gele bol die heel fel schijnt"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-1-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-soleil"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-32"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-33"
+            }
+          }
+        },
+        {
+          "prompt": "Tik op de naam van deze ster.",
+          "visualRows": [],
+          "choices": ["Venus", "Saturnus", "de Zon"],
+          "answer": "de Zon",
+          "correctFeedback": "Ja, je hebt de Zon gevonden, de ster die licht geeft.",
+          "retryFeedback": "Kijk wat schijnt en licht geeft. Zoek de naam van deze ster.",
+          "picture": {
+            "art": "planets/soleil",
+            "description": "Een grote, gele, lichtgevende bol"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-1-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-soleil"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-34"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-35"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-soleil"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-jupiter"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-1"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-1"
+        }
+      }
+    },
+    {
+      "answer": "Mercurius",
+      "choices": ["Mars", "Neptunus", "Mercurius"],
+      "correctFeedback": "Ja, je hebt Mercurius herkend, de kleinste planeet.",
+      "picture": {
+        "art": "planets/mercure",
+        "description": "Een kleine grijze planeet met kraters"
+      },
+      "prompt": "Hoe heet deze planeet?",
+      "retryFeedback": "Kijk: ze is klein en grijs. Welke naam past bij deze planeet?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de naam van deze planeet?",
+          "visualRows": [],
+          "choices": ["Jupiter", "Mercurius", "de Aarde"],
+          "answer": "Mercurius",
+          "correctFeedback": "Ja, je hebt Mercurius gevonden, een kleine grijze planeet.",
+          "retryFeedback": "Kijk naar haar grijze kleur en haar kraters. Welke naam past bij deze planeet?",
+          "picture": {
+            "art": "planets/mercure",
+            "description": "Een kleine grijze bol met kraters"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-36"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-37"
+            }
+          }
+        },
+        {
+          "prompt": "Tik op de naam van deze planeet.",
+          "visualRows": [],
+          "choices": ["Saturnus", "Mercurius", "Uranus"],
+          "answer": "Mercurius",
+          "correctFeedback": "Ja, je hebt Mercurius gevonden, de kleinste planeet.",
+          "retryFeedback": "Kijk: ze is klein en heeft grijze kraters. Welke naam past bij deze planeet?",
+          "picture": {
+            "art": "planets/mercure",
+            "description": "Een kleine grijze planeet vol kraters"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-38"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-39"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mercure"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-2"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-2"
+        }
+      }
+    },
+    {
+      "answer": "Venus",
+      "choices": ["de Aarde", "Venus", "Uranus"],
+      "correctFeedback": "Ja, je hebt Venus herkend, verstopt onder dikke wolken.",
+      "picture": {
+        "art": "planets/venus",
+        "description": "Een lichtgele planeet vol wolken"
+      },
+      "prompt": "Hoe heet deze planeet?",
+      "retryFeedback": "Kijk naar haar dikke lichtgele wolken.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de naam van deze planeet?",
+          "visualRows": [],
+          "choices": ["Venus", "Mars", "Saturnus"],
+          "answer": "Venus",
+          "correctFeedback": "Ja, je hebt Venus gevonden, verstopt onder dikke wolken.",
+          "retryFeedback": "Kijk naar de dikke wolken rond de planeet. Ze is lichtgeel.",
+          "picture": {
+            "art": "planets/venus",
+            "description": "Een lichtgele planeet verstopt achter wolken"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-40"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-41"
+            }
+          }
+        },
+        {
+          "prompt": "Tik op de naam van deze planeet.",
+          "visualRows": [],
+          "choices": ["Neptunus", "Jupiter", "Venus"],
+          "answer": "Venus",
+          "correctFeedback": "Ja, je hebt Venus gevonden, de planeet met de dikke wolken.",
+          "retryFeedback": "Zoek de lichtgele planeet. Haar dikke wolken verstoppen haar.",
+          "picture": {
+            "art": "planets/venus",
+            "description": "Een planeet met dikke lichtgele wolken"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-42"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-43"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-venus"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-3"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-3"
+        }
+      }
+    },
+    {
+      "answer": "de Aarde",
+      "choices": ["de Aarde", "Neptunus", "Mars"],
+      "correctFeedback": "Ja, je hebt de Aarde herkend, de planeet waarop je woont.",
+      "picture": {
+        "art": "planets/terre",
+        "description": "Een blauwe en groene planeet met witte wolken"
+      },
+      "prompt": "Hoe heet deze planeet?",
+      "retryFeedback": "Kijk naar het blauw van de zeeën en het groen van de bossen. Waar woon je?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de naam van deze planeet?",
+          "visualRows": [],
+          "choices": ["Venus", "Jupiter", "de Aarde"],
+          "answer": "de Aarde",
+          "correctFeedback": "Ja, je hebt de Aarde gevonden, de planeet waarop je woont.",
+          "retryFeedback": "Kijk naar het blauw van de zeeën en het groen van de bossen. Waar woon jij?",
+          "picture": {
+            "art": "planets/terre",
+            "description": "Een planeet met blauwe zeeën, groen land en witte wolken"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-44"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-45"
+            }
+          }
+        },
+        {
+          "prompt": "Tik op de naam van deze planeet.",
+          "visualRows": [],
+          "choices": ["Saturnus", "Uranus", "de Aarde"],
+          "answer": "de Aarde",
+          "correctFeedback": "Ja, je hebt de Aarde gevonden, blauw en groen.",
+          "retryFeedback": "Denk aan de planeet waarop je woont. Ze is blauw en groen, met witte wolken.",
+          "picture": {
+            "art": "planets/terre",
+            "description": "Een blauwe en groene planeet met witte wolken eromheen"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-46"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-47"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-4"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-4"
+        }
+      }
+    },
+    {
+      "answer": "Mars",
+      "choices": ["Venus", "Mercurius", "Mars"],
+      "correctFeedback": "Ja, je hebt Mars herkend, de rode planeet.",
+      "picture": {
+        "art": "planets/mars",
+        "description": "Een rode planeet"
+      },
+      "prompt": "Hoe heet deze planeet?",
+      "retryFeedback": "Kijk goed naar de kleur. Welke planeet is rood?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de naam van deze planeet?",
+          "visualRows": [],
+          "choices": ["Mars", "Saturnus", "Neptunus"],
+          "answer": "Mars",
+          "correctFeedback": "Ja, je hebt Mars gevonden, de rode planeet.",
+          "retryFeedback": "Kijk goed naar de kleur. Zoek de naam van de rode planeet.",
+          "picture": {
+            "art": "planets/mars",
+            "description": "Een helemaal rode planeet"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-17"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-48"
+            }
+          }
+        },
+        {
+          "prompt": "Tik op de naam van deze planeet.",
+          "visualRows": [],
+          "choices": ["de Aarde", "Mars", "Uranus"],
+          "answer": "Mars",
+          "correctFeedback": "Ja, je hebt Mars gevonden, die rood is.",
+          "retryFeedback": "Denk aan de kleur van de planeet. Welke planeet is rood?",
+          "picture": {
+            "art": "planets/mars",
+            "description": "Een planeet met een rode kleur"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-49"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-50"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-venus"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-mercure"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-5"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-5"
+        }
+      }
+    },
+    {
+      "answer": "Jupiter",
+      "choices": ["de Aarde", "Jupiter", "Saturnus"],
+      "correctFeedback": "Ja, je hebt Jupiter herkend, de grootste planeet.",
+      "picture": {
+        "art": "planets/jupiter",
+        "description": "Een heel grote planeet met strepen en een rode vlek"
+      },
+      "prompt": "Hoe heet deze planeet?",
+      "retryFeedback": "Kijk naar haar strepen en haar rode vlek.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de naam van deze planeet?",
+          "visualRows": [],
+          "choices": ["Jupiter", "Neptunus", "Mars"],
+          "answer": "Jupiter",
+          "correctFeedback": "Ja, je hebt Jupiter gevonden, de grootste planeet.",
+          "retryFeedback": "Kijk hoe groot ze is, naar haar strepen en haar rode vlek.",
+          "picture": {
+            "art": "planets/jupiter",
+            "description": "Een reusachtige gestreepte planeet met een rode vlek"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-21"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-51"
+            }
+          }
+        },
+        {
+          "prompt": "Tik op de naam van deze planeet.",
+          "visualRows": [],
+          "choices": ["Jupiter", "Mercurius", "Venus"],
+          "answer": "Jupiter",
+          "correctFeedback": "Ja, je hebt Jupiter gevonden, met zijn strepen en zijn rode vlek.",
+          "retryFeedback": "Kijk naar de strepen en de rode vlek. Welke planeet is heel groot?",
+          "picture": {
+            "art": "planets/jupiter",
+            "description": "Een reuzenplaneet met strepen en een grote rode vlek"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-52"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-53"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-jupiter"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-saturne"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-6"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-6"
+        }
+      }
+    },
+    {
+      "answer": "Saturnus",
+      "choices": ["Saturnus", "Jupiter", "Uranus"],
+      "correctFeedback": "Ja, je hebt Saturnus herkend, met zijn grote ringen.",
+      "picture": {
+        "art": "planets/saturne",
+        "description": "Een planeet met grote ringen"
+      },
+      "prompt": "Hoe heet deze planeet?",
+      "retryFeedback": "Kijk rond de planeet: haar ringen zijn groot en goed te zien.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de naam van deze planeet?",
+          "visualRows": [],
+          "choices": ["Mars", "Saturnus", "Mercurius"],
+          "answer": "Saturnus",
+          "correctFeedback": "Ja, je hebt Saturnus en zijn grote ringen gevonden.",
+          "retryFeedback": "Kijk rond de planeet. Haar grote ringen zijn goed te zien.",
+          "picture": {
+            "art": "planets/saturne",
+            "description": "Een planeet met grote ringen eromheen"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-25"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-54"
+            }
+          }
+        },
+        {
+          "prompt": "Tik op de naam van deze planeet.",
+          "visualRows": [],
+          "choices": ["Venus", "Neptunus", "Saturnus"],
+          "answer": "Saturnus",
+          "correctFeedback": "Ja, je hebt Saturnus gevonden, de planeet met de grote ringen.",
+          "retryFeedback": "Zoek de planeet waarvan je de grote ringen goed ziet.",
+          "picture": {
+            "art": "planets/saturne",
+            "description": "Een planeet met grote ringen rondom"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-55"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-56"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-saturne"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-jupiter"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-7"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-7"
+        }
+      }
+    },
+    {
+      "answer": "Uranus",
+      "choices": ["Mars", "Saturnus", "Uranus"],
+      "correctFeedback": "Ja, je hebt Uranus herkend, die op zijn zij ligt.",
+      "picture": {
+        "art": "planets/uranus",
+        "description": "Een lichtblauwgroene planeet"
+      },
+      "prompt": "Hoe heet deze planeet?",
+      "retryFeedback": "Kijk naar haar lichtblauwgroene kleur.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de naam van deze planeet?",
+          "visualRows": [],
+          "choices": ["Uranus", "Mercurius", "Jupiter"],
+          "answer": "Uranus",
+          "correctFeedback": "Ja, je hebt Uranus gevonden, de lichtblauwgroene planeet.",
+          "retryFeedback": "Kijk naar haar lichtblauwgroene kleur. Welke naam past bij deze planeet?",
+          "picture": {
+            "art": "planets/uranus",
+            "description": "Een lichtblauwgroene bol"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-57"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-58"
+            }
+          }
+        },
+        {
+          "prompt": "Tik op de naam van deze planeet.",
+          "visualRows": [],
+          "choices": ["Venus", "Uranus", "de Aarde"],
+          "answer": "Uranus",
+          "correctFeedback": "Ja, je hebt Uranus gevonden, die op zijn zij ligt.",
+          "retryFeedback": "Zoek een lichtblauwgroene planeet. Welke naam past erbij?",
+          "picture": {
+            "art": "planets/uranus",
+            "description": "Een heel lichtblauwgroene planeet"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-31"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-59"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-saturne"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-8"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-8"
+        }
+      }
+    },
+    {
+      "answer": "Neptunus",
+      "choices": ["Venus", "Neptunus", "Mercurius"],
+      "correctFeedback": "Ja, je hebt Neptunus herkend. Het is de planeet die het verst van de Zon staat.",
+      "picture": {
+        "art": "planets/neptune",
+        "description": "Op deze tekening is een planeet donkerblauw."
+      },
+      "prompt": "Hoe heet deze planeet?",
+      "retryFeedback": "Vergelijk de namen. Zoek de planeet die het verst van de Zon staat.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Wat is de naam van deze planeet?",
+          "visualRows": [],
+          "choices": ["Neptunus", "Mars", "de Aarde"],
+          "answer": "Neptunus",
+          "correctFeedback": "Ja, je hebt Neptunus gevonden, de planeet die het verst van de Zon staat.",
+          "retryFeedback": "Denk aan de volgorde van de planeten. Zoek de planeet die het verst van de Zon staat.",
+          "picture": {
+            "art": "planets/neptune",
+            "description": "Op deze tekening is een planeet donkerblauw."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-60"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-61"
+            }
+          }
+        },
+        {
+          "prompt": "Tik op de naam van deze planeet.",
+          "visualRows": [],
+          "choices": ["Saturnus", "Jupiter", "Neptunus"],
+          "answer": "Neptunus",
+          "correctFeedback": "Ja, je hebt Neptunus gevonden, de laatste planeet.",
+          "retryFeedback": "Denk aan de laatste planeet van het zonnestelsel. Welke naam past erbij?",
+          "picture": {
+            "art": "planets/neptune",
+            "description": "Op deze tekening is een planeet donkerblauw."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-62"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-63"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-venus"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mercure"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "De planeten",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Voorbeeld: de rode planeet is Mars.",
+  "year": "Leerjaar 1",
+  "app": "kleine-stapjes",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-les-planetes-completion"
+    }
+  }
+}

@@ -1,0 +1,1172 @@
+{
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["fractions"]
+    }
+  ],
+  "completionMessage": "Knap, je hebt breuken herkend in tekeningen en verhaaltjes.",
+  "id": "les-fractions-autour-de-moi",
+  "instructions": "Kijk naar de tekening of lees het verhaaltje. Tik op je antwoord.",
+  "objective": "Herken breuken in tekeningen en verhaaltjes.",
+  "questions": [
+    {
+      "answer": "1/2",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Je hebt een half herkend: 1 speler van de 2.",
+      "prompt": "In de ploeg draagt één op de twee spelers een rood truitje. Welke breuk van de spelers is dat?",
+      "retryFeedback": "Maak groepjes van 2 spelers. Hoeveel dragen rood in elk groepje?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "In het zwembad draagt één op de twee kinderen een blauwe badmuts. Welke breuk van de kinderen is dat?",
+          "visualRows": [],
+          "choices": ["1/4", "1/2", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt een half herkend: 1 kind van de 2.",
+          "retryFeedback": "Maak groepjes van 2 kinderen. Hoeveel dragen een blauwe badmuts in elk groepje?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-97"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-98"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-99"
+            }
+          }
+        },
+        {
+          "prompt": "In het koor draagt één op de twee zangeressen een hoed. Welke breuk van de zangeressen is dat?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt een half herkend: 1 zangeres van de 2.",
+          "retryFeedback": "Maak groepjes van 2 zangeressen. Hoeveel dragen een hoed in elk groepje?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-100"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-101"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-102"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q1-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q1-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q1-retry"
+        }
+      }
+    },
+    {
+      "answer": "3/8",
+      "cakeDiagrams": [
+        {
+          "description": "Ronde taart in gelijke delen. Sommige delen hebben roze glazuur.",
+          "highlighted": 3,
+          "parts": 8,
+          "shape": "round"
+        }
+      ],
+      "choices": ["5/8", "3/4", "3/8"],
+      "correctFeedback": "Je hebt 3 roze delen van de 8 gevonden. Dat is 3/8.",
+      "prompt": "Welke breuk van de taart heeft roze glazuur?",
+      "retryFeedback": "Tel alle delen en dan die met roze glazuur.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Welke breuk van de vierkante taart heeft roze glazuur?",
+          "visualRows": [],
+          "choices": ["3/8", "5/8", "5/4"],
+          "answer": "5/8",
+          "correctFeedback": "Je hebt 5 roze delen van de 8 gevonden. Dat is 5/8.",
+          "retryFeedback": "Tel alle delen en dan die met roze glazuur.",
+          "cakeDiagrams": [
+            {
+              "shape": "square",
+              "parts": 8,
+              "highlighted": 5,
+              "description": "Vierkante taart in gelijke delen. Sommige delen hebben roze glazuur."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-10"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q2-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-103"
+            }
+          }
+        },
+        {
+          "prompt": "Welk deel van deze taart heeft roze glazuur?",
+          "visualRows": [],
+          "choices": ["1/4", "3/4", "3/8"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt 3 roze delen van de 4 gevonden. Dat is 3/4.",
+          "retryFeedback": "Tel alle delen en tel dan de roze delen.",
+          "cakeDiagrams": [
+            {
+              "shape": "round",
+              "parts": 4,
+              "highlighted": 3,
+              "description": "Ronde taart in gelijke delen. Op sommige delen ligt roze glazuur."
+            }
+          ],
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-15"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-104"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-105"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q2-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q2-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q2-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Je hebt een kwartier herkend: 1/4 van een uur.",
+      "prompt": "We hebben een kwartier op de bus gewacht. Welke breuk van een uur is dat?",
+      "retryFeedback": "Het woord kwartier zegt in hoeveel delen het uur verdeeld is.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Mila leest een kwartier in een boek. Welke breuk van een uur is dat?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt een kwartier herkend: 1/4 van een uur.",
+          "retryFeedback": "Het woord kwartier zegt in hoeveel delen het uur verdeeld is.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q3-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q3-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-19"
+            }
+          }
+        },
+        {
+          "prompt": "Papa neemt een kwartier pauze. Welke breuk van een uur is dat?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt een kwartier herkend: 1/4 van een uur.",
+          "retryFeedback": "Denk aan het woord kwartier: in hoeveel delen verdeel je het uur?",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q3-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-106"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-107"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q3-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q3-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q3-retry"
+        }
+      }
+    },
+    {
+      "answer": "4/8",
+      "choices": ["1/8", "4/8", "4/4"],
+      "correctFeedback": "Je hebt 4 gekleurde fiches van de 8 geteld. Dat is 4/8.",
+      "prompt": "Welke breuk van de fiches is gekleurd?",
+      "retryFeedback": "Tel eerst de gekleurde fiches. Tel dan alle fiches.",
+      "visualRows": ["● ○ ● ○", "● ○ ● ○"],
+      "variations": [
+        {
+          "prompt": "Welke breuk van de stippen is gekleurd?",
+          "visualRows": ["● ○ ○ ●", "○ ● ○ ○"],
+          "choices": ["5/8", "3/8", "3/4"],
+          "answer": "3/8",
+          "correctFeedback": "Je hebt 3 gekleurde stippen van de 8 geteld. Dat is 3/8.",
+          "retryFeedback": "Tel eerst de gekleurde stippen. Tel dan alle stippen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-22"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-108"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-109"
+            }
+          }
+        },
+        {
+          "prompt": "Welke breuk van de knopen is gekleurd?",
+          "visualRows": ["● ● ● ○", "● ● ● ○"],
+          "choices": ["2/8", "6/6", "6/8"],
+          "answer": "6/8",
+          "correctFeedback": "Je hebt 6 gekleurde knopen van de 8 geteld. Dat is 6/8.",
+          "retryFeedback": "Tel de gekleurde knopen op elke rij. Tel dan alle knopen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-25"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-110"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-111"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q4-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q4-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q4-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/8", "1/2", "1/4"],
+      "correctFeedback": "Je hebt een achtste herkend: 1 strookje van de 8.",
+      "prompt": "Lotte vouwt een strook papier in 8 gelijke strookjes. Ze kleurt er één. Welke breuk is dat?",
+      "retryFeedback": "Tel alle strookjes. Lotte kleurt er maar één.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Tom vouwt een blad in 4 gelijke delen. Hij kleurt er één. Welke breuk is dat?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt een vierde herkend: 1 deel van de 4.",
+          "retryFeedback": "Tel alle kleine delen. Tom kleurt er maar één.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-112"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-113"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-114"
+            }
+          }
+        },
+        {
+          "prompt": "Ali verdeelt een blad in 2 gelijke delen. Hij kleurt er één. Welke breuk is dat?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt een half herkend: 1 deel van de 2.",
+          "retryFeedback": "Tel alle delen van het blad. Ali kleurt er maar één.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-115"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-116"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-117"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q5-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q5-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q5-retry"
+        }
+      }
+    },
+    {
+      "answer": "2/4",
+      "choices": ["1/4", "4/4", "2/4"],
+      "correctFeedback": "Je hebt de 2 vakjes zonder kleur van de 4 geteld. Dat is 2/4.",
+      "prompt": "Welke breuk van deze strook is niet gekleurd?",
+      "retryFeedback": "Kijk naar de vakjes zonder kleur en tel ze. Tel ook alle vakjes.",
+      "visualRows": ["□ ■ ■ □"],
+      "variations": [
+        {
+          "prompt": "Welke breuk van deze balk is niet gekleurd?",
+          "visualRows": ["■ □ □ □"],
+          "choices": ["3/4", "1/4", "4/4"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt de 3 vakjes zonder kleur van de 4 geteld. Dat is 3/4.",
+          "retryFeedback": "Kijk naar de vakjes zonder kleur en tel ze. Tel ook alle vakjes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-37"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q6-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-118"
+            }
+          }
+        },
+        {
+          "prompt": "Welke breuk van dit lint is niet gekleurd?",
+          "visualRows": ["■ □ ■ ■ ■ □ ■ ■"],
+          "choices": ["6/8", "2/8", "1/8"],
+          "answer": "2/8",
+          "correctFeedback": "Je hebt de 2 vakjes zonder kleur van de 8 geteld. Dat is 2/8.",
+          "retryFeedback": "Tel alleen de vakjes zonder kleur. Tel ook alle vakjes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-40"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-119"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-120"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q6-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q6-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q6-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/4", "1/2", "1/8"],
+      "correctFeedback": "Je hebt 1 gekleurde knikker van 8 knikkers geteld.",
+      "prompt": "Welke breuk van de knikkers is gekleurd?",
+      "retryFeedback": "Tel alle knikkers en dan de gekleurde knikkers.",
+      "visualRows": ["● ○ ○ ○ ○ ○ ○ ○"],
+      "variations": [
+        {
+          "prompt": "Welke breuk van de blokjes is gekleurd?",
+          "visualRows": ["□ □ ■ □"],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt 1 gekleurd blokje van 4 blokjes geteld. Dat is 1/4.",
+          "retryFeedback": "Tel alle blokjes en dan de gekleurde blokjes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-121"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-122"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-123"
+            }
+          }
+        },
+        {
+          "prompt": "Welke breuk van de fiches is gekleurd?",
+          "visualRows": ["● ○ ○ ○ ● ○ ○ ○"],
+          "choices": ["2/8", "1/8", "2/2"],
+          "answer": "2/8",
+          "correctFeedback": "Je hebt 2 gekleurde fiches van 8 fiches geteld. Dat is 2/8.",
+          "retryFeedback": "Tel alle fiches en dan de gekleurde fiches.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-q4-prompt"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-124"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-125"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q7-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q7-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q7-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["3/4", "1/4", "1/8"],
+      "correctFeedback": "Je hebt 1 volle ster van de 4 sterren gevonden. Dat is 1/4.",
+      "prompt": "Welke breuk van de sterren in deze verzameling is vol?",
+      "retryFeedback": "Tel ook de sterren waarvan je alleen de rand ziet.",
+      "visualRows": ["★ ☆ ☆ ☆"],
+      "variations": [
+        {
+          "prompt": "Welke breuk van de sterren op deze rij is vol?",
+          "visualRows": ["★ ★ ★ ☆"],
+          "choices": ["1/4", "3/4", "3/8"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt 3 volle sterren van de 4 sterren gevonden. Dat is 3/4.",
+          "retryFeedback": "Tel alle sterren en dan de volle sterren.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-49"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-126"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-127"
+            }
+          }
+        },
+        {
+          "prompt": "Welke breuk van deze sterren is vol?",
+          "visualRows": ["☆ ☆ ★ ★"],
+          "choices": ["1/4", "3/4", "2/4"],
+          "answer": "2/4",
+          "correctFeedback": "Je hebt 2 volle sterren van de 4 sterren gevonden. Dat is 2/4.",
+          "retryFeedback": "Tel ook de sterren waarvan je alleen de rand ziet.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-52"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q8-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-128"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q8-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q8-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q8-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/4", "1/2", "1/8"],
+      "correctFeedback": "Je hebt een vierde herkend: 1 kind van de 4.",
+      "prompt": "In onze klas heeft één op de vier kinderen een kat. Welke breuk van de kinderen is dat?",
+      "retryFeedback": "Maak groepjes van 4 kinderen. Hoeveel hebben een kat in elk groepje?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Op school komt één op de vier leerlingen met de fiets. Welke breuk van de leerlingen is dat?",
+          "visualRows": [],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt een vierde herkend: 1 leerling van de 4.",
+          "retryFeedback": "Maak groepjes van 4 leerlingen. Hoeveel komen met de fiets in elk groepje?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-55"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-129"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-130"
+            }
+          }
+        },
+        {
+          "prompt": "In de club speelt één op de vier kinderen voetbal. Welke breuk van de kinderen is dat?",
+          "visualRows": [],
+          "choices": ["1/8", "1/4", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt een vierde herkend: 1 kind van de 4.",
+          "retryFeedback": "Maak groepjes van 4 kinderen. Hoeveel spelen voetbal in elk groepje?",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q9-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-58"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-131"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q9-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q9-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q9-retry"
+        }
+      }
+    },
+    {
+      "answer": "5/8",
+      "choices": ["5/8", "3/8", "5/4"],
+      "correctFeedback": "Je hebt 5 gekleurde tegels van de 8 geteld. Dat is 5/8.",
+      "prompt": "Welke breuk van het mozaïek is gekleurd?",
+      "retryFeedback": "Tel de tegels rij per rij. Let op het verschil tussen de gekleurde tegels en alle tegels.",
+      "visualRows": ["■ ■ ■ ■", "■ □ □ □"],
+      "variations": [
+        {
+          "prompt": "Welke breuk van de tegelvloer is gekleurd?",
+          "visualRows": ["■ □ □ □", "■ ■ □ □"],
+          "choices": ["3/8", "5/8", "3/4"],
+          "answer": "3/8",
+          "correctFeedback": "Je hebt 3 gekleurde tegels van de 8 geteld. Dat is 3/8.",
+          "retryFeedback": "Tel de tegels rij per rij. Let op het verschil tussen de gekleurde tegels en alle tegels.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q10-retry"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-132"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-133"
+            }
+          }
+        },
+        {
+          "prompt": "Welke breuk van het glasraam is gekleurd?",
+          "visualRows": ["■ ■ ■ ■", "■ ■ □ □"],
+          "choices": ["6/6", "2/8", "6/8"],
+          "answer": "6/8",
+          "correctFeedback": "Je hebt 6 gekleurde stukken van de 8 geteld. Dat is 6/8.",
+          "retryFeedback": "Tel de stukken rij per rij. Let op het verschil tussen de gekleurde stukken en alle stukken.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-62"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-134"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-135"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q10-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q10-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q10-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "Je hebt een half van de vlag herkend.",
+      "prompt": "De vlag is in 2 gelijke delen verdeeld. Welke breuk is gekleurd?",
+      "retryFeedback": "Tel de delen van de vlag. Maar één deel is gekleurd.",
+      "visualRows": ["■ □"],
+      "variations": [
+        {
+          "prompt": "De balk is in 4 gelijke delen verdeeld. Welke breuk is gekleurd?",
+          "visualRows": ["□ □ ■ □"],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt een vierde van de balk herkend.",
+          "retryFeedback": "Tel de delen van de balk. Maar één deel is gekleurd.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-136"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-137"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-138"
+            }
+          }
+        },
+        {
+          "prompt": "Het tapijt is in 2 gelijke delen verdeeld. Welke breuk is gekleurd?",
+          "visualRows": ["□ ■"],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt een half van het tapijt herkend.",
+          "retryFeedback": "Tel de delen van het tapijt. Maar één deel is gekleurd.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-139"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-140"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-141"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q11-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q11-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q11-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/8",
+      "choices": ["1/4", "1/8", "7/8"],
+      "correctFeedback": "Je hebt 1 gekleurd vakje van de 8 gevonden. Dat is 1/8.",
+      "prompt": "Welke breuk van het rooster is het gekleurde vakje?",
+      "retryFeedback": "Tel de vakjes van de twee rijen.",
+      "visualRows": ["□ □ □ ■", "□ □ □ □"],
+      "variations": [
+        {
+          "prompt": "Welke breuk van het dambord is het gekleurde vakje?",
+          "visualRows": ["□ □", "□ ■"],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt 1 gekleurd vakje van de 4 gevonden. Dat is 1/4.",
+          "retryFeedback": "Tel de vakjes van de twee rijen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-71"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q12-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-142"
+            }
+          }
+        },
+        {
+          "prompt": "Welke breuk van het rooster zijn de gekleurde vakjes?",
+          "visualRows": ["■ □ □ □", "□ □ □ ■"],
+          "choices": ["2/8", "2/4", "6/8"],
+          "answer": "2/8",
+          "correctFeedback": "Je hebt 2 gekleurde vakjes van de 8 gevonden. Dat is 2/8.",
+          "retryFeedback": "Tel de gekleurde vakjes en dan alle vakjes van de twee rijen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-143"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-144"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-145"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q12-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q12-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q12-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Je hebt 4 stukken tussen de knopen geteld. Eén stuk is een vierde.",
+      "prompt": "Drie knopen verdelen een touw in gelijke stukken. Welke breuk van het touw is één stuk?",
+      "retryFeedback": "Teken het touw met zijn drie knopen. Tel dan de stukken.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Eén knoop verdeelt een touw in gelijke stukken. Welke breuk van het touw is één stuk?",
+          "visualRows": [],
+          "choices": ["1/4", "1/8", "1/2"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt 2 stukken geteld, één aan elke kant van de knoop. Eén stuk is een half.",
+          "retryFeedback": "Teken het touw met zijn knoop. Tel dan de stukken.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-146"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-147"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-148"
+            }
+          }
+        },
+        {
+          "prompt": "Zeven knopen verdelen een touwtje in gelijke stukken. Welke breuk van het touwtje is één stuk?",
+          "visualRows": [],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/8",
+          "correctFeedback": "Je hebt 8 stukken tussen de knopen geteld. Eén stuk is een achtste.",
+          "retryFeedback": "Teken het touwtje met zijn zeven knopen. Tel dan de stukken.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-149"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-150"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-151"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q13-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q13-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q13-retry"
+        }
+      }
+    },
+    {
+      "answer": "7/8",
+      "choices": ["7/8", "1/8", "7/4"],
+      "correctFeedback": "Je hebt 7 gekleurde parels van de 8 parels geteld. Dat is 7/8.",
+      "prompt": "Welke breuk van de parels is gekleurd?",
+      "retryFeedback": "Tel de gekleurde parels op elke rij. Tel dan alle parels.",
+      "visualRows": ["● ● ● ○", "● ● ● ●"],
+      "variations": [
+        {
+          "prompt": "Welke breuk van de bloemen is gekleurd?",
+          "visualRows": ["● ● ● ● ● ● ○ ●"],
+          "choices": ["7/8", "1/8", "7/7"],
+          "answer": "7/8",
+          "correctFeedback": "Je hebt 7 gekleurde bloemen van de 8 bloemen geteld. Dat is 7/8.",
+          "retryFeedback": "Tel de gekleurde bloemen. Tel dan alle bloemen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-82"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-152"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-153"
+            }
+          }
+        },
+        {
+          "prompt": "Welke breuk van de snoepjes is gekleurd?",
+          "visualRows": ["● ● ● ○", "● ○ ● ○"],
+          "choices": ["3/8", "5/4", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "Je hebt 5 gekleurde snoepjes van de 8 snoepjes geteld. Dat is 5/8.",
+          "retryFeedback": "Tel de gekleurde snoepjes op elke rij. Tel dan alle snoepjes.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-87"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-154"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-155"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q14-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q14-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q14-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "1/8", "1/2"],
+      "correctFeedback": "Je hebt een half uur herkend: 1/2 uur.",
+      "prompt": "De speeltijd duurt een half uur. Welke breuk van een uur is dat?",
+      "retryFeedback": "Het woord half zegt in hoeveel delen je het uur verdeelt.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "De treinrit duurt een half uur. Welke breuk van een uur is dat?",
+          "visualRows": [],
+          "choices": ["1/2", "1/4", "1/8"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt een half uur herkend: 1/2 uur.",
+          "retryFeedback": "Denk aan het woord half: in hoeveel delen verdeel je het uur?",
+          "presentation": {
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q15-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-156"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-157"
+            }
+          }
+        },
+        {
+          "prompt": "Lowie speelt een half uur buiten. Welke breuk van een uur is dat?",
+          "visualRows": [],
+          "choices": ["1/8", "1/2", "1/4"],
+          "answer": "1/2",
+          "correctFeedback": "Je hebt een half uur herkend: 1/2 uur.",
+          "retryFeedback": "Het woord half zegt in hoeveel delen je het uur verdeelt.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q15-retry"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q15-correct"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-158"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q15-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q15-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q15-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/2",
+      "choices": ["1/4", "2/2", "1/2"],
+      "correctFeedback": "Je hebt een helft zonder kleur gevonden. Dat is 1 deel van de 2.",
+      "prompt": "Welke breuk van de kaart blijft zonder kleur?",
+      "retryFeedback": "Kijk naar de twee even grote stukken. Tel die zonder kleur.",
+      "visualRows": ["■ □"],
+      "variations": [
+        {
+          "prompt": "Welke breuk van de vlag blijft zonder kleur?",
+          "visualRows": ["■ ■ ■ □"],
+          "choices": ["3/4", "1/4", "1/2"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt 1 deel zonder kleur van de 4 gevonden. Dat is 1/4.",
+          "retryFeedback": "Kijk naar alle even grote delen. Tel die zonder kleur.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-93"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-159"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-160"
+            }
+          }
+        },
+        {
+          "prompt": "Welke breuk van de strook blijft zonder kleur?",
+          "visualRows": ["■ ■ ■ ■ ■ □ ■ ■"],
+          "choices": ["1/8", "7/8", "1/4"],
+          "answer": "1/8",
+          "correctFeedback": "Je hebt 1 vakje zonder kleur van de 8 gevonden. Dat is 1/8.",
+          "retryFeedback": "Kijk naar alle even grote vakjes. Tel die zonder kleur.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-96"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-161"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-162"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q16-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q16-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q16-retry"
+        }
+      }
+    },
+    {
+      "answer": "1/4",
+      "choices": ["1/2", "1/4", "1/8"],
+      "correctFeedback": "Je hebt 1 gekleurd muntstuk van 4 muntstukken geteld.",
+      "prompt": "In twee portemonnees zitten telkens 2 muntstukken. Er is maar één muntstuk gekleurd. Welke breuk van de muntstukken is dat?",
+      "retryFeedback": "Tel de muntstukken van de twee portemonnees samen.",
+      "visualRows": ["● ○ ○ ○"],
+      "variations": [
+        {
+          "prompt": "In twee dozen zitten telkens 4 eieren. Er is maar één ei gekleurd. Welke breuk van de eieren is dat?",
+          "visualRows": ["● ○ ○ ○", "○ ○ ○ ○"],
+          "choices": ["1/4", "1/2", "1/8"],
+          "answer": "1/8",
+          "correctFeedback": "Je hebt 1 gekleurd ei van 8 eieren geteld.",
+          "retryFeedback": "Tel de eieren van de twee dozen samen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-163"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-164"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-165"
+            }
+          }
+        },
+        {
+          "prompt": "In twee zakken zitten telkens 2 ballen. Er is maar één bal gekleurd. Welke breuk van de ballen is dat?",
+          "visualRows": ["○ ● ○ ○"],
+          "choices": ["1/2", "1/8", "1/4"],
+          "answer": "1/4",
+          "correctFeedback": "Je hebt 1 gekleurde bal van 4 ballen geteld.",
+          "retryFeedback": "Tel de ballen van de twee zakken samen.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-166"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-167"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-168"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q17-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q17-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q17-retry"
+        }
+      }
+    },
+    {
+      "answer": "6/8",
+      "choices": ["6/8", "2/8", "6/6"],
+      "correctFeedback": "Je hebt 6 gevulde niveaus van de 8 geteld. Dat is 6/8.",
+      "prompt": "De maatbeker is in 8 gelijke niveaus verdeeld. Water vult de onderste 6 niveaus. Welke breuk is gevuld?",
+      "retryFeedback": "Begin onderaan de maatbeker. Tel de gevulde niveaus en dan alle niveaus.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "De maatbeker is in 4 gelijke niveaus verdeeld. Water vult de onderste 3 niveaus. Welke breuk is gevuld?",
+          "visualRows": [],
+          "choices": ["3/4", "1/4", "3/3"],
+          "answer": "3/4",
+          "correctFeedback": "Je hebt 3 gevulde niveaus van de 4 geteld. Dat is 3/4.",
+          "retryFeedback": "Begin onderaan de maatbeker. Tel de gevulde niveaus en dan alle niveaus.",
+          "presentation": {
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-q18-retry"
+            },
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-169"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-170"
+            }
+          }
+        },
+        {
+          "prompt": "De thermometer is in 8 gelijke niveaus verdeeld. Het rood vult de onderste 5 niveaus. Welke breuk is gevuld?",
+          "visualRows": [],
+          "choices": ["3/8", "5/8", "5/5"],
+          "answer": "5/8",
+          "correctFeedback": "Je hebt 5 gevulde niveaus van de 8 geteld. Dat is 5/8.",
+          "retryFeedback": "Begin onderaan de thermometer. Tel de gevulde niveaus en dan alle niveaus.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-171"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-172"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-173"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q18-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q18-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q18-retry"
+        }
+      }
+    },
+    {
+      "answer": "3/4",
+      "choices": ["3/4", "1/4", "4/4"],
+      "correctFeedback": "Je hebt de 3 rijen gevonden die van de 4 overblijven.",
+      "prompt": "Een reep chocolade heeft 4 gelijke rijen. Alleen de laatste is opgegeten. Welke breuk blijft over?",
+      "retryFeedback": "Stel je de hele reep voor. Haal de opgegeten rij weg.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Een plaat chocolade heeft 8 gelijke blokjes. Er zijn maar 2 blokjes opgegeten. Welke breuk blijft over?",
+          "visualRows": [],
+          "choices": ["2/8", "6/8", "6/6"],
+          "answer": "6/8",
+          "correctFeedback": "Je hebt de 6 blokjes gevonden die van de 8 overblijven.",
+          "retryFeedback": "Stel je de hele plaat voor. Haal de opgegeten blokjes weg.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-174"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-175"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-176"
+            }
+          }
+        },
+        {
+          "prompt": "Een pizza is in 8 gelijke delen gesneden. Er zijn maar 3 delen opgegeten. Welke breuk blijft over?",
+          "visualRows": [],
+          "choices": ["3/8", "5/4", "5/8"],
+          "answer": "5/8",
+          "correctFeedback": "Je hebt de 5 delen gevonden die van de 8 overblijven.",
+          "retryFeedback": "Stel je de hele pizza voor. Haal de opgegeten delen weg.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-177"
+            },
+            "retryFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-178"
+            },
+            "correctFeedback": {
+              "clip": "game-les-fractions-autour-de-moi-variation-audio-179"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q19-correct"
+        },
+        "prompt": {
+          "clip": "game-les-fractions-autour-de-moi-q19-prompt"
+        },
+        "retryFeedback": {
+          "clip": "game-les-fractions-autour-de-moi-q19-retry"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "Breuken rondom mij",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Een appelsien heeft 8 gelijke partjes. Je eet er 1 op. Je hebt een achtste (1/8) gegeten.",
+  "year": "Leerjaar 3",
+  "app": "kleine-stapjes",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-les-fractions-autour-de-moi-completion"
+    }
+  }
+}

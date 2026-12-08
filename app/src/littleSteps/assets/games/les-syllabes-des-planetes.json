@@ -1,0 +1,659 @@
+{
+  "classification": [
+    {
+      "subject": "language",
+      "topics": ["reading"]
+    }
+  ],
+  "completionMessage": "Well done, you read the syllables in all the names!",
+  "id": "les-syllabes-des-planetes",
+  "instructions": "Look at the picture. Read the syllables and tap the correct answer.",
+  "objective": "Read the syllables in the names of the Sun and the planets.",
+  "picture": {
+    "art": "planets/systeme-solaire",
+    "description": "A big glowing ball on the left, then eight planets in a line to its right."
+  },
+  "questionOrder": "shuffled",
+  "questions": [
+    {
+      "answer": "1",
+      "choices": ["1", "2", "3"],
+      "correctFeedback": "Yes, you counted 1 syllable in Earth.",
+      "picture": {
+        "art": "planets/terre",
+        "description": "A blue and green planet with white clouds"
+      },
+      "prompt": "Read the name. How many syllables does it have?",
+      "retryFeedback": "Say the name slowly. Clap once for each syllable, then count.",
+      "visualRows": ["Earth"],
+      "variations": [
+        {
+          "prompt": "How many syllables are there in this name?",
+          "visualRows": ["Earth"],
+          "choices": ["3", "1", "2"],
+          "answer": "1",
+          "correctFeedback": "Yes, you counted 1 syllable in Earth.",
+          "retryFeedback": "Say the name slowly. Clap once for each syllable, then count.",
+          "picture": {
+            "art": "planets/terre",
+            "description": "A planet with blue seas, green land and white clouds"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-1-form-0-t2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-2"
+            }
+          }
+        },
+        {
+          "prompt": "Say this name. How many syllables do you hear?",
+          "visualRows": ["Earth"],
+          "choices": ["2", "3", "1"],
+          "answer": "1",
+          "correctFeedback": "Yes, you counted 1 syllable in Earth.",
+          "retryFeedback": "Say the name slowly. Clap once for each syllable, then count.",
+          "picture": {
+            "art": "planets/terre",
+            "description": "A blue and green planet wrapped in white clouds"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-1-form-0-t3"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-2"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-r3-prompt-1-form-0"
+        }
+      }
+    },
+    {
+      "answer": "Ju-pi-ter",
+      "choices": ["U-ra-nus", "Sat-urn", "Ju-pi-ter"],
+      "correctFeedback": "Yes, you read Ju-pi-ter, the biggest planet.",
+      "picture": {
+        "art": "planets/jupiter",
+        "description": "A very big planet with bands and a red spot"
+      },
+      "prompt": "Read the syllables. What is its name?",
+      "retryFeedback": "Point to each syllable as you read. Find the name of the planet with bands.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet? Read the syllables carefully.",
+          "visualRows": [],
+          "choices": ["Earth", "Ju-pi-ter", "Nep-tune"],
+          "answer": "Ju-pi-ter",
+          "correctFeedback": "Yes, you read Ju-pi-ter, the planet with bands.",
+          "retryFeedback": "Point to each syllable as you read. Find the name of the planet with bands and a red spot.",
+          "picture": {
+            "art": "planets/jupiter",
+            "description": "A huge planet striped with bands, with a red spot"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-3"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-4"
+            }
+          }
+        },
+        {
+          "prompt": "Read each syllable. What is this planet called?",
+          "visualRows": [],
+          "choices": ["Ve-nus", "Mer-cu-ry", "Ju-pi-ter"],
+          "answer": "Ju-pi-ter",
+          "correctFeedback": "Yes, you read Ju-pi-ter, the biggest planet.",
+          "retryFeedback": "Point to each syllable as you read. Find the name of the biggest planet.",
+          "picture": {
+            "art": "planets/jupiter",
+            "description": "A giant planet with bands and a large red spot"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-correct-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-5"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-2"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-2"
+        }
+      }
+    },
+    {
+      "answer": "Sat",
+      "choices": ["Ve", "Sat", "Mer"],
+      "correctFeedback": "Yes, you read Sat: it is the start of Sat-urn.",
+      "picture": {
+        "art": "planets/saturne",
+        "description": "A planet with big rings"
+      },
+      "prompt": "Which syllable does its name start with?",
+      "retryFeedback": "Say the name of the planet with big rings, clapping each syllable. Which one comes first?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the first syllable of its name?",
+          "visualRows": [],
+          "choices": ["Sat", "Ju", "Nep"],
+          "answer": "Sat",
+          "correctFeedback": "Yes, you read Sat: it is the start of Sat-urn.",
+          "retryFeedback": "Say the name of the planet with big rings, clapping each syllable. Which one comes first?",
+          "picture": {
+            "art": "planets/saturne",
+            "description": "A planet circled by big rings"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-retry-3"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-6"
+            }
+          }
+        },
+        {
+          "prompt": "The name of this planet starts with which syllable?",
+          "visualRows": [],
+          "choices": ["U", "Nep", "Sat"],
+          "answer": "Sat",
+          "correctFeedback": "Yes, you read Sat: it is the start of Sat-urn.",
+          "retryFeedback": "Say the name of the ringed planet, clapping each syllable. Which one comes first?",
+          "picture": {
+            "art": "planets/saturne",
+            "description": "A planet with big rings around it"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-7"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-6"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-3"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-3"
+        }
+      }
+    },
+    {
+      "answer": "Mer-cu-ry",
+      "choices": ["Mer-cu-ry", "Nep-tune", "Ve-nus"],
+      "correctFeedback": "Yes, you read Mer-cu-ry, the smallest planet.",
+      "picture": {
+        "art": "planets/mercure",
+        "description": "A small grey planet with craters"
+      },
+      "prompt": "Read the syllables. What is its name?",
+      "retryFeedback": "Point to each syllable as you read. Find the name of the small grey planet.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet? Read the syllables carefully.",
+          "visualRows": [],
+          "choices": ["Sat-urn", "Mer-cu-ry", "Earth"],
+          "answer": "Mer-cu-ry",
+          "correctFeedback": "Yes, you read Mer-cu-ry, the small grey planet.",
+          "retryFeedback": "Point to each syllable as you read. Find the name of the small grey planet.",
+          "picture": {
+            "art": "planets/mercure",
+            "description": "A small grey ball with craters"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-retry-4"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-8"
+            }
+          }
+        },
+        {
+          "prompt": "Read each syllable. What is this planet called?",
+          "visualRows": [],
+          "choices": ["Ju-pi-ter", "Mer-cu-ry", "U-ra-nus"],
+          "answer": "Mer-cu-ry",
+          "correctFeedback": "Yes, you read Mer-cu-ry, the smallest planet.",
+          "retryFeedback": "Point to each syllable as you read. Find the name of the smallest planet.",
+          "picture": {
+            "art": "planets/mercure",
+            "description": "A small grey planet covered with craters"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-correct-4"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-9"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-4"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-4"
+        }
+      }
+    },
+    {
+      "answer": "Mars",
+      "choices": ["Ve-nus", "Mars", "Nep-tune"],
+      "correctFeedback": "Yes, Mars, like Sun, has just 1 syllable.",
+      "picture": {
+        "art": "planets/soleil",
+        "description": "A big, bright yellow ball"
+      },
+      "prompt": "Sun has 1 syllable. Which of these names also has 1 syllable?",
+      "retryFeedback": "Say each name slowly and clap. Find the name with just one clap.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "Which of these names has 1 syllable, like Sun?",
+          "visualRows": [],
+          "choices": ["Sat-urn", "Ju-pi-ter", "Earth"],
+          "answer": "Earth",
+          "correctFeedback": "Yes, Earth, like Sun, has just 1 syllable.",
+          "retryFeedback": "Say each name slowly and clap. Find the name with just one clap.",
+          "picture": {
+            "art": "planets/soleil",
+            "description": "A yellow ball shining very brightly"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-1-t2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-retry-5"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-10"
+            }
+          }
+        },
+        {
+          "prompt": "Say Sun: it has 1 clap. Which other name has 1 clap?",
+          "visualRows": [],
+          "choices": ["Mars", "U-ra-nus", "Mer-cu-ry"],
+          "answer": "Mars",
+          "correctFeedback": "Yes, Mars, like Sun, has just 1 syllable.",
+          "retryFeedback": "Say each name slowly and clap. Find the name with just one clap.",
+          "picture": {
+            "art": "planets/soleil",
+            "description": "A large, glowing yellow ball"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-5-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-11"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-10-t2"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-5"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-1-t2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-5"
+        }
+      }
+    },
+    {
+      "answer": "Nep-tune",
+      "choices": ["Earth", "Nep-tune", "Mer-cu-ry"],
+      "correctFeedback": "Yes, you read Nep-tune, the planet farthest from the Sun.",
+      "picture": {
+        "art": "planets/neptune",
+        "description": "In this drawing, a planet is shown in dark blue."
+      },
+      "prompt": "Read the syllables. What is its name?",
+      "retryFeedback": "Point to each syllable as you read. Find the name of the planet farthest from the Sun.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet? Read the syllables carefully.",
+          "visualRows": [],
+          "choices": ["Nep-tune", "U-ra-nus", "Ju-pi-ter"],
+          "answer": "Nep-tune",
+          "correctFeedback": "Yes, you read Nep-tune, the last planet.",
+          "retryFeedback": "Point to each syllable as you read. Find the name of the last planet.",
+          "picture": {
+            "art": "planets/neptune",
+            "description": "In this drawing, a planet is shown in dark blue."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-12"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-13"
+            }
+          }
+        },
+        {
+          "prompt": "Read each syllable. What is this planet called?",
+          "visualRows": [],
+          "choices": ["Sat-urn", "Ve-nus", "Nep-tune"],
+          "answer": "Nep-tune",
+          "correctFeedback": "Yes, you read Nep-tune, the planet farthest from the Sun.",
+          "retryFeedback": "Point to each syllable as you read. Find the name of the planet farthest from the Sun.",
+          "picture": {
+            "art": "planets/neptune",
+            "description": "In this drawing, a planet is shown in dark blue."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-14"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-15"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-2"
+        }
+      }
+    },
+    {
+      "answer": "Ve",
+      "choices": ["Ve", "U", "Mer"],
+      "correctFeedback": "Yes, you read Ve: it is the start of Ve-nus.",
+      "picture": {
+        "art": "planets/venus",
+        "description": "A pale yellow planet covered with clouds"
+      },
+      "prompt": "Which syllable does its name start with?",
+      "retryFeedback": "Say the name of the planet under the clouds, clapping each syllable. Which one comes first?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the first syllable of its name?",
+          "visualRows": [],
+          "choices": ["Nep", "Sat", "Ve"],
+          "answer": "Ve",
+          "correctFeedback": "Yes, you read Ve: it is the start of Ve-nus.",
+          "retryFeedback": "Say the name of the planet under the clouds, clapping each syllable. Which one comes first?",
+          "picture": {
+            "art": "planets/venus",
+            "description": "A pale yellow planet hidden by clouds"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-retry-7"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-16"
+            }
+          }
+        },
+        {
+          "prompt": "The name of this planet starts with which syllable?",
+          "visualRows": [],
+          "choices": ["Nep", "Ve", "Ju"],
+          "answer": "Ve",
+          "correctFeedback": "Yes, you read Ve: it is the start of Ve-nus.",
+          "retryFeedback": "Say the name of the planet with thick clouds, clapping each syllable. Which one comes first?",
+          "picture": {
+            "art": "planets/venus",
+            "description": "A planet with thick, pale yellow clouds"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-17"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-16"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-7"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-7"
+        }
+      }
+    },
+    {
+      "answer": "U-ra-nus",
+      "choices": ["Ju-pi-ter", "Ve-nus", "U-ra-nus"],
+      "correctFeedback": "Yes, you read U-ra-nus, the tipped planet.",
+      "picture": {
+        "art": "planets/uranus",
+        "description": "A pale blue-green planet"
+      },
+      "prompt": "Read the syllables. What is its name?",
+      "retryFeedback": "Point to each syllable as you read. Find the name of the planet tipped on its side.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet? Read the syllables carefully.",
+          "visualRows": [],
+          "choices": ["U-ra-nus", "Earth", "Nep-tune"],
+          "answer": "U-ra-nus",
+          "correctFeedback": "Yes, you read U-ra-nus, the pale blue-green planet.",
+          "retryFeedback": "Point to each syllable as you read. Find the name of the pale blue-green planet.",
+          "picture": {
+            "art": "planets/uranus",
+            "description": "A pale blue-green ball"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-1"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-18"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-23"
+            }
+          }
+        },
+        {
+          "prompt": "Read each syllable. What is this planet called?",
+          "visualRows": [],
+          "choices": ["U-ra-nus", "Mer-cu-ry", "Sat-urn"],
+          "answer": "U-ra-nus",
+          "correctFeedback": "Yes, you read U-ra-nus, the planet tipped on its side.",
+          "retryFeedback": "Point to each syllable as you read. Find the name of the planet tipped on its side.",
+          "picture": {
+            "art": "planets/uranus",
+            "description": "A very light blue-green planet"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-2-form-2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-retry-8"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-19"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-8"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-8"
+        }
+      }
+    },
+    {
+      "answer": "1",
+      "choices": ["2", "1", "3"],
+      "correctFeedback": "Yes, you counted 1 syllable in Mars.",
+      "picture": {
+        "art": "planets/mars",
+        "description": "A red planet"
+      },
+      "prompt": "Read the name. How many syllables does it have?",
+      "retryFeedback": "Say the name slowly. Clap once for each syllable, then count.",
+      "visualRows": ["Mars"],
+      "variations": [
+        {
+          "prompt": "How many syllables are there in this name?",
+          "visualRows": ["Mars"],
+          "choices": ["1", "3", "2"],
+          "answer": "1",
+          "correctFeedback": "Yes, Mars has just 1 syllable!",
+          "retryFeedback": "Say the name slowly. Clap once for each syllable, then count.",
+          "picture": {
+            "art": "planets/mars",
+            "description": "A planet that is red all over"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-1-t3"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-correct-9-t2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-20"
+            }
+          }
+        },
+        {
+          "prompt": "Say this name. How many syllables do you hear?",
+          "visualRows": ["Mars"],
+          "choices": ["3", "2", "1"],
+          "answer": "1",
+          "correctFeedback": "Yes, the whole name Mars is 1 syllable.",
+          "retryFeedback": "Say the name slowly. Clap once for each syllable, then count.",
+          "picture": {
+            "art": "planets/mars",
+            "description": "A planet that is red in colour"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-syllabes-des-planetes-r3-prompt-3-form-2-t2"
+            },
+            "retryFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-21"
+            },
+            "correctFeedback": {
+              "clip": "game-les-syllabes-des-planetes-variation-audio-22"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-les-syllabes-des-planetes-correct-9"
+        },
+        "prompt": {
+          "clip": "game-les-syllabes-des-planetes-prompt-1-t3"
+        },
+        "retryFeedback": {
+          "clip": "game-les-syllabes-des-planetes-retry-9"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "Syllables in planet names",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Example: Mon-day has 2 syllables. It starts with Mon.",
+  "year": "Class 1",
+  "app": "little-steps",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-les-syllabes-des-planetes-completion"
+    }
+  }
+}

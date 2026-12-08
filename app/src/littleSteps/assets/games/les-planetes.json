@@ -1,0 +1,908 @@
+{
+  "classification": [
+    {
+      "subject": "science",
+      "topics": ["solar-system"]
+    }
+  ],
+  "completionMessage": "Well done, you recognised the Sun and the eight planets!",
+  "id": "les-planetes",
+  "instructions": "Look at the picture. Tap the correct name.",
+  "objective": "Recognise the Sun and the eight planets in a picture.",
+  "picture": {
+    "art": "planets/systeme-solaire",
+    "description": "A big glowing ball on the left, then eight planets in a line to its right."
+  },
+  "questionOrder": "shuffled",
+  "questions": [
+    {
+      "answer": "The Sun",
+      "choices": ["The Sun", "The Earth", "Jupiter"],
+      "correctFeedback": "Yes, you recognised the Sun. It shines and it warms us!",
+      "picture": {
+        "art": "planets/soleil",
+        "description": "A big, bright yellow ball"
+      },
+      "prompt": "What is this star called?",
+      "retryFeedback": "Look: this star is yellow and shines brightly. Which one warms us?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this star?",
+          "visualRows": [],
+          "choices": ["Mars", "The Sun", "Neptune"],
+          "answer": "The Sun",
+          "correctFeedback": "Yes, you found the Sun. It is the star that warms us.",
+          "retryFeedback": "Look at the yellow ball shining brightly. Which star warms us?",
+          "picture": {
+            "art": "planets/soleil",
+            "description": "A yellow ball shining very brightly"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-1-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-soleil"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-32"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-33"
+            }
+          }
+        },
+        {
+          "prompt": "Tap the name of this star.",
+          "visualRows": [],
+          "choices": ["Venus", "Saturn", "The Sun"],
+          "answer": "The Sun",
+          "correctFeedback": "Yes, you found the Sun, the star that gives light.",
+          "retryFeedback": "Look at what shines and gives light. Find the name of this star.",
+          "picture": {
+            "art": "planets/soleil",
+            "description": "A large, glowing yellow ball"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-1-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-soleil"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-34"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-35"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-soleil"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-jupiter"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-1"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-1"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-1"
+        }
+      }
+    },
+    {
+      "answer": "Mercury",
+      "choices": ["Mars", "Neptune", "Mercury"],
+      "correctFeedback": "Yes, you recognised Mercury, the smallest planet.",
+      "picture": {
+        "art": "planets/mercure",
+        "description": "A small grey planet with craters"
+      },
+      "prompt": "What is this planet called?",
+      "retryFeedback": "Look at its grey colour and its craters. Which name goes with it?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet?",
+          "visualRows": [],
+          "choices": ["Jupiter", "Mercury", "The Earth"],
+          "answer": "Mercury",
+          "correctFeedback": "Yes, you found Mercury, a small grey planet.",
+          "retryFeedback": "Look at its grey colour and its craters. Which name goes with it?",
+          "picture": {
+            "art": "planets/mercure",
+            "description": "A small grey ball with craters"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-36"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-37"
+            }
+          }
+        },
+        {
+          "prompt": "Tap the name of this planet.",
+          "visualRows": [],
+          "choices": ["Saturn", "Mercury", "Uranus"],
+          "answer": "Mercury",
+          "correctFeedback": "Yes, you found Mercury, the smallest planet.",
+          "retryFeedback": "This planet is grey and has craters. Which name matches it?",
+          "picture": {
+            "art": "planets/mercure",
+            "description": "A small grey planet covered with craters"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-38"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-39"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mercure"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-2"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-2"
+        }
+      }
+    },
+    {
+      "answer": "Venus",
+      "choices": ["The Earth", "Venus", "Uranus"],
+      "correctFeedback": "Yes, you recognised Venus, hidden under its clouds.",
+      "picture": {
+        "art": "planets/venus",
+        "description": "A pale yellow planet covered with clouds"
+      },
+      "prompt": "What is this planet called?",
+      "retryFeedback": "Look at its thick, pale yellow clouds.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet?",
+          "visualRows": [],
+          "choices": ["Venus", "Mars", "Saturn"],
+          "answer": "Venus",
+          "correctFeedback": "Yes, you found Venus, hidden under its clouds.",
+          "retryFeedback": "Look at the thick clouds covering the planet. It is pale yellow.",
+          "picture": {
+            "art": "planets/venus",
+            "description": "A pale yellow planet hidden by clouds"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-40"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-41"
+            }
+          }
+        },
+        {
+          "prompt": "Tap the name of this planet.",
+          "visualRows": [],
+          "choices": ["Neptune", "Jupiter", "Venus"],
+          "answer": "Venus",
+          "correctFeedback": "Yes, you found Venus, the planet with thick clouds.",
+          "retryFeedback": "Find the pale yellow planet. Its thick clouds hide it.",
+          "picture": {
+            "art": "planets/venus",
+            "description": "A planet with thick, pale yellow clouds"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-42"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-43"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-venus"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-3"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-3"
+        }
+      }
+    },
+    {
+      "answer": "The Earth",
+      "choices": ["The Earth", "Neptune", "Mars"],
+      "correctFeedback": "Yes, you recognised the Earth, the planet you live on.",
+      "picture": {
+        "art": "planets/terre",
+        "description": "A blue and green planet with white clouds"
+      },
+      "prompt": "What is this planet called?",
+      "retryFeedback": "Look at the blue of the seas and the green of the forests. Where do you live?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet?",
+          "visualRows": [],
+          "choices": ["Venus", "Jupiter", "The Earth"],
+          "answer": "The Earth",
+          "correctFeedback": "Yes, you found the Earth, the planet you live on.",
+          "retryFeedback": "Look at the blue of the seas and the green of the forests. Where is your home?",
+          "picture": {
+            "art": "planets/terre",
+            "description": "A planet with blue seas, green land and white clouds"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-44"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-45"
+            }
+          }
+        },
+        {
+          "prompt": "Tap the name of this planet.",
+          "visualRows": [],
+          "choices": ["Saturn", "Uranus", "The Earth"],
+          "answer": "The Earth",
+          "correctFeedback": "Yes, you found the blue and green Earth.",
+          "retryFeedback": "Think of the planet you live on. It is blue and green, with white clouds.",
+          "picture": {
+            "art": "planets/terre",
+            "description": "A blue and green planet wrapped in white clouds"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-46"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-47"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-4"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-4"
+        }
+      }
+    },
+    {
+      "answer": "Mars",
+      "choices": ["Venus", "Mercury", "Mars"],
+      "correctFeedback": "Yes, you recognised Mars, the red planet.",
+      "picture": {
+        "art": "planets/mars",
+        "description": "A red planet"
+      },
+      "prompt": "What is this planet called?",
+      "retryFeedback": "Look carefully at its colour. Which planet is red?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet?",
+          "visualRows": [],
+          "choices": ["Mars", "Saturn", "Neptune"],
+          "answer": "Mars",
+          "correctFeedback": "Yes, you found Mars, the red planet.",
+          "retryFeedback": "Look carefully at its colour. Find the name of the red planet.",
+          "picture": {
+            "art": "planets/mars",
+            "description": "A planet that is red all over"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-17"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-48"
+            }
+          }
+        },
+        {
+          "prompt": "Tap the name of this planet.",
+          "visualRows": [],
+          "choices": ["The Earth", "Mars", "Uranus"],
+          "answer": "Mars",
+          "correctFeedback": "Yes, you found Mars, which is red.",
+          "retryFeedback": "Think about the colour of the planet. Which planet is red?",
+          "picture": {
+            "art": "planets/mars",
+            "description": "A planet that is red in colour"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-49"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-50"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-venus"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-mercure"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-5"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-5"
+        }
+      }
+    },
+    {
+      "answer": "Jupiter",
+      "choices": ["The Earth", "Jupiter", "Saturn"],
+      "correctFeedback": "Yes, you recognised Jupiter, the biggest planet.",
+      "picture": {
+        "art": "planets/jupiter",
+        "description": "A very big planet with bands and a red spot"
+      },
+      "prompt": "What is this planet called?",
+      "retryFeedback": "Look at its bands and its red spot.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet?",
+          "visualRows": [],
+          "choices": ["Jupiter", "Neptune", "Mars"],
+          "answer": "Jupiter",
+          "correctFeedback": "Yes, you found Jupiter, the biggest planet.",
+          "retryFeedback": "Look closely at its bands and its red spot.",
+          "picture": {
+            "art": "planets/jupiter",
+            "description": "A huge planet striped with bands, with a red spot"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-21"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-51"
+            }
+          }
+        },
+        {
+          "prompt": "Tap the name of this planet.",
+          "visualRows": [],
+          "choices": ["Jupiter", "Mercury", "Venus"],
+          "answer": "Jupiter",
+          "correctFeedback": "Yes, you found Jupiter, with its bands and red spot.",
+          "retryFeedback": "Look at the bands and the red spot. Which planet is very big?",
+          "picture": {
+            "art": "planets/jupiter",
+            "description": "A giant planet with bands and a large red spot"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-52"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-53"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-terre"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-jupiter"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-saturne"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-6"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-6"
+        }
+      }
+    },
+    {
+      "answer": "Saturn",
+      "choices": ["Saturn", "Jupiter", "Uranus"],
+      "correctFeedback": "Yes, you recognised Saturn, with its big rings.",
+      "picture": {
+        "art": "planets/saturne",
+        "description": "A planet with big rings"
+      },
+      "prompt": "What is this planet called?",
+      "retryFeedback": "Look around the planet: its rings are big and easy to see.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet?",
+          "visualRows": [],
+          "choices": ["Mars", "Saturn", "Mercury"],
+          "answer": "Saturn",
+          "correctFeedback": "Yes, you found Saturn and its big rings.",
+          "retryFeedback": "Look around the planet. Its big rings are easy to see.",
+          "picture": {
+            "art": "planets/saturne",
+            "description": "A planet circled by big rings"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-25"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-54"
+            }
+          }
+        },
+        {
+          "prompt": "Tap the name of this planet.",
+          "visualRows": [],
+          "choices": ["Venus", "Neptune", "Saturn"],
+          "answer": "Saturn",
+          "correctFeedback": "Yes, you found Saturn, the planet with big rings.",
+          "retryFeedback": "Find the planet whose big rings can be seen clearly.",
+          "picture": {
+            "art": "planets/saturne",
+            "description": "A planet with big rings around it"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-55"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-56"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-saturne"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-jupiter"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-7"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-7"
+        }
+      }
+    },
+    {
+      "answer": "Uranus",
+      "choices": ["Mars", "Saturn", "Uranus"],
+      "correctFeedback": "Yes, you recognised Uranus, tipped on its side.",
+      "picture": {
+        "art": "planets/uranus",
+        "description": "A pale blue-green planet"
+      },
+      "prompt": "What is this planet called?",
+      "retryFeedback": "Look at its pale blue-green colour.",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet?",
+          "visualRows": [],
+          "choices": ["Uranus", "Mercury", "Jupiter"],
+          "answer": "Uranus",
+          "correctFeedback": "Yes, you found Uranus, the pale blue-green planet.",
+          "retryFeedback": "Look at its pale blue-green colour. Which name goes with it?",
+          "picture": {
+            "art": "planets/uranus",
+            "description": "A pale blue-green ball"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mercure"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-57"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-58"
+            }
+          }
+        },
+        {
+          "prompt": "Tap the name of this planet.",
+          "visualRows": [],
+          "choices": ["Venus", "Uranus", "The Earth"],
+          "answer": "Uranus",
+          "correctFeedback": "Yes, you found Uranus, tipped on its side.",
+          "retryFeedback": "Find a pale blue-green planet. Which name matches it?",
+          "picture": {
+            "art": "planets/uranus",
+            "description": "A very light blue-green planet"
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-31"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-venus"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-uranus"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-59"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-mars"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-saturne"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-uranus"
+        },
+        "correctFeedback": {
+          "clip": "game-les-planetes-correct-8"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        },
+        "retryFeedback": {
+          "clip": "game-les-planetes-retry-8"
+        }
+      }
+    },
+    {
+      "answer": "Neptune",
+      "choices": ["Venus", "Neptune", "Mercury"],
+      "correctFeedback": "Yes, you recognised Neptune. It is the planet farthest from the Sun.",
+      "picture": {
+        "art": "planets/neptune",
+        "description": "In this drawing, a planet is shown in dark blue."
+      },
+      "prompt": "What is this planet called?",
+      "retryFeedback": "This dark blue planet is the farthest from the Sun. Which name is it?",
+      "visualRows": [],
+      "variations": [
+        {
+          "prompt": "What is the name of this planet?",
+          "visualRows": [],
+          "choices": ["Neptune", "Mars", "The Earth"],
+          "answer": "Neptune",
+          "correctFeedback": "Yes, you found Neptune, the planet farthest from the Sun.",
+          "retryFeedback": "Think about the order of the planets. Find the one farthest from the Sun.",
+          "picture": {
+            "art": "planets/neptune",
+            "description": "In this drawing, a planet is shown in dark blue."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-1"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-mars"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-terre"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-60"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-61"
+            }
+          }
+        },
+        {
+          "prompt": "Tap the name of this planet.",
+          "visualRows": [],
+          "choices": ["Saturn", "Jupiter", "Neptune"],
+          "answer": "Neptune",
+          "correctFeedback": "Yes, you found Neptune, the last planet.",
+          "retryFeedback": "Think of the last planet in the solar system. Which name matches it?",
+          "picture": {
+            "art": "planets/neptune",
+            "description": "In this drawing, a planet is shown in dark blue."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-les-planetes-r3-prompt-2-form-2"
+            },
+            "choice-1": {
+              "clip": "game-les-planetes-name-saturne"
+            },
+            "choice-2": {
+              "clip": "game-les-planetes-name-jupiter"
+            },
+            "choice-3": {
+              "clip": "game-les-planetes-name-neptune"
+            },
+            "retryFeedback": {
+              "clip": "game-les-planetes-variation-audio-62"
+            },
+            "correctFeedback": {
+              "clip": "game-les-planetes-variation-audio-63"
+            }
+          }
+        }
+      ],
+      "presentation": {
+        "choice-1": {
+          "clip": "game-les-planetes-name-venus"
+        },
+        "choice-2": {
+          "clip": "game-les-planetes-name-neptune"
+        },
+        "choice-3": {
+          "clip": "game-les-planetes-name-mercure"
+        },
+        "prompt": {
+          "clip": "game-les-planetes-prompt-2"
+        }
+      }
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 2,
+  "title": "The planets",
+  "type": "tap-to-choose",
+  "vocabularyVersion": 2,
+  "workedExample": "Example: the red planet is Mars.",
+  "year": "Class 1",
+  "app": "little-steps",
+  "presentation": {
+    "completionMessage": {
+      "clip": "game-les-planetes-completion"
+    }
+  }
+}
