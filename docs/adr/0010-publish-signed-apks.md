@@ -24,7 +24,9 @@ already public here).
 ## Consequences
 
 - Anyone can download the family-signed APKs.
-- Anyone who can change `main` or push a `v*` tag can use the family key.
+- Anyone who can change `main` or push a `v*` tag can use the family key. The check that a tag is
+  on `main` guards against mistakes, not against someone who edits the workflow in the tagged
+  commit.
 - Published APKs contain only the games in the repository. A privately approved game is missing
   from them, so installing one over a hand-built APK removes that game from the app.
 - The Android version code is the workflow run number plus 100, above every hand-built APK. A

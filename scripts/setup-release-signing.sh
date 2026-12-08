@@ -40,6 +40,10 @@ api="repos/{owner}/{repo}/environments/$environment"
 printf '{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}' |
   gh api --method PUT "$api" --input - >/dev/null
 policies="$(gh api "$api/deployment-branch-policies" --jq '.branch_policies[] | .type + " " + .name')"
+if grep -vxF -e 'branch main' -e 'tag v*' <<<"$policies" | grep -q .; then
+  echo "Remove the other branches or tags from the $environment environment first." >&2
+  exit 1
+fi
 for policy in 'branch main' 'tag v*'; do
   if ! grep -qxF "$policy" <<<"$policies"; then
     gh api --method POST "$api/deployment-branch-policies" \

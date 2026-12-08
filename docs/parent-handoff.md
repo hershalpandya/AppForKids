@@ -164,7 +164,7 @@ The build checks the Android app ID, signing certificate and version code. Keep 
 
 ## Or download a published APK
 
-CI also builds all three apps with the family key and publishes them for anyone to download ([why](adr/0009-publish-signed-apks.md)). [`latest`](https://github.com/hershalpandya/AppForKids/releases/tag/latest) follows `main`. To keep a version, push a `v` tag on `main`, such as `v3`.
+CI also builds all three apps with the family key and publishes them for anyone to download ([why](adr/0010-publish-signed-apks.md)). [`latest`](https://github.com/hershalpandya/AppForKids/releases/tag/latest) follows `main`. To keep a version, push a `v` tag on `main`, such as `v3`. A tagged build has a higher version code than `latest` until `main` is published again, so Android refuses to go from the tagged APK back to that `latest`.
 
 Set this up once, from the AppForKids folder. The script asks for the signing password in your terminal; keep it out of the chat.
 

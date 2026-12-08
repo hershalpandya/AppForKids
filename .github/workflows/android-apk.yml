@@ -373,6 +373,14 @@ jobs:
           require-checksums: true
           enable-cache: false
           activate-environment: true
+      - name: Refuse a tag that is not on main, before using the key
+        if: steps.key.outputs.present
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/publish_apks.py check-ref --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
+          # Above every hand-built APK, and rising with each run.
+          echo "VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))" >> "$GITHUB_ENV"
       - name: Build every app with the family key
         if: steps.key.outputs.present
         env:
@@ -385,11 +393,11 @@ jobs:
           trap 'rm -f "$APPFORKIDS_KEYSTORE"' EXIT
           (umask 077; base64 --decode <<< "$KEYSTORE" > "$APPFORKIDS_KEYSTORE")
           python3 scripts/publish_apks.py build "$RUNNER_TEMP/apks" \
-            --version-code "$((GITHUB_RUN_NUMBER + 100))"
+            --version-code "$VERSION_CODE"
       - name: Publish the release
         if: steps.key.outputs.present
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/publish_apks.py publish "$RUNNER_TEMP/apks" \
-            --version-code "$((GITHUB_RUN_NUMBER + 100))" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
+            --version-code "$VERSION_CODE" --ref "$GITHUB_REF" --sha "$GITHUB_SHA"
