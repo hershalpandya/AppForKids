@@ -2,13 +2,13 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-decouvrir",
-  "revision": 4,
+  "revision": 5,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Propre ou figuré ? (2)",
   "objective": "Découvrir la différence entre le sens propre et le sens figuré.",
-  "instructions": "Lis l’aide. Imagine la scène. Touche la bonne réponse.",
-  "workedExample": "Sens propre : les mots disent ce qui se passe. Sens figuré : les mots veulent dire autre chose. « Je mange une pomme. » est au sens propre. « Il est haut comme trois pommes. » est au sens figuré.",
+  "instructions": "Lis la phrase. Imagine ce qui se passe. Puis touche la bonne réponse.",
+  "workedExample": "Sens propre : les mots disent ce qui se passe pour de vrai. « Je mange une pomme. » Sens figuré : les mots font une image. « Il est haut comme trois pommes. » veut dire : il est tout petit.",
   "completionMessage": "Bravo, tu as appris à reconnaitre les deux sens.",
   "vocabularyVersion": 5,
   "classification": [
@@ -19,261 +19,435 @@
   ],
   "questions": [
     {
-      "prompt": "« Mon chaton ronronne. » Un vrai chat peut faire ce bruit.",
-      "visualRows": [
-        "👀 Propre : les mots disent ce qui se passe.",
-        "💭 Figuré : les mots veulent dire autre chose.",
-        "🐈"
+      "prompt": "« Noé remplit un verre d’eau. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+      "visualRows": [],
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
       ],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens propre",
-      "correctFeedback": "Oui ! Tu as vu que cela arrive pour de vrai.",
-      "retryFeedback": "Peux-tu voir et entendre cela chez toi ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-1"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-1"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-1"
-        }
-      }
-    },
-    {
-      "prompt": "« J’ai un chat dans la gorge. » Ma voix gratte. Il n’y a pas d’animal !",
-      "visualRows": [
-        "👀 Propre : les mots disent ce qui se passe.",
-        "💭 Figuré : les mots veulent dire autre chose.",
-        "🗣️"
-      ],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens figuré",
-      "correctFeedback": "Oui ! Tu as vu que le chat est une image.",
-      "retryFeedback": "Lis l’aide : y a-t-il un animal ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-2"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-2"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-2"
-        }
-      }
-    },
-    {
-      "prompt": "« Noé remplit un verre d’eau. »",
-      "visualRows": [
-        "👀 Propre : les mots disent ce qui se passe.",
-        "💭 Figuré : les mots veulent dire autre chose."
-      ],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens propre",
-      "correctFeedback": "Oui ! Tu as vu que Noé le fait pour de vrai.",
+      "answer": "Sens propre : cela arrive pour de vrai",
+      "correctFeedback": "Oui ! C’est le sens propre : Noé remplit vraiment un verre.",
       "retryFeedback": "Imagine Noé. Peux-tu faire la même chose ?",
+      "variations": [
+        {
+          "prompt": "« Lou renverse son verre d’eau sur la table. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : l’eau coule vraiment sur la table.",
+          "retryFeedback": "Imagine la table. Peut-on voir l’eau couler ?"
+        },
+        {
+          "prompt": "« Mon cousin nage dans la piscine. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : il nage vraiment dans l’eau.",
+          "retryFeedback": "Imagine la piscine. Peut-on vraiment nager dedans ?"
+        }
+      ],
       "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-3"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-3"
-        },
         "retryFeedback": {
           "clip": "game-sens-figure-decouvrir-retry-3"
         }
       }
     },
     {
-      "prompt": "« Elle se noie dans un verre d’eau. » Elle panique pour un tout petit problème.",
-      "visualRows": [
-        "👀 Propre : les mots disent ce qui se passe.",
-        "💭 Figuré : les mots veulent dire autre chose.",
-        "😰"
+      "prompt": "« Mon chaton ronronne sur le lit. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+      "visualRows": [],
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
       ],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens figuré",
-      "correctFeedback": "Oui ! Tu as vu que c’est une image.",
-      "retryFeedback": "Un verre est petit. Peut-on nager dedans ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-4"
+      "answer": "Sens propre : cela arrive pour de vrai",
+      "correctFeedback": "Oui ! C’est le sens propre : un vrai chat peut ronronner.",
+      "retryFeedback": "Imagine le chaton. Peut-il faire « rrr » pour de vrai ?",
+      "variations": [
+        {
+          "prompt": "« Le chat boit son lait. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : un vrai chat boit du lait.",
+          "retryFeedback": "Imagine le chat. Peut-il boire du lait pour de vrai ?"
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-4"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-4"
+        {
+          "prompt": "« Le chat joue avec une balle. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : un vrai chat peut jouer avec une balle.",
+          "retryFeedback": "Imagine le chat. Peut-il jouer pour de vrai ?"
         }
-      }
+      ]
     },
     {
-      "prompt": "« Il lance une pierre. »",
-      "visualRows": [
-        "👀 Propre : les mots disent ce qui se passe.",
-        "💭 Figuré : les mots veulent dire autre chose."
+      "prompt": "« Il lance une pierre dans la rivière. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+      "visualRows": [],
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
       ],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens propre",
-      "correctFeedback": "Oui ! Tu as vu une vraie pierre.",
-      "retryFeedback": "Peux-tu toucher cette pierre ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-5"
+      "answer": "Sens propre : cela arrive pour de vrai",
+      "correctFeedback": "Oui ! C’est le sens propre : c’est une vraie pierre.",
+      "retryFeedback": "Imagine la pierre. Peux-tu la toucher ?",
+      "variations": [
+        {
+          "prompt": "« Maman porte une pierre précieuse à son doigt. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : c’est une vraie pierre, sur une bague.",
+          "retryFeedback": "Imagine la bague de maman. Peut-on voir la pierre ?"
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-5"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-5"
+        {
+          "prompt": "« Le vieux mur est fait de grosses pierres. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : le mur est vraiment en pierres.",
+          "retryFeedback": "Imagine le mur. Peux-tu toucher les pierres ?"
         }
-      }
+      ]
     },
     {
-      "prompt": "« Il a un cœur de pierre. »",
-      "visualRows": [
-        "👀 Propre : les mots disent ce qui se passe.",
-        "💭 Figuré : les mots veulent dire autre chose."
+      "prompt": "« Je me lave les mains avec du savon. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+      "visualRows": [],
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
       ],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens figuré",
-      "correctFeedback": "Oui ! Tu as vu qu’un cœur n’est pas en pierre.",
-      "retryFeedback": "Imagine son cœur. Est-ce vraiment un caillou ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-6"
+      "answer": "Sens propre : cela arrive pour de vrai",
+      "correctFeedback": "Oui ! C’est le sens propre : on se lave vraiment les mains.",
+      "retryFeedback": "Imagine-toi au lavabo. Peux-tu le faire ?",
+      "variations": [
+        {
+          "prompt": "« Elle met ses clés dans son sac à main. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : c’est un vrai sac.",
+          "retryFeedback": "Imagine le sac. Peux-tu le porter ?"
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-6"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-6"
+        {
+          "prompt": "« En gym, Sami grimpe à la corde. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : c’est une vraie corde.",
+          "retryFeedback": "Imagine la salle de gym. Peut-on grimper à une corde ?"
         }
-      }
+      ]
     },
     {
-      "prompt": "« Maman porte une pierre précieuse. »",
+      "prompt": "« L’avion vole au-dessus des nuages. » Cette phrase est-elle au sens propre ou au sens figuré ?",
       "visualRows": [],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens propre",
-      "correctFeedback": "Oui ! Tu as vu que c’est une vraie pierre.",
-      "retryFeedback": "Peut-on ranger cette pierre dans une boite ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-7"
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
+      ],
+      "answer": "Sens propre : cela arrive pour de vrai",
+      "correctFeedback": "Oui ! C’est le sens propre : un avion vole vraiment dans le ciel.",
+      "retryFeedback": "Imagine l’avion. Peut-il aller là pour de vrai ?",
+      "variations": [
+        {
+          "prompt": "« De gros nuages gris cachent le soleil. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : on voit vraiment les nuages.",
+          "retryFeedback": "Regarde le ciel quand il va pleuvoir. Que vois-tu ?"
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-7"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-7"
+        {
+          "prompt": "« Le cerf-volant monte vers les nuages. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : le cerf-volant monte vraiment dans le ciel.",
+          "retryFeedback": "Imagine le cerf-volant. Peut-il monter pour de vrai ?"
         }
-      }
+      ]
     },
     {
-      "prompt": "« Papa porte un sac à dos. »",
+      "prompt": "« Le lion dévore sa viande. » Cette phrase est-elle au sens propre ou au sens figuré ?",
       "visualRows": [],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens propre",
-      "correctFeedback": "Oui ! Tu as vu que c’est un vrai sac.",
-      "retryFeedback": "Peux-tu porter cet objet ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-8"
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
+      ],
+      "answer": "Sens propre : cela arrive pour de vrai",
+      "correctFeedback": "Oui ! C’est le sens propre : le lion mange vraiment très vite.",
+      "retryFeedback": "Imagine le lion. Peut-il manger de la viande pour de vrai ?",
+      "variations": [
+        {
+          "prompt": "« Je mange une pomme rouge. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : on mange vraiment une pomme.",
+          "retryFeedback": "Imagine la pomme. Peux-tu la croquer ?"
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-8"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-8"
+        {
+          "prompt": "« Papi cueille trois pommes dans l’arbre. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens propre : cela arrive pour de vrai",
+          "correctFeedback": "Oui ! C’est le sens propre : ce sont de vraies pommes.",
+          "retryFeedback": "Imagine l’arbre. Peut-on cueillir des pommes ?"
         }
-      }
+      ]
     },
     {
-      "prompt": "« Léa ne veut jamais aider : elle a un poil dans la main. »",
+      "prompt": "« Elle se noie dans un verre d’eau. » Cette phrase est-elle au sens propre ou au sens figuré ?",
       "visualRows": [],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens figuré",
-      "correctFeedback": "Oui ! Tu as vu que c’est une image : elle est paresseuse.",
-      "retryFeedback": "Imagine Léa. Pourquoi ne veut-elle pas aider ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-9"
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
+      ],
+      "answer": "Sens figuré : c’est une image",
+      "correctFeedback": "Oui ! C’est une image. Cela veut dire : elle panique pour un tout petit problème.",
+      "retryFeedback": "Un verre est tout petit. Peut-on vraiment nager dedans ?",
+      "variations": [
+        {
+          "prompt": "« Il pleut des cordes ! » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : il pleut très fort.",
+          "retryFeedback": "Imagine le ciel. Peut-il tomber de vraies cordes ?"
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-9"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-9"
+        {
+          "prompt": "« Mon frère nage dans son pull. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : son pull est beaucoup trop grand.",
+          "retryFeedback": "Il n’y a pas d’eau dans un pull. Peut-on vraiment nager dedans ?"
         }
-      }
+      ]
     },
     {
-      "prompt": "« L’avion vole dans les nuages. »",
+      "prompt": "« J’ai un chat dans la gorge. » Cette phrase est-elle au sens propre ou au sens figuré ?",
       "visualRows": [],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens propre",
-      "correctFeedback": "Oui ! Tu as vu qu’un avion vole dans le ciel.",
-      "retryFeedback": "Un avion peut-il vraiment aller là ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-10"
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
+      ],
+      "answer": "Sens figuré : c’est une image",
+      "correctFeedback": "Oui ! C’est une image. Cela veut dire : ma gorge gratte et ma voix est bizarre.",
+      "retryFeedback": "Imagine ta gorge. Un chat peut-il vraiment entrer dedans ?",
+      "variations": [
+        {
+          "prompt": "« J’ai une faim de loup ! » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : j’ai très, très faim.",
+          "retryFeedback": "Es-tu vraiment un loup ? Imagine, puis réessaie."
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-10"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-10"
+        {
+          "prompt": "« Mila est têtue comme un âne. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : elle ne veut pas changer d’avis.",
+          "retryFeedback": "Mila est une fille. Est-elle vraiment un âne ?"
         }
-      }
+      ]
     },
     {
-      "prompt": "« Mon frère a la tête dans les nuages. »",
+      "prompt": "« Le géant a un cœur de pierre. » Cette phrase est-elle au sens propre ou au sens figuré ?",
       "visualRows": [],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens figuré",
-      "correctFeedback": "Oui ! Tu as vu que c’est une image : il rêve.",
-      "retryFeedback": "Sa tête est-elle vraiment dans le ciel ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-11"
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
+      ],
+      "answer": "Sens figuré : c’est une image",
+      "correctFeedback": "Oui ! C’est une image. Cela veut dire : il n’a pas de peine pour ceux qui sont tristes.",
+      "retryFeedback": "Imagine son cœur. Est-il vraiment en caillou ?",
+      "variations": [
+        {
+          "prompt": "« Papi a le cœur sur la main. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : il aime donner et partager.",
+          "retryFeedback": "Imagine la main de papi. Son cœur peut-il vraiment être dessus ?"
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-11"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-11"
+        {
+          "prompt": "« J’ai une montagne de devoirs. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : j’ai beaucoup de devoirs.",
+          "retryFeedback": "Imagine tes devoirs. Sont-ils vraiment une montagne ?"
         }
-      }
+      ]
     },
     {
-      "prompt": "« Zoé dévore son livre. »",
+      "prompt": "« Léa ne veut jamais aider : elle a un poil dans la main. » Cette phrase est-elle au sens propre ou au sens figuré ?",
       "visualRows": [],
-      "choices": ["Sens propre", "Sens figuré"],
-      "answer": "Sens figuré",
-      "correctFeedback": "Oui ! Tu as vu que Zoé ne mange pas le livre.",
-      "retryFeedback": "Est-ce que Zoé mange du papier ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-decouvrir-prompt-12"
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
+      ],
+      "answer": "Sens figuré : c’est une image",
+      "correctFeedback": "Oui ! C’est une image. Cela veut dire : elle est paresseuse.",
+      "retryFeedback": "Un poil dans la main peut-il empêcher d’aider ? Imagine, puis réessaie.",
+      "variations": [
+        {
+          "prompt": "« Je te donne un coup de main. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : je t’aide.",
+          "retryFeedback": "Est-ce qu’on tape quelqu’un pour l’aider ? Imagine, puis réessaie."
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-decouvrir-correct-12"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-decouvrir-retry-12"
+        {
+          "prompt": "« Arrête, tu me casses les pieds ! » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : tu m’embêtes.",
+          "retryFeedback": "Les pieds de celui qui parle sont-ils vraiment cassés ?"
         }
-      }
+      ]
+    },
+    {
+      "prompt": "« Mon frère a la tête dans les nuages. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+      "visualRows": [],
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
+      ],
+      "answer": "Sens figuré : c’est une image",
+      "correctFeedback": "Oui ! C’est une image. Cela veut dire : il rêve et n’écoute pas.",
+      "retryFeedback": "Sa tête peut-elle vraiment monter dans le ciel ?",
+      "variations": [
+        {
+          "prompt": "« Zoé dévore son livre. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : elle lit avec plaisir, très vite.",
+          "retryFeedback": "Est-ce que Zoé mange vraiment du papier ?"
+        },
+        {
+          "prompt": "« Tom est rouge comme une tomate. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : il est tout rouge parce qu’il a honte.",
+          "retryFeedback": "Tom est un garçon. Devient-il vraiment une tomate ?"
+        }
+      ]
+    },
+    {
+      "prompt": "« Ce matin, Lina a la pêche ! » Cette phrase est-elle au sens propre ou au sens figuré ?",
+      "visualRows": [],
+      "choices": [
+        "Sens propre : cela arrive pour de vrai",
+        "Sens figuré : c’est une image"
+      ],
+      "answer": "Sens figuré : c’est une image",
+      "correctFeedback": "Oui ! C’est une image. Cela veut dire : elle est en forme.",
+      "retryFeedback": "Imagine Lina. Tient-elle vraiment un fruit ?",
+      "variations": [
+        {
+          "prompt": "« Léo est haut comme trois pommes. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : il est tout petit.",
+          "retryFeedback": "Léo est-il vraiment aussi petit que trois pommes ?"
+        },
+        {
+          "prompt": "« Max raconte des salades. » Cette phrase est-elle au sens propre ou au sens figuré ?",
+          "visualRows": [],
+          "choices": [
+            "Sens propre : cela arrive pour de vrai",
+            "Sens figuré : c’est une image"
+          ],
+          "answer": "Sens figuré : c’est une image",
+          "correctFeedback": "Oui ! C’est une image. Cela veut dire : il ment.",
+          "retryFeedback": "Imagine Max. Parle-t-il vraiment de salades ?"
+        }
+      ]
     }
   ],
+  "questionOrder": "shuffled",
   "presentation": {
     "completionMessage": {
       "clip": "game-sens-figure-decouvrir-completion"
-    },
-    "workedExample": {
-      "clip": "game-sens-figure-decouvrir-worked-example"
     }
   }
 }

@@ -2,14 +2,14 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-expressions-2",
-  "revision": 4,
+  "revision": 6,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Les animaux qui parlent (4)",
-  "objective": "Comprendre et compléter des expressions imagées.",
-  "instructions": "Lis la petite histoire. L’image montre le sens propre, pour rire. Touche la bonne réponse.",
-  "workedExample": "Exemple : « Il pleut des cordes » veut dire « il pleut très fort ».",
-  "completionMessage": "Bravo, tu as appris de nouvelles expressions imagées.",
+  "objective": "Comprendre des expressions au sens figuré, avec des animaux.",
+  "instructions": "Lis bien la question. L’image montre le sens propre, pour rire. Touche la bonne réponse.",
+  "workedExample": "Exemple : « il pleut des cordes » veut dire « il pleut très fort ».",
+  "completionMessage": "Bravo, tu as compris douze expressions.",
   "vocabularyVersion": 5,
   "classification": [
     {
@@ -19,54 +19,80 @@
   ],
   "questions": [
     {
-      "prompt": "En classe, Mila rêve et n’écoute pas. Que veut dire « avoir la tête dans les nuages » ?",
+      "prompt": "En classe, Mila regarde par la fenêtre. Elle n’entend pas la maitresse. Que veut dire « avoir la tête dans les nuages » ?",
       "visualRows": [],
       "choices": [
         "être très grand",
-        "ne pas faire attention",
+        "rêver et ne pas écouter",
         "prendre l’avion"
       ],
-      "answer": "ne pas faire attention",
-      "correctFeedback": "Oui ! « avoir la tête dans les nuages » veut dire « ne pas faire attention ».",
-      "retryFeedback": "Relis la petite histoire.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-2-prompt-1"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-1"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-1"
-        }
-      },
+      "answer": "rêver et ne pas écouter",
+      "correctFeedback": "Oui ! « avoir la tête dans les nuages » veut dire « rêver et ne pas écouter ».",
+      "retryFeedback": "Relis : est-ce que Mila écoute la maitresse ?",
       "picture": {
         "art": "games/sf-nuages",
         "description": "La tête d’un enfant est entourée d’un nuage."
-      }
+      },
+      "variations": [
+        {
+          "prompt": "Théo oublie son cartable. Il pense à autre chose. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "donner un coup de main",
+            "prendre le taureau par les cornes",
+            "avoir la tête dans les nuages"
+          ],
+          "answer": "avoir la tête dans les nuages",
+          "correctFeedback": "Oui ! Tu as choisi « avoir la tête dans les nuages ». Cela veut dire « rêver et ne pas écouter ».",
+          "retryFeedback": "Théo pense à autre chose. Cherche l’expression qui veut dire « rêver »."
+        },
+        {
+          "prompt": "Pour dire « rêver et ne pas écouter », on dit : avoir la tête dans les …",
+          "visualRows": [],
+          "choices": ["nuages", "arbres", "souliers"],
+          "answer": "nuages",
+          "correctFeedback": "Oui ! Tu as complété avec « nuages » : « avoir la tête dans les nuages ».",
+          "retryFeedback": "Pense à ce qui flotte tout là-haut dans le ciel."
+        }
+      ]
     },
     {
-      "prompt": "Noé est calme et gentil avec tout le monde. Que veut dire « être doux comme un agneau » ?",
+      "prompt": "Noé ne se fâche jamais. Il est calme et gentil avec tout le monde. Que veut dire « être doux comme un agneau » ?",
       "visualRows": [],
-      "choices": ["être très gentil", "être très sale", "être en colère"],
-      "answer": "être très gentil",
-      "correctFeedback": "Oui ! « être doux comme un agneau » veut dire « être très gentil ».",
-      "retryFeedback": "Relis la petite histoire.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-2-prompt-2"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-2"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-2"
-        }
-      },
+      "choices": [
+        "être très sale",
+        "être en colère",
+        "être très calme et gentil"
+      ],
+      "answer": "être très calme et gentil",
+      "correctFeedback": "Oui ! « être doux comme un agneau » veut dire « être très calme et gentil ».",
+      "retryFeedback": "Relis : comment est Noé avec les autres ?",
       "picture": {
         "art": "games/sf-agneau",
         "description": "Un petit animal tout frisé."
-      }
+      },
+      "variations": [
+        {
+          "prompt": "Le grand chien de Sara est très calme. Il se laisse caresser par les bébés. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "être doux comme un agneau",
+            "être têtu comme un âne",
+            "casser les pieds"
+          ],
+          "answer": "être doux comme un agneau",
+          "correctFeedback": "Oui ! Tu as choisi « être doux comme un agneau ». Cela veut dire « être très calme et gentil ».",
+          "retryFeedback": "Le chien est-il calme avec les bébés ? Cherche l’expression qui veut dire cela."
+        },
+        {
+          "prompt": "Pour dire « être très calme et gentil », on dit : être doux comme un …",
+          "visualRows": [],
+          "choices": ["loup", "agneau", "cactus"],
+          "answer": "agneau",
+          "correctFeedback": "Oui ! Tu as complété avec « agneau » : « être doux comme un agneau ».",
+          "retryFeedback": "Pense au bébé du mouton, tout frisé."
+        }
+      ]
     },
     {
       "prompt": "Ana parle de son vélo, et hop ! elle parle de la soupe. Que veut dire « passer du coq à l’âne » ?",
@@ -78,214 +104,377 @@
       ],
       "answer": "parler tout à coup d’autre chose",
       "correctFeedback": "Oui ! « passer du coq à l’âne » veut dire « parler tout à coup d’autre chose ».",
-      "retryFeedback": "Relis la petite histoire.",
+      "retryFeedback": "Relis : Ana parle-t-elle toujours de la même chose ?",
+      "picture": {
+        "art": "games/sf-coq-ane",
+        "description": "Une enfant saute d’un coq vers un âne."
+      },
+      "variations": [
+        {
+          "prompt": "Tim raconte son match de foot. Tout à coup, il parle de son chat. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir une mémoire de poisson rouge",
+            "passer du coq à l’âne",
+            "donner un coup de main"
+          ],
+          "answer": "passer du coq à l’âne",
+          "correctFeedback": "Oui ! Tu as choisi « passer du coq à l’âne ». Cela veut dire « parler tout à coup d’autre chose ».",
+          "retryFeedback": "Tim parle de quoi, puis de quoi ? Cherche l’expression qui veut dire cela."
+        },
+        {
+          "prompt": "Pour dire « parler tout à coup d’autre chose », on dit : passer du coq à l’…",
+          "visualRows": [],
+          "choices": ["âne", "ours", "oie"],
+          "answer": "âne",
+          "correctFeedback": "Oui ! Tu as complété avec « âne » : « passer du coq à l’âne ».",
+          "retryFeedback": "Pense à l’animal gris aux grandes oreilles."
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-expressions-2-prompt-3"
         },
         "correctFeedback": {
           "clip": "game-sens-figure-expressions-2-correct-3"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-3"
         }
-      },
-      "picture": {
-        "art": "games/sf-coq-ane",
-        "description": "Une enfant saute d’un coq vers un âne."
       }
     },
     {
-      "prompt": "Quel grand désordre ! C’est difficile, mais Jules commence à ranger. Que veut dire « prendre le taureau par les cornes » ?",
+      "prompt": "Quel grand désordre ! C’est difficile, mais Jules n’attend pas : il commence tout de suite à ranger. Que veut dire « prendre le taureau par les cornes » ?",
       "visualRows": [],
-      "choices": ["agir avec courage", "avoir peur", "jouer avec un animal"],
-      "answer": "agir avec courage",
-      "correctFeedback": "Oui ! « prendre le taureau par les cornes » veut dire « agir avec courage ».",
-      "retryFeedback": "Relis la petite histoire.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-2-prompt-4"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-4"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-4"
-        }
-      },
+      "choices": [
+        "avoir peur",
+        "faire sans peur une chose difficile",
+        "jouer avec un animal"
+      ],
+      "answer": "faire sans peur une chose difficile",
+      "correctFeedback": "Oui ! « prendre le taureau par les cornes » veut dire « faire sans peur une chose difficile ».",
+      "retryFeedback": "Relis : est-ce que Jules attend, ou est-ce qu’il commence tout de suite ?",
       "picture": {
         "art": "games/sf-taureau-cornes",
         "description": "Un enfant tient les deux cornes d’un taureau."
-      }
+      },
+      "variations": [
+        {
+          "prompt": "L’exercice est très dur, mais Elsa n’a pas peur : elle commence tout de suite. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir la tête dans les nuages",
+            "être serrés comme des sardines",
+            "prendre le taureau par les cornes"
+          ],
+          "answer": "prendre le taureau par les cornes",
+          "correctFeedback": "Oui ! Tu as choisi « prendre le taureau par les cornes ». Cela veut dire « faire sans peur une chose difficile ».",
+          "retryFeedback": "Elsa a-t-elle peur de l’exercice ? Cherche l’expression qui veut dire cela."
+        },
+        {
+          "prompt": "Pour dire « faire sans peur une chose difficile », on dit : prendre le … par les cornes",
+          "visualRows": [],
+          "choices": ["lapin", "poisson", "taureau"],
+          "answer": "taureau",
+          "correctFeedback": "Oui ! Tu as complété avec « taureau » : « prendre le taureau par les cornes ».",
+          "retryFeedback": "Pense au grand animal de la ferme avec deux cornes."
+        }
+      ]
     },
     {
-      "prompt": "Eva porte les sacs avec son papa. Que veut dire « donner un coup de main » ?",
+      "prompt": "Papa a beaucoup de sacs lourds. Eva les porte avec lui. Que veut dire « donner un coup de main » ?",
       "visualRows": [],
       "choices": ["taper", "dire bonjour", "aider"],
       "answer": "aider",
       "correctFeedback": "Oui ! « donner un coup de main » veut dire « aider ».",
-      "retryFeedback": "Relis la petite histoire.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-2-prompt-5"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-5"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-5"
-        }
-      },
+      "retryFeedback": "Relis : que fait Eva pour son papa ?",
       "picture": {
         "art": "games/sf-main",
         "description": "Une fillette, une boite et une main géante."
-      }
-    },
-    {
-      "prompt": "Avoir la tête dans les …",
-      "visualRows": [],
-      "choices": ["arbres", "nuages", "souliers"],
-      "answer": "nuages",
-      "correctFeedback": "Oui ! Tu as complété avec « nuages ».",
-      "retryFeedback": "Pense à Mila qui rêve.",
+      },
+      "variations": [
+        {
+          "prompt": "Tim range les jouets avec son ami. Ils vont plus vite à deux. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "passer du coq à l’âne",
+            "avoir la tête dans les nuages",
+            "donner un coup de main"
+          ],
+          "answer": "donner un coup de main",
+          "correctFeedback": "Oui ! Tu as choisi « donner un coup de main ». Cela veut dire « aider ».",
+          "retryFeedback": "Que fait Tim pour son ami ? Cherche l’expression qui veut dire « aider »."
+        },
+        {
+          "prompt": "Pour dire « aider », on dit : donner un coup de …",
+          "visualRows": [],
+          "choices": ["main", "pied", "balai"],
+          "answer": "main",
+          "correctFeedback": "Oui ! Tu as complété avec « main » : « donner un coup de main ».",
+          "retryFeedback": "Avec quoi portes-tu un sac pour aider ?"
+        }
+      ],
       "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-2-prompt-6"
-        },
         "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-6"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-6"
+          "clip": "game-sens-figure-expressions-2-correct-5"
         }
       }
     },
     {
-      "prompt": "Il est doux comme un …",
-      "visualRows": [],
-      "choices": ["loup", "agneau", "cactus"],
-      "answer": "agneau",
-      "correctFeedback": "Oui ! Tu as complété avec « agneau ».",
-      "retryFeedback": "Pense au petit animal tout doux.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-2-prompt-7"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-7"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-7"
-        }
-      }
-    },
-    {
-      "prompt": "Passer du coq à l’…",
-      "visualRows": [],
-      "choices": ["âne", "ours", "oie"],
-      "answer": "âne",
-      "correctFeedback": "Oui ! Tu as complété avec « âne ».",
-      "retryFeedback": "Pense à l’histoire d’Ana. L’expression commence avec le coq.",
-      "presentation": {
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-8"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-8"
-        }
-      }
-    },
-    {
-      "prompt": "Prendre le … par les cornes.",
-      "visualRows": [],
-      "choices": ["lapin", "poisson", "taureau"],
-      "answer": "taureau",
-      "correctFeedback": "Oui ! Tu as complété avec « taureau ».",
-      "retryFeedback": "Pense à l’histoire de Jules.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-2-prompt-9"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-9"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-9"
-        }
-      }
-    },
-    {
-      "prompt": "Eva aide son papa. Elle lui donne un coup de …",
-      "visualRows": [],
-      "choices": ["main", "pied", "balai"],
-      "answer": "main",
-      "correctFeedback": "Oui ! Tu as complété avec « main ».",
-      "retryFeedback": "Pense à Eva et à son papa.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-2-prompt-10"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-10"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-10"
-        }
-      }
-    },
-    {
-      "prompt": "Tim aide son ami à ranger. Quelle expression va avec l’histoire ?",
+      "prompt": "Maman dit : « Mets ton manteau, il fait froid. » Léo dit non, non et non ! Que veut dire « être têtu comme un âne » ?",
       "visualRows": [],
       "choices": [
-        "passer du coq à l’âne",
-        "avoir la tête dans les nuages",
-        "donner un coup de main"
+        "ne pas vouloir changer d’avis",
+        "être très fort",
+        "avoir de grandes oreilles"
       ],
-      "answer": "donner un coup de main",
-      "correctFeedback": "Oui ! Tu as choisi « donner un coup de main ».",
-      "retryFeedback": "Que fait Tim pour son ami ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-2-prompt-11"
+      "answer": "ne pas vouloir changer d’avis",
+      "correctFeedback": "Oui ! « être têtu comme un âne » veut dire « ne pas vouloir changer d’avis ».",
+      "retryFeedback": "Relis : est-ce que Léo change d’avis ?",
+      "picture": {
+        "art": "games/sf-tetu-ane",
+        "description": "Un enfant tire un âne assis par une corde."
+      },
+      "variations": [
+        {
+          "prompt": "Zoé veut porter ses bottes en plein été. Tout le monde dit non, mais elle ne change pas d’avis. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "être doux comme un agneau",
+            "être têtu comme un âne",
+            "donner un coup de main"
+          ],
+          "answer": "être têtu comme un âne",
+          "correctFeedback": "Oui ! Tu as choisi « être têtu comme un âne ». Cela veut dire « ne pas vouloir changer d’avis ».",
+          "retryFeedback": "Zoé écoute-t-elle les autres ? Cherche l’expression qui veut dire cela."
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-11"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-11"
+        {
+          "prompt": "Pour dire « ne pas vouloir changer d’avis », on dit : être têtu comme un …",
+          "visualRows": [],
+          "choices": ["chat", "oiseau", "âne"],
+          "answer": "âne",
+          "correctFeedback": "Oui ! Tu as complété avec « âne » : « être têtu comme un âne ».",
+          "retryFeedback": "Pense à l’animal gris aux grandes oreilles."
         }
-      }
+      ]
     },
     {
-      "prompt": "Lou oublie tout et rêve souvent. Quelle expression va avec l’histoire ?",
+      "prompt": "Papa demande à Sami de fermer la porte. Une minute plus tard, Sami a déjà oublié. Que veut dire « avoir une mémoire de poisson rouge » ?",
+      "visualRows": [],
+      "choices": ["savoir nager", "aimer l’eau", "oublier très vite"],
+      "answer": "oublier très vite",
+      "correctFeedback": "Oui ! « avoir une mémoire de poisson rouge » veut dire « oublier très vite ».",
+      "retryFeedback": "Relis : est-ce que Sami se souvient de ce que papa a dit ?",
+      "picture": {
+        "art": "games/sf-poisson-rouge",
+        "description": "Un poisson rouge avec un nœud, dans un bocal."
+      },
+      "variations": [
+        {
+          "prompt": "Lina oublie tout le temps où elle a posé ses lunettes. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir une mémoire de poisson rouge",
+            "prendre le taureau par les cornes",
+            "être doux comme un agneau"
+          ],
+          "answer": "avoir une mémoire de poisson rouge",
+          "correctFeedback": "Oui ! Tu as choisi « avoir une mémoire de poisson rouge ». Cela veut dire « oublier très vite ».",
+          "retryFeedback": "Lina se souvient-elle ? Cherche l’expression qui veut dire cela."
+        },
+        {
+          "prompt": "Pour dire « oublier très vite », on dit : avoir une mémoire de … rouge",
+          "visualRows": [],
+          "choices": ["renard", "poisson", "camion"],
+          "answer": "poisson",
+          "correctFeedback": "Oui ! Tu as complété avec « poisson » : « avoir une mémoire de poisson rouge ».",
+          "retryFeedback": "Pense au petit animal orange qui nage dans un bocal."
+        }
+      ]
+    },
+    {
+      "prompt": "Dehors, l’eau est gelée. Nos doigts sont tout froids. Que veut dire « un froid de canard » ?",
       "visualRows": [],
       "choices": [
-        "donner un coup de main",
-        "avoir la tête dans les nuages",
-        "prendre le taureau par les cornes"
+        "un très grand froid",
+        "un temps de pluie",
+        "un grand soleil"
       ],
-      "answer": "avoir la tête dans les nuages",
-      "correctFeedback": "Oui ! Tu as choisi « avoir la tête dans les nuages ».",
-      "retryFeedback": "Où sont les idées de Lou ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-2-prompt-12"
+      "answer": "un très grand froid",
+      "correctFeedback": "Oui ! « un froid de canard » veut dire « un très grand froid ».",
+      "retryFeedback": "Relis : fait-il chaud ou très froid dehors ?",
+      "picture": {
+        "art": "games/sf-froid-canard",
+        "description": "Un canard avec un bonnet et une écharpe, sous la neige."
+      },
+      "variations": [
+        {
+          "prompt": "Il fait très froid dehors. L’eau de la mare est gelée. On met bonnet, écharpe et gants. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "un temps de chien",
+            "être têtu comme un âne",
+            "un froid de canard"
+          ],
+          "answer": "un froid de canard",
+          "correctFeedback": "Oui ! Tu as choisi « un froid de canard ». Cela veut dire « un très grand froid ».",
+          "retryFeedback": "L’histoire parle d’un très grand froid. Cherche l’expression qui le dit."
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-2-correct-12"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-2-retry-12"
+        {
+          "prompt": "Pour dire « un très grand froid », on dit : un froid de …",
+          "visualRows": [],
+          "choices": ["tigre", "canard", "lion"],
+          "answer": "canard",
+          "correctFeedback": "Oui ! Tu as complété avec « canard » : « un froid de canard ».",
+          "retryFeedback": "Pense à un oiseau qui nage dans la mare."
         }
-      }
+      ]
+    },
+    {
+      "prompt": "Il pleut, il y a du vent et le ciel est tout noir. Que veut dire « un temps de chien » ?",
+      "visualRows": [],
+      "choices": [
+        "un temps pour jouer dehors",
+        "un très mauvais temps",
+        "un temps très chaud"
+      ],
+      "answer": "un très mauvais temps",
+      "correctFeedback": "Oui ! « un temps de chien » veut dire « un très mauvais temps ».",
+      "retryFeedback": "Relis : fait-il beau ou très mauvais ?",
+      "picture": {
+        "art": "games/sf-temps-chien",
+        "description": "Un chien en imperméable jaune sous la pluie."
+      },
+      "variations": [
+        {
+          "prompt": "Pas de pique-nique aujourd’hui : il fait gris, il pleut et il y a beaucoup de vent. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "un temps de chien",
+            "un froid de canard",
+            "donner un coup de main"
+          ],
+          "answer": "un temps de chien",
+          "correctFeedback": "Oui ! Tu as choisi « un temps de chien ». Cela veut dire « un très mauvais temps ».",
+          "retryFeedback": "L’histoire parle de pluie et de vent. Cherche l’expression qui veut dire « très mauvais temps »."
+        },
+        {
+          "prompt": "Pour dire « un très mauvais temps », on dit : un temps de …",
+          "visualRows": [],
+          "choices": ["chien", "chat", "fée"],
+          "answer": "chien",
+          "correctFeedback": "Oui ! Tu as complété avec « chien » : « un temps de chien ».",
+          "retryFeedback": "Pense à l’animal qui aboie : « Ouaf ! »"
+        }
+      ]
+    },
+    {
+      "prompt": "Dans le bus, il y a trop de monde. Personne ne peut bouger ! Que veut dire « être serrés comme des sardines » ?",
+      "visualRows": [],
+      "choices": [
+        "être très serrés, sans place",
+        "avoir très faim",
+        "nager dans la mer"
+      ],
+      "answer": "être très serrés, sans place",
+      "correctFeedback": "Oui ! « être serrés comme des sardines » veut dire « être très serrés, sans place ».",
+      "retryFeedback": "Relis : y a-t-il de la place dans le bus ?",
+      "picture": {
+        "art": "games/sf-sardines",
+        "description": "Cinq enfants dans une grande boite de sardines."
+      },
+      "variations": [
+        {
+          "prompt": "Huit enfants sont sur le même petit banc. Il n’y a plus de place. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "un froid de canard",
+            "être serrés comme des sardines",
+            "avoir une mémoire de poisson rouge"
+          ],
+          "answer": "être serrés comme des sardines",
+          "correctFeedback": "Oui ! Tu as choisi « être serrés comme des sardines ». Cela veut dire « être très serrés, sans place ».",
+          "retryFeedback": "Y a-t-il de la place sur le banc ? Cherche l’expression qui veut dire cela."
+        },
+        {
+          "prompt": "Pour dire « être très serrés, sans place », on dit : être serrés comme des …",
+          "visualRows": [],
+          "choices": ["girafes", "étoiles", "sardines"],
+          "answer": "sardines",
+          "correctFeedback": "Oui ! Tu as complété avec « sardines » : « être serrés comme des sardines ».",
+          "retryFeedback": "Pense à de petits poissons tout serrés dans une boite."
+        }
+      ]
+    },
+    {
+      "prompt": "Le petit frère de Max tire tout le temps sur son pull : « Joue avec moi ! » Que veut dire « casser les pieds » ?",
+      "visualRows": [],
+      "choices": ["faire mal aux pieds", "embêter", "jouer au foot"],
+      "answer": "embêter",
+      "correctFeedback": "Oui ! « casser les pieds » veut dire « embêter ».",
+      "retryFeedback": "Relis : le petit frère est-il gentil ou embêtant ?",
+      "picture": {
+        "art": "games/sf-casser-pieds",
+        "description": "Un enfant aux pieds bandés, et son petit frère."
+      },
+      "variations": [
+        {
+          "prompt": "Pendant que Nora lit, son frère fait du bruit avec un tambour. Elle ne peut plus lire ! Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "être doux comme un agneau",
+            "donner un coup de main",
+            "casser les pieds"
+          ],
+          "answer": "casser les pieds",
+          "correctFeedback": "Oui ! Tu as choisi « casser les pieds ». Cela veut dire « embêter ».",
+          "retryFeedback": "Le frère embête Nora. Cherche l’expression qui veut dire « embêter »."
+        },
+        {
+          "prompt": "Pour dire « embêter quelqu’un », on dit : casser les … à quelqu’un",
+          "visualRows": [],
+          "choices": ["pieds", "verres", "œufs"],
+          "answer": "pieds",
+          "correctFeedback": "Oui ! Tu as complété avec « pieds » : « casser les pieds ».",
+          "retryFeedback": "Pense à ce qu’on met dans les chaussures."
+        }
+      ]
+    },
+    {
+      "prompt": "Hugo prend cinq crêpes. Après deux crêpes, il n’a plus faim ! Que veut dire « avoir les yeux plus gros que le ventre » ?",
+      "visualRows": [],
+      "choices": [
+        "se servir trop et ne pas pouvoir tout manger",
+        "avoir de très grands yeux",
+        "avoir mal au ventre"
+      ],
+      "answer": "se servir trop et ne pas pouvoir tout manger",
+      "correctFeedback": "Oui ! « avoir les yeux plus gros que le ventre » veut dire « se servir trop et ne pas pouvoir tout manger ».",
+      "retryFeedback": "Relis : Hugo peut-il finir ses crêpes ?",
+      "picture": {
+        "art": "games/sf-yeux-ventre",
+        "description": "Un enfant aux grands yeux devant une pile de crêpes."
+      },
+      "variations": [
+        {
+          "prompt": "À la fête, Lou remplit son assiette jusqu’en haut. Elle laisse la moitié. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir une mémoire de poisson rouge",
+            "avoir les yeux plus gros que le ventre",
+            "être têtu comme un âne"
+          ],
+          "answer": "avoir les yeux plus gros que le ventre",
+          "correctFeedback": "Oui ! Tu as choisi « avoir les yeux plus gros que le ventre ». Cela veut dire « se servir trop et ne pas pouvoir tout manger ».",
+          "retryFeedback": "Lou finit-elle son assiette ? Cherche l’expression qui veut dire cela."
+        },
+        {
+          "prompt": "Pour dire « se servir trop et ne pas pouvoir tout manger », on dit : avoir les yeux plus gros que le …",
+          "visualRows": [],
+          "choices": ["nez", "ventre", "pied"],
+          "answer": "ventre",
+          "correctFeedback": "Oui ! Tu as complété avec « ventre » : « avoir les yeux plus gros que le ventre ».",
+          "retryFeedback": "Pense à l’endroit où va la nourriture."
+        }
+      ]
     }
   ],
-  "presentation": {
-    "completionMessage": {
-      "clip": "game-sens-figure-expressions-2-completion"
-    },
-    "workedExample": {
-      "clip": "game-sens-figure-expressions-2-worked-example"
-    }
-  }
+  "questionOrder": "shuffled"
 }
