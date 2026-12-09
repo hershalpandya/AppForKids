@@ -108,8 +108,11 @@ the button, 8 dp away, and has a 48 dp touch target. Its icon uses the look's mu
 without a raised circle, so it stays easy to find among many labels without dominating the page.
 Its accessible name is « Écouter : » followed by what it reads, such as « Écouter : Jouer ».
 On the instructions, round and end screens of P3 and later games, each 🔊 stays dimmed
-and disabled for the first 30 seconds its text is shown. New feedback gets its own wait.
-The parent’s automatic audio setting applies separately.
+and disabled for the first 15 seconds its text is shown, so the child tries to read first.
+A thin ring around the dimmed 🔊 fills clockwise from the top while it waits; when it is full,
+the ring goes and the 🔊 can be tapped. The ring has no numbers, and nothing plays when it fills
+(#191). New feedback gets its own wait. These games read nothing by themselves, whatever the
+parent’s automatic audio setting.
 
 While a clip plays, a ring is drawn around its button, or plain text gets a light highlighter tint
 and an underline. Only one clip plays at a time: any tap, on another 🔊 or anywhere else, stops it,
@@ -150,6 +153,9 @@ A filter value is keyed by its lowercase ID (`p1`, `mathematics`). A topic uses 
 ID (`mathematics-counting`). A new filter value gets a 🔊 once its clip is recorded and approved.
 
 ## Automatic instructions and feedback
+
+This section applies to P1 and P2 games; P3 and later games stay silent until the child taps
+a 🔊 (#191).
 
 Opening a game's instructions reads just the instructions once. Starting the round or moving to the
 next question is silent. A correct answer is silent too, at the parent's request on 29 November 2026:

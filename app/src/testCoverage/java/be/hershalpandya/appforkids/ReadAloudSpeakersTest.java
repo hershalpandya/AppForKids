@@ -4,9 +4,11 @@ import static be.hershalpandya.appforkids.AppScreens.P1_GAME;
 import static be.hershalpandya.appforkids.AppScreens.P3_GAME;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
+import android.graphics.drawable.Drawable;
 import android.os.Looper;
 import java.time.Duration;
 import java.util.List;
@@ -93,28 +95,47 @@ public final class ReadAloudSpeakersTest {
   }
 
   @Test
-  public void p3SpeakersUnlockThirtySecondsAfterTheirTextAppears() {
+  public void p3SpeakersUnlockFifteenSecondsAfterTheirTextAppears() {
     app.addChild("Zoe").tap("Zoe");
     assertTrue(app.speaker(P3_GAME).isEnabled());
+    assertNull(app.speaker(P3_GAME).getForeground());
 
     app.tap(P3_GAME);
     assertFalse(app.speaker("Jouer").isEnabled());
-    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(29_999));
+    assertEquals(0, ringLevel("Jouer"));
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(7_500));
+    assertEquals(5_000, ringLevel("Jouer"), 500);
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(7_499));
     assertFalse(app.speaker("Jouer").isEnabled());
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1));
     assertTrue(app.speaker("Jouer").isEnabled());
+    assertNull(app.speaker("Jouer").getForeground());
 
     app.tap("Jouer");
     assertFalse(app.speaker("Retour au catalogue").isEnabled());
-    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(15));
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(7_500));
     app.tap("content");
-    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(15));
+    assertEquals(5_000, ringLevel("Retour au catalogue"), 500);
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(7_500));
     assertTrue(app.speaker("Retour au catalogue").isEnabled());
 
     app.tap("heureux");
     assertFalse(app.speaker("Touche un mot à gauche.").isEnabled());
-    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(30));
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(15));
     assertTrue(app.speaker("Touche un mot à gauche.").isEnabled());
+  }
+
+  @Test
+  public void p1SpeakersNeverWait() {
+    app.addChild("Zoe").tap("Zoe").tap(P1_GAME);
+    assertTrue(app.speaker("Jouer").isEnabled());
+    assertNull(app.speaker("Jouer").getForeground());
+  }
+
+  private int ringLevel(String label) {
+    Drawable ring = app.speaker(label).getForeground();
+    assertTrue(ring instanceof ReadAloudSpeakers.WaitRing);
+    return ring.getLevel();
   }
 
   @Test
