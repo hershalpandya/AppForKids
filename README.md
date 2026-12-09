@@ -1,12 +1,16 @@
-# AppForKids
+# WorksheetPlay
 
-AppForKids is a framework for making small, offline learning apps for young children from their
+<p align="center">
+  <img src="docs/images/worksheetplay-logo.png" alt="WorksheetPlay logo: a clay snail crawling over the word WorksheetPlay" width="600">
+</p>
+
+WorksheetPlay (formerly AppForKids) is a framework for making small, offline learning apps for young children from their
 school worksheets. One Android project holds the shared game engine (mechanics, looks, clay art,
 symbols, scoring and parent screens) and builds one app per entry in the
 [app registry](config/apps.json). Each app brings its own language, school grades, text, games and
 read-aloud clips.
 
-AppForKids is free to use, modify and share under the [MIT License](LICENSE), with
+WorksheetPlay is free to use, modify and share under the [MIT License](LICENSE), with
 [separate terms for some bundled assets](docs/third-party-notices.md). Use it as-is and
 at your own risk. You are responsible for the builds you make and distribute. Support
 is optional. The license's warranty disclaimer and limits on maintainer liability
@@ -18,14 +22,14 @@ Open `docs/setup-wizard.html` in your browser from a downloaded or cloned copy.
 The wizard asks for a few settings and gives you prompts and commands to copy.
 You can also follow these steps directly.
 
-1. Get [your own copy on GitHub](https://github.com/hershalpandya/AppForKids). Use
+1. Get [your own copy on GitHub](https://github.com/hershalpandya/WorksheetPlay). Use
    **Fork** if you want to keep your changes on GitHub, then use **Code** to copy the
    address and clone it to your computer. A clone is a local copy. You can also use
    **Code → Download ZIP** and unzip it if you just want to try the app.
 2. Install Python 3.14 or newer, JDK 17 and Android Studio. Follow the
    [macOS or Windows setup](docs/customize-your-own-app.md#set-up-macos-or-windows) to install the
    Android tools and start an emulator, which is a virtual tablet on your computer.
-3. Open the AppForKids folder as a project in your coding assistant. Ask it to run
+3. Open the WorksheetPlay folder as a project in your coding assistant. Ask it to run
    the bundled app on your emulator:
 
    > Build the Petits Pas preview with `./gradlew :app:assemblePetitsPasDebug`
