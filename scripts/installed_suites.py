@@ -17,7 +17,13 @@ import automatic_audio_suite
 import read_aloud_suite
 import review_regression
 import smoke_test
-from smoke_test import PACKAGE, adb, stop_app
+from android_screen import (
+    adb,
+)
+from smoke_test import (
+    PACKAGE,
+    stop_app,
+)
 
 
 def clear_app() -> None:

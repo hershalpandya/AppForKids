@@ -8,6 +8,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from android_screen import (  # noqa: E402
+    spaced,
+)
 from app_registry import registry  # noqa: E402
 from smoke_test import (  # noqa: E402
     PETITS_PAS_STARTERS,
@@ -16,7 +19,6 @@ from smoke_test import (  # noqa: E402
     pair_sets,
     pair_sets_on_screen,
     question_forms,
-    spaced,
 )
 
 # What every game screen shows besides the question or the words.

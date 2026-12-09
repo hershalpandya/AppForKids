@@ -10,6 +10,12 @@ from functools import partial
 from pathlib import Path
 from zipfile import ZipFile
 
+from android_screen import (
+    adb,
+    airplane_mode_is_on,
+    emulator_viewport,
+    read_hierarchy,
+)
 from app_registry import default_app_id, registry
 from app_strings import AppStrings
 from preview_review import prepare
@@ -18,11 +24,7 @@ from smoke_test import (
     LOOK_ART_ASSETS,
     READ_ALOUD_ASSETS,
     UI,
-    adb,
-    airplane_mode_is_on,
     choose_filter,
-    emulator_viewport,
-    read_hierarchy,
     tap,
     visible,
     visible_matches,
