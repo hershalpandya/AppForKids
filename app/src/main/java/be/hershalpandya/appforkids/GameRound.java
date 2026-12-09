@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-final class GameRound {
+final class GameRound implements Round {
   enum Feedback {
     NONE,
     RETRY,
@@ -135,6 +135,22 @@ final class GameRound {
     return game.questions.size();
   }
 
+  @Override
+  public int itemCount() {
+    return questionCount();
+  }
+
+  @Override
+  public boolean isComplete() {
+    return isLastQuestion() && isAnswered();
+  }
+
+  @Override
+  public ExerciseProgress progress() {
+    return ExerciseProgress.questions(
+        game.revision, questionIndex, feedback, attemptCounts(), order(), variants());
+  }
+
   Feedback feedback() {
     return feedback;
   }
@@ -145,11 +161,13 @@ final class GameRound {
     return counts;
   }
 
-  int answeredCount() {
+  @Override
+  public int answeredCount() {
     return questionIndex + (isAnswered() ? 1 : 0);
   }
 
-  int score() {
+  @Override
+  public int score() {
     int solved = answeredCount();
     int score = 0;
     for (int i = 0; i < solved; i++) score += points(attempts[i]);

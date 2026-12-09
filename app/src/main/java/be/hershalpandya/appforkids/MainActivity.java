@@ -49,6 +49,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
 
@@ -89,6 +90,24 @@ public final class MainActivity extends Activity {
     boolean isGame() {
       return this == INSTRUCTIONS || this == ROUND || this == COMPLETE;
     }
+
+    /** Where Back goes from here; null leaves the app. The chooser also lets go of the child. */
+    Screen back() {
+      switch (this) {
+        case CHOOSER:
+          return null;
+        case PARENTS:
+        case HOME:
+        case CATALOGUE:
+          return CHOOSER;
+        case FILTER_YEAR:
+        case FILTER_SUBJECT:
+        case FILTER_TOPIC:
+          return FILTERS;
+        default:
+          return CATALOGUE;
+      }
+    }
   }
 
   private List<GameDefinition> games;
@@ -96,8 +115,7 @@ public final class MainActivity extends Activity {
   private Screen screen = Screen.CATALOGUE;
   private CatalogueFilter filter = CatalogueFilter.ALL;
   private GameDefinition game;
-  private GameRound round;
-  private MatchingRound matchingRound;
+  private Round round;
   private final PlayTimer timer = new PlayTimer();
   private ScrollView scroll;
   private LocalData localData;
@@ -188,10 +206,6 @@ public final class MainActivity extends Activity {
         view, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(heightDp)));
   }
 
-  private static List<Integer> orderOrNone(ArrayList<Integer> order) {
-    return order == null ? List.of() : order;
-  }
-
   private Map<String, Integer> currentRevisions() {
     Map<String, Integer> revisions = new HashMap<>();
     for (GameDefinition entry : games) revisions.put(entry.id, entry.revision);
@@ -207,16 +221,7 @@ public final class MainActivity extends Activity {
   private void restoreScreen(Bundle state) {
     screen = Screen.valueOf(state.getString("screen", Screen.CATALOGUE.name()));
     filter = CatalogueFilter.restore(state::getString);
-    if (screen == Screen.CHOOSER
-        || screen == Screen.PARENTS
-        || screen == Screen.HOME
-        || screen == Screen.CATALOGUE
-        || screen == Screen.FILTERS
-        || screen == Screen.FILTER_YEAR
-        || screen == Screen.FILTER_SUBJECT
-        || screen == Screen.FILTER_TOPIC) {
-      return;
-    }
+    if (!screen.isGame()) return;
 
     String gameId = state.getString("game");
     for (GameDefinition entry : games) {
@@ -229,56 +234,21 @@ public final class MainActivity extends Activity {
       screen = Screen.CATALOGUE;
       return;
     }
-    if (screen == Screen.INSTRUCTIONS) {
-      return;
-    }
+    if (screen == Screen.INSTRUCTIONS) return;
 
-    // Older saved rounds predate revision metadata. Only resume their starter revision.
-    String oldType =
-        state.containsKey("matches")
-            ? GameDefinition.Type.MATCHING.name()
-            : GameDefinition.Type.TAP_TO_CHOOSE.name();
-    if (game.revision != state.getInt("gameRevision", 1)
-        || !game.type.name().equals(state.getString("gameType", oldType))) {
+    // The round comes back from the same saved place a child resumes from the catalogue.
+    round = Round.resume(game, savedRound(state.getString("round")));
+    if (round == null || (screen == Screen.COMPLETE && !round.isComplete())) {
       screen = Screen.INSTRUCTIONS;
-      return;
     }
-    if (game.type == GameDefinition.Type.MATCHING) {
-      matchingRound =
-          MatchingRound.restore(
-              game.pairsFor(state.getInt("variant", 0)),
-              state.getIntegerArrayList("matches"),
-              state.getIntegerArrayList("attempts"),
-              state.getInt("selectedPair", MatchingRound.NO_SELECTION),
-              state.getString("matchingFeedback"),
-              state.getInt("variant", 0));
-      if (matchingRound == null || (screen == Screen.COMPLETE && !matchingRound.isComplete())) {
-        screen = Screen.INSTRUCTIONS;
-      }
-    } else {
-      int question = state.getInt("question");
-      if (question < 0 || question >= game.questions.size()) {
-        screen = Screen.INSTRUCTIONS;
-        return;
-      }
-      String feedback = state.getString("feedback", GameRound.Feedback.NONE.name());
-      // Every build that scores first tries saves the attempts; without them, start over.
-      ArrayList<Integer> attempts = state.getIntegerArrayList("attempts");
-      if (attempts == null) {
-        screen = Screen.INSTRUCTIONS;
-        return;
-      }
-      round =
-          GameRound.restore(
-              game,
-              ExerciseProgress.questions(
-                  game.revision,
-                  question,
-                  GameRound.Feedback.valueOf(feedback),
-                  attempts,
-                  orderOrNone(state.getIntegerArrayList("order")),
-                  orderOrNone(state.getIntegerArrayList("variants"))));
-      if (round == null) screen = Screen.INSTRUCTIONS;
+  }
+
+  private static ExerciseProgress savedRound(String saved) {
+    if (saved == null) return null;
+    try {
+      return ExerciseProgress.fromJson(new JSONObject(saved));
+    } catch (JSONException error) {
+      return null;
     }
   }
 
@@ -290,45 +260,24 @@ public final class MainActivity extends Activity {
     for (Map.Entry<String, String> choice : filter.saved().entrySet()) {
       state.putString(choice.getKey(), choice.getValue());
     }
-    if (game != null) {
-      state.putString("game", game.id);
-      state.putInt("gameRevision", game.revision);
-      state.putString("gameType", game.type.name());
-    }
+    if (game != null) state.putString("game", game.id);
     if (round != null) {
-      state.putInt("question", round.questionIndex());
-      state.putString("feedback", round.feedback().name());
-      state.putIntegerArrayList("attempts", new ArrayList<>(round.attemptCounts()));
-      state.putIntegerArrayList("order", new ArrayList<>(round.order()));
-      state.putIntegerArrayList("variants", new ArrayList<>(round.variants()));
-    }
-    if (matchingRound != null) {
-      state.putIntegerArrayList("matches", matchingRound.matchedPairs());
-      state.putIntegerArrayList("attempts", matchingRound.attemptCounts());
-      state.putInt("selectedPair", matchingRound.selected());
-      state.putInt("variant", matchingRound.variant());
-      state.putString("matchingFeedback", matchingRound.feedbackMessage());
+      try {
+        state.putString("round", round.progress().toJson().toString());
+      } catch (JSONException error) {
+        Log.e("AppForKids", "Could not keep the round's place", error);
+      }
     }
   }
 
   @Override
   @SuppressWarnings("deprecation")
   public void onBackPressed() {
-    if (screen == Screen.CHOOSER || (BuildConfig.PREVIEW && screen == Screen.CATALOGUE)) {
-      super.onBackPressed();
-    } else if (screen == Screen.PARENTS) {
-      show(Screen.CHOOSER);
-    } else if (screen == Screen.FILTERS) {
-      show(Screen.CATALOGUE);
-    } else if (screen == Screen.FILTER_YEAR
-        || screen == Screen.FILTER_SUBJECT
-        || screen == Screen.FILTER_TOPIC) {
-      show(Screen.FILTERS);
-    } else if (screen == Screen.HOME || screen == Screen.CATALOGUE) {
-      changeChild();
-    } else {
-      show(Screen.CATALOGUE);
-    }
+    // The preview has no children, so its catalogue is the first screen.
+    Screen back = BuildConfig.PREVIEW && screen == Screen.CATALOGUE ? null : screen.back();
+    if (back == null) super.onBackPressed();
+    else if (back == Screen.CHOOSER) changeChild();
+    else show(back);
   }
 
   private void loadWorksheetPreview() {
@@ -404,10 +353,7 @@ public final class MainActivity extends Activity {
   private void show(Screen next) {
     // Leaving a game for the catalogue keeps the seconds played since the last answer.
     boolean leavingRound =
-        screen == Screen.ROUND
-            && next != Screen.ROUND
-            && timer.running()
-            && (round != null || matchingRound != null);
+        screen == Screen.ROUND && next != Screen.ROUND && timer.running() && round != null;
     screen = next;
     if (next == Screen.ROUND) timer.start(SystemClock.elapsedRealtime());
     else timer.stop(SystemClock.elapsedRealtime());
@@ -670,7 +616,6 @@ public final class MainActivity extends Activity {
     selectedChild = null;
     game = null;
     round = null;
-    matchingRound = null;
     show(Screen.CHOOSER);
   }
 
@@ -884,14 +829,12 @@ public final class MainActivity extends Activity {
     } else if (status == LocalData.ResultStatus.PREVIOUS)
       speakers.add(body(card, getString(R.string.previous_version_done)), "game-previous-done");
 
-    ExerciseProgress saved = localData.progress(selectedChild, entry.id);
-    if (saved != null && saved.revision == entry.revision) {
-      String summary = progressLabel(entry, saved);
-      int[] answered = answeredOutOf(entry, saved);
-      // Only the count is read aloud: points are hard to follow at six (#92).
-      if (summary != null)
-        speakers.addSequence(body(card, summary), outOf("in-progress", answered[0], answered[1]));
-    }
+    Round resumed = Round.resume(entry, localData.progress(selectedChild, entry.id));
+    // Only the count is read aloud: points are hard to follow at six (#92).
+    if (resumed != null)
+      speakers.addSequence(
+          body(card, progressLabel(resumed)),
+          outOf("in-progress", resumed.answeredCount(), resumed.itemCount()));
   }
 
   private static String timeSuffix(LocalData.Result result) {
@@ -912,38 +855,17 @@ public final class MainActivity extends Activity {
         readAloud.approved("number-" + whole));
   }
 
-  private static int[] answeredOutOf(GameDefinition entry, ExerciseProgress saved) {
-    if (entry.type == GameDefinition.Type.MATCHING) {
-      MatchingRound restored = MatchingRound.restore(entry.pairsFor(saved), saved);
-      return new int[] {restored == null ? 0 : restored.matchedCount(), entry.pairs.size()};
-    }
-    GameRound restored = GameRound.restore(entry, saved);
-    return new int[] {restored == null ? 0 : restored.answeredCount(), entry.questions.size()};
-  }
-
-  private String progressLabel(GameDefinition entry, ExerciseProgress saved) {
-    if (entry.type == GameDefinition.Type.MATCHING) {
-      MatchingRound restored = MatchingRound.restore(entry.pairsFor(saved), saved);
-      if (restored == null) return null;
-      return getResources()
-          .getQuantityString(
-              R.plurals.in_progress,
-              entry.pairs.size(),
-              restored.score(),
-              GameRound.maximum(entry.pairs.size()),
-              restored.matchedCount(),
-              entry.pairs.size());
-    }
-    GameRound restored = GameRound.restore(entry, saved);
-    if (restored == null) return null;
+  /** « En cours : points/maximum · answered/total éléments ». */
+  private String progressLabel(Round resumed) {
+    int items = resumed.itemCount();
     return getResources()
         .getQuantityString(
             R.plurals.in_progress,
-            entry.questions.size(),
-            restored.score(),
-            GameRound.maximum(entry.questions.size()),
-            restored.answeredCount(),
-            entry.questions.size());
+            items,
+            resumed.score(),
+            GameRound.maximum(items),
+            resumed.answeredCount(),
+            items);
   }
 
   private void addProgressSummary(LinearLayout card, LocalData.Child child) {
@@ -962,13 +884,14 @@ public final class MainActivity extends Activity {
         summaries.add(getString(R.string.summary_unscored, entry.title));
       }
       ExerciseProgress saved = localData.progress(child, entry.id);
-      if (saved != null && saved.revision == entry.revision) {
-        String partial = progressLabel(entry, saved);
-        if (partial != null) {
-          summaries.add(
-              getString(
-                  R.string.summary_in_progress, entry.title, partial, timeSuffix(saved.seconds)));
-        }
+      Round resumed = Round.resume(entry, saved);
+      if (resumed != null) {
+        summaries.add(
+            getString(
+                R.string.summary_in_progress,
+                entry.title,
+                progressLabel(resumed),
+                timeSuffix(saved.seconds)));
       }
     }
     if (summaries.isEmpty()) {
@@ -982,20 +905,13 @@ public final class MainActivity extends Activity {
   private void openGame(GameDefinition entry) {
     game = entry;
     round = null;
-    matchingRound = null;
     if (selectedChild != null) {
       ExerciseProgress saved = localData.progress(selectedChild, game.id);
-      if (saved != null && saved.revision == game.revision) {
-        if (game.type == GameDefinition.Type.MATCHING) {
-          matchingRound = MatchingRound.restore(game.pairsFor(saved), saved);
-        } else {
-          round = GameRound.restore(game, saved);
-        }
-        if (round != null || matchingRound != null) {
-          timer.reset(saved.seconds);
-          show(Screen.ROUND);
-          return;
-        }
+      round = Round.resume(game, saved);
+      if (round != null) {
+        timer.reset(saved.seconds);
+        show(Screen.ROUND);
+        return;
       }
     }
     show(Screen.INSTRUCTIONS);
@@ -1003,22 +919,7 @@ public final class MainActivity extends Activity {
 
   private void saveProgress() {
     if (selectedChild == null) return;
-    ExerciseProgress saved =
-        game.type == GameDefinition.Type.MATCHING
-            ? ExerciseProgress.matching(
-                game.revision,
-                matchingRound.matchedPairs(),
-                matchingRound.attemptCounts(),
-                matchingRound.selected(),
-                matchingRound.feedbackMessage(),
-                matchingRound.variant())
-            : ExerciseProgress.questions(
-                game.revision,
-                round.questionIndex(),
-                round.feedback(),
-                round.attemptCounts(),
-                round.order(),
-                round.variants());
+    ExerciseProgress saved = round.progress();
     saved = saved.withSeconds(timer.seconds(SystemClock.elapsedRealtime()));
     if (!localData.saveProgress(selectedChild, game.id, saved)) {
       new AlertDialog.Builder(this)
@@ -1033,9 +934,8 @@ public final class MainActivity extends Activity {
       show(Screen.COMPLETE);
       return;
     }
-    int count =
-        game.type == GameDefinition.Type.MATCHING ? game.pairs.size() : round.questionCount();
-    int score = game.type == GameDefinition.Type.MATCHING ? matchingRound.score() : round.score();
+    int count = round.itemCount();
+    int score = round.score();
     timer.stop(SystemClock.elapsedRealtime());
     int seconds = timer.seconds(SystemClock.elapsedRealtime());
     if (localData.finishRound(
@@ -1210,16 +1110,13 @@ public final class MainActivity extends Activity {
 
   private void startRound() {
     timer.reset(0);
-    if (game.type == GameDefinition.Type.MATCHING) {
-      matchingRound = MatchingRound.start(game);
-    } else {
-      round = new GameRound(game);
-    }
+    round = Round.start(game);
     saveProgress();
     show(Screen.ROUND);
   }
 
   private void renderRound(LinearLayout content, boolean announceFeedback) {
+    GameRound round = (GameRound) this.round;
     GameDefinition.Question question = round.question();
     // The objects to count on one side, the answers on the other, and the way out under the
     // objects, away from the answers.
@@ -1400,6 +1297,7 @@ public final class MainActivity extends Activity {
   }
 
   private final class MatchingBoard {
+    private final MatchingRound matchingRound = (MatchingRound) round;
     private final TextView progress;
     private final PointsCard points;
     private final TextView selection;
@@ -1718,7 +1616,7 @@ public final class MainActivity extends Activity {
   @Override
   protected void onPause() {
     readAloud.stop();
-    if (screen == Screen.ROUND && timer.running() && (round != null || matchingRound != null)) {
+    if (screen == Screen.ROUND && timer.running() && round != null) {
       timer.stop(SystemClock.elapsedRealtime());
       saveProgress();
     }

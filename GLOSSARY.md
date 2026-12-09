@@ -32,6 +32,9 @@ depends on.
 - **Game** — one playable activity, defined by a JSON _game definition_ in the portable format.
 - **Mechanic** — the kind of interaction a game uses (counting, matching, choice, completion).
   Mechanics belong to the shared engine; games belong to an app.
+- **Round** — one play of one game, whatever its mechanic: questions (`GameRound`) or pairs
+  (`MatchingRound`). A round scores itself and turns into the _saved place_ (`ExerciseProgress`)
+  a child resumes from, after a rotation or from the catalogue.
 - **Catalogue** — the games bundled in an app, listed in `assets/games/catalogue.json`.
 - **Starter** — a game bundled with a fresh install; approved in `starter-approvals.json`.
 - **Classification** — a game's subject and topics, chosen from an approved, versioned

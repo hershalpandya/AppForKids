@@ -23,6 +23,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.robolectric.Robolectric;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowDialog;
 
 /**
@@ -48,6 +49,7 @@ final class AppScreens {
       Pattern.compile("Combien font (\\d+)\u00A0([+×]) (\\d+)\u202F\\?");
 
   private final Device device;
+  private ActivityController<MainActivity> controller;
   private MainActivity activity;
 
   AppScreens(Device device) {
@@ -61,7 +63,16 @@ final class AppScreens {
     SystemBars.simulate(Device.STATUS_BAR_DP, Device.NAVIGATION_BAR_DP);
     // A fixed seed keeps the parent check's question, and so its screenshot, the same each run.
     MainActivity.parentQuestions = new Random(52);
-    activity = Robolectric.buildActivity(MainActivity.class).setup().get();
+    controller = Robolectric.buildActivity(MainActivity.class).setup();
+    activity = controller.get();
+    idle();
+    return this;
+  }
+
+  /** Recreates the activity as a rotation does, carrying its saved state. */
+  AppScreens rotate() {
+    controller.recreate();
+    activity = controller.get();
     idle();
     return this;
   }
@@ -72,7 +83,8 @@ final class AppScreens {
   AppScreens relaunch() {
     activity.finish();
     idle();
-    activity = Robolectric.buildActivity(MainActivity.class).setup().get();
+    controller = Robolectric.buildActivity(MainActivity.class).setup();
+    activity = controller.get();
     idle();
     return this;
   }
