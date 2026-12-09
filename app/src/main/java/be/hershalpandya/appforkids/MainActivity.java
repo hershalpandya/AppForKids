@@ -125,7 +125,8 @@ public final class MainActivity extends Activity {
     super.onCreate(savedState);
     readAloud = new ReadAloudPlayer(getAssets());
     speakers =
-        new ReadAloudSpeakers(readAloud, readAloudRing(), readAloudBand(), this::placeSpeaker);
+        new ReadAloudSpeakers(
+            readAloud, readAloudRing(), readAloudBand(), this::placeSpeaker, dp(4));
     localData = new LocalData(getPreferences(MODE_PRIVATE));
     pictures = new Pictures(getAssets());
     // The preview has no parents' area: scripts/preview-worksheet.sh --look picks the look.
@@ -387,8 +388,17 @@ public final class MainActivity extends Activity {
   }
 
   private void startSpeakerScreen() {
-    speakers.startScreen(
-        screen.isGame() && GameDefinition.gradeIndex(game.year) >= FIRST_READ_FIRST_GRADE);
+    speakers.startScreen(readFirst());
+  }
+
+  /**
+   * P3 and later games ask the child to read first: each 🔊 waits before it can be tapped, and
+   * nothing is read by itself (#124, #191).
+   */
+  private boolean readFirst() {
+    return screen.isGame()
+        && game != null
+        && GameDefinition.gradeIndex(game.year) >= FIRST_READ_FIRST_GRADE;
   }
 
   private void show(Screen next) {
@@ -410,7 +420,7 @@ public final class MainActivity extends Activity {
   }
 
   private void playAutomatically(String key, String text) {
-    if (localData.automaticAudioEnabled()) {
+    if (localData.automaticAudioEnabled() && !readFirst()) {
       readAloud.play(new ReadAloudPlayer.Clip(key, text));
     }
   }

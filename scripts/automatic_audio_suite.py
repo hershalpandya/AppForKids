@@ -78,17 +78,16 @@ def counting_game() -> None:
 
 
 def matching_game() -> None:
+    """A P3 game straight after a P1 game reads nothing by itself (#191)."""
     clear_log()
     tap(SYNONYMS)
-    expect_clip("game-les-mots-de-meme-sens-instructions")
-    clear_log()
+    expect_silence()
     tap(UI.text("play"))
     expect_silence()
     tap("content")
     expect_silence()
     tap("beau")
-    expect_clip("game-les-mots-de-meme-sens-retry-1")
-    clear_log()
+    expect_silence()
     tap("heureux")
     expect_silence()
     visible("Oui ! Sami est content : il est heureux.")
