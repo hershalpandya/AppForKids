@@ -99,10 +99,20 @@
     "model": "gemini-3.1-flash-lite-image",
     "sha256": "b1f6d79a4c841f16746561939b398bc44c833695d6cb272146058f8e891374f9"
   },
+  "games/sf-casser-pieds.webp": {
+    "prompt": "A picture for a children's learning game card: an annoyed child sitting with both bare feet wrapped in big white bandages, while a little brother tugs at the child's sleeve. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "2a238870bdbda60da8b4b5320c3d054918d368eebac5bf524b4a036ec4125d7c"
+  },
   "games/sf-chat-gorge.webp": {
     "prompt": "A picture for a children's learning game card: a surprised old man with his mouth wide open and a tiny cute kitten peeking happily out of his mouth. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-lite-image",
     "sha256": "f367c68374773b4eec0030b411da161bb72f87ba53bd071060a36c186e986ebc"
+  },
+  "games/sf-coeur-main.webp": {
+    "prompt": "A picture for a children's learning game card: a smiling grandfather holding out one open hand, palm up, with a red heart resting on his palm. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "ee989ae393d3192df0bc2a20019362df132b97427ed6b79928fea930547fd698"
   },
   "games/sf-coeur-pierre.webp": {
     "prompt": "A picture for a children's learning game card: a friendly cartoon giant with a big grey rock shaped like a heart on the front of his chest. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
@@ -113,6 +123,26 @@
     "prompt": "A picture for a children's learning game card: a laughing child leaping through the air from the back of a giant rooster on the left onto the back of a grey donkey on the right. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-lite-image",
     "sha256": "1a2234e310741cacc70c90ab0c3cb3b5046d80738b47a1a11158e5792b944804"
+  },
+  "games/sf-cordes.webp": {
+    "prompt": "A picture for a children's learning game card: a smiling child holding an umbrella while long thick soft ropes hang down from one grey rain cloud instead of raindrops. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "614d74e8463d9f0b0abae275c46bacd03588169074670fd45a06ccd7a1960cf6"
+  },
+  "games/sf-faim-loup.webp": {
+    "prompt": "A picture for a children's learning game card: a friendly grey wolf wearing a bib, sitting at a small table with a fork, in front of a very tall pile of pancakes. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "f061ef1e18dc2912a15ef222d5099b6f6ebca565a17f5d036cd19321e16549f0"
+  },
+  "games/sf-froid-canard.webp": {
+    "prompt": "A picture for a children's learning game card: a duck wearing a knitted scarf and hat, shivering on a frozen pond with snowflakes falling. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "168513feda89de609b88ec894b2dfdec6e0ab90c157e3ab408c550f5e9581150"
+  },
+  "games/sf-langue-chat.webp": {
+    "prompt": "A picture for a children's learning game card: a child kindly offering a soft pink clay tongue on a small plate to a surprised cat. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "dd3abc857533771374bea21fa2773cebc25364ad947eb413a82b76719852c5ac"
   },
   "games/sf-main.webp": {
     "prompt": "A picture for a children's learning game card: one big friendly open hand made of clay giving a lift under a plain unmarked box that a child is carrying, the boxes completely blank. Nothing written anywhere.. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
@@ -134,10 +164,20 @@
     "model": "gemini-3.1-flash-lite-image",
     "sha256": "22325eb485a040967e64cd992ba758a0df8221160f180dc20582f9bac4fe9886"
   },
+  "games/sf-poisson-rouge.webp": {
+    "prompt": "A picture for a children's learning game card: a puzzled orange goldfish in a round glass bowl with a ribbon tied in a bow around its fin. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "cddd9f09f8075e0ee66e86432bac1bb030ad9c305a696ee0595634850c84ccf6"
+  },
   "games/sf-salades.webp": {
     "prompt": "A picture for a children's learning game card: a boy talking with his mouth open while green lettuce heads and salad leaves pop out of his speech. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-lite-image",
     "sha256": "46dfa8d851e0a77c0fd913cdde932e188406fc5cfeca0e33d3c2418cd209d6a8"
+  },
+  "games/sf-sardines.webp": {
+    "prompt": "A picture for a children's learning game card: five laughing children squeezed tightly side by side inside one giant open sardine tin. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "3fe249a1b135a8938716420ab9ca430afa44238d0400c8190d448b1a9297fba9"
   },
   "games/sf-taureau-cornes.webp": {
     "prompt": "A picture for a children's learning game card: side view: a brown bull with its head lowered, and a whole child with head, face, body and legs fully visible standing in front of the bull's face, holding the bull's own two horns with both hands, no other horns or objects, no shadow. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
@@ -148,6 +188,16 @@
     "prompt": "A picture for a children's learning game card: one friendly brown bull with two clear horns, standing alone. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-lite-image",
     "sha256": "f95fc8f89265c7b76ce8d0fed84a82ebf0c92e020c82c535e7d83df81efc2ed3"
+  },
+  "games/sf-temps-chien.webp": {
+    "prompt": "A picture for a children's learning game card: a wet dog in a yellow raincoat standing under heavy rain and wind beneath one dark cloud. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "716d2378918c7952571c5f986a0e95e39855ca189d8a99a0007e83de0cfd6230"
+  },
+  "games/sf-tetu-ane.webp": {
+    "prompt": "A picture for a children's learning game card: a grey donkey sitting firmly on the ground with a stubborn face, while a child pulls gently on its rope. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "9914e884ea776d2c4d7ea1e1c10d19715384b0927114d922ee77f9fd25c9c5e1"
   },
   "games/sf-trois-pommes.webp": {
     "prompt": "A picture for a children's learning game card: a tiny child and, far apart from the child with wide empty space between them, a column of exactly three red apples stacked one on another; full bodies visible, no shadows. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
@@ -163,6 +213,11 @@
     "prompt": "A picture for a children's learning game card: a tiny girl splashing and swimming inside a giant drinking glass full of water, comic and not frightening. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-lite-image",
     "sha256": "03c421ce0e8a26ed15e0f1e08ee4bc86da56644ebfc19ff19b80ebd81f7d56bc"
+  },
+  "games/sf-yeux-ventre.webp": {
+    "prompt": "A picture for a children's learning game card: a child with enormous round cartoon eyes staring at a giant tower of pancakes on a plate, holding a small round tummy. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "623c199adbe5f601621211d92bde72794204ab30c650cef898881296bf4640a5"
   },
   "games/tel-en-koppel.webp": {
     "prompt": "A picture for a children's learning game card: playful clay stars and blank matching tiles. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",

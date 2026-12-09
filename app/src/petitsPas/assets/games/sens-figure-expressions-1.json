@@ -2,14 +2,14 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-expressions-1",
-  "revision": 4,
+  "revision": 6,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Les images qui parlent (3)",
-  "objective": "Comprendre des expressions imagées.",
-  "instructions": "Lis la petite histoire. L’image montre le sens propre, pour rire. Touche la bonne réponse.",
-  "workedExample": "Exemple : « Donner un coup de main » veut dire « aider ».",
-  "completionMessage": "Bravo, tu as compris de nouvelles expressions.",
+  "objective": "Comprendre des expressions au sens figuré.",
+  "instructions": "Lis bien la question. L’image montre le sens propre, pour rire. Touche la bonne réponse.",
+  "workedExample": "Une expression, ce sont des mots qui, ensemble, veulent dire autre chose que ce qu’ils disent. Exemple : « donner un coup de main » veut dire « aider ».",
+  "completionMessage": "Bravo, tu as compris douze expressions.",
   "vocabularyVersion": 5,
   "classification": [
     {
@@ -19,219 +19,272 @@
   ],
   "questions": [
     {
-      "prompt": "Lili est à peine plus grande que trois pommes. Que veut dire « haut comme trois pommes » ?",
+      "prompt": "Lili est la plus petite de la classe. Que veut dire « être haut comme trois pommes » ?",
       "visualRows": [],
-      "choices": ["très grand", "tout petit", "gourmand"],
-      "answer": "tout petit",
-      "correctFeedback": "Oui ! « haut comme trois pommes » veut dire « tout petit ».",
-      "retryFeedback": "Relis la petite histoire.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-1-prompt-1"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-1-correct-1"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-1"
-        }
-      },
+      "choices": ["être très grand", "être tout petit", "aimer les fruits"],
+      "answer": "être tout petit",
+      "correctFeedback": "Oui ! « être haut comme trois pommes » veut dire « être tout petit ».",
+      "retryFeedback": "Relis : Lili est-elle grande ou petite ?",
       "picture": {
         "art": "games/sf-trois-pommes",
         "description": "Une fillette à côté d’une pile de pommes rouges."
-      }
+      },
+      "variations": [
+        {
+          "prompt": "Le bébé de ma tante ne marche pas encore. Il est tout petit. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir la pêche",
+            "raconter des salades",
+            "être haut comme trois pommes"
+          ],
+          "answer": "être haut comme trois pommes",
+          "correctFeedback": "Oui ! Tu as choisi « être haut comme trois pommes ». Cela veut dire « être tout petit ».",
+          "retryFeedback": "L’histoire parle d’un enfant tout petit. Cherche l’expression qui le dit."
+        },
+        {
+          "prompt": "Pour dire « être tout petit », on dit : être haut comme trois …",
+          "visualRows": [],
+          "choices": ["pommes", "tables", "maisons"],
+          "answer": "pommes",
+          "correctFeedback": "Oui ! Tu as complété avec « pommes » : « être haut comme trois pommes ».",
+          "retryFeedback": "Pense à un petit fruit rouge qu’on peut empiler."
+        }
+      ]
     },
     {
       "prompt": "Lina saute et chante dès le matin. Que veut dire « avoir la pêche » ?",
       "visualRows": [],
-      "choices": ["être en forme", "avoir faim", "être fatigué"],
+      "choices": ["être en forme", "avoir faim", "être fatiguée"],
       "answer": "être en forme",
       "correctFeedback": "Oui ! « avoir la pêche » veut dire « être en forme ».",
-      "retryFeedback": "Relis la petite histoire.",
+      "retryFeedback": "Relis : Lina est-elle fatiguée, ou a-t-elle envie de bouger ?",
+      "picture": {
+        "art": "games/sf-peche",
+        "description": "Une fille serre dans ses bras un fruit géant."
+      },
+      "variations": [
+        {
+          "prompt": "Sami a bien dormi. Il court partout et il rit. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "être vache",
+            "avoir la pêche",
+            "se noyer dans un verre d’eau"
+          ],
+          "answer": "avoir la pêche",
+          "correctFeedback": "Oui ! Tu as choisi « avoir la pêche ». Cela veut dire « être en forme ».",
+          "retryFeedback": "Comment se sent Sami ? Cherche l’expression qui veut dire « être en forme »."
+        },
+        {
+          "prompt": "Pour dire « être en forme », on dit : avoir la …",
+          "visualRows": [],
+          "choices": ["pomme", "carotte", "pêche"],
+          "answer": "pêche",
+          "correctFeedback": "Oui ! Tu as complété avec « pêche » : « avoir la pêche ».",
+          "retryFeedback": "Pense à un fruit tout doux, orange et rose."
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-expressions-1-prompt-2"
         },
         "correctFeedback": {
           "clip": "game-sens-figure-expressions-1-correct-2"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-2"
         }
-      },
-      "picture": {
-        "art": "games/sf-peche",
-        "description": "Une fille serre dans ses bras un fruit géant."
       }
     },
     {
-      "prompt": "Max dit qu’il a vu un dragon. Ce n’est pas vrai ! Que veut dire « raconter des salades » ?",
+      "prompt": "Max dit qu’il a vu un dragon dans le jardin. Ce n’est pas vrai ! Que veut dire « raconter des salades » ?",
       "visualRows": [],
       "choices": ["cuisiner", "jardiner", "mentir"],
       "answer": "mentir",
       "correctFeedback": "Oui ! « raconter des salades » veut dire « mentir ».",
-      "retryFeedback": "Relis la petite histoire.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-1-prompt-3"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-1-correct-3"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-3"
-        }
-      },
+      "retryFeedback": "Relis : est-ce que Max dit la vérité ?",
       "picture": {
         "art": "games/sf-salades",
         "description": "Des feuilles vertes sortent de la bouche d’un garçon."
+      },
+      "variations": [
+        {
+          "prompt": "Nina dit qu’elle a déjà rangé sa chambre. Ce n’est pas vrai. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "raconter des salades",
+            "avoir la pêche",
+            "avoir un chat dans la gorge"
+          ],
+          "answer": "raconter des salades",
+          "correctFeedback": "Oui ! Tu as choisi « raconter des salades ». Cela veut dire « mentir ».",
+          "retryFeedback": "Nina dit une chose pas vraie. Cherche l’expression qui veut dire « mentir »."
+        },
+        {
+          "prompt": "Pour dire « mentir », on dit : raconter des …",
+          "visualRows": [],
+          "choices": ["chansons", "salades", "carottes"],
+          "answer": "salades",
+          "correctFeedback": "Oui ! Tu as complété avec « salades » : « raconter des salades ».",
+          "retryFeedback": "Pense à des feuilles vertes qu’on mange."
+        }
+      ],
+      "presentation": {
+        "correctFeedback": {
+          "clip": "game-sens-figure-expressions-1-correct-3"
+        }
       }
     },
     {
-      "prompt": "Léo casse exprès le dessin de sa sœur. Que veut dire « être vache » ?",
+      "prompt": "Léo déchire le dessin de sa sœur pour l’embêter. Que veut dire « être vache » ?",
       "visualRows": [],
       "choices": ["être méchant", "être gentil", "boire du lait"],
       "answer": "être méchant",
       "correctFeedback": "Oui ! « être vache » veut dire « être méchant ».",
-      "retryFeedback": "Relis la petite histoire.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-1-prompt-4"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-1-correct-4"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-4"
-        }
-      },
+      "retryFeedback": "Relis : Léo fait-il une chose gentille ou méchante ?",
       "picture": {
         "art": "games/sf-vache",
         "description": "Un enfant déguisé à côté d’une vache."
-      }
-    },
-    {
-      "prompt": "Sami court partout. Il se sent très bien. Quelle expression va avec l’histoire ?",
-      "visualRows": [],
-      "choices": ["raconter des salades", "être vache", "avoir la pêche"],
-      "answer": "avoir la pêche",
-      "correctFeedback": "Oui ! Tu as choisi « avoir la pêche ».",
-      "retryFeedback": "Comment se sent Sami ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-1-prompt-5"
+      },
+      "variations": [
+        {
+          "prompt": "Paul cache le doudou de son petit frère pour le faire pleurer. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir le cœur sur la main",
+            "avoir la pêche",
+            "être vache"
+          ],
+          "answer": "être vache",
+          "correctFeedback": "Oui ! Tu as choisi « être vache ». Cela veut dire « être méchant ».",
+          "retryFeedback": "Paul fait de la peine à son frère. Cherche l’expression qui veut dire cela."
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-1-correct-5"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-5"
+        {
+          "prompt": "Pour dire « être méchant », on dit : être …",
+          "visualRows": [],
+          "choices": ["poule", "vache", "lapin"],
+          "answer": "vache",
+          "correctFeedback": "Oui ! Tu as complété avec « vache » : « être vache ».",
+          "retryFeedback": "Pense à l’animal de la ferme qui donne du lait."
         }
-      }
-    },
-    {
-      "prompt": "Nina dit des choses fausses. Quelle expression va avec l’histoire ?",
-      "visualRows": [],
-      "choices": [
-        "avoir la pêche",
-        "raconter des salades",
-        "être haut comme trois pommes"
       ],
-      "answer": "raconter des salades",
-      "correctFeedback": "Oui ! Tu as choisi « raconter des salades ».",
-      "retryFeedback": "Est-ce que Nina dit la vérité ?",
       "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-1-prompt-6"
-        },
         "correctFeedback": {
-          "clip": "game-sens-figure-expressions-1-correct-6"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-6"
+          "clip": "game-sens-figure-expressions-1-correct-4"
         }
       }
     },
     {
-      "prompt": "Papi tousse. Sa voix est bizarre. Que veut dire « avoir un chat dans la gorge » ?",
+      "prompt": "Papi tousse. Sa voix est toute bizarre. Que veut dire « avoir un chat dans la gorge » ?",
       "visualRows": [],
       "choices": [
         "avoir un animal",
-        "avoir la voix qui gratte",
+        "avoir la gorge qui gratte",
         "avoir sommeil"
       ],
-      "answer": "avoir la voix qui gratte",
-      "correctFeedback": "Oui ! « avoir un chat dans la gorge » veut dire « avoir la voix qui gratte ».",
-      "retryFeedback": "Relis la petite histoire.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-1-prompt-7"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-1-correct-7"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-7"
-        }
-      },
+      "answer": "avoir la gorge qui gratte",
+      "correctFeedback": "Oui ! « avoir un chat dans la gorge » veut dire « avoir la gorge qui gratte ».",
+      "retryFeedback": "Relis : qu’est-ce qui est bizarre chez papi ?",
       "picture": {
         "art": "games/sf-chat-gorge",
         "description": "Un petit chat dépasse de la bouche d’un vieux monsieur."
-      }
+      },
+      "variations": [
+        {
+          "prompt": "Maman tousse un peu. Elle ne peut parler que tout bas. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir un chat dans la gorge",
+            "avoir un cœur de pierre",
+            "avoir un poil dans la main"
+          ],
+          "answer": "avoir un chat dans la gorge",
+          "correctFeedback": "Oui ! Tu as choisi « avoir un chat dans la gorge ». Cela veut dire « avoir la gorge qui gratte ».",
+          "retryFeedback": "Comment parle maman ? Cherche l’expression qui veut dire cela."
+        },
+        {
+          "prompt": "Pour dire « avoir la gorge qui gratte », on dit : avoir un … dans la gorge",
+          "visualRows": [],
+          "choices": ["chat", "chien", "lion"],
+          "answer": "chat",
+          "correctFeedback": "Oui ! Tu as complété avec « chat » : « avoir un chat dans la gorge ».",
+          "retryFeedback": "Pense à un petit animal qui ronronne."
+        }
+      ]
     },
     {
-      "prompt": "Zoé pleure parce qu’elle ne trouve pas sa gomme. Que veut dire « se noyer dans un verre d’eau » ?",
+      "prompt": "Zoé pleure et crie parce qu’elle ne trouve pas sa gomme. Que veut dire « se noyer dans un verre d’eau » ?",
       "visualRows": [],
       "choices": [
-        "paniquer pour un petit problème",
+        "paniquer pour un tout petit problème",
         "nager très bien",
         "avoir très soif"
       ],
-      "answer": "paniquer pour un petit problème",
-      "correctFeedback": "Oui ! « se noyer dans un verre d’eau » veut dire « paniquer pour un petit problème ».",
-      "retryFeedback": "Relis la petite histoire.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-1-prompt-8"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-1-correct-8"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-8"
-        }
-      },
+      "answer": "paniquer pour un tout petit problème",
+      "correctFeedback": "Oui ! « se noyer dans un verre d’eau » veut dire « paniquer pour un tout petit problème ».",
+      "retryFeedback": "Relis : perdre une gomme, est-ce un grand ou un petit problème ?",
       "picture": {
         "art": "games/sf-verre-eau",
         "description": "Une petite fille nage dans un grand verre."
-      }
+      },
+      "variations": [
+        {
+          "prompt": "Hugo a une petite tache sur son pantalon. Il crie et il pleure ! Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir la pêche",
+            "se noyer dans un verre d’eau",
+            "être haut comme trois pommes"
+          ],
+          "answer": "se noyer dans un verre d’eau",
+          "correctFeedback": "Oui ! Tu as choisi « se noyer dans un verre d’eau ». Cela veut dire « paniquer pour un tout petit problème ».",
+          "retryFeedback": "Une petite tache, est-ce un gros problème ? Cherche l’expression qui veut dire cela."
+        },
+        {
+          "prompt": "Pour dire « paniquer pour un tout petit problème », on dit : se noyer dans un … d’eau",
+          "visualRows": [],
+          "choices": ["lac", "verre", "bain"],
+          "answer": "verre",
+          "correctFeedback": "Oui ! Tu as complété avec « verre » : « se noyer dans un verre d’eau ».",
+          "retryFeedback": "Pense à une chose toute petite, où on met de l’eau pour boire."
+        }
+      ]
     },
     {
-      "prompt": "Un petit chien pleure. Le géant le voit, mais cela ne lui fait rien. Il ne l’aide pas. Que veut dire « avoir un cœur de pierre » ?",
+      "prompt": "Un petit chien pleure. Le géant le voit, mais il ne l’aide pas. Que veut dire « avoir un cœur de pierre » ?",
       "visualRows": [],
       "choices": [
         "être très fort",
         "aimer les cailloux",
-        "ne pas avoir de pitié"
+        "ne pas avoir de peine pour ceux qui sont tristes"
       ],
-      "answer": "ne pas avoir de pitié",
-      "correctFeedback": "Oui ! « avoir un cœur de pierre » veut dire « ne pas avoir de pitié ».",
-      "retryFeedback": "Relis la petite histoire.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-1-prompt-9"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-1-correct-9"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-9"
-        }
-      },
+      "answer": "ne pas avoir de peine pour ceux qui sont tristes",
+      "correctFeedback": "Oui ! « avoir un cœur de pierre » veut dire « ne pas avoir de peine pour ceux qui sont tristes ».",
+      "retryFeedback": "Relis : est-ce que le géant aide le petit chien ?",
       "picture": {
         "art": "games/sf-coeur-pierre",
         "description": "Un géant avec un caillou en forme de cœur."
-      }
+      },
+      "variations": [
+        {
+          "prompt": "Lou est tombée et elle pleure. Le grand garçon rit et s’en va. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir le cœur sur la main",
+            "avoir un cœur de pierre",
+            "avoir la pêche"
+          ],
+          "answer": "avoir un cœur de pierre",
+          "correctFeedback": "Oui ! Tu as choisi « avoir un cœur de pierre ». Cela veut dire « ne pas avoir de peine pour ceux qui sont tristes ».",
+          "retryFeedback": "Le garçon aide-t-il Lou ? Cherche l’expression qui veut dire cela."
+        },
+        {
+          "prompt": "Pour dire « ne pas avoir de peine pour ceux qui sont tristes », on dit : avoir un cœur de …",
+          "visualRows": [],
+          "choices": ["chocolat", "laine", "pierre"],
+          "answer": "pierre",
+          "correctFeedback": "Oui ! Tu as complété avec « pierre » : « avoir un cœur de pierre ».",
+          "retryFeedback": "Pense à une chose très dure, comme un caillou."
+        }
+      ]
     },
     {
       "prompt": "Paul ne veut jamais ranger. Il reste assis. Que veut dire « avoir un poil dans la main » ?",
@@ -239,76 +292,186 @@
       "choices": ["être paresseux", "être poilu", "être très rapide"],
       "answer": "être paresseux",
       "correctFeedback": "Oui ! « avoir un poil dans la main » veut dire « être paresseux ».",
-      "retryFeedback": "Relis la petite histoire.",
+      "retryFeedback": "Relis : est-ce que Paul aime travailler ?",
+      "picture": {
+        "art": "games/sf-poil-main",
+        "description": "Une main ouverte avec un poil au milieu."
+      },
+      "variations": [
+        {
+          "prompt": "Hugo ne veut faire aucun travail. Il dit toujours : « Plus tard ! » Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "se noyer dans un verre d’eau",
+            "avoir un chat dans la gorge",
+            "avoir un poil dans la main"
+          ],
+          "answer": "avoir un poil dans la main",
+          "correctFeedback": "Oui ! Tu as choisi « avoir un poil dans la main ». Cela veut dire « être paresseux ».",
+          "retryFeedback": "Hugo n’aime pas travailler. Cherche l’expression qui veut dire « être paresseux »."
+        },
+        {
+          "prompt": "Pour dire « être paresseux », on dit : avoir un … dans la main",
+          "visualRows": [],
+          "choices": ["poil", "crayon", "bonbon"],
+          "answer": "poil",
+          "correctFeedback": "Oui ! Tu as complété avec « poil » : « avoir un poil dans la main ».",
+          "retryFeedback": "Pense à une chose toute fine qui pousse sur la peau."
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-expressions-1-prompt-10"
         },
         "correctFeedback": {
           "clip": "game-sens-figure-expressions-1-correct-10"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-10"
         }
-      },
+      }
+    },
+    {
+      "prompt": "Nous restons à la maison. Dehors, il y a de l’eau partout ! Que veut dire « il pleut des cordes » ?",
+      "visualRows": [],
+      "choices": ["il pleut un peu", "il fait chaud", "il pleut très fort"],
+      "answer": "il pleut très fort",
+      "correctFeedback": "Oui ! « il pleut des cordes » veut dire « il pleut très fort ».",
+      "retryFeedback": "Relis : y a-t-il un peu d’eau ou beaucoup ?",
       "picture": {
-        "art": "games/sf-poil-main",
-        "description": "Une main ouverte avec un poil au milieu."
-      }
+        "art": "games/sf-cordes",
+        "description": "Des cordes tombent d’un nuage sur une fillette."
+      },
+      "variations": [
+        {
+          "prompt": "Le ciel est tout noir. Sur le toit, la pluie fait un bruit énorme. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": ["il pleut des cordes", "avoir la pêche", "être vache"],
+          "answer": "il pleut des cordes",
+          "correctFeedback": "Oui ! Tu as choisi « il pleut des cordes ». Cela veut dire « il pleut très fort ».",
+          "retryFeedback": "Comment est la pluie ? Cherche l’expression qui veut dire cela."
+        },
+        {
+          "prompt": "Pour dire « il pleut très fort », on dit : il pleut des …",
+          "visualRows": [],
+          "choices": ["fleurs", "cordes", "bonbons"],
+          "answer": "cordes",
+          "correctFeedback": "Oui ! Tu as complété avec « cordes » : « il pleut des cordes ».",
+          "retryFeedback": "Pense à une chose longue, pour grimper en gym."
+        }
+      ]
     },
     {
-      "prompt": "Maman a la voix qui gratte et parle tout bas. Quelle expression va avec l’histoire ?",
+      "prompt": "Papi donne toujours ses gâteaux aux enfants. Que veut dire « avoir le cœur sur la main » ?",
       "visualRows": [],
       "choices": [
-        "avoir un cœur de pierre",
-        "avoir un poil dans la main",
-        "avoir un chat dans la gorge"
+        "avoir mal au cœur",
+        "aimer donner et partager",
+        "avoir les mains sales"
       ],
-      "answer": "avoir un chat dans la gorge",
-      "correctFeedback": "Oui ! Tu as choisi « avoir un chat dans la gorge ».",
-      "retryFeedback": "Pense à la voix.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-1-prompt-11"
+      "answer": "aimer donner et partager",
+      "correctFeedback": "Oui ! « avoir le cœur sur la main » veut dire « aimer donner et partager ».",
+      "retryFeedback": "Relis : que fait papi avec ses gâteaux ?",
+      "picture": {
+        "art": "games/sf-coeur-main",
+        "description": "Un grand-père tient un cœur rouge dans sa main."
+      },
+      "variations": [
+        {
+          "prompt": "Emma voit un ami qui n’a pas de gouter. Elle lui donne la moitié du sien. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir un cœur de pierre",
+            "raconter des salades",
+            "avoir le cœur sur la main"
+          ],
+          "answer": "avoir le cœur sur la main",
+          "correctFeedback": "Oui ! Tu as choisi « avoir le cœur sur la main ». Cela veut dire « aimer donner et partager ».",
+          "retryFeedback": "Que fait Emma pour son ami ? Cherche l’expression qui veut dire cela."
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-1-correct-11"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-11"
+        {
+          "prompt": "Pour dire « aimer donner et partager », on dit : avoir le cœur sur la …",
+          "visualRows": [],
+          "choices": ["main", "tête", "table"],
+          "answer": "main",
+          "correctFeedback": "Oui ! Tu as complété avec « main » : « avoir le cœur sur la main ».",
+          "retryFeedback": "Avec quoi donne-t-on un cadeau ?"
         }
-      }
+      ]
     },
     {
-      "prompt": "Hugo ne veut faire aucun travail. Quelle expression va avec l’histoire ?",
+      "prompt": "Après le foot, Nora mange trois tartines ! Que veut dire « avoir une faim de loup » ?",
       "visualRows": [],
       "choices": [
-        "se noyer dans un verre d’eau",
-        "avoir un poil dans la main",
-        "avoir un chat dans la gorge"
+        "avoir très, très faim",
+        "avoir peur du loup",
+        "ne pas avoir faim"
       ],
-      "answer": "avoir un poil dans la main",
-      "correctFeedback": "Oui ! Tu as choisi « avoir un poil dans la main ».",
-      "retryFeedback": "Hugo aime-t-il travailler ?",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-expressions-1-prompt-12"
+      "answer": "avoir très, très faim",
+      "correctFeedback": "Oui ! « avoir une faim de loup » veut dire « avoir très, très faim ».",
+      "retryFeedback": "Relis : Nora mange-t-elle un peu ou beaucoup ?",
+      "picture": {
+        "art": "games/sf-faim-loup",
+        "description": "Un loup à table devant une pile de crêpes."
+      },
+      "variations": [
+        {
+          "prompt": "Il est midi. Le ventre de Tim fait « grrr ». Il veut manger tout de suite ! Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir un poil dans la main",
+            "avoir une faim de loup",
+            "être haut comme trois pommes"
+          ],
+          "answer": "avoir une faim de loup",
+          "correctFeedback": "Oui ! Tu as choisi « avoir une faim de loup ». Cela veut dire « avoir très, très faim ».",
+          "retryFeedback": "Le ventre de Tim fait du bruit. Cherche l’expression qui veut dire « avoir très faim »."
         },
-        "correctFeedback": {
-          "clip": "game-sens-figure-expressions-1-correct-12"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-expressions-1-retry-12"
+        {
+          "prompt": "Pour dire « avoir très, très faim », on dit : avoir une faim de …",
+          "visualRows": [],
+          "choices": ["souris", "poisson", "loup"],
+          "answer": "loup",
+          "correctFeedback": "Oui ! Tu as complété avec « loup » : « avoir une faim de loup ».",
+          "retryFeedback": "Pense à un grand animal de la forêt qui a toujours faim."
         }
-      }
+      ]
+    },
+    {
+      "prompt": "Papa pose une devinette, une question pour jouer. Mia cherche, cherche… puis dit : « Je ne trouve pas, dis-moi ! » Que veut dire « donner sa langue au chat » ?",
+      "visualRows": [],
+      "choices": [
+        "ne pas trouver et demander la réponse",
+        "caresser le chat",
+        "manger une glace"
+      ],
+      "answer": "ne pas trouver et demander la réponse",
+      "correctFeedback": "Oui ! « donner sa langue au chat » veut dire « ne pas trouver et demander la réponse ».",
+      "retryFeedback": "Relis : est-ce que Mia trouve la réponse ?",
+      "picture": {
+        "art": "games/sf-langue-chat",
+        "description": "Une enfant tend une petite assiette à un chat."
+      },
+      "variations": [
+        {
+          "prompt": "Noé ne trouve pas la réponse de la devinette. Il demande à sa sœur de la dire. Quelle expression va avec l’histoire ?",
+          "visualRows": [],
+          "choices": [
+            "avoir la pêche",
+            "donner sa langue au chat",
+            "être vache"
+          ],
+          "answer": "donner sa langue au chat",
+          "correctFeedback": "Oui ! Tu as choisi « donner sa langue au chat ». Cela veut dire « ne pas trouver et demander la réponse ».",
+          "retryFeedback": "Noé ne trouve pas la réponse. Cherche l’expression qui le dit."
+        },
+        {
+          "prompt": "Pour dire « ne pas trouver et demander la réponse », on dit : donner sa langue au …",
+          "visualRows": [],
+          "choices": ["chien", "chat", "maitre"],
+          "answer": "chat",
+          "correctFeedback": "Oui ! Tu as complété avec « chat » : « donner sa langue au chat ».",
+          "retryFeedback": "Pense à un petit animal qui ronronne."
+        }
+      ]
     }
   ],
-  "presentation": {
-    "completionMessage": {
-      "clip": "game-sens-figure-expressions-1-completion"
-    },
-    "workedExample": {
-      "clip": "game-sens-figure-expressions-1-worked-example"
-    }
-  }
+  "questionOrder": "shuffled"
 }

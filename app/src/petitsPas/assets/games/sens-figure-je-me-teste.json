@@ -2,14 +2,14 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "sens-figure-je-me-teste",
-  "revision": 2,
+  "revision": 3,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "Je me teste ! (5)",
   "objective": "Vérifier ce que tu as appris, sans aide.",
-  "instructions": "Touche la bonne réponse. Cette fois, il n’y a pas d’aide.",
+  "instructions": "Touche la bonne réponse. Cette fois, il y a très peu d’aide.",
   "workedExample": "Exemple : « Il pleut des cordes. » est au sens figuré.",
-  "completionMessage": "Bravo, tu as fini le test sans aide.",
+  "completionMessage": "Bravo, tu as fini le test presque sans aide.",
   "vocabularyVersion": 5,
   "classification": [
     {
@@ -24,35 +24,44 @@
       "choices": ["Il lance une pierre.", "Il a un cœur de pierre."],
       "answer": "Il a un cœur de pierre.",
       "correctFeedback": "Oui ! Tu as trouvé « Il a un cœur de pierre. »",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+      "variations": [
+        {
+          "prompt": "Quelle phrase est au sens figuré ?",
+          "visualRows": [],
+          "choices": ["J’ai un chat dans la gorge.", "Le chat boit du lait."],
+          "answer": "J’ai un chat dans la gorge.",
+          "correctFeedback": "Oui ! Tu as trouvé « J’ai un chat dans la gorge. »",
+          "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-je-me-teste-prompt-1"
+            },
+            "correctFeedback": {
+              "clip": "game-sens-figure-je-me-teste-correct-5"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle phrase est au sens figuré ?",
+          "visualRows": [],
+          "choices": ["Il nage dans la piscine.", "Il nage dans son pull."],
+          "answer": "Il nage dans son pull.",
+          "correctFeedback": "Oui ! Tu as trouvé « Il nage dans son pull. »",
+          "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-je-me-teste-prompt-1"
+            }
+          }
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-je-me-teste-prompt-1"
         },
         "correctFeedback": {
           "clip": "game-sens-figure-je-me-teste-correct-1"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-1"
-        }
-      }
-    },
-    {
-      "prompt": "Quelle phrase est au sens propre ?",
-      "visualRows": [],
-      "choices": ["Je me lave les mains.", "Je te donne un coup de main."],
-      "answer": "Je me lave les mains.",
-      "correctFeedback": "Oui ! Tu as trouvé « Je me lave les mains. »",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
-      "presentation": {
-        "prompt": {
-          "clip": "game-sens-figure-je-me-teste-prompt-2"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-je-me-teste-correct-2"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-2"
         }
       }
     },
@@ -65,54 +74,135 @@
       ],
       "answer": "J’ai une montagne de devoirs.",
       "correctFeedback": "Oui ! Tu as trouvé « J’ai une montagne de devoirs. »",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+      "variations": [
+        {
+          "prompt": "Quelle phrase est au sens figuré ?",
+          "visualRows": [],
+          "choices": ["Le lion dévore la viande.", "Zoé dévore son livre."],
+          "answer": "Zoé dévore son livre.",
+          "correctFeedback": "Oui ! Tu as trouvé « Zoé dévore son livre. »",
+          "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-je-me-teste-prompt-1"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle phrase est au sens figuré ?",
+          "visualRows": [],
+          "choices": ["Il pleut des cordes.", "Sami grimpe à la corde."],
+          "answer": "Il pleut des cordes.",
+          "correctFeedback": "Oui ! Tu as trouvé « Il pleut des cordes. »",
+          "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-je-me-teste-prompt-1"
+            }
+          }
+        }
+      ],
       "presentation": {
         "prompt": {
-          "clip": "game-sens-figure-je-me-teste-prompt-3"
+          "clip": "game-sens-figure-je-me-teste-prompt-1"
         },
         "correctFeedback": {
           "clip": "game-sens-figure-je-me-teste-correct-3"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-3"
         }
       }
     },
     {
       "prompt": "Quelle phrase est au sens propre ?",
       "visualRows": [],
-      "choices": ["Je dévore ce livre.", "Le lion dévore la viande."],
-      "answer": "Le lion dévore la viande.",
-      "correctFeedback": "Oui ! Tu as trouvé « Le lion dévore la viande. »",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "choices": ["Je me lave les mains.", "Je te donne un coup de main."],
+      "answer": "Je me lave les mains.",
+      "correctFeedback": "Oui ! Tu as trouvé « Je me lave les mains. »",
+      "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+      "variations": [
+        {
+          "prompt": "Quelle phrase est au sens propre ?",
+          "visualRows": [],
+          "choices": [
+            "Il a la tête dans les nuages.",
+            "L’avion passe dans les nuages."
+          ],
+          "answer": "L’avion passe dans les nuages.",
+          "correctFeedback": "Oui ! Tu as trouvé « L’avion passe dans les nuages. »",
+          "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-je-me-teste-prompt-2"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle phrase est au sens propre ?",
+          "visualRows": [],
+          "choices": ["Je mange une pêche.", "J’ai la pêche !"],
+          "answer": "Je mange une pêche.",
+          "correctFeedback": "Oui ! Tu as trouvé « Je mange une pêche. »",
+          "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-je-me-teste-prompt-2"
+            }
+          }
+        }
+      ],
       "presentation": {
         "prompt": {
-          "clip": "game-sens-figure-je-me-teste-prompt-4"
+          "clip": "game-sens-figure-je-me-teste-prompt-2"
         },
         "correctFeedback": {
-          "clip": "game-sens-figure-je-me-teste-correct-4"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-4"
+          "clip": "game-sens-figure-je-me-teste-correct-2"
         }
       }
     },
     {
-      "prompt": "Quelle phrase est au sens figuré ?",
+      "prompt": "Quelle phrase est au sens propre ?",
       "visualRows": [],
-      "choices": ["Le chat boit du lait.", "J’ai un chat dans la gorge."],
-      "answer": "J’ai un chat dans la gorge.",
-      "correctFeedback": "Oui ! Tu as trouvé « J’ai un chat dans la gorge. »",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "choices": ["Tu me casses les pieds !", "Je me lave les pieds."],
+      "answer": "Je me lave les pieds.",
+      "correctFeedback": "Oui ! Tu as trouvé « Je me lave les pieds. »",
+      "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+      "variations": [
+        {
+          "prompt": "Quelle phrase est au sens propre ?",
+          "visualRows": [],
+          "choices": [
+            "Le taureau a deux cornes.",
+            "Il prend le taureau par les cornes."
+          ],
+          "answer": "Le taureau a deux cornes.",
+          "correctFeedback": "Oui ! Tu as trouvé « Le taureau a deux cornes. »",
+          "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-je-me-teste-prompt-2"
+            }
+          }
+        },
+        {
+          "prompt": "Quelle phrase est au sens propre ?",
+          "visualRows": [],
+          "choices": [
+            "Il est rouge comme une tomate.",
+            "Je coupe une tomate rouge."
+          ],
+          "answer": "Je coupe une tomate rouge.",
+          "correctFeedback": "Oui ! Tu as trouvé « Je coupe une tomate rouge. »",
+          "retryFeedback": "Imagine ce que disent les mots. Est-ce possible pour de vrai ?",
+          "presentation": {
+            "prompt": {
+              "clip": "game-sens-figure-je-me-teste-prompt-2"
+            }
+          }
+        }
+      ],
       "presentation": {
         "prompt": {
-          "clip": "game-sens-figure-je-me-teste-prompt-5"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-je-me-teste-correct-5"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-5"
+          "clip": "game-sens-figure-je-me-teste-prompt-2"
         }
       }
     },
@@ -122,35 +212,78 @@
       "choices": ["avoir faim", "être en forme", "aller pêcher"],
       "answer": "être en forme",
       "correctFeedback": "Oui ! Tu as trouvé « être en forme ».",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire.",
+      "variations": [
+        {
+          "prompt": "Que veut dire « avoir une faim de loup » ?",
+          "visualRows": [],
+          "choices": [
+            "avoir peur du loup",
+            "être fatigué",
+            "avoir très, très faim"
+          ],
+          "answer": "avoir très, très faim",
+          "correctFeedback": "Oui ! Tu as trouvé « avoir très, très faim ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        },
+        {
+          "prompt": "Que veut dire « être doux comme un agneau » ?",
+          "visualRows": [],
+          "choices": [
+            "être tout frisé",
+            "être en colère",
+            "être très calme et gentil"
+          ],
+          "answer": "être très calme et gentil",
+          "correctFeedback": "Oui ! Tu as trouvé « être très calme et gentil ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-je-me-teste-prompt-6"
         },
         "correctFeedback": {
           "clip": "game-sens-figure-je-me-teste-correct-6"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-6"
         }
       }
     },
     {
       "prompt": "Que veut dire « être haut comme trois pommes » ?",
       "visualRows": [],
-      "choices": ["être petit", "être grand", "aimer les fruits"],
-      "answer": "être petit",
-      "correctFeedback": "Oui ! Tu as trouvé « être petit ».",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "choices": ["être tout petit", "être grand", "aimer les fruits"],
+      "answer": "être tout petit",
+      "correctFeedback": "Oui ! Tu as trouvé « être tout petit ».",
+      "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire.",
+      "variations": [
+        {
+          "prompt": "Que veut dire « avoir la tête dans les nuages » ?",
+          "visualRows": [],
+          "choices": [
+            "être très grand",
+            "prendre l’avion",
+            "rêver et ne pas écouter"
+          ],
+          "answer": "rêver et ne pas écouter",
+          "correctFeedback": "Oui ! Tu as trouvé « rêver et ne pas écouter ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        },
+        {
+          "prompt": "Que veut dire « un froid de canard » ?",
+          "visualRows": [],
+          "choices": [
+            "un oiseau malade",
+            "une soupe froide",
+            "un très grand froid"
+          ],
+          "answer": "un très grand froid",
+          "correctFeedback": "Oui ! Tu as trouvé « un très grand froid ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-je-me-teste-prompt-7"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-je-me-teste-correct-7"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-7"
         }
       }
     },
@@ -160,16 +293,39 @@
       "choices": ["cuisiner", "jardiner", "mentir"],
       "answer": "mentir",
       "correctFeedback": "Oui ! Tu as trouvé « mentir ».",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire.",
+      "variations": [
+        {
+          "prompt": "Que veut dire « donner sa langue au chat » ?",
+          "visualRows": [],
+          "choices": [
+            "ne pas trouver et demander la réponse",
+            "nourrir le chat",
+            "tirer la langue"
+          ],
+          "answer": "ne pas trouver et demander la réponse",
+          "correctFeedback": "Oui ! Tu as trouvé « ne pas trouver et demander la réponse ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        },
+        {
+          "prompt": "Que veut dire « être têtu comme un âne » ?",
+          "visualRows": [],
+          "choices": [
+            "avoir de grandes oreilles",
+            "ne pas vouloir changer d’avis",
+            "être très fort"
+          ],
+          "answer": "ne pas vouloir changer d’avis",
+          "correctFeedback": "Oui ! Tu as trouvé « ne pas vouloir changer d’avis ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-je-me-teste-prompt-8"
         },
         "correctFeedback": {
           "clip": "game-sens-figure-je-me-teste-correct-8"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-8"
         }
       }
     },
@@ -179,16 +335,35 @@
       "choices": ["être méchant", "être lent", "aimer le lait"],
       "answer": "être méchant",
       "correctFeedback": "Oui ! Tu as trouvé « être méchant ».",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire.",
+      "variations": [
+        {
+          "prompt": "Que veut dire « casser les pieds » ?",
+          "visualRows": [],
+          "choices": ["faire mal aux pieds", "embêter", "danser"],
+          "answer": "embêter",
+          "correctFeedback": "Oui ! Tu as trouvé « embêter ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        },
+        {
+          "prompt": "Que veut dire « avoir un cœur de pierre » ?",
+          "visualRows": [],
+          "choices": [
+            "être très fort",
+            "aimer les cailloux",
+            "ne pas avoir de peine pour ceux qui sont tristes"
+          ],
+          "answer": "ne pas avoir de peine pour ceux qui sont tristes",
+          "correctFeedback": "Oui ! Tu as trouvé « ne pas avoir de peine pour ceux qui sont tristes ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-je-me-teste-prompt-9"
         },
         "correctFeedback": {
           "clip": "game-sens-figure-je-me-teste-correct-9"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-9"
         }
       }
     },
@@ -202,16 +377,31 @@
       ],
       "answer": "parler tout à coup d’autre chose",
       "correctFeedback": "Oui ! Tu as trouvé « parler tout à coup d’autre chose ».",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire.",
+      "variations": [
+        {
+          "prompt": "Que veut dire « donner un coup de main » ?",
+          "visualRows": [],
+          "choices": ["aider", "taper", "dire bonjour"],
+          "answer": "aider",
+          "correctFeedback": "Oui ! Tu as trouvé « aider ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        },
+        {
+          "prompt": "Que veut dire « avoir une mémoire de poisson rouge » ?",
+          "visualRows": [],
+          "choices": ["savoir nager", "oublier très vite", "aimer l’eau"],
+          "answer": "oublier très vite",
+          "correctFeedback": "Oui ! Tu as trouvé « oublier très vite ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-je-me-teste-prompt-10"
         },
         "correctFeedback": {
           "clip": "game-sens-figure-je-me-teste-correct-10"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-10"
         }
       }
     },
@@ -221,16 +411,39 @@
       "choices": ["être sale", "être paresseux", "être très rapide"],
       "answer": "être paresseux",
       "correctFeedback": "Oui ! Tu as trouvé « être paresseux ».",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire.",
+      "variations": [
+        {
+          "prompt": "Que veut dire « avoir le cœur sur la main » ?",
+          "visualRows": [],
+          "choices": [
+            "avoir mal au cœur",
+            "avoir les mains sales",
+            "aimer donner et partager"
+          ],
+          "answer": "aimer donner et partager",
+          "correctFeedback": "Oui ! Tu as trouvé « aimer donner et partager ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        },
+        {
+          "prompt": "Que veut dire « prendre le taureau par les cornes » ?",
+          "visualRows": [],
+          "choices": [
+            "faire sans peur une chose difficile",
+            "avoir peur",
+            "jouer avec un animal"
+          ],
+          "answer": "faire sans peur une chose difficile",
+          "correctFeedback": "Oui ! Tu as trouvé « faire sans peur une chose difficile ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-je-me-teste-prompt-11"
         },
         "correctFeedback": {
           "clip": "game-sens-figure-je-me-teste-correct-11"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-11"
         }
       }
     },
@@ -239,29 +452,73 @@
       "visualRows": [],
       "choices": [
         "avoir très soif",
-        "paniquer pour un petit problème",
+        "paniquer pour un tout petit problème",
         "bien nager"
       ],
-      "answer": "paniquer pour un petit problème",
-      "correctFeedback": "Oui ! Tu as trouvé « paniquer pour un petit problème ».",
-      "retryFeedback": "Imagine la scène, puis réessaie.",
+      "answer": "paniquer pour un tout petit problème",
+      "correctFeedback": "Oui ! Tu as trouvé « paniquer pour un tout petit problème ».",
+      "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire.",
+      "variations": [
+        {
+          "prompt": "Que veut dire « un temps de chien » ?",
+          "visualRows": [],
+          "choices": [
+            "un très mauvais temps",
+            "un chien mouillé",
+            "un temps très chaud"
+          ],
+          "answer": "un très mauvais temps",
+          "correctFeedback": "Oui ! Tu as trouvé « un très mauvais temps ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        },
+        {
+          "prompt": "Que veut dire « avoir les yeux plus gros que le ventre » ?",
+          "visualRows": [],
+          "choices": [
+            "avoir de grands yeux",
+            "avoir mal au ventre",
+            "se servir trop et ne pas pouvoir tout manger"
+          ],
+          "answer": "se servir trop et ne pas pouvoir tout manger",
+          "correctFeedback": "Oui ! Tu as trouvé « se servir trop et ne pas pouvoir tout manger ».",
+          "retryFeedback": "Imagine les mots pour de vrai : est-ce possible ? Cherche ce qu’ils veulent vraiment dire."
+        }
+      ],
       "presentation": {
         "prompt": {
           "clip": "game-sens-figure-je-me-teste-prompt-12"
-        },
-        "correctFeedback": {
-          "clip": "game-sens-figure-je-me-teste-correct-12"
-        },
-        "retryFeedback": {
-          "clip": "game-sens-figure-je-me-teste-retry-12"
         }
       }
+    },
+    {
+      "prompt": "Complète l’expression : avoir un chat dans la …",
+      "visualRows": [],
+      "choices": ["gorge", "main", "poche"],
+      "answer": "gorge",
+      "correctFeedback": "Oui ! Tu as complété avec « gorge ».",
+      "retryFeedback": "Essaie chaque mot dans l’expression. Lequel as-tu déjà entendu ?",
+      "variations": [
+        {
+          "prompt": "Complète l’expression : il pleut des …",
+          "visualRows": [],
+          "choices": ["fleurs", "cordes", "bonbons"],
+          "answer": "cordes",
+          "correctFeedback": "Oui ! Tu as complété avec « cordes ».",
+          "retryFeedback": "Essaie chaque mot dans l’expression. Lequel as-tu déjà entendu ?"
+        },
+        {
+          "prompt": "Complète l’expression : être serrés comme des …",
+          "visualRows": [],
+          "choices": ["girafes", "étoiles", "sardines"],
+          "answer": "sardines",
+          "correctFeedback": "Oui ! Tu as complété avec « sardines ».",
+          "retryFeedback": "Essaie chaque mot dans l’expression. Lequel as-tu déjà entendu ?"
+        }
+      ]
     }
   ],
+  "questionOrder": "shuffled",
   "presentation": {
-    "completionMessage": {
-      "clip": "game-sens-figure-je-me-teste-completion"
-    },
     "workedExample": {
       "clip": "game-sens-figure-je-me-teste-worked-example"
     }
