@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draw the app's pictures with Gemini for review, approve them into the APK, or check them.
 
-Every look shares one Pâte à modeler backdrop, guide character and counting star. Game cards use the
-same clay style. The app never calls Gemini: it shows the approved WebP files bundled in the APK.
+The app's one look (ADR 0009) has a Pâte à modeler backdrop, guide character and counting star.
+Game cards use the same clay style. The app never calls Gemini: it shows the approved WebP files bundled in the APK.
 """
 
 import argparse

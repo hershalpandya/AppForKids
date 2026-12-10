@@ -23,12 +23,6 @@
     <string name="parent_check_title">Parent check</string>
     <string name="parent_question">What is %1$d %2$s %3$d?</string>
     <string name="automatic_audio">Read aloud automatically</string>
-    <string name="appearance">Appearance</string>
-    <string name="look_chosen">%1$s, selected</string>
-    <string name="look_bonbon">Sweet Shop</string>
-    <string name="look_papier">Paper Cut-outs</string>
-    <string name="look_cosmos">Space</string>
-    <string name="look_argile">Modelling Clay</string>
     <string name="no_child_profiles">No child profiles yet.</string>
     <string name="delete_child">Delete %1$s</string>
     <string name="delete_child_title">Delete %1$s?</string>

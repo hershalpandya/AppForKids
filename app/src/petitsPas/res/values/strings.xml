@@ -30,12 +30,6 @@
     <!-- %2$s is × or +. -->
     <string name="parent_question">Combien font %1$d\u00A0%2$s %3$d\u202F?</string>
     <string name="automatic_audio">Lecture audio automatique</string>
-    <string name="appearance">Apparence</string>
-    <string name="look_chosen">%1$s, choisi</string>
-    <string name="look_bonbon">Bonbon</string>
-    <string name="look_papier">Papier découpé</string>
-    <string name="look_cosmos">Cosmos</string>
-    <string name="look_argile">Pâte à modeler</string>
     <string name="no_child_profiles">Aucun profil enfant.</string>
     <string name="delete_child">Supprimer %1$s</string>
     <string name="delete_child_title">Supprimer %1$s\u202F?</string>

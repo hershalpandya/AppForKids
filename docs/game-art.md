@@ -1,9 +1,8 @@
 # Shared pâte-à-modeler pictures
 
-Petits Pas keeps four parent-selectable looks: **Bonbon**, **Papier découpé**, **Cosmos** and
-**Pâte à modeler**. A look changes its colours and button shape. Every look uses the same
-modelling-clay pictures: the backdrop, snail in two moods, counting star, and each game's card
-picture. This keeps the app's picture style consistent across the catalogue and games.
+Every app has one look, **Pâte à modeler**
+([ADR 0009](adr/0009-retire-selectable-looks.md)): its colours, button shape and modelling-clay
+pictures, the backdrop, snail in two moods, counting star, and each game's card picture. This keeps the app's picture style consistent across the catalogue and games.
 
 The shared pictures live in `app/src/main/assets/art/argile`; game-card pictures live in
 `app/src/main/assets/art/games`. They are drawn with Gemini by `scripts/game_art.py`, reviewed and
@@ -44,7 +43,7 @@ uv run --locked scripts/game_art.py approve "$review"
 
 This copies the pictures and records their exact prompts, model and SHA-256 in
 `assets/art/manifest.json`. To redraw a shared picture, run `game_art.py look argile --asset <name>`;
-the approved output still uses the single `argile` directory for every look.
+the approved output goes in the `argile` directory.
 
 ## Solar-system pictures
 
