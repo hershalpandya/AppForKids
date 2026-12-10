@@ -59,19 +59,13 @@ public final class MainActivity extends Activity {
    */
   private static final int FIRST_READ_FIRST_GRADE = 2;
 
-  /** The look the parent chose, and its colours ({@link Look}). */
-  private Look look;
+  /** The app's colours ({@link Look}). */
+  private final Look.Palette c = Look.COLORS;
 
-  private Look.Palette c;
   private Pictures pictures;
 
   /** The current page's own column: words added straight to it sit on the backdrop. */
   private LinearLayout pageRoot;
-
-  private void loadDesign() {
-    look = localData.look();
-    c = look.colors;
-  }
 
   private enum Screen {
     CHOOSER,
@@ -147,10 +141,6 @@ public final class MainActivity extends Activity {
             readAloud, readAloudRing(), readAloudBand(), this::placeSpeaker, dp(4));
     localData = new LocalData(getPreferences(MODE_PRIVATE));
     pictures = new Pictures(getAssets());
-    // The preview has no parents' area: scripts/preview-worksheet.sh --look picks the look.
-    String askedLook = getIntent().getStringExtra("look");
-    if (BuildConfig.PREVIEW && askedLook != null) localData.setLook(Look.named(askedLook));
-    loadDesign();
     configureSystemBars();
     try {
       games = GameDefinition.loadCatalogue(this);
@@ -471,26 +461,6 @@ public final class MainActivity extends Activity {
         automaticAudio.setOnCheckedChangeListener(
             (button, enabled) -> localData.setAutomaticAudioEnabled(enabled));
         add(content, automaticAudio, 12);
-        heading(content, getString(R.string.appearance), 28);
-        for (Look choice : Look.values()) {
-          boolean chosen = choice == look;
-          Button lookButton =
-              button(
-                  content,
-                  chosen ? "● " + getString(choice.label) : getString(choice.label),
-                  22,
-                  chosen,
-                  () -> {
-                    localData.setLook(choice);
-                    loadDesign();
-                    configureSystemBars();
-                    render();
-                  });
-          lookButton.setSelected(chosen);
-          if (chosen)
-            lookButton.setContentDescription(
-                getString(R.string.look_chosen, getString(choice.label)));
-        }
         if (localData.children().isEmpty()) body(content, getString(R.string.no_child_profiles));
         for (LocalData.Child child : localData.children()) {
           LinearLayout card = card(content, c.surface());
@@ -1599,7 +1569,7 @@ public final class MainActivity extends Activity {
   private LinearLayout pane(LinearLayout row, float weight, int endMargin) {
     LinearLayout pane = new LinearLayout(this);
     pane.setOrientation(LinearLayout.VERTICAL);
-    pane.setBackground(raised(c.surface(), c.edge(), look.radius + 8, 4, 2));
+    pane.setBackground(raised(c.surface(), c.edge(), Look.RADIUS + 8, 4, 2));
     pane.setPadding(dp(22), dp(14), dp(22), dp(26));
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, weight);
     params.setMarginEnd(dp(endMargin));
@@ -1723,7 +1693,7 @@ public final class MainActivity extends Activity {
   private LinearLayout page(Width allowed) {
     speakers.clear();
     scroll = new ScrollView(this);
-    scroll.setBackground(new Pictures.Backdrop(pictures.get(look.backdrop()), c.page()));
+    scroll.setBackground(new Pictures.Backdrop(pictures.get(Look.backdrop()), c.page()));
     scroll.setFillViewport(true);
     ViewCompat.setOnApplyWindowInsetsListener(
         scroll,
@@ -1752,7 +1722,7 @@ public final class MainActivity extends Activity {
     brand.setOrientation(LinearLayout.HORIZONTAL);
     brand.setGravity(Gravity.CENTER_VERTICAL);
     content.addView(brand, new LinearLayout.LayoutParams(-1, -2));
-    ImageView guide = picture(look.mascot(false));
+    ImageView guide = picture(Look.mascot(false));
     if (guide != null) brand.addView(guide, new LinearLayout.LayoutParams(dp(64), dp(64)));
     TextView identity = text(getString(R.string.app_name), 26, c.brand());
     identity.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
@@ -1768,7 +1738,7 @@ public final class MainActivity extends Activity {
   private LinearLayout card(LinearLayout parent, int color) {
     LinearLayout card = new LinearLayout(this);
     card.setOrientation(LinearLayout.VERTICAL);
-    card.setBackground(raised(color, c.edge(), look.radius + 4, 4, 2));
+    card.setBackground(raised(color, c.edge(), Look.RADIUS + 4, 4, 2));
     card.setPadding(dp(18), dp(12), dp(18), dp(18));
     add(parent, card, 14);
     return card;
@@ -1787,7 +1757,7 @@ public final class MainActivity extends Activity {
     row.setGravity(Gravity.CENTER_VERTICAL);
     row.setBaselineAligned(false);
     card.addView(row, new LinearLayout.LayoutParams(-1, -2));
-    ImageView guide = picture(look.mascot(correct));
+    ImageView guide = picture(Look.mascot(correct));
     if (guide != null) {
       LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(76), dp(76));
       params.setMarginEnd(dp(12));
@@ -1801,8 +1771,8 @@ public final class MainActivity extends Activity {
 
   private Drawable feedbackBackground(boolean correct) {
     return correct
-        ? raised(c.goodSoft(), c.goodDepth(), look.radius + 4, 4, 3)
-        : raised(Look.ATTENTION, Look.ATTENTION_EDGE, look.radius + 4, 4, 3);
+        ? raised(c.goodSoft(), c.goodDepth(), Look.RADIUS + 4, 4, 3)
+        : raised(Look.ATTENTION, Look.ATTENTION_EDGE, Look.RADIUS + 4, 4, 3);
   }
 
   private void renderQuestionVisuals(LinearLayout task, GameDefinition.Question question) {
@@ -1843,7 +1813,7 @@ public final class MainActivity extends Activity {
    * its words stay the accessible name. Any other row keeps its own characters, large.
    */
   private View countingRow(String row) {
-    android.graphics.Bitmap star = pictures.get(look.star());
+    android.graphics.Bitmap star = pictures.get(Look.star());
     String objects = row.replace(" ", "");
     if (star == null || objects.isEmpty() || !objects.replace("★", "").isEmpty()) {
       TextView symbols = text(row, 38, c.ink());
@@ -1873,7 +1843,7 @@ public final class MainActivity extends Activity {
   /** The guide, on a wide screen only, where it sits beside the task and never in it (C4). */
   private void mascot(LinearLayout parent, boolean cheering, int height) {
     if (!wideScreen()) return;
-    ImageView guide = picture(look.mascot(cheering));
+    ImageView guide = picture(Look.mascot(cheering));
     if (guide == null) return;
     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(height));
     params.topMargin = dp(16);
@@ -1904,7 +1874,7 @@ public final class MainActivity extends Activity {
     }
     row.setBaselineAligned(false);
     FrameLayout art = new FrameLayout(this);
-    art.setBackground(rounded(subjectColour(entry), look.radius));
+    art.setBackground(rounded(subjectColour(entry), Look.RADIUS));
     int side = wide ? 176 : 96;
     LinearLayout.LayoutParams artParams = new LinearLayout.LayoutParams(dp(side), dp(side));
     artParams.topMargin = dp(wide ? 6 : 12);
@@ -2052,7 +2022,7 @@ public final class MainActivity extends Activity {
     button.setText(label);
     button.setTextSize(size);
     button.setAllCaps(false);
-    button.setMinHeight(dp(64 + look.depth));
+    button.setMinHeight(dp(64 + Look.DEPTH));
     button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     styleButton(button, main);
     button.setOnClickListener(view -> action.run());
@@ -2097,8 +2067,8 @@ public final class MainActivity extends Activity {
    * control that cannot be tapped yet lies flat in its own colours, never a "locked" grey.
    */
   private void paint(Button button, int face, int rim, int words, int stroke) {
-    int depth = look.depth;
-    int radius = look.radius;
+    int depth = Look.DEPTH;
+    int radius = Look.RADIUS;
     button.setTextColor(words);
     button.setPadding(dp(10), dp(8), dp(10), dp(8 + depth));
     StateListDrawable states = new StateListDrawable();

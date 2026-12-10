@@ -49,7 +49,8 @@ depends on.
   `scripts/languages.py`.
 - **Language pack** — one language's module in `scripts/language_packs/` (`fr.py`, `nl.py`,
   `en.py`), holding all of its **Language**. Adding a language is a new pack.
-- **Look** — a selectable colour palette and button shape. All looks share the clay art.
+- **Look** — the app's one colour palette, button shape and clay art, Pâte à modeler
+  ([ADR 0009](docs/adr/0009-retire-selectable-looks.md)). Parents no longer choose it.
 
 ## Drafting and release
 
