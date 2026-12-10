@@ -3,6 +3,9 @@
 
 import sys
 
+from android_screen import (
+    airplane_mode_is_on,
+)
 from read_aloud_suite import (
     assert_silent_for,
     clear_log,
@@ -13,7 +16,6 @@ from read_aloud_suite import (
 )
 from smoke_test import (
     UI,
-    airplane_mode_is_on,
     enter_text,
     pass_parent_check,
     restart_app,

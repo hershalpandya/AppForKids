@@ -7,6 +7,14 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 
+from android_screen import (
+    adb,
+    airplane_mode_is_on,
+    display_size,
+    emulator_viewport,
+    read_hierarchy,
+    status_bar_frames,
+)
 from jsonio import encoded, read_json, unique_fields
 from smoke_test import (
     ART_PROFILE_ASSETS,
@@ -14,16 +22,10 @@ from smoke_test import (
     PACKAGE,
     READ_ALOUD_ASSETS,
     UI,
-    adb,
-    airplane_mode_is_on,
     choose_filter,
-    display_size,
-    emulator_viewport,
     enter_text,
     pass_parent_check,
-    read_hierarchy,
     restart_app,
-    status_bar_frames,
     tap,
     visible,
     visible_matches,

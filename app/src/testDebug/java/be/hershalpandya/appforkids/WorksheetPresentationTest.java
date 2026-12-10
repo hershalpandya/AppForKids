@@ -211,7 +211,7 @@ public final class WorksheetPresentationTest {
             null,
             round.variant());
     saved = ExerciseProgress.fromJson(saved.toJson());
-    MatchingRound resumed = MatchingRound.restore(game.pairsFor(saved), saved);
+    MatchingRound resumed = MatchingRound.restore(game, saved);
     assertEquals(round.pairs().get(0).left, resumed.pairs().get(0).left);
 
     ExerciseProgress outOfRange =
@@ -222,7 +222,7 @@ public final class WorksheetPresentationTest {
             MatchingRound.NO_SELECTION,
             null,
             2);
-    assertNull(MatchingRound.restore(game.pairsFor(outOfRange), outOfRange));
+    assertNull(MatchingRound.restore(game, outOfRange));
   }
 
   @Test

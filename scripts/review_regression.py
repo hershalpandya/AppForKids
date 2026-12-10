@@ -9,13 +9,15 @@ import html
 import json
 import tempfile
 
+from android_screen import (
+    adb,
+    airplane_mode_is_on,
+)
 from smoke_test import (
     ACTIVITY,
     PACKAGE,
     SWITCH_CHILD,
     UI,
-    adb,
-    airplane_mode_is_on,
     choose_filter,
     pass_parent_check,
     stop_app,

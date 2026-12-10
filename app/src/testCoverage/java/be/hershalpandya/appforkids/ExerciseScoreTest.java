@@ -170,4 +170,32 @@ public final class ExerciseScoreTest {
 
     assertTrue(app.hasText("Les mots de même sens — En cours\u00A0: 0/6 · 1/3 éléments"));
   }
+
+  @Test
+  public void aRotationKeepsTheQuestionItsRetryAndItsPoints() {
+    AppScreens app = new AppScreens(Device.TABLET_100);
+    app.launch().addChild("Zoe").tap("Zoe").tap(P1_GAME).tap("Jouer").tap("3").rotate();
+
+    assertTrue(app.visibleTexts().toString(), app.hasText("Question 1 sur 3"));
+    app.tap("4").tap("Suivant").rotate();
+    assertTrue(app.visibleTexts().toString(), app.hasText("Question 2 sur 3"));
+    app.tap("Retour au catalogue").speakerBeside("En cours\u00A0: 1/6 · 1/3 éléments");
+  }
+
+  @Test
+  public void aRotationKeepsTheChosenWordOnTheMatchingBoard() {
+    AppScreens app = new AppScreens(Device.TABLET_100);
+    app.launch()
+        .addChild("Zoe")
+        .tap("Zoe")
+        .tap(AppScreens.P3_GAME)
+        .tap("Jouer")
+        .tap("content")
+        .tap("heureux")
+        .tap("commencer")
+        .rotate();
+
+    app.tap("débuter").tap("Retour au catalogue");
+    app.speakerBeside("En cours\u00A0: 4/6 · 2/3 éléments");
+  }
 }

@@ -11,15 +11,17 @@ import sys
 import time
 from collections.abc import Callable
 
-from smoke_test import (
-    PACKAGE,
-    UI,
+from android_screen import (
     adb,
     airplane_mode_is_on,
     display_size,
+    read_hierarchy,
+)
+from smoke_test import (
+    PACKAGE,
+    UI,
     enter_text,
     pass_parent_check,
-    read_hierarchy,
     restart_app,
     tap,
     visible,
