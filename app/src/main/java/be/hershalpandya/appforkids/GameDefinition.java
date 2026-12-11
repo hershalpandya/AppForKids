@@ -321,7 +321,8 @@ final class GameDefinition {
         && !Integer.valueOf(2).equals(version)
         && !Integer.valueOf(3).equals(version)
         && !Integer.valueOf(4).equals(version)
-        && !Integer.valueOf(5).equals(version)) {
+        && !Integer.valueOf(5).equals(version)
+        && !Integer.valueOf(6).equals(version)) {
       throw new JSONException("Unsupported vocabularyVersion");
     }
     try (InputStream vocabulary = assets.open("classification-v" + version + ".json")) {

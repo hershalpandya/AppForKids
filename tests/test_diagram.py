@@ -87,6 +87,7 @@ class HelperTest(unittest.TestCase):
             on(1100, lambda p: shapes.strip(p, 550, 360, 8, 2)),
             on(640, lambda p: shapes.base_ten(p, 40, 680, 4, 6)),
             on(900, lambda p: shapes.counters(p, "beads", 3, 5, 450, 360)),
+            on(shapes.plates_width(7), lambda p: shapes.plates(p, "plates", 7, 10, new=1)),
             on(720, lambda p: shapes.polygon(p, "hexagon", 360, 360, 250, 6)),
         ]
         for svg in drawings:
@@ -164,6 +165,17 @@ class MeasurementTest(unittest.TestCase):
         cubes[1].set("x", cubes[0].get("x", ""))
         cubes[1].set("y", cubes[0].get("y", ""))
         self.assertIn("mostly hidden", " ".join(problems(ET.tostring(root, "unicode"))))
+
+    def test_a_plate_with_another_number_of_chocolates_is_caught(self) -> None:
+        svg = on(shapes.plates_width(3), lambda p: shapes.plates(p, "plates", 3, 4))
+        self.assertEqual([], problems(svg))
+        ET.register_namespace("", "http://www.w3.org/2000/svg")
+        root = ET.fromstring(svg)
+        second = next(e for e in root.iter() if e.get("data-count") == "plates-2")
+        second.set("data-count", "plates-1")  # one chocolate moves to the first plate's count
+        found = " ".join(problems(ET.tostring(root, "unicode")))
+        self.assertIn("plates-1: 5 drawn, 4 asked", found)
+        self.assertIn("plates-2: 3 drawn, 4 asked", found)
 
     def test_a_polygon_with_unequal_sides_is_caught(self) -> None:
         svg = edited(
