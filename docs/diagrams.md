@@ -126,6 +126,7 @@ facts:
 | `strip(...)`            | a strip of equal cells, the first ones dark                     | `parts`                                         |
 | `base_ten(...)`         | tens rods of ten cubes and loose ones                           | `count` of rods and cubes; `parts` for each rod |
 | `counters(...)`         | an array of counters                                            | `count`                                         |
+| `plates(...)`           | plates with the same number of chocolates on each               | `count` of plates and of chocolates per plate   |
 | `polygon(...)`          | a regular polygon                                               | `polygon`: sides, all equal                     |
 | `bar_chart(...)`        | clay bars on a baseline, with a labelled upright axis           | `bars`: heights in proportion, labels at height |
 | `table(...)`            | a grid of equal cells holding numbers or symbols                | `parts` for the cells; `table` for each cell    |

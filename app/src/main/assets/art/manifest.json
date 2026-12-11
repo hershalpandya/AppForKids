@@ -19,6 +19,456 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "0c197da885b501ea28480c59e40ab829f215330b8c3263af4699caa8a64074ea"
   },
+  "diagrams/assiettes-10-de-1.webp": {
+    "answer": "10",
+    "asks": "10 plates with 1 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-10-de-1.py",
+    "programSha256": "5c5befadef76483df019bb6b8042371244c9029a456caf6cd257da2bc6d786e7",
+    "svgSha256": "b1d24dc04ffe979355245b38af2dc4804b01f37b3f66702e53c4eeffd1f154b0",
+    "year": "P1",
+    "sha256": "a39545a52086cae36323f4d530bcb7fc06ffbeb342244d8a12fcaf5302208c43"
+  },
+  "diagrams/assiettes-10-de-2.webp": {
+    "answer": "20",
+    "asks": "10 plates with 2 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-10-de-2.py",
+    "programSha256": "0c9f2a4bf6ef51eed8c565cd197e04868c53d2bf139763aad0645a4f84bf8279",
+    "svgSha256": "dc8320cb288a58608db2222782446a6ca1e335914bf6bc750e14c40b2c221191",
+    "year": "P1",
+    "sha256": "47d3962c98c5442fafcb0b4e362200f78f09419d67d51775dd7bfb553a83f7ab"
+  },
+  "diagrams/assiettes-2-de-2-une-nouvelle.webp": {
+    "answer": "4",
+    "asks": "2 plates with 2 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-2-une-nouvelle.py",
+    "programSha256": "0b873a48c8fbeb41a7a125353a07129105c8e1742cf9a91efbc2875e9fc49b54",
+    "svgSha256": "41eccb6f3ccc756e0922de9cf40c9009ead5302eaaddcf4958ebc104e0403bff",
+    "year": "P1",
+    "sha256": "4f85e645b420ed674140c0b47aae1bed28943071cf571075779ce5206f1ac72a"
+  },
+  "diagrams/assiettes-2-de-2.webp": {
+    "answer": "4",
+    "asks": "2 plates with 2 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-2.py",
+    "programSha256": "c2375f02440531248f6e7cec1e1bae9a07981bfcbdd56b75b41c9008d2ee1fc8",
+    "svgSha256": "5ec784fa57c474954ca4cc807ef32384fbedd68f1a6f3d3493c35ca81d563a95",
+    "year": "P1",
+    "sha256": "00a316f0236e5a14002dcb904def1caaad2d1f2e6f24e988ebd0da8281e27e51"
+  },
+  "diagrams/assiettes-2-de-3-une-nouvelle.webp": {
+    "answer": "6",
+    "asks": "2 plates with 3 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-3-une-nouvelle.py",
+    "programSha256": "346159e2e0ee1fe71660b556fe8dd1031309f250f393992e494fb0fed433bef5",
+    "svgSha256": "b01f8c811eb368c8c3c9c5050e2993aaa6f895997717085bd0cffad244d8fccd",
+    "year": "P1",
+    "sha256": "415d482a637185876a7f037821df516a8258ab8c743f5cc9af583a78f0a9baf8"
+  },
+  "diagrams/assiettes-2-de-3.webp": {
+    "answer": "6",
+    "asks": "2 plates with 3 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-3.py",
+    "programSha256": "ebce5e14fb5bfaed3eda9adfbee49d2a85d6d3646007295f2b535d786fb91af8",
+    "svgSha256": "0a507b1259f26ac7de8584c012defed9d2c3d7dac82eb5394696a4c8e60c6f78",
+    "year": "P1",
+    "sha256": "88bdfe3d1a2dba73c15a95d132abd2a37e4835f0e4e956bba254af4b3c22f79b"
+  },
+  "diagrams/assiettes-2-de-4.webp": {
+    "answer": "8",
+    "asks": "2 plates with 4 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-4.py",
+    "programSha256": "eafa8ca9428cf032d75a60ccd11fd4a3bdc773951f0c628835f55a35030f4f26",
+    "svgSha256": "6705c880a8bfc72a40b5f76e1b750ebdedc644d85e2c53b0ce8fa454b4432fd6",
+    "year": "P1",
+    "sha256": "8c0136d6e2c32fdba880e17eec26eeff24bd1e1fb51b0a9da3fd52a164fb9675"
+  },
+  "diagrams/assiettes-2-de-5-une-nouvelle.webp": {
+    "answer": "10",
+    "asks": "2 plates with 5 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-5-une-nouvelle.py",
+    "programSha256": "546c1c519fee30ea488475c56560c9ed861a8f0a68448b1ac88461686b7878b8",
+    "svgSha256": "b8cbd2503a24f130ec6ee78c89647fe20807f98948365be9cbe8a7d0a3e9927b",
+    "year": "P1",
+    "sha256": "75a7b8aafcb901b6d287134449c1647342a330415a6fe507d9a39008c7584f08"
+  },
+  "diagrams/assiettes-2-de-5.webp": {
+    "answer": "10",
+    "asks": "2 plates with 5 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-5.py",
+    "programSha256": "6551fbc55f286702c15f5f57ae8efedff15c7b760eb1a8d8a241b3e3d26778ac",
+    "svgSha256": "83969699ee37154db5fb555f47264814ecb52a74cc9d85ff0a29a8ece1670b5b",
+    "year": "P1",
+    "sha256": "e34458f07e5960a3fd2adfe315fc3190e9468de35394bd0cc6a96bd14f814cf0"
+  },
+  "diagrams/assiettes-2-de-6.webp": {
+    "answer": "12",
+    "asks": "2 plates with 6 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-6.py",
+    "programSha256": "b2db26670a15f043c95459fc436700f809099e71b8c16fc4c1a7b9eb7b272b20",
+    "svgSha256": "fd3fd3748a97a13eecc272779e5736de1c0ee60f96006324697cb19dbce8d28e",
+    "year": "P1",
+    "sha256": "e7adaa3b0ff18564d980e9534dfab1bc03b14c6153fe0655014d318d1b171b77"
+  },
+  "diagrams/assiettes-2-de-7.webp": {
+    "answer": "14",
+    "asks": "2 plates with 7 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-7.py",
+    "programSha256": "39bb163a57c3be987e979504fca990319b52c4842da9b41c1725626abd1189f5",
+    "svgSha256": "3d6125c8d04d6391aaa2ae7e3d10bd838c84d91d20724462df4b224f17413b92",
+    "year": "P1",
+    "sha256": "7caec17f0a1d03501d7593b01d705e329362411806d7595ec85380c794ddddc3"
+  },
+  "diagrams/assiettes-2-de-8.webp": {
+    "answer": "16",
+    "asks": "2 plates with 8 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-8.py",
+    "programSha256": "b892378f6fba2e3d4c321403613f7f659ed925d122b71a52a92dc36cedccde49",
+    "svgSha256": "336efa6aac13a3dd064e2447657b8890918e7babed20b3af027f9ebf59560b46",
+    "year": "P1",
+    "sha256": "83c8cfc2c27109d03807953caf9c66aeabdad8e7a8515179f0876005d68a49de"
+  },
+  "diagrams/assiettes-2-de-9.webp": {
+    "answer": "18",
+    "asks": "2 plates with 9 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-2-de-9.py",
+    "programSha256": "f9b49856c8508cd6a627cef49ea391340cdae2583f39042c701039aa9a023f7b",
+    "svgSha256": "d9dd3be3f8ea4b6a97ee9005f0e23d6c262872ce4b2f9612f5d457112d65a3e6",
+    "year": "P1",
+    "sha256": "660d0a817991bfe0e2fc86ed91a54e3fcd8edd5a5471aad44bfb25cfc5eb2dc3"
+  },
+  "diagrams/assiettes-3-de-2-une-nouvelle.webp": {
+    "answer": "6",
+    "asks": "3 plates with 2 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-2-une-nouvelle.py",
+    "programSha256": "fcf980cb23d00542e5c1ff12bd537c0e7fc3db5d0cb5aba70136e7bbfa595041",
+    "svgSha256": "b1c1b8c6665fbc24d737a970e971e9ceff0b380ee76b2e6dc8329e476116cf17",
+    "year": "P1",
+    "sha256": "219cefa381491df8933b1146afcd9a67d5c2ac92d2a77f33f7030eba368a3487"
+  },
+  "diagrams/assiettes-3-de-2.webp": {
+    "answer": "6",
+    "asks": "3 plates with 2 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-2.py",
+    "programSha256": "a1ed4befa4bdd8118b9be9f6f0ab0373d455a6e1167f914acfa39f593e3eb89b",
+    "svgSha256": "55fbb5162b6d629f5148de838173072fb76fefccf7bddffbd2d8003669dcb03f",
+    "year": "P1",
+    "sha256": "5b9d200d137244d4182da462ca46d96565dc2fe880a3d0cc5a5d35351d748631"
+  },
+  "diagrams/assiettes-3-de-3-une-nouvelle.webp": {
+    "answer": "9",
+    "asks": "3 plates with 3 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-3-une-nouvelle.py",
+    "programSha256": "f8c120a55d2d7b2171e83d4653905cfef1eec7123aca9a7449f74cb743a781f2",
+    "svgSha256": "f66ccc84f952e600548a2850e3f2fa45ee140258bc998e96054b0cf65a1fe02c",
+    "year": "P1",
+    "sha256": "7bb256e2e9acfde83f3e3b24ce6707f9011c72365f349478a6843dfa753e9d84"
+  },
+  "diagrams/assiettes-3-de-3.webp": {
+    "answer": "9",
+    "asks": "3 plates with 3 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-3.py",
+    "programSha256": "f6ccd319ac1b7c116f0852e454e996d3609e74effbf8f9cfd5d834eed37676dd",
+    "svgSha256": "89c98945c37bc7eed438df260f558d6705dd57896851489a0f6944595c275b8b",
+    "year": "P1",
+    "sha256": "a2548a0f161734868e4f6adbcc0c658b35ff05509bd2d08cc71a3f75b2dbd09b"
+  },
+  "diagrams/assiettes-3-de-4-une-nouvelle.webp": {
+    "answer": "12",
+    "asks": "3 plates with 4 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-4-une-nouvelle.py",
+    "programSha256": "a1982b624554270e4eb735b8b93328458952d4abdbd3ed107612a358727527ea",
+    "svgSha256": "75c3d1ca301023d80e44f5d0d79ab256f29d0509e357fd978e93cb94431570c5",
+    "year": "P1",
+    "sha256": "1cbc9f9089d6f4196774ea04c5f895549abb03219cf3cadde91812075aa9e82a"
+  },
+  "diagrams/assiettes-3-de-4.webp": {
+    "answer": "12",
+    "asks": "3 plates with 4 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-4.py",
+    "programSha256": "bad8c0ff2df34f43849c36531c30990a2f5e6d57ed5e9f11b69c1ba9ca458132",
+    "svgSha256": "408f847ba469e3d156e6e5183ae30f6a3578f174c7ce2bc6402dc2a36ad55963",
+    "year": "P1",
+    "sha256": "1a89942ce4fdce75b277224fa72a3961a14d181a3f1722dbeec3949c285ade3b"
+  },
+  "diagrams/assiettes-3-de-5-une-nouvelle.webp": {
+    "answer": "15",
+    "asks": "3 plates with 5 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-5-une-nouvelle.py",
+    "programSha256": "ad23618326b1e23ce15344718151fa6d56ea5ac84da2f5210cdf60bf7de6d06a",
+    "svgSha256": "325d8abe811930a41346f42328e9c2019ec0913cdb0eb4e0b2b8c292ef20e37c",
+    "year": "P1",
+    "sha256": "b615a2eee8073eeb3b6ee3641c4f3abdcfacb9def7554787c56ab58ce0b05b19"
+  },
+  "diagrams/assiettes-3-de-5.webp": {
+    "answer": "15",
+    "asks": "3 plates with 5 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-5.py",
+    "programSha256": "c489113fa76d54bcd4b5a8fd5fa07a137789b725cf67fca2b3f0d5a192800b69",
+    "svgSha256": "4aeda5d14525ebba3201d27661d45ed9686100e71563e9015acbea4ae848534f",
+    "year": "P1",
+    "sha256": "44f35d8647a8b47f52a6ecc1e69540ed1ecfa3ad197def5c76d6cd89cbc6bd74"
+  },
+  "diagrams/assiettes-3-de-6.webp": {
+    "answer": "18",
+    "asks": "3 plates with 6 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-6.py",
+    "programSha256": "a9557eaa6bdf236fe4b260448bb90aac2cb9391d6eaf1eee9ca02b2c266a270a",
+    "svgSha256": "b54f2421970c42e2983dbbf00e257a77d218315ab67f350dfffa4ac1e93b4831",
+    "year": "P1",
+    "sha256": "f263edf6049193c81af45ee135778a1d430a37c7e02243ae12a82f2804cdab90"
+  },
+  "diagrams/assiettes-3-de-7.webp": {
+    "answer": "21",
+    "asks": "3 plates with 7 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-7.py",
+    "programSha256": "0ec130a6ecdef11a37aa343bbdef52a8bc08a562b93e7605b9bf96f648d0d0eb",
+    "svgSha256": "c19c590fe264c35b31987db36ecae361dd43e6d74fead30f3ac5a7ff5067aaf3",
+    "year": "P1",
+    "sha256": "06e11b34ad38731a02a2bbde9f9f95379c29d9f76d95f69eafef0918d4502c9c"
+  },
+  "diagrams/assiettes-3-de-8.webp": {
+    "answer": "24",
+    "asks": "3 plates with 8 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-3-de-8.py",
+    "programSha256": "44d4ffa3710286e26b9077e55b9ec620a256dd27c96faa5b156540223912aadc",
+    "svgSha256": "9ac3b47e5c9599ae53fc8d829854cca994314a0f2791ae688a2a27ac7f849ac9",
+    "year": "P1",
+    "sha256": "7f1ffaa37e24de24bc3612fca2112598310adf6fdd81cd70e7ee7277aa71a301"
+  },
+  "diagrams/assiettes-4-de-2-une-nouvelle.webp": {
+    "answer": "8",
+    "asks": "4 plates with 2 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-2-une-nouvelle.py",
+    "programSha256": "03bd08514bfc0bd0a66b04ed4a6a1b55f3bf293863d4e93c740b3b546429b091",
+    "svgSha256": "575708dd157737098c8e93f686dc01f642a9770095c329aa9c884faeb81792e6",
+    "year": "P1",
+    "sha256": "01b8bd4afea1937c073665b31f2911bcd7879ce897a0acf8d92f889625f89afc"
+  },
+  "diagrams/assiettes-4-de-2.webp": {
+    "answer": "8",
+    "asks": "4 plates with 2 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-2.py",
+    "programSha256": "10285c2894c90f75ef23c77a0a946fdeced1606e482afb3e7fe02db23fca0099",
+    "svgSha256": "946de08ef400923bc354692244446d3925262d635e8de5fd4d72a654b8ca7e84",
+    "year": "P1",
+    "sha256": "82e370c177de4a0ff7a768ec94702e3c44e278acde49d748e3d9e254b44072a1"
+  },
+  "diagrams/assiettes-4-de-3-une-nouvelle.webp": {
+    "answer": "12",
+    "asks": "4 plates with 3 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-3-une-nouvelle.py",
+    "programSha256": "5057e24b99cd4d91a9196b0cbbf75dea2125f11577ac244dae844272a791c8a4",
+    "svgSha256": "af8f6dce873ae4922ef067ee13b60dbc3dfb3f0d08e77ebae927e1f2f851b3ed",
+    "year": "P1",
+    "sha256": "7b8f5a8bea448c67ea2a92daf26415149b114b9934e445942fbba7a672f988a0"
+  },
+  "diagrams/assiettes-4-de-3.webp": {
+    "answer": "12",
+    "asks": "4 plates with 3 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-3.py",
+    "programSha256": "672d20d2dcdd0ec9b154c1cfe5865eb05eb61e8b2084f7c0beff73da16098241",
+    "svgSha256": "47d6f7bd0754601059255d468dcc4f23e800c0df4d949c000d53815148da821d",
+    "year": "P1",
+    "sha256": "374c1e910bc1404671917f33be90b5cf8e4dea07e21b4bacdbcdb719f0f198b4"
+  },
+  "diagrams/assiettes-4-de-4-une-nouvelle.webp": {
+    "answer": "16",
+    "asks": "4 plates with 4 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-4-une-nouvelle.py",
+    "programSha256": "89ce95eba2a8b932203c54deb72e40f6b562b7fd022cafae09966a0128c2e493",
+    "svgSha256": "ca26920d665977f0183cb33fecc2845cdeaebb6ebe2c669b1ede95eba53de875",
+    "year": "P1",
+    "sha256": "a4f5cb26dc971d35f0afd66bfeced6cc9bf2f3d9413f6bd0deb59f6dca4a3522"
+  },
+  "diagrams/assiettes-4-de-4.webp": {
+    "answer": "16",
+    "asks": "4 plates with 4 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-4.py",
+    "programSha256": "4b10a4472d21addae7c37fd613f69dd8ba11adb60258a7d067b1d71a5e40d211",
+    "svgSha256": "db1acb692132e2c751de635f2027d1c4e645096a038ab6ac3a4a6a140687e1ff",
+    "year": "P1",
+    "sha256": "4ef30480012d68efc1971fb7ea09f4d6bf3431d8da8c61d415e157fff2d0b714"
+  },
+  "diagrams/assiettes-4-de-5-une-nouvelle.webp": {
+    "answer": "20",
+    "asks": "4 plates with 5 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-5-une-nouvelle.py",
+    "programSha256": "e7181e710a22e669f1d0891695496e920591d1c67e7edf629b6f4ab7b751bb4c",
+    "svgSha256": "b962cf779217fc17fdaf6fdb0bc3e35770fcc16d6b77264de9cf3f2cf44a9562",
+    "year": "P1",
+    "sha256": "ce92cb7f87ce417426d93de4f4c64e7dbab53d1deb49d4933f46ab236807b2d7"
+  },
+  "diagrams/assiettes-4-de-5.webp": {
+    "answer": "20",
+    "asks": "4 plates with 5 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-5.py",
+    "programSha256": "1aeb5439e015925b84e659d933dfe6cfaf57488f34983a7fbc62eb3dfead4839",
+    "svgSha256": "e78ba53bead5a49cf61c0981bbb789ac87d26e046c3d235fd3744a41dbd4e11f",
+    "year": "P1",
+    "sha256": "c61118c30a25b96eece6ba9225dd139dd34bb4396e3973550c696999c1bc2625"
+  },
+  "diagrams/assiettes-4-de-6.webp": {
+    "answer": "24",
+    "asks": "4 plates with 6 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-6.py",
+    "programSha256": "a96acbf11a10ab779fa40ac105208d07da656e24ebed26b1946934b60357586f",
+    "svgSha256": "223b7cbaf0520b1f9895a838bdcb03ba4eb07c92d0754ec7fb733919be809009",
+    "year": "P1",
+    "sha256": "63650f8699d39751a775bb5d8c85b1ba5235bb670cc99c3d165a3efa93b75890"
+  },
+  "diagrams/assiettes-4-de-7.webp": {
+    "answer": "28",
+    "asks": "4 plates with 7 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-7.py",
+    "programSha256": "366885a991a220d2fa383a4e0334e9d3fd654f50c6ad5a6cdb96a34bbc854def",
+    "svgSha256": "0b20338f3d2ecf6c3f7ee1e7a917062be1150ddd150f2348594a4fbd7bc30ecc",
+    "year": "P1",
+    "sha256": "776ff2e5ac66f34983dd5268b4450d9cc61ab57e28059f102d702b8a6e5b363b"
+  },
+  "diagrams/assiettes-4-de-9.webp": {
+    "answer": "36",
+    "asks": "4 plates with 9 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-4-de-9.py",
+    "programSha256": "b3fbfac31282da596786b85a3af9876db9fecb1fa3fd5716387c4c03c0cd730b",
+    "svgSha256": "7ad6dbc0f1cccf9238fdce4d5e9414b4f7a468bd21101027b68755d1ab881001",
+    "year": "P1",
+    "sha256": "1ee4c79002d29243c1765e5d2e6a91b27ba1f74f0bde34f449e8461de87fa47c"
+  },
+  "diagrams/assiettes-5-de-2-une-nouvelle.webp": {
+    "answer": "10",
+    "asks": "5 plates with 2 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-5-de-2-une-nouvelle.py",
+    "programSha256": "ee0b03da619d3978c9079dbedf2c9a2abb7c0485b857730c21c9469198544fc5",
+    "svgSha256": "0c516737ced2b10afdb4517b619c9a80dccaf00327ba27d18f2cfdf708dedc22",
+    "year": "P1",
+    "sha256": "4b5aea826d35b2d45f580c9521ae38ed0a92115630560dbbe8bbef6c7a9a5fb3"
+  },
+  "diagrams/assiettes-5-de-2.webp": {
+    "answer": "10",
+    "asks": "5 plates with 2 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-5-de-2.py",
+    "programSha256": "c18cbd65fb363bdd0df74d504cac3dcf20e5dd9a77d2da7df1a83b3fd06b8887",
+    "svgSha256": "f02bb0ea2d1a161e5784924438a19dca8f1cc4a21404ea017a345050e850996d",
+    "year": "P1",
+    "sha256": "8cad65d6e5a729bf398b8f27428fa7ec5736971a3aff2b9b5c79cbb48dd42f8b"
+  },
+  "diagrams/assiettes-5-de-3-une-nouvelle.webp": {
+    "answer": "15",
+    "asks": "5 plates with 3 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-5-de-3-une-nouvelle.py",
+    "programSha256": "edfb5b0064242015c81d567dab52ed9b445a5bd0b8c9b4c0070b38835521b13f",
+    "svgSha256": "026b8909d898ec9611d285373b3dad1821fdda2b34747b69ebc69e599da855c2",
+    "year": "P1",
+    "sha256": "00d421733d914439519b4e00e9cdd38ffeadf399b56ea700d6b6cf0897ce49bb"
+  },
+  "diagrams/assiettes-5-de-3.webp": {
+    "answer": "15",
+    "asks": "5 plates with 3 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-5-de-3.py",
+    "programSha256": "aa6182f275abc8909abe807bad8b61ab10edf23f09c515e7975e77a5673094b7",
+    "svgSha256": "e3c6e2ae828951cf40ccd990a957d4f6726f8a0ec7347450060a5f01d930b5cb",
+    "year": "P1",
+    "sha256": "99c3b017e969c211c56f670c33d2928a5a9909677cbc33863f2b071d0e0ca13a"
+  },
+  "diagrams/assiettes-5-de-4-une-nouvelle.webp": {
+    "answer": "20",
+    "asks": "5 plates with 4 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-5-de-4-une-nouvelle.py",
+    "programSha256": "07902feb0eae639b883572ad8f7761cf75182bb84f22a22ade01ea18a0be162f",
+    "svgSha256": "e141e38bc1d3804c084a1d1adc4ef1eceb6632291fda1917cdb7a4b50c3b039b",
+    "year": "P1",
+    "sha256": "f7aba8df857cd38beaf45ffcc19e29a5d9b62834540fbb56c50462cc4f43d9eb"
+  },
+  "diagrams/assiettes-5-de-4.webp": {
+    "answer": "20",
+    "asks": "5 plates with 4 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-5-de-4.py",
+    "programSha256": "a6ef3dd6ea56e234b472bfe334b866b9541aa3e29993ecc2307d7335d5ec9fdf",
+    "svgSha256": "b7270b2aff83e6f9ae7edadf37e25e03841ef36cee2181b1846dd161102da073",
+    "year": "P1",
+    "sha256": "6d9428b3a8d5aad7ba0463bfd53c6882ccf1760b9cd84c26ec0332b0b2b75439"
+  },
+  "diagrams/assiettes-6-de-2-une-nouvelle.webp": {
+    "answer": "12",
+    "asks": "6 plates with 2 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-6-de-2-une-nouvelle.py",
+    "programSha256": "16cfdb879a4a8b0f7cf3d29939dbbc0d7c0d23f4218df239fb4bf815a3a39f45",
+    "svgSha256": "20735c7c4b9b9d0dc010846bf5cfa57e3b9d45466c575a7f1c4ff8b9352b1ca7",
+    "year": "P1",
+    "sha256": "0eabe4df9fb1dbc2638b8bba8c2babc3ed08191def3177b60ce50c5c8aa46491"
+  },
+  "diagrams/assiettes-6-de-3.webp": {
+    "answer": "18",
+    "asks": "6 plates with 3 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-6-de-3.py",
+    "programSha256": "db2fd54896443e17716c6979e8ca06d8ea15adc7e61c162689b45252e258c2c6",
+    "svgSha256": "49ca7eb42ca52c64e2775a2017c1e3c520afc38d282fe9cc8d895c09a9e71f01",
+    "year": "P1",
+    "sha256": "a4ae8236b78a60c3e35c2e9a69a6d191938c1d3e5e04613f15ce70692b67ce48"
+  },
+  "diagrams/assiettes-6-de-4.webp": {
+    "answer": "24",
+    "asks": "6 plates with 4 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-6-de-4.py",
+    "programSha256": "312cbaf8d5877a343f3ba9dfc340e02aff1c7174154b7dbd1da9749cf325458d",
+    "svgSha256": "6e239583ffea8c52d191c187ba25ca2ab36a32c3bf23d42ff263ef19e002f87c",
+    "year": "P1",
+    "sha256": "35d8f4f82d62a7e793fe7faebb67c5e438a3ee59168bef5b7c604ac1324ae375"
+  },
+  "diagrams/assiettes-6-de-5.webp": {
+    "answer": "30",
+    "asks": "6 plates with 5 chocolates on each: how many plates, how many on each, how many in all?",
+    "drawnBy": "scripts/diagram.py",
+    "program": "diagrams/assiettes-6-de-5.py",
+    "programSha256": "5e609a12f2ed8a17d99ae0b7d758e5e9e926cfab026cc8b9efdaf5b295ac9ce5",
+    "svgSha256": "94409a3a0fdd96217d778444009acfc68c4cbe0975219ee2f3a1d61a2927c831",
+    "year": "P1",
+    "sha256": "a87305f683eb778f3666aa23980d134bee47c3726383b82a02140a550017ac9d"
+  },
   "games/compter-les-etoiles.webp": {
     "prompt": "A picture for a children's learning game card: three friendly golden clay stars in a row, ready to be counted. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",

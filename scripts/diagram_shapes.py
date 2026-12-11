@@ -1048,6 +1048,84 @@ def counters(
     picture.fact("count", group=group, count=rows * columns)
 
 
+PLATE = "#fffaf0"
+PLATE_RIM = "#b9a6ee"
+NEW_PLATE_RIM = "#7fd3b4"
+CHOCOLATE = "#7a4a2e"
+CHOCOLATE_TOP = "#9c6542"
+PLATE_STEP = 340  # the distance between two plates' centres
+
+
+def plates_width(count: int) -> float:
+    """The picture width `plates` needs for `count` plates: one row up to four, then two rows."""
+    per_row = count if count <= 4 else math.ceil(count / 2)
+    return per_row * PLATE_STEP + 80
+
+
+def plates(
+    picture: Picture,
+    group: str,
+    count: int,
+    each: int,
+    new: int = 0,
+) -> None:
+    """`count` clay plates with `each` chocolates on every plate, in one row up to four plates
+    and in two rows beyond, centred on the picture. The last `new` plates have a green rim, for a plate just added.
+    Records a `count` fact for the plates and one for the chocolates on each plate."""
+    whole(count, "plates", 1, 10)
+    whole(each, "chocolates on a plate", 1, 10)
+    whole(new, "new plates", 0, count)
+    drawing, clay = picture.drawing, picture.clay
+    per_row = count if count <= 4 else math.ceil(count / 2)
+    rows = math.ceil(count / per_row)
+    columns = each if each <= 4 else math.ceil(each / 2)  # two lines, like a ten-frame
+    rx, ry, size = 150, 112, 46 if columns <= 4 else 38
+    for index in range(count):
+        row, place = divmod(index, per_row)
+        in_row = min(per_row, count - row * per_row)
+        cx = picture.width / 2 + (place - (in_row - 1) / 2) * PLATE_STEP
+        cy = picture.height / 2 + (row - (rows - 1) / 2) * 330
+        rim = NEW_PLATE_RIM if index >= count - new else PLATE_RIM
+        drawing.append(shadow(cx + 14, cy + ry * 0.75, rx * 0.95, ry * 0.4, 0.2))
+        dish = dw.Group(filter=clay(12, seed=20 + index, grain=0.4))
+        dish.append(dw.Ellipse(cx, cy, rx, ry, fill=rim, data_count=f"{group}-plates"))
+        dish.append(dw.Ellipse(cx, cy, rx * 0.8, ry * 0.8, fill=PLATE))
+        drawing.append(dish)
+        lines = math.ceil(each / columns)
+        step = size * 1.3
+        for k in range(each):
+            line, column = divmod(k, columns)
+            in_line = min(columns, each - line * columns)
+            x = cx + (column - (in_line - 1) / 2) * step - size / 2
+            y = cy + (line - (lines - 1) / 2) * step - size / 2
+            piece = dw.Group(filter=clay(size * 0.18, seed=40 + k, grain=0.3))
+            piece.append(dw.Rectangle(x, y, size, size, rx=size * 0.2, fill=CHOCOLATE))
+            piece.append(
+                dw.Rectangle(
+                    x + size * 0.2,
+                    y + size * 0.2,
+                    size * 0.6,
+                    size * 0.6,
+                    rx=size * 0.12,
+                    fill=CHOCOLATE_TOP,
+                )
+            )
+            piece.append(
+                dw.Rectangle(
+                    x,
+                    y,
+                    size,
+                    size,
+                    rx=size * 0.2,
+                    fill="none",
+                    data_count=f"{group}-{index + 1}",
+                )
+            )
+            drawing.append(piece)
+        picture.fact("count", group=f"{group}-{index + 1}", count=each)
+    picture.fact("count", group=f"{group}-plates", count=count)
+
+
 def polygon(
     picture: Picture,
     group: str,
