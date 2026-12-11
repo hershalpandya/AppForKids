@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-8-les-tables-de-7-8-9",
-  "revision": 1,
+  "revision": 2,
   "year": "P4",
   "type": "tap-to-choose",
   "title": "8. Les tables de 7, 8 et 9",
@@ -33,7 +33,18 @@
           "choices": ["47", "48", "49"],
           "answer": "49",
           "correctFeedback": "Oui, 42 + 7 = 49.",
-          "retryFeedback": "Un chocolat de plus sur chacune des 7 assiettes : ajoute 7 à 42."
+          "retryFeedback": "Un chocolat de plus sur chacune des 7 assiettes : ajoute 7 à 42.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-2"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-2"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-1"
+            }
+          }
         },
         {
           "prompt": "7 × 8 = 56. Combien font 7 × 9 ?",
@@ -41,9 +52,31 @@
           "choices": ["61", "62", "63"],
           "answer": "63",
           "correctFeedback": "Oui, 56 + 7 = 63.",
-          "retryFeedback": "Un chocolat de plus sur chacune des 7 assiettes : ajoute 7 à 56."
+          "retryFeedback": "Un chocolat de plus sur chacune des 7 assiettes : ajoute 7 à 56.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-3"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-2"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-1"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-1"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-1"
+        }
+      }
     },
     {
       "prompt": "8 × 4 = 32. Combien font 8 × 5 ?",
@@ -59,7 +92,18 @@
           "choices": ["56", "57", "58"],
           "answer": "56",
           "correctFeedback": "Oui, 48 + 8 = 56.",
-          "retryFeedback": "Un chocolat de plus sur chacune des 8 assiettes : ajoute 8 à 48."
+          "retryFeedback": "Un chocolat de plus sur chacune des 8 assiettes : ajoute 8 à 48.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-5"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-5"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-3"
+            }
+          }
         },
         {
           "prompt": "8 × 7 = 56. Combien font 8 × 8 ?",
@@ -67,9 +111,31 @@
           "choices": ["64", "65", "67"],
           "answer": "64",
           "correctFeedback": "Oui, 56 + 8 = 64.",
-          "retryFeedback": "Un chocolat de plus sur chacune des 8 assiettes : ajoute 8 à 56."
+          "retryFeedback": "Un chocolat de plus sur chacune des 8 assiettes : ajoute 8 à 56.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-6"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-6"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-4"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-4"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-4"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-2"
+        }
+      }
     },
     {
       "prompt": "9 × 3 = 27. Combien font 9 × 4 ?",
@@ -85,7 +151,18 @@
           "choices": ["55", "62", "63"],
           "answer": "63",
           "correctFeedback": "Oui, 54 + 9 = 63.",
-          "retryFeedback": "Un chocolat de plus sur chacune des 9 assiettes : ajoute 9 à 54."
+          "retryFeedback": "Un chocolat de plus sur chacune des 9 assiettes : ajoute 9 à 54.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-8"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-8"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-5"
+            }
+          }
         },
         {
           "prompt": "9 × 8 = 72. Combien font 9 × 9 ?",
@@ -93,9 +170,31 @@
           "choices": ["73", "79", "81"],
           "answer": "81",
           "correctFeedback": "Oui, 72 + 9 = 81.",
-          "retryFeedback": "Un chocolat de plus sur chacune des 9 assiettes : ajoute 9 à 72."
+          "retryFeedback": "Un chocolat de plus sur chacune des 9 assiettes : ajoute 9 à 72.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-9"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-9"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-6"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-7"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-7"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-3"
+        }
+      }
     },
     {
       "prompt": "4 × 3 = 12. 8 × 3, c’est le double. Combien font 8 × 3 ?",
@@ -111,7 +210,18 @@
           "choices": ["46", "48", "51"],
           "answer": "48",
           "correctFeedback": "Oui, 24 + 24 = 48.",
-          "retryFeedback": "Prends 2 fois 24 : 24 + 24."
+          "retryFeedback": "Prends 2 fois 24 : 24 + 24.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-11"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-11"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-7"
+            }
+          }
         },
         {
           "prompt": "4 × 9 = 36. 8 × 9, c’est le double. Combien font 8 × 9 ?",
@@ -119,9 +229,31 @@
           "choices": ["54", "72", "75"],
           "answer": "72",
           "correctFeedback": "Oui, 36 + 36 = 72.",
-          "retryFeedback": "Prends 2 fois 36 : 36 + 36."
+          "retryFeedback": "Prends 2 fois 36 : 36 + 36.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-12"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-12"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-8"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-10"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-10"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-4"
+        }
+      }
     },
     {
       "prompt": "10 × 2 = 20. 9 × 2, c’est une assiette de 2 en moins. Combien font 9 × 2 ?",
@@ -137,7 +269,18 @@
           "choices": ["24", "27", "29"],
           "answer": "27",
           "correctFeedback": "Oui, 30 − 3 = 27.",
-          "retryFeedback": "Enlève une assiette de 3 : calcule 30 − 3."
+          "retryFeedback": "Enlève une assiette de 3 : calcule 30 − 3.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-14"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-14"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-9"
+            }
+          }
         },
         {
           "prompt": "10 × 6 = 60. 9 × 6, c’est une assiette de 6 en moins. Combien font 9 × 6 ?",
@@ -145,9 +288,31 @@
           "choices": ["53", "54", "57"],
           "answer": "54",
           "correctFeedback": "Oui, 60 − 6 = 54.",
-          "retryFeedback": "Enlève une assiette de 6 : calcule 60 − 6."
+          "retryFeedback": "Enlève une assiette de 6 : calcule 60 − 6.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-15"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-15"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-10"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-13"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-13"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-5"
+        }
+      }
     },
     {
       "prompt": "5 × 3 = 15 et 2 × 3 = 6. Combien font 7 × 3 ?",
@@ -163,7 +328,18 @@
           "choices": ["24", "28", "31"],
           "answer": "28",
           "correctFeedback": "Oui, 5 assiettes et 2 assiettes font 7 assiettes : 20 + 8 = 28.",
-          "retryFeedback": "7, c’est 5 + 2. Ajoute 20 et 8."
+          "retryFeedback": "7, c’est 5 + 2. Ajoute 20 et 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-17"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-17"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-11"
+            }
+          }
         },
         {
           "prompt": "5 × 5 = 25 et 2 × 5 = 10. Combien font 7 × 5 ?",
@@ -171,9 +347,31 @@
           "choices": ["27", "35", "37"],
           "answer": "35",
           "correctFeedback": "Oui, 5 assiettes et 2 assiettes font 7 assiettes : 25 + 10 = 35.",
-          "retryFeedback": "7, c’est 5 + 2. Ajoute 25 et 10."
+          "retryFeedback": "7, c’est 5 + 2. Ajoute 25 et 10.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-18"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-18"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-12"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-16"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-16"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-6"
+        }
+      }
     },
     {
       "prompt": "Quel est le produit de 7 × 10 ?",
@@ -189,7 +387,18 @@
           "choices": ["18", "79", "80"],
           "answer": "80",
           "correctFeedback": "Oui, le produit, c’est le résultat de la multiplication : 8 × 10 = 80.",
-          "retryFeedback": "Le produit, c’est le résultat de la multiplication. Récite la table de 8."
+          "retryFeedback": "Le produit, c’est le résultat de la multiplication. Récite la table de 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-20"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-20"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-13"
+            }
+          }
         },
         {
           "prompt": "Quel est le produit de 9 × 10 ?",
@@ -197,9 +406,31 @@
           "choices": ["19", "80", "90"],
           "answer": "90",
           "correctFeedback": "Oui, le produit, c’est le résultat de la multiplication : 9 × 10 = 90.",
-          "retryFeedback": "Le produit, c’est le résultat de la multiplication. Récite la table de 9."
+          "retryFeedback": "Le produit, c’est le résultat de la multiplication. Récite la table de 9.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-21"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-21"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-14"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-19"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-19"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-7"
+        }
+      }
     },
     {
       "prompt": "Complète : 7 × … = 14",
@@ -215,7 +446,18 @@
           "choices": ["1", "2", "3"],
           "answer": "2",
           "correctFeedback": "Oui, 8 × 2 = 16.",
-          "retryFeedback": "Récite la table de 8 jusqu’à 16."
+          "retryFeedback": "Récite la table de 8 jusqu’à 16.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-23"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-23"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-15"
+            }
+          }
         },
         {
           "prompt": "Complète : 9 × … = 45",
@@ -223,9 +465,31 @@
           "choices": ["3", "5", "7"],
           "answer": "5",
           "correctFeedback": "Oui, 9 × 5 = 45.",
-          "retryFeedback": "Récite la table de 9 jusqu’à 45."
+          "retryFeedback": "Récite la table de 9 jusqu’à 45.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-24"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-24"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-16"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-22"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-22"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-8"
+        }
+      }
     },
     {
       "prompt": "Combien font 7 × 4 ?",
@@ -241,7 +505,18 @@
           "choices": ["70", "71", "72"],
           "answer": "72",
           "correctFeedback": "Oui, 8 × 9 = 72.",
-          "retryFeedback": "Pars de 8 × 5 = 40 et ajoute ou enlève des 8."
+          "retryFeedback": "Pars de 8 × 5 = 40 et ajoute ou enlève des 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-26"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-26"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-17"
+            }
+          }
         },
         {
           "prompt": "Combien font 9 × 6 ?",
@@ -249,9 +524,31 @@
           "choices": ["45", "53", "54"],
           "answer": "54",
           "correctFeedback": "Oui, 9 × 6 = 54.",
-          "retryFeedback": "Pars de 9 × 5 = 45 et ajoute ou enlève des 9."
+          "retryFeedback": "Pars de 9 × 5 = 45 et ajoute ou enlève des 9.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-27"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-27"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-18"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-25"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-25"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-9"
+        }
+      }
     },
     {
       "prompt": "Combien font 7 × 5 ?",
@@ -267,7 +564,18 @@
           "choices": ["56", "62", "64"],
           "answer": "64",
           "correctFeedback": "Oui, 8 × 8 = 64.",
-          "retryFeedback": "Pars de 8 × 5 = 40 et ajoute ou enlève des 8."
+          "retryFeedback": "Pars de 8 × 5 = 40 et ajoute ou enlève des 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-29"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-29"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-17"
+            }
+          }
         },
         {
           "prompt": "Combien font 9 × 2 ?",
@@ -275,9 +583,31 @@
           "choices": ["9", "16", "18"],
           "answer": "18",
           "correctFeedback": "Oui, 9 × 2 = 18.",
-          "retryFeedback": "Pars de 9 × 5 = 45 et ajoute ou enlève des 9."
+          "retryFeedback": "Pars de 9 × 5 = 45 et ajoute ou enlève des 9.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-30"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-30"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-hint-18"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-28"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-28"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-9"
+        }
+      }
     },
     {
       "prompt": "Quels deux facteurs donnent le produit 56 ?",
@@ -293,7 +623,18 @@
           "choices": ["9 × 6", "8 × 7", "9 × 7"],
           "answer": "9 × 7",
           "correctFeedback": "Oui, 9 × 7 = 63. Les facteurs sont les nombres qu’on multiplie.",
-          "retryFeedback": "Les facteurs sont les nombres qu’on multiplie. Calcule chaque multiplication."
+          "retryFeedback": "Les facteurs sont les nombres qu’on multiplie. Calcule chaque multiplication.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-32"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-32"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-11"
+            }
+          }
         },
         {
           "prompt": "Quels deux facteurs donnent le produit 72 ?",
@@ -301,9 +642,39 @@
           "choices": ["7 × 9", "8 × 8", "8 × 9"],
           "answer": "8 × 9",
           "correctFeedback": "Oui, 8 × 9 = 72. Les facteurs sont les nombres qu’on multiplie.",
-          "retryFeedback": "Les facteurs sont les nombres qu’on multiplie. Calcule chaque multiplication."
+          "retryFeedback": "Les facteurs sont les nombres qu’on multiplie. Calcule chaque multiplication.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-33"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-33"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-11"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-prompt-31"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-correct-31"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-8-les-tables-de-7-8-9-retry-11"
+        }
+      }
     }
-  ]
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-multiplication-8-les-tables-de-7-8-9-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-multiplication-8-les-tables-de-7-8-9-completion"
+    }
+  }
 }

@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-3-le-signe-fois",
-  "revision": 1,
+  "revision": 2,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "3. Le signe ×",
@@ -41,6 +41,17 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-4",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-1"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-2"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-retry-1"
+            }
           }
         },
         {
@@ -53,9 +64,31 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-2",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-1"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-3"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-retry-1"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-3-le-signe-fois-prompt-1"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-correct-1"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-retry-1"
+        }
+      }
     },
     {
       "prompt": "3 × 2, c’est quelle addition ?",
@@ -79,6 +112,17 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-5",
             "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-5"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-1"
+            }
           }
         },
         {
@@ -91,9 +135,31 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-3",
             "description": "4 assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-4"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-6"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-2"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-3-le-signe-fois-prompt-2"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-correct-4"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-retry-2"
+        }
+      }
     },
     {
       "prompt": "Combien font 2 × 4 ?",
@@ -117,6 +183,17 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-2",
             "description": "5 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-6"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-8"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-3"
+            }
           }
         },
         {
@@ -129,9 +206,28 @@
           "picture": {
             "art": "diagrams/assiettes-10-de-2",
             "description": "10 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-7"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-4"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-3-le-signe-fois-prompt-5"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-correct-7"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-retry-3"
+        }
+      }
     },
     {
       "prompt": "Combien font 3 × 5 ?",
@@ -155,6 +251,17 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-4",
             "description": "5 assiettes. Sur chaque assiette, 4 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-9"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-11"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-5"
+            }
           }
         },
         {
@@ -167,9 +274,31 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-7",
             "description": "2 assiettes. Sur chaque assiette, 7 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-10"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-12"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-6"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-3-le-signe-fois-prompt-8"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-correct-10"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-retry-4"
+        }
+      }
     },
     {
       "prompt": "Comment lit-on « 3 × 5 » ?",
@@ -185,7 +314,18 @@
           "choices": ["2 moins 4", "2 plus 4", "2 fois 4"],
           "answer": "2 fois 4",
           "correctFeedback": "Oui, le signe × se lit « fois ». 2 × 4, c’est 2 fois 4.",
-          "retryFeedback": "Le signe + se lit « plus ». Cherche le mot pour le signe ×."
+          "retryFeedback": "Le signe + se lit « plus ». Cherche le mot pour le signe ×.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-12"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-14"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-retry-5"
+            }
+          }
         },
         {
           "prompt": "Comment lit-on « 4 × 6 » ?",
@@ -193,9 +333,31 @@
           "choices": ["4 moins 6", "4 plus 6", "4 fois 6"],
           "answer": "4 fois 6",
           "correctFeedback": "Oui, le signe × se lit « fois ». 4 × 6, c’est 4 fois 6.",
-          "retryFeedback": "Le signe + se lit « plus ». Cherche le mot pour le signe ×."
+          "retryFeedback": "Le signe + se lit « plus ». Cherche le mot pour le signe ×.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-13"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-15"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-retry-5"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-3-le-signe-fois-prompt-11"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-correct-13"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-retry-5"
+        }
+      }
     },
     {
       "prompt": "Le double de 6, c’est 2 × 6. Combien font 2 × 6 ?",
@@ -219,6 +381,17 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-8",
             "description": "2 assiettes. Sur chaque assiette, 8 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-15"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-17"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-7"
+            }
           }
         },
         {
@@ -231,9 +404,31 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-9",
             "description": "2 assiettes. Sur chaque assiette, 9 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-16"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-18"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-8"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-3-le-signe-fois-prompt-14"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-correct-16"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-retry-6"
+        }
+      }
     },
     {
       "prompt": "2 + 2 + 2 + 2 = 8. Quelle multiplication fait 8 ?",
@@ -249,7 +444,18 @@
           "choices": ["3 × 5", "3 + 5", "5 × 5"],
           "answer": "3 × 5",
           "correctFeedback": "Oui, 3 fois 5, c’est 3 × 5 = 15.",
-          "retryFeedback": "Compte combien de fois tu vois le nombre 5 dans l’addition."
+          "retryFeedback": "Compte combien de fois tu vois le nombre 5 dans l’addition.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-18"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-20"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-9"
+            }
+          }
         },
         {
           "prompt": "3 + 3 + 3 + 3 + 3 = 15. Quelle multiplication fait 15 ?",
@@ -257,9 +463,31 @@
           "choices": ["5 × 3", "5 + 3", "3 × 3"],
           "answer": "5 × 3",
           "correctFeedback": "Oui, 5 fois 3, c’est 5 × 3 = 15.",
-          "retryFeedback": "Compte combien de fois tu vois le nombre 3 dans l’addition."
+          "retryFeedback": "Compte combien de fois tu vois le nombre 3 dans l’addition.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-19"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-21"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-10"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-3-le-signe-fois-prompt-17"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-correct-19"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-retry-7"
+        }
+      }
     },
     {
       "prompt": "Combien font 5 × 6 ?",
@@ -275,7 +503,18 @@
           "choices": ["36", "39", "40"],
           "answer": "40",
           "correctFeedback": "Oui, 10 × 4 = 40.",
-          "retryFeedback": "10 × 4, c’est 10 assiettes de 4. Dessine-les dans ta tête et compte de 4 en 4."
+          "retryFeedback": "10 × 4, c’est 10 assiettes de 4. Dessine-les dans ta tête et compte de 4 en 4.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-21"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-23"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-11"
+            }
+          }
         },
         {
           "prompt": "Combien font 3 × 10 ?",
@@ -283,9 +522,31 @@
           "choices": ["13", "28", "30"],
           "answer": "30",
           "correctFeedback": "Oui, 3 × 10 = 30.",
-          "retryFeedback": "3 × 10, c’est 3 assiettes de 10. Dessine-les dans ta tête et compte de 10 en 10."
+          "retryFeedback": "3 × 10, c’est 3 assiettes de 10. Dessine-les dans ta tête et compte de 10 en 10.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-22"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-24"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-12"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-3-le-signe-fois-prompt-20"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-correct-22"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-retry-8"
+        }
+      }
     },
     {
       "prompt": "Quelle multiplication fait 10 chocolats ?",
@@ -309,6 +570,17 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-3",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-24"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-26"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-retry-9"
+            }
           }
         },
         {
@@ -321,9 +593,31 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-2",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-25"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-27"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-retry-9"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-3-le-signe-fois-prompt-23"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-correct-25"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-retry-9"
+        }
+      }
     },
     {
       "prompt": "Combien font 5 fois 5 ?",
@@ -339,7 +633,18 @@
           "choices": ["13", "30", "33"],
           "answer": "30",
           "correctFeedback": "Oui, 10 fois 3 = 30.",
-          "retryFeedback": "Ajoute 3, 10 fois de suite. Commence par 3."
+          "retryFeedback": "Ajoute 3, 10 fois de suite. Commence par 3.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-27"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-29"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-13"
+            }
+          }
         },
         {
           "prompt": "Combien font 4 fois 10 ?",
@@ -347,9 +652,39 @@
           "choices": ["38", "40", "43"],
           "answer": "40",
           "correctFeedback": "Oui, 4 fois 10 = 40.",
-          "retryFeedback": "Ajoute 10, 4 fois de suite. Commence par 10."
+          "retryFeedback": "Ajoute 10, 4 fois de suite. Commence par 10.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-3-le-signe-fois-prompt-28"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-correct-30"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-3-le-signe-fois-hint-14"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-3-le-signe-fois-prompt-26"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-correct-28"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-3-le-signe-fois-retry-10"
+        }
+      }
     }
-  ]
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-multiplication-3-le-signe-fois-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-multiplication-3-le-signe-fois-completion"
+    }
+  }
 }

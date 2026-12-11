@@ -18,7 +18,9 @@ from zoneinfo import ZoneInfo
 
 # Update the table and the date together when the page is read again. Past LIMITS_MAX_AGE_DAYS the
 # table is stale: scripts then stop and ask for a fresh reading (or an explicit --rpm).
-LIMITS_READ_ON = datetime.date(2026, 12, 1)
+# 11 December 2026: the Tier 1 page showed the same RPMs; it no longer shows requests a day, so
+# those are still the 1 December reading.
+LIMITS_READ_ON = datetime.date(2026, 12, 11)
 LIMITS_MAX_AGE_DAYS = 7
 # model: (requests a minute, tokens a minute, requests a day)
 GEMINI_LIMITS = {

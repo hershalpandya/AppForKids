@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-1-des-assiettes",
-  "revision": 1,
+  "revision": 2,
   "year": "P1",
   "type": "tap-to-choose",
   "title": "1. Des assiettes de chocolats",
@@ -41,6 +41,26 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-4",
             "description": "Des assiettes. Sur chaque assiette, 4 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-1"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-2"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-1"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-1"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-4"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-2"
+            }
           }
         },
         {
@@ -53,9 +73,49 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-3",
             "description": "Des assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-1"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-3"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-1"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-4"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-5"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-6"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-1-des-assiettes-prompt-1"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-correct-1"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-retry-1"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-1-des-assiettes-choice-1"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-1-des-assiettes-choice-2"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-1-des-assiettes-choice-3"
+        }
+      }
     },
     {
       "prompt": "Combien de chocolats y a-t-il sur chaque assiette ?",
@@ -79,6 +139,26 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-4",
             "description": "3 assiettes avec le même nombre de chocolats sur chaque."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-2"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-5"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-2"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-5"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-6"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-7"
+            }
           }
         },
         {
@@ -91,9 +171,49 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-2",
             "description": "4 assiettes avec le même nombre de chocolats sur chaque."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-2"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-6"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-2"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-4"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-5"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-8"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-1-des-assiettes-prompt-2"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-correct-4"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-retry-2"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-1-des-assiettes-choice-2"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-1-des-assiettes-choice-3"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-1-des-assiettes-choice-6"
+        }
+      }
     },
     {
       "prompt": "Combien de chocolats y a-t-il en tout ?",
@@ -117,6 +237,26 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-3",
             "description": "2 assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-8"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-2"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-3"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-6"
+            }
           }
         },
         {
@@ -129,9 +269,49 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-2",
             "description": "3 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-9"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-5"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-3"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-6"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-1-des-assiettes-prompt-3"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-correct-7"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-retry-3"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-1-des-assiettes-choice-4"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-1-des-assiettes-choice-2"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-1-des-assiettes-choice-5"
+        }
+      }
     },
     {
       "prompt": "Combien de chocolats y a-t-il en tout ?",
@@ -155,6 +335,26 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-3",
             "description": "3 assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-11"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-10"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-11"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-7"
+            }
           }
         },
         {
@@ -167,9 +367,49 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-2",
             "description": "4 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-12"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-8"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-11"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-7"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-1-des-assiettes-prompt-3"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-correct-10"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-retry-3"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-1-des-assiettes-choice-8"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-1-des-assiettes-choice-9"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-1-des-assiettes-choice-7"
+        }
+      }
     },
     {
       "prompt": "Quelle addition va avec les assiettes ?",
@@ -193,6 +433,26 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-2",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-4"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-14"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-5"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-15"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-16"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-17"
+            }
           }
         },
         {
@@ -205,9 +465,49 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-4",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-4"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-15"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-5"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-18"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-19"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-20"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-1-des-assiettes-prompt-4"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-correct-13"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-retry-5"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-1-des-assiettes-choice-12"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-1-des-assiettes-choice-13"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-1-des-assiettes-choice-14"
+        }
+      }
     },
     {
       "prompt": "Combien font 5 + 5 ?",
@@ -231,6 +531,26 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-3",
             "description": "3 assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-6"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-17"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-6"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-21"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-8"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-10"
+            }
           }
         },
         {
@@ -243,9 +563,49 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-2",
             "description": "4 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-7"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-18"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-6"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-6"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-21"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-8"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-1-des-assiettes-prompt-5"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-correct-16"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-retry-6"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-1-des-assiettes-choice-21"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-1-des-assiettes-choice-10"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-1-des-assiettes-choice-11"
+        }
+      }
     },
     {
       "prompt": "Combien de chocolats y a-t-il en tout ?",
@@ -269,6 +629,26 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-2",
             "description": "5 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-20"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-11"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-7"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-22"
+            }
           }
         },
         {
@@ -281,9 +661,49 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-3",
             "description": "4 assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-21"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-7"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-22"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-23"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-1-des-assiettes-prompt-3"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-correct-19"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-retry-3"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-1-des-assiettes-choice-11"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-1-des-assiettes-choice-7"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-1-des-assiettes-choice-22"
+        }
+      }
     },
     {
       "prompt": "Quelle addition va avec les assiettes ?",
@@ -307,6 +727,26 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-4",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-4"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-23"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-8"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-26"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-18"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-19"
+            }
           }
         },
         {
@@ -319,9 +759,49 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-5",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-4"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-24"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-8"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-27"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-28"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-29"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-1-des-assiettes-prompt-4"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-correct-22"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-retry-8"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-1-des-assiettes-choice-24"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-1-des-assiettes-choice-25"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-1-des-assiettes-choice-16"
+        }
+      }
     },
     {
       "prompt": "Combien de chocolats y a-t-il en tout ?",
@@ -345,6 +825,26 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-4",
             "description": "4 assiettes. Sur chaque assiette, 4 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-26"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-23"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-33"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-32"
+            }
           }
         },
         {
@@ -357,9 +857,49 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-3",
             "description": "5 assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-27"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-30"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-23"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-31"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-1-des-assiettes-prompt-3"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-correct-25"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-retry-3"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-1-des-assiettes-choice-30"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-1-des-assiettes-choice-31"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-1-des-assiettes-choice-32"
+        }
+      }
     },
     {
       "prompt": "Combien de chocolats y a-t-il en tout ?",
@@ -383,6 +923,26 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-4",
             "description": "5 assiettes. Sur chaque assiette, 4 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-29"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-10"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-32"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-36"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-35"
+            }
           }
         },
         {
@@ -395,9 +955,57 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-9",
             "description": "2 assiettes. Sur chaque assiette, 9 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-1-des-assiettes-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-correct-30"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-1-des-assiettes-retry-10"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-1-des-assiettes-choice-31"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-1-des-assiettes-choice-33"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-1-des-assiettes-choice-36"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-1-des-assiettes-prompt-3"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-correct-28"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-1-des-assiettes-retry-10"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-1-des-assiettes-choice-32"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-1-des-assiettes-choice-34"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-1-des-assiettes-choice-35"
+        }
+      }
     }
-  ]
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-multiplication-1-des-assiettes-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-multiplication-1-des-assiettes-completion"
+    }
+  }
 }
