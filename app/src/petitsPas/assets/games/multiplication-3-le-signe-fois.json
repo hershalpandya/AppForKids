@@ -1,0 +1,355 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "multiplication-3-le-signe-fois",
+  "revision": 1,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "3. Le signe ×",
+  "objective": "Écrire des assiettes de chocolats avec le signe × et le lire « fois ».",
+  "instructions": "Le signe × se lit « fois ». 2 × 3, c’est 2 assiettes de 3 chocolats. Touche la bonne réponse.",
+  "workedExample": "Exemple : 2 × 3 = 3 + 3 = 6",
+  "completionMessage": "Bravo, tu as écrit des multiplications avec le signe ×.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 6,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["multiplication"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Quelle multiplication va avec les assiettes ?",
+      "visualRows": [],
+      "choices": ["2 × 2", "2 × 3", "2 + 3"],
+      "answer": "2 × 3",
+      "correctFeedback": "Oui, 2 assiettes de 3 : 2 × 3.",
+      "retryFeedback": "Compte d’abord les assiettes. Ensuite, compte les chocolats sur une assiette.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-3",
+        "description": "Des assiettes avec des chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle multiplication va avec les assiettes ?",
+          "visualRows": [],
+          "choices": ["3 + 4", "3 × 4", "3 × 3"],
+          "answer": "3 × 4",
+          "correctFeedback": "Oui, 3 assiettes de 4 : 3 × 4.",
+          "retryFeedback": "Compte d’abord les assiettes. Ensuite, compte les chocolats sur une assiette.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-4",
+            "description": "Des assiettes avec des chocolats."
+          }
+        },
+        {
+          "prompt": "Quelle multiplication va avec les assiettes ?",
+          "visualRows": [],
+          "choices": ["4 + 2", "4 × 2", "4 × 4"],
+          "answer": "4 × 2",
+          "correctFeedback": "Oui, 4 assiettes de 2 : 4 × 2.",
+          "retryFeedback": "Compte d’abord les assiettes. Ensuite, compte les chocolats sur une assiette.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-2",
+            "description": "Des assiettes avec des chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "3 × 2, c’est quelle addition ?",
+      "visualRows": [],
+      "choices": ["2 + 2 + 2 + 2", "2 + 2 + 2", "3 + 2"],
+      "answer": "2 + 2 + 2",
+      "correctFeedback": "Oui, 3 × 2 = 2 + 2 + 2. 3 fois le nombre 2.",
+      "retryFeedback": "3 × 2, c’est 3 assiettes de 2. Il faut un 2 pour chaque assiette.",
+      "picture": {
+        "art": "diagrams/assiettes-3-de-2",
+        "description": "3 assiettes. Sur chaque assiette, 2 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "2 × 5, c’est quelle addition ?",
+          "visualRows": [],
+          "choices": ["5 + 5 + 5", "5 + 5", "2 + 5"],
+          "answer": "5 + 5",
+          "correctFeedback": "Oui, 2 × 5 = 5 + 5. 2 fois le nombre 5.",
+          "retryFeedback": "2 × 5, c’est 2 assiettes de 5. Il faut un 5 pour chaque assiette.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-5",
+            "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+          }
+        },
+        {
+          "prompt": "4 × 3, c’est quelle addition ?",
+          "visualRows": [],
+          "choices": ["3 + 3 + 3 + 3 + 3", "3 + 3 + 3 + 3", "4 + 3"],
+          "answer": "3 + 3 + 3 + 3",
+          "correctFeedback": "Oui, 4 × 3 = 3 + 3 + 3 + 3. 4 fois le nombre 3.",
+          "retryFeedback": "4 × 3, c’est 4 assiettes de 3. Il faut un 3 pour chaque assiette.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-3",
+            "description": "4 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Combien font 2 × 4 ?",
+      "visualRows": [],
+      "choices": ["6", "7", "8"],
+      "answer": "8",
+      "correctFeedback": "Oui, 2 × 4 = 4 + 4 = 8.",
+      "retryFeedback": "2 × 4, c’est 2 assiettes de 4. Compte de 4 en 4.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-4",
+        "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 5 × 2 ?",
+          "visualRows": [],
+          "choices": ["7", "9", "10"],
+          "answer": "10",
+          "correctFeedback": "Oui, 5 × 2 = 2 + 2 + 2 + 2 + 2 = 10.",
+          "retryFeedback": "5 × 2, c’est 5 assiettes de 2. Compte de 2 en 2.",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-2",
+            "description": "5 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        },
+        {
+          "prompt": "Combien font 10 × 2 ?",
+          "visualRows": [],
+          "choices": ["12", "18", "20"],
+          "answer": "20",
+          "correctFeedback": "Oui, 10 × 2 = 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 20.",
+          "retryFeedback": "10 × 2, c’est 10 assiettes de 2. Compte de 2 en 2.",
+          "picture": {
+            "art": "diagrams/assiettes-10-de-2",
+            "description": "10 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Combien font 3 × 5 ?",
+      "visualRows": [],
+      "choices": ["15", "18", "20"],
+      "answer": "15",
+      "correctFeedback": "Oui, 3 × 5 = 5 + 5 + 5 = 15.",
+      "retryFeedback": "3 × 5, c’est 3 assiettes de 5. Compte de 5 en 5.",
+      "picture": {
+        "art": "diagrams/assiettes-3-de-5",
+        "description": "3 assiettes. Sur chaque assiette, 5 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 5 × 4 ?",
+          "visualRows": [],
+          "choices": ["20", "23", "24"],
+          "answer": "20",
+          "correctFeedback": "Oui, 5 × 4 = 4 + 4 + 4 + 4 + 4 = 20.",
+          "retryFeedback": "5 × 4, c’est 5 assiettes de 4. Compte de 4 en 4.",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-4",
+            "description": "5 assiettes. Sur chaque assiette, 4 chocolats."
+          }
+        },
+        {
+          "prompt": "Combien font 2 × 7 ?",
+          "visualRows": [],
+          "choices": ["14", "15", "21"],
+          "answer": "14",
+          "correctFeedback": "Oui, 2 × 7 = 7 + 7 = 14.",
+          "retryFeedback": "2 × 7, c’est 2 assiettes de 7. Compte de 7 en 7.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-7",
+            "description": "2 assiettes. Sur chaque assiette, 7 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Comment lit-on « 3 × 5 » ?",
+      "visualRows": [],
+      "choices": ["3 plus 5", "3 moins 5", "3 fois 5"],
+      "answer": "3 fois 5",
+      "correctFeedback": "Oui, le signe × se lit « fois ». 3 × 5, c’est 3 fois 5.",
+      "retryFeedback": "Le signe + se lit « plus ». Cherche le mot pour le signe ×.",
+      "variations": [
+        {
+          "prompt": "Comment lit-on « 2 × 4 » ?",
+          "visualRows": [],
+          "choices": ["2 moins 4", "2 plus 4", "2 fois 4"],
+          "answer": "2 fois 4",
+          "correctFeedback": "Oui, le signe × se lit « fois ». 2 × 4, c’est 2 fois 4.",
+          "retryFeedback": "Le signe + se lit « plus ». Cherche le mot pour le signe ×."
+        },
+        {
+          "prompt": "Comment lit-on « 4 × 6 » ?",
+          "visualRows": [],
+          "choices": ["4 moins 6", "4 plus 6", "4 fois 6"],
+          "answer": "4 fois 6",
+          "correctFeedback": "Oui, le signe × se lit « fois ». 4 × 6, c’est 4 fois 6.",
+          "retryFeedback": "Le signe + se lit « plus ». Cherche le mot pour le signe ×."
+        }
+      ]
+    },
+    {
+      "prompt": "Le double de 6, c’est 2 × 6. Combien font 2 × 6 ?",
+      "visualRows": [],
+      "choices": ["10", "11", "12"],
+      "answer": "12",
+      "correctFeedback": "Oui, 2 × 6 = 6 + 6 = 12.",
+      "retryFeedback": "Le double, c’est 2 fois le même nombre : 6 + 6.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-6",
+        "description": "2 assiettes. Sur chaque assiette, 6 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Le double de 8, c’est 2 × 8. Combien font 2 × 8 ?",
+          "visualRows": [],
+          "choices": ["14", "15", "16"],
+          "answer": "16",
+          "correctFeedback": "Oui, 2 × 8 = 8 + 8 = 16.",
+          "retryFeedback": "Le double, c’est 2 fois le même nombre : 8 + 8.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-8",
+            "description": "2 assiettes. Sur chaque assiette, 8 chocolats."
+          }
+        },
+        {
+          "prompt": "Le double de 9, c’est 2 × 9. Combien font 2 × 9 ?",
+          "visualRows": [],
+          "choices": ["11", "16", "18"],
+          "answer": "18",
+          "correctFeedback": "Oui, 2 × 9 = 9 + 9 = 18.",
+          "retryFeedback": "Le double, c’est 2 fois le même nombre : 9 + 9.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-9",
+            "description": "2 assiettes. Sur chaque assiette, 9 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "2 + 2 + 2 + 2 = 8. Quelle multiplication fait 8 ?",
+      "visualRows": [],
+      "choices": ["4 × 2", "4 + 2", "2 × 2"],
+      "answer": "4 × 2",
+      "correctFeedback": "Oui, 4 fois 2, c’est 4 × 2 = 8.",
+      "retryFeedback": "Compte combien de fois tu vois le nombre 2 dans l’addition.",
+      "variations": [
+        {
+          "prompt": "5 + 5 + 5 = 15. Quelle multiplication fait 15 ?",
+          "visualRows": [],
+          "choices": ["3 × 5", "3 + 5", "5 × 5"],
+          "answer": "3 × 5",
+          "correctFeedback": "Oui, 3 fois 5, c’est 3 × 5 = 15.",
+          "retryFeedback": "Compte combien de fois tu vois le nombre 5 dans l’addition."
+        },
+        {
+          "prompt": "3 + 3 + 3 + 3 + 3 = 15. Quelle multiplication fait 15 ?",
+          "visualRows": [],
+          "choices": ["5 × 3", "5 + 3", "3 × 3"],
+          "answer": "5 × 3",
+          "correctFeedback": "Oui, 5 fois 3, c’est 5 × 3 = 15.",
+          "retryFeedback": "Compte combien de fois tu vois le nombre 3 dans l’addition."
+        }
+      ]
+    },
+    {
+      "prompt": "Combien font 5 × 6 ?",
+      "visualRows": [],
+      "choices": ["24", "28", "30"],
+      "answer": "30",
+      "correctFeedback": "Oui, 5 × 6 = 30.",
+      "retryFeedback": "5 × 6, c’est 5 assiettes de 6. Dessine-les dans ta tête et compte de 6 en 6.",
+      "variations": [
+        {
+          "prompt": "Combien font 10 × 4 ?",
+          "visualRows": [],
+          "choices": ["36", "39", "40"],
+          "answer": "40",
+          "correctFeedback": "Oui, 10 × 4 = 40.",
+          "retryFeedback": "10 × 4, c’est 10 assiettes de 4. Dessine-les dans ta tête et compte de 4 en 4."
+        },
+        {
+          "prompt": "Combien font 3 × 10 ?",
+          "visualRows": [],
+          "choices": ["13", "28", "30"],
+          "answer": "30",
+          "correctFeedback": "Oui, 3 × 10 = 30.",
+          "retryFeedback": "3 × 10, c’est 3 assiettes de 10. Dessine-les dans ta tête et compte de 10 en 10."
+        }
+      ]
+    },
+    {
+      "prompt": "Quelle multiplication fait 10 chocolats ?",
+      "visualRows": [],
+      "choices": ["2 × 4", "2 × 5", "3 × 5"],
+      "answer": "2 × 5",
+      "correctFeedback": "Oui, 2 × 5 = 10. Tu as compté les assiettes et les chocolats.",
+      "retryFeedback": "Calcule chaque multiplication avec les assiettes. Laquelle fait le même total ?",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-5",
+        "description": "Des assiettes avec des chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle multiplication fait 9 chocolats ?",
+          "visualRows": [],
+          "choices": ["2 × 3", "3 × 3", "3 × 2"],
+          "answer": "3 × 3",
+          "correctFeedback": "Oui, 3 × 3 = 9. Tu as compté les assiettes et les chocolats.",
+          "retryFeedback": "Calcule chaque multiplication avec les assiettes. Laquelle fait le même total ?",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-3",
+            "description": "Des assiettes avec des chocolats."
+          }
+        },
+        {
+          "prompt": "Quelle multiplication fait 8 chocolats ?",
+          "visualRows": [],
+          "choices": ["3 × 2", "4 × 2", "4 × 3"],
+          "answer": "4 × 2",
+          "correctFeedback": "Oui, 4 × 2 = 8. Tu as compté les assiettes et les chocolats.",
+          "retryFeedback": "Calcule chaque multiplication avec les assiettes. Laquelle fait le même total ?",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-2",
+            "description": "Des assiettes avec des chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Combien font 5 fois 5 ?",
+      "visualRows": [],
+      "choices": ["23", "25", "26"],
+      "answer": "25",
+      "correctFeedback": "Oui, 5 fois 5 = 25.",
+      "retryFeedback": "Ajoute 5, 5 fois de suite. Commence par 5.",
+      "variations": [
+        {
+          "prompt": "Combien font 10 fois 3 ?",
+          "visualRows": [],
+          "choices": ["13", "30", "33"],
+          "answer": "30",
+          "correctFeedback": "Oui, 10 fois 3 = 30.",
+          "retryFeedback": "Ajoute 3, 10 fois de suite. Commence par 3."
+        },
+        {
+          "prompt": "Combien font 4 fois 10 ?",
+          "visualRows": [],
+          "choices": ["38", "40", "43"],
+          "answer": "40",
+          "correctFeedback": "Oui, 4 fois 10 = 40.",
+          "retryFeedback": "Ajoute 10, 4 fois de suite. Commence par 10."
+        }
+      ]
+    }
+  ]
+}

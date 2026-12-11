@@ -1,0 +1,403 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "multiplication-4-les-mots-en-images",
+  "revision": 3,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "4. Les mots de la multiplication",
+  "objective": "Comprendre les mots chaque, fois, double, moitié, paquets, même et en tout, avec des images.",
+  "instructions": "Regarde l’image. Lis la phrase. Touche le mot qui manque.",
+  "workedExample": "Exemple : 3 + 3, c’est 2 fois 3.",
+  "completionMessage": "Bravo, tu as trouvé les mots de la multiplication.",
+  "questionOrder": "shuffled",
+  "vocabularyVersion": 6,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["multiplication"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Complète : il y a 4 chocolats sur … assiette.",
+      "visualRows": [],
+      "choices": ["chaque", "rien", "trop"],
+      "answer": "chaque",
+      "correctFeedback": "Oui, « chaque assiette » veut dire toutes les assiettes, une par une.",
+      "retryFeedback": "Lis la phrase avec les trois mots. Lequel veut dire « toutes les assiettes, une par une » ?",
+      "picture": {
+        "art": "diagrams/assiettes-3-de-4",
+        "description": "Des assiettes avec des chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Complète : il y a 5 chocolats sur … assiette.",
+          "visualRows": [],
+          "choices": ["chaque", "trop", "rien"],
+          "answer": "chaque",
+          "correctFeedback": "Oui, « chaque assiette » veut dire toutes les assiettes, une par une.",
+          "retryFeedback": "Lis la phrase avec les trois mots. Lequel veut dire « toutes les assiettes, une par une » ?",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-5",
+            "description": "Des assiettes avec des chocolats."
+          }
+        },
+        {
+          "prompt": "Complète : il y a 2 chocolats sur … assiette.",
+          "visualRows": [],
+          "choices": ["chaque", "rien", "trop"],
+          "answer": "chaque",
+          "correctFeedback": "Oui, « chaque assiette » veut dire toutes les assiettes, une par une.",
+          "retryFeedback": "Lis la phrase avec les trois mots. Lequel veut dire « toutes les assiettes, une par une » ?",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-2",
+            "description": "Des assiettes avec des chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : 2 + 2 + 2, c’est 3 … 2.",
+      "visualRows": [],
+      "choices": ["moins", "plus", "fois"],
+      "answer": "fois",
+      "correctFeedback": "Oui, 2 + 2 + 2, c’est 3 fois 2.",
+      "retryFeedback": "Compte combien de 2 tu vois dans l’addition.",
+      "picture": {
+        "art": "diagrams/assiettes-3-de-2",
+        "description": "3 assiettes. Sur chaque assiette, 2 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Complète : 3 + 3 + 3 + 3, c’est 4 … 3.",
+          "visualRows": [],
+          "choices": ["plus", "moins", "fois"],
+          "answer": "fois",
+          "correctFeedback": "Oui, 3 + 3 + 3 + 3, c’est 4 fois 3.",
+          "retryFeedback": "Compte combien de 3 tu vois dans l’addition.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-3",
+            "description": "4 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        },
+        {
+          "prompt": "Complète : 6 + 6, c’est 2 … 6.",
+          "visualRows": [],
+          "choices": ["moins", "plus", "fois"],
+          "answer": "fois",
+          "correctFeedback": "Oui, 6 + 6, c’est 2 fois 6.",
+          "retryFeedback": "Compte combien de 6 tu vois dans l’addition.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-6",
+            "description": "2 assiettes. Sur chaque assiette, 6 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : 3 + 3, c’est … de 3.",
+      "visualRows": [],
+      "choices": ["la moitié", "le double", "la table"],
+      "answer": "le double",
+      "correctFeedback": "Oui, le double de 3, c’est 2 fois 3 : 6.",
+      "retryFeedback": "Deux assiettes pareilles : on a deux fois le même nombre. Quel mot dit cela ?",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-3",
+        "description": "2 assiettes. Sur chaque assiette, 3 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Complète : 4 + 4, c’est … de 4.",
+          "visualRows": [],
+          "choices": ["la moitié", "le double", "la table"],
+          "answer": "le double",
+          "correctFeedback": "Oui, le double de 4, c’est 2 fois 4 : 8.",
+          "retryFeedback": "Deux assiettes pareilles : on a deux fois le même nombre. Quel mot dit cela ?",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-4",
+            "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+          }
+        },
+        {
+          "prompt": "Complète : 5 + 5, c’est … de 5.",
+          "visualRows": [],
+          "choices": ["la table", "le double", "la moitié"],
+          "answer": "le double",
+          "correctFeedback": "Oui, le double de 5, c’est 2 fois 5 : 10.",
+          "retryFeedback": "Deux assiettes pareilles : on a deux fois le même nombre. Quel mot dit cela ?",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-5",
+            "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : combien de chocolats y a-t-il … ?",
+      "visualRows": [],
+      "choices": ["en moins", "dehors", "en tout"],
+      "answer": "en tout",
+      "correctFeedback": "Oui, « en tout » veut dire tous les chocolats ensemble.",
+      "retryFeedback": "On veut compter tous les chocolats ensemble. Quel mot dit cela ?",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-4",
+        "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Quels mots veulent dire « tous les chocolats ensemble » ?",
+          "visualRows": [],
+          "choices": ["en tout", "chacun", "en moins"],
+          "answer": "en tout",
+          "correctFeedback": "Oui, « en tout » veut dire tous les chocolats ensemble.",
+          "retryFeedback": "On ne compte pas une seule assiette : on prend toutes les assiettes. Quels mots disent cela ?",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-3",
+            "description": "3 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        },
+        {
+          "prompt": "Complète : je compte tous les chocolats. J’en trouve 10 ….",
+          "visualRows": [],
+          "choices": ["sur chaque assiette", "en tout", "de moins"],
+          "answer": "en tout",
+          "correctFeedback": "Oui, 10 chocolats en tout : 2 sur chacune des 5 assiettes.",
+          "retryFeedback": "Regarde : une seule assiette a-t-elle 10 chocolats ? Ou faut-il prendre toutes les assiettes ?",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-2",
+            "description": "5 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : 2 × 3 se lit « 2 … 3 ».",
+      "visualRows": [],
+      "choices": ["égal", "plus", "fois"],
+      "answer": "fois",
+      "correctFeedback": "Oui, le signe × se lit « fois ».",
+      "retryFeedback": "Le signe + se lit « plus ». Le signe × a un autre mot.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-3",
+        "description": "2 assiettes. Sur chaque assiette, 3 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Complète : 4 × 2 se lit « 4 … 2 ».",
+          "visualRows": [],
+          "choices": ["plus", "moins", "fois"],
+          "answer": "fois",
+          "correctFeedback": "Oui, le signe × se lit « fois ».",
+          "retryFeedback": "Le signe + se lit « plus ». Le signe × a un autre mot.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-2",
+            "description": "4 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        },
+        {
+          "prompt": "Complète : 3 × 5 se lit « 3 … 5 ».",
+          "visualRows": [],
+          "choices": ["moins", "égal", "fois"],
+          "answer": "fois",
+          "correctFeedback": "Oui, le signe × se lit « fois ».",
+          "retryFeedback": "Le signe + se lit « plus ». Le signe × a un autre mot.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-5",
+            "description": "3 assiettes. Sur chaque assiette, 5 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : 3 assiettes de 3 chocolats, c’est 3 … de 3.",
+      "visualRows": [],
+      "choices": ["paquets", "signes", "chiffres"],
+      "answer": "paquets",
+      "correctFeedback": "Oui, 3 paquets de 3. Chaque assiette fait un paquet.",
+      "retryFeedback": "Chaque assiette rassemble des chocolats. Quel mot dit un groupe de choses ?",
+      "picture": {
+        "art": "diagrams/assiettes-3-de-3",
+        "description": "3 assiettes. Sur chaque assiette, 3 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Complète : 2 assiettes de 4 chocolats, c’est 2 … de 4.",
+          "visualRows": [],
+          "choices": ["paquets", "chiffres", "signes"],
+          "answer": "paquets",
+          "correctFeedback": "Oui, 2 paquets de 4. Chaque assiette fait un paquet.",
+          "retryFeedback": "Chaque assiette rassemble des chocolats. Quel mot dit un groupe de choses ?",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-4",
+            "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+          }
+        },
+        {
+          "prompt": "Complète : 4 assiettes de 5 chocolats, c’est 4 … de 5.",
+          "visualRows": [],
+          "choices": ["paquets", "signes", "chiffres"],
+          "answer": "paquets",
+          "correctFeedback": "Oui, 4 paquets de 5. Chaque assiette fait un paquet.",
+          "retryFeedback": "Chaque assiette rassemble des chocolats. Quel mot dit un groupe de choses ?",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-5",
+            "description": "4 assiettes. Sur chaque assiette, 5 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : dans la table de 2, on ajoute … 2.",
+      "visualRows": [],
+      "choices": ["toujours", "parfois", "jamais"],
+      "answer": "toujours",
+      "correctFeedback": "Oui, on ajoute toujours 2 : c’est la table de 2.",
+      "retryFeedback": "Compte de 2 en 2 : 2, 4, 6… Ajoutes-tu 2 à chaque fois ?",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-3",
+        "description": "2 assiettes. Sur chaque assiette, 3 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Complète : dans la table de 5, on ajoute … 5.",
+          "visualRows": [],
+          "choices": ["toujours", "parfois", "jamais"],
+          "answer": "toujours",
+          "correctFeedback": "Oui, on ajoute toujours 5 : c’est la table de 5.",
+          "retryFeedback": "Compte de 5 en 5 : 5, 10, 15… Ajoutes-tu 5 à chaque fois ?",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-2",
+            "description": "5 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        },
+        {
+          "prompt": "Complète : dans la table de 10, on ajoute … 10.",
+          "visualRows": [],
+          "choices": ["toujours", "jamais", "parfois"],
+          "answer": "toujours",
+          "correctFeedback": "Oui, on ajoute toujours 10 : c’est la table de 10.",
+          "retryFeedback": "Compte de 10 en 10 : 10, 20, 30… Ajoutes-tu 10 à chaque fois ?",
+          "picture": {
+            "art": "diagrams/assiettes-10-de-1",
+            "description": "10 assiettes. Sur chaque assiette, 1 chocolat."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : 8 chocolats, c’est le … de 2 × 4.",
+      "visualRows": [],
+      "choices": ["signe", "début", "résultat"],
+      "answer": "résultat",
+      "correctFeedback": "Oui, 2 × 4 = 8. 8 est le résultat.",
+      "retryFeedback": "Ce qui vient après le signe =, c’est la réponse du calcul. Quel mot dit cela ?",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-4",
+        "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Complète : 6 chocolats, c’est le … de 3 × 2.",
+          "visualRows": [],
+          "choices": ["début", "signe", "résultat"],
+          "answer": "résultat",
+          "correctFeedback": "Oui, 3 × 2 = 6. 6 est le résultat.",
+          "retryFeedback": "Ce qui vient après le signe =, c’est la réponse du calcul. Quel mot dit cela ?",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-2",
+            "description": "3 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        },
+        {
+          "prompt": "Complète : 15 chocolats, c’est le … de 5 × 3.",
+          "visualRows": [],
+          "choices": ["début", "signe", "résultat"],
+          "answer": "résultat",
+          "correctFeedback": "Oui, 5 × 3 = 15. 15 est le résultat.",
+          "retryFeedback": "Ce qui vient après le signe =, c’est la réponse du calcul. Quel mot dit cela ?",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-3",
+            "description": "5 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : il y a le … nombre de chocolats sur chaque assiette.",
+      "visualRows": [],
+      "choices": ["même", "petit", "premier"],
+      "answer": "même",
+      "correctFeedback": "Oui, il y a le même nombre de chocolats sur chaque assiette : 4 sur chacune.",
+      "retryFeedback": "Compte les chocolats de chaque assiette. Les nombres sont pareils. Quel mot dit « pareil » ?",
+      "picture": {
+        "art": "diagrams/assiettes-3-de-4",
+        "description": "Des assiettes avec des chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Complète : chaque assiette a le … nombre de chocolats que sa voisine.",
+          "visualRows": [],
+          "choices": ["premier", "même", "grand"],
+          "answer": "même",
+          "correctFeedback": "Oui, chaque assiette a le même nombre de chocolats : 2 sur chacune.",
+          "retryFeedback": "Compte deux assiettes côte à côte. Elles ont pareil. Quel mot dit « pareil » ?",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-2",
+            "description": "Des assiettes avec des chocolats."
+          }
+        },
+        {
+          "prompt": "Complète : chaque assiette a 5 chocolats. Elles ont toutes le … nombre.",
+          "visualRows": [],
+          "choices": ["petit", "dernier", "même"],
+          "answer": "même",
+          "correctFeedback": "Oui, elles ont toutes le même nombre : 5 chocolats.",
+          "retryFeedback": "5 et 5, c’est pareil. Quel mot dit « pareil » ?",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-5",
+            "description": "Des assiettes avec des chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : le double de 2, c’est 4. … de 4, c’est 2.",
+      "visualRows": [],
+      "choices": ["La table", "Le double", "La moitié"],
+      "answer": "La moitié",
+      "correctFeedback": "Oui, la moitié de 4, c’est 2. Le double et la moitié vont ensemble.",
+      "retryFeedback": "Le double rend plus grand. Quel mot dit l’inverse ?",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-2",
+        "description": "2 assiettes. Sur chaque assiette, 2 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Complète : le double de 4, c’est 8. … de 8, c’est 4.",
+          "visualRows": [],
+          "choices": ["La table", "Le double", "La moitié"],
+          "answer": "La moitié",
+          "correctFeedback": "Oui, la moitié de 8, c’est 4. Le double et la moitié vont ensemble.",
+          "retryFeedback": "Le double rend plus grand. Quel mot dit l’inverse ?",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-4",
+            "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+          }
+        },
+        {
+          "prompt": "Complète : le double de 5, c’est 10. … de 10, c’est 5.",
+          "visualRows": [],
+          "choices": ["La table", "Le double", "La moitié"],
+          "answer": "La moitié",
+          "correctFeedback": "Oui, la moitié de 10, c’est 5. Le double et la moitié vont ensemble.",
+          "retryFeedback": "Le double rend plus grand. Quel mot dit l’inverse ?",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-5",
+            "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+          }
+        }
+      ]
+    }
+  ]
+}
