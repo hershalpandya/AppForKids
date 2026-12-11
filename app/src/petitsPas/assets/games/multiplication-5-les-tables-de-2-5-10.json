@@ -1,0 +1,307 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "multiplication-5-les-tables-de-2-5-10",
+  "revision": 1,
+  "year": "P2",
+  "type": "tap-to-choose",
+  "title": "5. Les tables de 2, 5 et 10",
+  "objective": "Construire les tables de 2, de 5 et de 10 en ajoutant toujours le même nombre.",
+  "instructions": "Dans la table de 2, on ajoute 2 à chaque ligne. Touche la bonne réponse.",
+  "workedExample": "Exemple : 2 × 3 = 6, donc 2 × 4 = 6 + 2 = 8",
+  "completionMessage": "Bravo, tu as construit les tables de 2, de 5 et de 10.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 6,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["multiplication"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "2 × 3 = 6. On met un chocolat de plus sur chaque assiette. Combien font 2 × 4 ?",
+      "visualRows": [],
+      "choices": ["6", "8", "9"],
+      "answer": "8",
+      "correctFeedback": "Oui, 6 + 2 = 8. Un chocolat de plus sur 2 assiettes, c’est 2 de plus.",
+      "retryFeedback": "Il y a 2 assiettes. Un chocolat de plus sur chacune : ajoute 2 à 6.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-4",
+        "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "2 × 4 = 8. On met un chocolat de plus sur chaque assiette. Combien font 2 × 5 ?",
+          "visualRows": [],
+          "choices": ["9", "10", "11"],
+          "answer": "10",
+          "correctFeedback": "Oui, 8 + 2 = 10. Un chocolat de plus sur 2 assiettes, c’est 2 de plus.",
+          "retryFeedback": "Il y a 2 assiettes. Un chocolat de plus sur chacune : ajoute 2 à 8.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-5",
+            "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+          }
+        },
+        {
+          "prompt": "2 × 6 = 12. On met un chocolat de plus sur chaque assiette. Combien font 2 × 7 ?",
+          "visualRows": [],
+          "choices": ["12", "14", "17"],
+          "answer": "14",
+          "correctFeedback": "Oui, 12 + 2 = 14. Un chocolat de plus sur 2 assiettes, c’est 2 de plus.",
+          "retryFeedback": "Il y a 2 assiettes. Un chocolat de plus sur chacune : ajoute 2 à 12.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-7",
+            "description": "2 assiettes. Sur chaque assiette, 7 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "5 × 1 = 5. On met un chocolat de plus sur chaque assiette. Combien font 5 × 2 ?",
+      "visualRows": [],
+      "choices": ["6", "9", "10"],
+      "answer": "10",
+      "correctFeedback": "Oui, 5 + 5 = 10. Un chocolat de plus sur 5 assiettes, c’est 5 de plus.",
+      "retryFeedback": "Il y a 5 assiettes. Un chocolat de plus sur chacune : ajoute 5 à 5.",
+      "picture": {
+        "art": "diagrams/assiettes-5-de-2",
+        "description": "5 assiettes. Sur chaque assiette, 2 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "5 × 2 = 10. On met un chocolat de plus sur chaque assiette. Combien font 5 × 3 ?",
+          "visualRows": [],
+          "choices": ["11", "13", "15"],
+          "answer": "15",
+          "correctFeedback": "Oui, 10 + 5 = 15. Un chocolat de plus sur 5 assiettes, c’est 5 de plus.",
+          "retryFeedback": "Il y a 5 assiettes. Un chocolat de plus sur chacune : ajoute 5 à 10.",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-3",
+            "description": "5 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        },
+        {
+          "prompt": "5 × 3 = 15. On met un chocolat de plus sur chaque assiette. Combien font 5 × 4 ?",
+          "visualRows": [],
+          "choices": ["16", "18", "20"],
+          "answer": "20",
+          "correctFeedback": "Oui, 15 + 5 = 20. Un chocolat de plus sur 5 assiettes, c’est 5 de plus.",
+          "retryFeedback": "Il y a 5 assiettes. Un chocolat de plus sur chacune : ajoute 5 à 15.",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-4",
+            "description": "5 assiettes. Sur chaque assiette, 4 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Complète la table de 2 : 2 × 5 = 10, 2 × 6 = ?",
+      "visualRows": [],
+      "choices": ["10", "11", "12"],
+      "answer": "12",
+      "correctFeedback": "Oui, 10 + 2 = 12.",
+      "retryFeedback": "Dans la table de 2, on ajoute 2 à chaque ligne. Ajoute 2 à 10.",
+      "variations": [
+        {
+          "prompt": "Complète la table de 2 : 2 × 7 = 14, 2 × 8 = ?",
+          "visualRows": [],
+          "choices": ["14", "15", "16"],
+          "answer": "16",
+          "correctFeedback": "Oui, 14 + 2 = 16.",
+          "retryFeedback": "Dans la table de 2, on ajoute 2 à chaque ligne. Ajoute 2 à 14."
+        },
+        {
+          "prompt": "Complète la table de 2 : 2 × 8 = 16, 2 × 9 = ?",
+          "visualRows": [],
+          "choices": ["16", "17", "18"],
+          "answer": "18",
+          "correctFeedback": "Oui, 16 + 2 = 18.",
+          "retryFeedback": "Dans la table de 2, on ajoute 2 à chaque ligne. Ajoute 2 à 16."
+        }
+      ]
+    },
+    {
+      "prompt": "Complète la table de 5 : 5 × 4 = 20, 5 × 5 = ?",
+      "visualRows": [],
+      "choices": ["22", "25", "30"],
+      "answer": "25",
+      "correctFeedback": "Oui, 20 + 5 = 25.",
+      "retryFeedback": "Dans la table de 5, on ajoute 5 à chaque ligne. Ajoute 5 à 20.",
+      "variations": [
+        {
+          "prompt": "Complète la table de 5 : 5 × 6 = 30, 5 × 7 = ?",
+          "visualRows": [],
+          "choices": ["33", "35", "40"],
+          "answer": "35",
+          "correctFeedback": "Oui, 30 + 5 = 35.",
+          "retryFeedback": "Dans la table de 5, on ajoute 5 à chaque ligne. Ajoute 5 à 30."
+        },
+        {
+          "prompt": "Complète la table de 5 : 5 × 7 = 35, 5 × 8 = ?",
+          "visualRows": [],
+          "choices": ["36", "40", "43"],
+          "answer": "40",
+          "correctFeedback": "Oui, 35 + 5 = 40.",
+          "retryFeedback": "Dans la table de 5, on ajoute 5 à chaque ligne. Ajoute 5 à 35."
+        }
+      ]
+    },
+    {
+      "prompt": "Complète la table de 10 : 10 × 3 = 30, 10 × 4 = ?",
+      "visualRows": [],
+      "choices": ["38", "39", "40"],
+      "answer": "40",
+      "correctFeedback": "Oui, 30 + 10 = 40.",
+      "retryFeedback": "Dans la table de 10, on ajoute 10 à chaque ligne. Ajoute 10 à 30.",
+      "variations": [
+        {
+          "prompt": "Complète la table de 10 : 10 × 5 = 50, 10 × 6 = ?",
+          "visualRows": [],
+          "choices": ["51", "52", "60"],
+          "answer": "60",
+          "correctFeedback": "Oui, 50 + 10 = 60.",
+          "retryFeedback": "Dans la table de 10, on ajoute 10 à chaque ligne. Ajoute 10 à 50."
+        },
+        {
+          "prompt": "Complète la table de 10 : 10 × 6 = 60, 10 × 7 = ?",
+          "visualRows": [],
+          "choices": ["61", "62", "70"],
+          "answer": "70",
+          "correctFeedback": "Oui, 60 + 10 = 70.",
+          "retryFeedback": "Dans la table de 10, on ajoute 10 à chaque ligne. Ajoute 10 à 60."
+        }
+      ]
+    },
+    {
+      "prompt": "Quel nombre manque dans la table de 2 : 2, 4, 6, …, 10 ?",
+      "visualRows": [],
+      "choices": ["7", "8", "12"],
+      "answer": "8",
+      "correctFeedback": "Oui, 6 + 2 = 8.",
+      "retryFeedback": "Compte de 2 en 2 depuis le début.",
+      "variations": [
+        {
+          "prompt": "Quel nombre manque dans la table de 5 : 5, 10, 15, …, 25 ?",
+          "visualRows": [],
+          "choices": ["19", "20", "23"],
+          "answer": "20",
+          "correctFeedback": "Oui, 15 + 5 = 20.",
+          "retryFeedback": "Compte de 5 en 5 depuis le début."
+        },
+        {
+          "prompt": "Quel nombre manque dans la table de 10 : 10, 20, 30, …, 50 ?",
+          "visualRows": [],
+          "choices": ["39", "40", "60"],
+          "answer": "40",
+          "correctFeedback": "Oui, 30 + 10 = 40.",
+          "retryFeedback": "Compte de 10 en 10 depuis le début."
+        }
+      ]
+    },
+    {
+      "prompt": "Combien font 2 × 10 ?",
+      "visualRows": [],
+      "choices": ["20", "22", "23"],
+      "answer": "20",
+      "correctFeedback": "Oui, 2 × 10 = 20.",
+      "retryFeedback": "Récite la table de 2 : 2 × 1 = 2, 2 × 2 = 4… jusqu’à 2 × 10.",
+      "variations": [
+        {
+          "prompt": "Combien font 5 × 9 ?",
+          "visualRows": [],
+          "choices": ["45", "46", "50"],
+          "answer": "45",
+          "correctFeedback": "Oui, 5 × 9 = 45.",
+          "retryFeedback": "Récite la table de 5 : 5 × 1 = 5, 5 × 2 = 10… jusqu’à 5 × 9."
+        },
+        {
+          "prompt": "Combien font 10 × 9 ?",
+          "visualRows": [],
+          "choices": ["90", "91", "100"],
+          "answer": "90",
+          "correctFeedback": "Oui, 10 × 9 = 90.",
+          "retryFeedback": "Récite la table de 10 : 10 × 1 = 10, 10 × 2 = 20… jusqu’à 10 × 9."
+        }
+      ]
+    },
+    {
+      "prompt": "Combien font 2 × 8 ?",
+      "visualRows": [],
+      "choices": ["10", "15", "16"],
+      "answer": "16",
+      "correctFeedback": "Oui, 2 × 8 = 16.",
+      "retryFeedback": "Récite la table de 2 : 2 × 1 = 2, 2 × 2 = 4… jusqu’à 2 × 8.",
+      "variations": [
+        {
+          "prompt": "Combien font 5 × 7 ?",
+          "visualRows": [],
+          "choices": ["12", "30", "35"],
+          "answer": "35",
+          "correctFeedback": "Oui, 5 × 7 = 35.",
+          "retryFeedback": "Récite la table de 5 : 5 × 1 = 5, 5 × 2 = 10… jusqu’à 5 × 7."
+        },
+        {
+          "prompt": "Combien font 10 × 8 ?",
+          "visualRows": [],
+          "choices": ["18", "79", "80"],
+          "answer": "80",
+          "correctFeedback": "Oui, 10 × 8 = 80.",
+          "retryFeedback": "Récite la table de 10 : 10 × 1 = 10, 10 × 2 = 20… jusqu’à 10 × 8."
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : 2 × … = 12",
+      "visualRows": [],
+      "choices": ["2", "6", "9"],
+      "answer": "6",
+      "correctFeedback": "Oui, 2 × 6 = 12.",
+      "retryFeedback": "Récite la table de 2 jusqu’à 12. Combien de fois as-tu ajouté 2 ?",
+      "variations": [
+        {
+          "prompt": "Complète : 5 × … = 15",
+          "visualRows": [],
+          "choices": ["1", "3", "6"],
+          "answer": "3",
+          "correctFeedback": "Oui, 5 × 3 = 15.",
+          "retryFeedback": "Récite la table de 5 jusqu’à 15. Combien de fois as-tu ajouté 5 ?"
+        },
+        {
+          "prompt": "Complète : 10 × … = 80",
+          "visualRows": [],
+          "choices": ["7", "8", "11"],
+          "answer": "8",
+          "correctFeedback": "Oui, 10 × 8 = 80.",
+          "retryFeedback": "Récite la table de 10 jusqu’à 80. Combien de fois as-tu ajouté 10 ?"
+        }
+      ]
+    },
+    {
+      "prompt": "Quel nombre est dans la table de 5 ?",
+      "visualRows": [],
+      "choices": ["33", "35", "37"],
+      "answer": "35",
+      "correctFeedback": "Oui, 35 est dans la table de 5.",
+      "retryFeedback": "Compte de 5 en 5. Quel nombre entends-tu ?",
+      "variations": [
+        {
+          "prompt": "Quel nombre est dans la table de 2 ?",
+          "visualRows": [],
+          "choices": ["11", "14", "15"],
+          "answer": "14",
+          "correctFeedback": "Oui, 14 est dans la table de 2.",
+          "retryFeedback": "Compte de 2 en 2. Quel nombre entends-tu ?"
+        },
+        {
+          "prompt": "Quel nombre est dans la table de 10 ?",
+          "visualRows": [],
+          "choices": ["56", "60", "61"],
+          "answer": "60",
+          "correctFeedback": "Oui, 60 est dans la table de 10.",
+          "retryFeedback": "Compte de 10 en 10. Quel nombre entends-tu ?"
+        }
+      ]
+    }
+  ]
+}

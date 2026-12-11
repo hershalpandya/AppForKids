@@ -1,0 +1,335 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "multiplication-9-problemes-sans-images",
+  "revision": 1,
+  "year": "P4",
+  "type": "tap-to-choose",
+  "title": "9. Problèmes sans images",
+  "objective": "Résoudre des problèmes de multiplication sans image, en une ou deux étapes.",
+  "instructions": "Lis le problème jusqu’au bout. Cherche le calcul. Touche la bonne réponse.",
+  "workedExample": "Exemple : un paquet a 6 biscuits. 4 paquets, c’est 4 × 6 = 24 biscuits.",
+  "completionMessage": "Bravo, tu as résolu des problèmes de multiplication sans image.",
+  "questionOrder": "shuffled",
+  "vocabularyVersion": 6,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["multiplication"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Une boite contient 6 œufs. Combien d’œufs y a-t-il dans 7 boites ?",
+      "visualRows": [],
+      "choices": ["13", "40", "42"],
+      "answer": "42",
+      "correctFeedback": "Oui, 7 × 6 = 42.",
+      "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+      "variations": [
+        {
+          "prompt": "Un paquet contient 8 biscuits. Combien de biscuits y a-t-il dans 5 paquets ?",
+          "visualRows": [],
+          "choices": ["13", "32", "40"],
+          "answer": "40",
+          "correctFeedback": "Oui, 5 × 8 = 40.",
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+        },
+        {
+          "prompt": "Une table a 4 pieds. Combien de pieds ont 9 tables ?",
+          "visualRows": [],
+          "choices": ["34", "35", "36"],
+          "answer": "36",
+          "correctFeedback": "Oui, 9 × 4 = 36.",
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+        }
+      ]
+    },
+    {
+      "prompt": "Une araignée a 8 pattes. Combien de pattes ont 6 araignées ?",
+      "visualRows": [],
+      "choices": ["14", "47", "48"],
+      "answer": "48",
+      "correctFeedback": "Oui, 6 × 8 = 48.",
+      "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+      "variations": [
+        {
+          "prompt": "Une semaine a 7 jours. Combien de jours y a-t-il dans 4 semaines ?",
+          "visualRows": [],
+          "choices": ["11", "21", "28"],
+          "answer": "28",
+          "correctFeedback": "Oui, 4 × 7 = 28.",
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+        },
+        {
+          "prompt": "Un vélo a 2 roues. Combien de roues ont 9 vélos ?",
+          "visualRows": [],
+          "choices": ["16", "17", "18"],
+          "answer": "18",
+          "correctFeedback": "Oui, 9 × 2 = 18.",
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+        }
+      ]
+    },
+    {
+      "prompt": "Un livre coûte 9 euros. Combien coûtent 6 livres ?",
+      "visualRows": [],
+      "choices": ["45", "53", "54"],
+      "answer": "54",
+      "correctFeedback": "Oui, 6 × 9 = 54 euros.",
+      "retryFeedback": "Chaque objet coûte le même prix. Combien d’objets ? Multiplie par le prix.",
+      "variations": [
+        {
+          "prompt": "Un ticket de bus coûte 3 euros. Combien coûtent 8 tickets ?",
+          "visualRows": [],
+          "choices": ["11", "22", "24"],
+          "answer": "24",
+          "correctFeedback": "Oui, 8 × 3 = 24 euros.",
+          "retryFeedback": "Chaque objet coûte le même prix. Combien d’objets ? Multiplie par le prix."
+        },
+        {
+          "prompt": "Une glace coûte 4 euros. Combien coûtent 7 glaces ?",
+          "visualRows": [],
+          "choices": ["24", "27", "28"],
+          "answer": "28",
+          "correctFeedback": "Oui, 7 × 4 = 28 euros.",
+          "retryFeedback": "Chaque objet coûte le même prix. Combien d’objets ? Multiplie par le prix."
+        }
+      ]
+    },
+    {
+      "prompt": "Il y a 5 rangées de 8 chaises. Quel calcul donne le nombre de chaises ?",
+      "visualRows": [],
+      "choices": ["5 × 8", "6 × 8", "5 + 8"],
+      "answer": "5 × 8",
+      "correctFeedback": "Oui, 5 × 8 = 40. On prend plusieurs fois le même nombre.",
+      "retryFeedback": "On a plusieurs fois le même nombre : c’est « fois ». Relis les deux nombres du problème.",
+      "variations": [
+        {
+          "prompt": "Un sac contient 7 billes. Quel calcul donne le nombre de billes dans 6 sacs ?",
+          "visualRows": [],
+          "choices": ["6 × 7", "7 × 7", "6 + 7"],
+          "answer": "6 × 7",
+          "correctFeedback": "Oui, 6 × 7 = 42. On prend plusieurs fois le même nombre.",
+          "retryFeedback": "On a plusieurs fois le même nombre : c’est « fois ». Relis les deux nombres du problème."
+        },
+        {
+          "prompt": "Une fleur a 5 pétales. Quel calcul donne le nombre de pétales de 9 fleurs ?",
+          "visualRows": [],
+          "choices": ["9 × 5", "8 × 5", "9 + 5"],
+          "answer": "9 × 5",
+          "correctFeedback": "Oui, 9 × 5 = 45. On prend plusieurs fois le même nombre.",
+          "retryFeedback": "On a plusieurs fois le même nombre : c’est « fois ». Relis les deux nombres du problème."
+        }
+      ]
+    },
+    {
+      "prompt": "La classe a 32 crayons. On fait des paquets de 4 crayons. Combien de paquets fait-on ?",
+      "visualRows": [],
+      "choices": ["7", "8", "28"],
+      "answer": "8",
+      "correctFeedback": "Oui, 8 × 4 = 32 : 8 paquets.",
+      "retryFeedback": "Combien de groupes de 4 ? Cherche : … × 4 = 32.",
+      "variations": [
+        {
+          "prompt": "Il y a 27 élèves. On fait des équipes de 3 élèves. Combien d’équipes y a-t-il ?",
+          "visualRows": [],
+          "choices": ["8", "9", "12"],
+          "answer": "9",
+          "correctFeedback": "Oui, 9 × 3 = 27 : 9 équipes.",
+          "retryFeedback": "Combien de groupes de 3 ? Cherche : … × 3 = 27."
+        },
+        {
+          "prompt": "Maman a 35 euros. Un livre coûte 5 euros. Combien de livres peut-elle acheter ?",
+          "visualRows": [],
+          "choices": ["5", "7", "9"],
+          "answer": "7",
+          "correctFeedback": "Oui, 7 × 5 = 35 : 7 livres.",
+          "retryFeedback": "Combien de groupes de 5 ? Cherche : … × 5 = 35."
+        }
+      ]
+    },
+    {
+      "prompt": "Il y a 6 rangées de 9 chaises. 5 chaises sont prises. Combien de chaises sont libres ?",
+      "visualRows": [],
+      "choices": ["49", "54", "59"],
+      "answer": "49",
+      "correctFeedback": "Oui, 6 × 9 = 54, et 54 − 5 = 49.",
+      "retryFeedback": "Fais le calcul en deux étapes. Commence par 6 × 9.",
+      "variations": [
+        {
+          "prompt": "Paul a 4 boites de 9 crayons. Il en donne 6. Combien de crayons lui reste-t-il ?",
+          "visualRows": [],
+          "choices": ["30", "31", "42"],
+          "answer": "30",
+          "correctFeedback": "Oui, 4 × 9 = 36, et 36 − 6 = 30.",
+          "retryFeedback": "Fais le calcul en deux étapes. Commence par 4 × 9."
+        },
+        {
+          "prompt": "Zoé a 5 boites de 8 perles. Elle en utilise 7. Combien de perles lui reste-t-il ?",
+          "visualRows": [],
+          "choices": ["33", "34", "47"],
+          "answer": "33",
+          "correctFeedback": "Oui, 5 × 8 = 40, et 40 − 7 = 33.",
+          "retryFeedback": "Fais le calcul en deux étapes. Commence par 5 × 8."
+        }
+      ]
+    },
+    {
+      "prompt": "Léon a 3 paquets de 8 cartes. Sa sœur a 2 paquets de 8 cartes. Combien de cartes ont-ils en tout ?",
+      "visualRows": [],
+      "choices": ["40", "43", "48"],
+      "answer": "40",
+      "correctFeedback": "Oui, 3 × 8 + 2 × 8 = 24 + 16 = 40.",
+      "retryFeedback": "Calcule 3 × 8 et 2 × 8, puis ajoute les deux.",
+      "variations": [
+        {
+          "prompt": "Il y a 4 bancs de 6 enfants et 3 bancs de 6 enfants. Combien d’enfants en tout ?",
+          "visualRows": [],
+          "choices": ["42", "43", "45"],
+          "answer": "42",
+          "correctFeedback": "Oui, 4 × 6 + 3 × 6 = 24 + 18 = 42.",
+          "retryFeedback": "Calcule 4 × 6 et 3 × 6, puis ajoute les deux."
+        },
+        {
+          "prompt": "Une boite contient 9 chocolats. Lina a 5 boites et Marc a 2 boites. Combien de chocolats en tout ?",
+          "visualRows": [],
+          "choices": ["63", "64", "65"],
+          "answer": "63",
+          "correctFeedback": "Oui, 5 × 9 + 2 × 9 = 45 + 18 = 63.",
+          "retryFeedback": "Calcule 5 × 9 et 2 × 9, puis ajoute les deux."
+        }
+      ]
+    },
+    {
+      "prompt": "Le produit de deux nombres est 36. L’un des facteurs est 9. Quel est l’autre facteur ?",
+      "visualRows": [],
+      "choices": ["2", "3", "4"],
+      "answer": "4",
+      "correctFeedback": "Oui, 9 × 4 = 36.",
+      "retryFeedback": "Le produit, c’est le résultat. Les facteurs sont les nombres qu’on multiplie. Cherche : 9 × … = 36.",
+      "variations": [
+        {
+          "prompt": "Le produit de deux nombres est 42. L’un des facteurs est 6. Quel est l’autre facteur ?",
+          "visualRows": [],
+          "choices": ["5", "6", "7"],
+          "answer": "7",
+          "correctFeedback": "Oui, 6 × 7 = 42.",
+          "retryFeedback": "Le produit, c’est le résultat. Les facteurs sont les nombres qu’on multiplie. Cherche : 6 × … = 42."
+        },
+        {
+          "prompt": "Le produit de deux nombres est 56. L’un des facteurs est 8. Quel est l’autre facteur ?",
+          "visualRows": [],
+          "choices": ["5", "6", "7"],
+          "answer": "7",
+          "correctFeedback": "Oui, 8 × 7 = 56.",
+          "retryFeedback": "Le produit, c’est le résultat. Les facteurs sont les nombres qu’on multiplie. Cherche : 8 × … = 56."
+        }
+      ]
+    },
+    {
+      "prompt": "Un jardin a 9 rangées de 7 salades. Combien de salades y a-t-il ?",
+      "visualRows": [],
+      "choices": ["56", "62", "63"],
+      "answer": "63",
+      "correctFeedback": "Oui, 9 × 7 = 63.",
+      "retryFeedback": "Combien de rangées ? Combien dans chaque rangée ? Multiplie ces deux nombres.",
+      "variations": [
+        {
+          "prompt": "Un immeuble a 8 étages. Chaque étage a 6 fenêtres. Combien de fenêtres y a-t-il ?",
+          "visualRows": [],
+          "choices": ["14", "46", "48"],
+          "answer": "48",
+          "correctFeedback": "Oui, 8 × 6 = 48.",
+          "retryFeedback": "Combien de rangées ? Combien dans chaque rangée ? Multiplie ces deux nombres."
+        },
+        {
+          "prompt": "Une boite a 7 rangées de 8 chocolats. Combien de chocolats y a-t-il ?",
+          "visualRows": [],
+          "choices": ["15", "55", "56"],
+          "answer": "56",
+          "correctFeedback": "Oui, 7 × 8 = 56.",
+          "retryFeedback": "Combien de rangées ? Combien dans chaque rangée ? Multiplie ces deux nombres."
+        }
+      ]
+    },
+    {
+      "prompt": "Une voiture a 4 roues. Combien de roues ont 8 voitures ?",
+      "visualRows": [],
+      "choices": ["32", "35", "36"],
+      "answer": "32",
+      "correctFeedback": "Oui, 8 × 4 = 32.",
+      "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+      "variations": [
+        {
+          "prompt": "Un trèfle a 3 feuilles. Combien de feuilles ont 9 trèfles ?",
+          "visualRows": [],
+          "choices": ["27", "28", "30"],
+          "answer": "27",
+          "correctFeedback": "Oui, 9 × 3 = 27.",
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+        },
+        {
+          "prompt": "Une main a 5 doigts. Combien de doigts ont 6 mains ?",
+          "visualRows": [],
+          "choices": ["30", "33", "35"],
+          "answer": "30",
+          "correctFeedback": "Oui, 6 × 5 = 30.",
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+        }
+      ]
+    },
+    {
+      "prompt": "Ana a 6 sachets de 7 bonbons. Tom a 4 bonbons de moins. Combien de bonbons a Tom ?",
+      "visualRows": [],
+      "choices": ["35", "38", "42"],
+      "answer": "38",
+      "correctFeedback": "Oui, 6 × 7 = 42, et 42 − 4 = 38.",
+      "retryFeedback": "Fais le calcul en deux étapes. Commence par 6 × 7.",
+      "variations": [
+        {
+          "prompt": "Un car a 9 rangées de 5 places. 4 places sont vides. Combien d’enfants y a-t-il dans le car ?",
+          "visualRows": [],
+          "choices": ["40", "41", "49"],
+          "answer": "41",
+          "correctFeedback": "Oui, 9 × 5 = 45, et 45 − 4 = 41.",
+          "retryFeedback": "Fais le calcul en deux étapes. Commence par 9 × 5."
+        },
+        {
+          "prompt": "Lucie achète 3 paquets de 8 gommes. Elle en perd 5. Combien de gommes lui reste-t-il ?",
+          "visualRows": [],
+          "choices": ["18", "19", "20"],
+          "answer": "19",
+          "correctFeedback": "Oui, 3 × 8 = 24, et 24 − 5 = 19.",
+          "retryFeedback": "Fais le calcul en deux étapes. Commence par 3 × 8."
+        }
+      ]
+    },
+    {
+      "prompt": "Combien de jours y a-t-il dans 9 semaines ?",
+      "visualRows": [],
+      "choices": ["63", "65", "72"],
+      "answer": "63",
+      "correctFeedback": "Oui, 9 × 7 = 63 jours.",
+      "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+      "variations": [
+        {
+          "prompt": "Un pack contient 4 yaourts. Combien de yaourts y a-t-il dans 6 packs ?",
+          "visualRows": [],
+          "choices": ["24", "25", "26"],
+          "answer": "24",
+          "correctFeedback": "Oui, 6 × 4 = 24.",
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+        },
+        {
+          "prompt": "Une boite de jus coûte 5 euros. Combien coûtent 8 boites ?",
+          "visualRows": [],
+          "choices": ["40", "41", "42"],
+          "answer": "40",
+          "correctFeedback": "Oui, 8 × 5 = 40 euros.",
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+        }
+      ]
+    }
+  ]
+}

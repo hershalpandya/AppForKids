@@ -1,0 +1,341 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "multiplication-7-problemes-en-images",
+  "revision": 1,
+  "year": "P3",
+  "type": "tap-to-choose",
+  "title": "7. Petits problèmes en images",
+  "objective": "Résoudre des problèmes de multiplication avec l’aide d’une image.",
+  "instructions": "Lis le problème. Regarde l’image : elle t’aide. Touche la bonne réponse.",
+  "workedExample": "Exemple : 4 assiettes de 3 chocolats, c’est 4 × 3 = 12 chocolats.",
+  "completionMessage": "Bravo, tu as résolu des problèmes de multiplication.",
+  "questionOrder": "shuffled",
+  "vocabularyVersion": 6,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["multiplication"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Mamie prépare 4 assiettes. Elle met 5 chocolats sur chaque assiette. Combien de chocolats y a-t-il en tout ?",
+      "visualRows": [],
+      "choices": ["18", "20", "22"],
+      "answer": "20",
+      "correctFeedback": "Oui, 4 × 5 = 20. Tu as trouvé 20 chocolats.",
+      "retryFeedback": "Regarde l’image. Combien d’assiettes ? Combien de chocolats sur chaque ? Multiplie ces deux nombres.",
+      "picture": {
+        "art": "diagrams/assiettes-4-de-5",
+        "description": "4 assiettes. Sur chaque assiette, 5 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Léo a 3 assiettes. Sur chaque assiette, il pose 6 chocolats. Combien de chocolats a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["17", "18", "20"],
+          "answer": "18",
+          "correctFeedback": "Oui, 3 × 6 = 18. Tu as trouvé 18 chocolats.",
+          "retryFeedback": "Regarde l’image. Combien d’assiettes ? Combien de chocolats sur chaque ? Multiplie ces deux nombres.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-6",
+            "description": "3 assiettes. Sur chaque assiette, 6 chocolats."
+          }
+        },
+        {
+          "prompt": "Pour la fête, Zoé remplit 5 assiettes avec 4 chocolats sur chacune. Combien de chocolats en tout ?",
+          "visualRows": [],
+          "choices": ["16", "20", "21"],
+          "answer": "20",
+          "correctFeedback": "Oui, 5 × 4 = 20. Tu as trouvé 20 chocolats.",
+          "retryFeedback": "Regarde l’image. Combien d’assiettes ? Combien de chocolats sur chaque ? Multiplie ces deux nombres.",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-4",
+            "description": "5 assiettes. Sur chaque assiette, 4 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Papa met 3 chocolats sur chacune de ses 6 assiettes. Combien de chocolats met-il ?",
+      "visualRows": [],
+      "choices": ["16", "18", "20"],
+      "answer": "18",
+      "correctFeedback": "Oui, 6 × 3 = 18. Tu as trouvé 18 chocolats.",
+      "retryFeedback": "Regarde l’image. Combien d’assiettes ? Combien de chocolats sur chaque ? Multiplie ces deux nombres.",
+      "picture": {
+        "art": "diagrams/assiettes-6-de-3",
+        "description": "6 assiettes. Sur chaque assiette, 3 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 4 assiettes sur la table, avec 4 chocolats sur chacune. Combien de chocolats y a-t-il ?",
+          "visualRows": [],
+          "choices": ["15", "16", "17"],
+          "answer": "16",
+          "correctFeedback": "Oui, 4 × 4 = 16. Tu as trouvé 16 chocolats.",
+          "retryFeedback": "Regarde l’image. Combien d’assiettes ? Combien de chocolats sur chaque ? Multiplie ces deux nombres.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-4",
+            "description": "4 assiettes. Sur chaque assiette, 4 chocolats."
+          }
+        },
+        {
+          "prompt": "Sami a 3 assiettes. Il met 7 chocolats sur chaque assiette. Combien de chocolats en tout ?",
+          "visualRows": [],
+          "choices": ["19", "21", "23"],
+          "answer": "21",
+          "correctFeedback": "Oui, 3 × 7 = 21. Tu as trouvé 21 chocolats.",
+          "retryFeedback": "Regarde l’image. Combien d’assiettes ? Combien de chocolats sur chaque ? Multiplie ces deux nombres.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-7",
+            "description": "3 assiettes. Sur chaque assiette, 7 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Nina prépare 2 assiettes de 9 chocolats. Combien de chocolats lui faut-il ?",
+      "visualRows": [],
+      "choices": ["18", "20", "27"],
+      "answer": "18",
+      "correctFeedback": "Oui, 2 × 9 = 18. Tu as trouvé 18 chocolats.",
+      "retryFeedback": "Regarde l’image. Combien d’assiettes ? Combien de chocolats sur chaque ? Multiplie ces deux nombres.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-9",
+        "description": "2 assiettes. Sur chaque assiette, 9 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Le boulanger pose 3 chocolats sur chacune de ses 5 assiettes. Combien de chocolats pose-t-il ?",
+          "visualRows": [],
+          "choices": ["15", "17", "20"],
+          "answer": "15",
+          "correctFeedback": "Oui, 5 × 3 = 15. Tu as trouvé 15 chocolats.",
+          "retryFeedback": "Regarde l’image. Combien d’assiettes ? Combien de chocolats sur chaque ? Multiplie ces deux nombres.",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-3",
+            "description": "5 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        },
+        {
+          "prompt": "Tom range 6 chocolats sur chaque assiette. Il a 4 assiettes. Combien de chocolats range-t-il ?",
+          "visualRows": [],
+          "choices": ["24", "26", "27"],
+          "answer": "24",
+          "correctFeedback": "Oui, 4 × 6 = 24. Tu as trouvé 24 chocolats.",
+          "retryFeedback": "Regarde l’image. Combien d’assiettes ? Combien de chocolats sur chaque ? Multiplie ces deux nombres.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-6",
+            "description": "4 assiettes. Sur chaque assiette, 6 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Lou a 3 assiettes avec 5 chocolats sur chacune. Quel calcul donne le nombre de chocolats ?",
+      "visualRows": [],
+      "choices": ["4 × 5", "3 × 5", "3 + 5"],
+      "answer": "3 × 5",
+      "correctFeedback": "Oui, 3 assiettes de 5 : 3 × 5 = 15.",
+      "retryFeedback": "On prend plusieurs fois le même nombre : c’est « fois ». Relis combien d’assiettes il y a.",
+      "picture": {
+        "art": "diagrams/assiettes-3-de-5",
+        "description": "Des assiettes avec des chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 4 assiettes. Sur chaque assiette, il y a 3 chocolats. Quel calcul faut-il faire ?",
+          "visualRows": [],
+          "choices": ["4 + 3", "4 × 3", "5 × 3"],
+          "answer": "4 × 3",
+          "correctFeedback": "Oui, 4 assiettes de 3 : 4 × 3 = 12.",
+          "retryFeedback": "On prend plusieurs fois le même nombre : c’est « fois ». Relis combien d’assiettes il y a.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-3",
+            "description": "Des assiettes avec des chocolats."
+          }
+        },
+        {
+          "prompt": "Malo pose 6 chocolats sur chacune de ses 2 assiettes. Quel calcul donne le total ?",
+          "visualRows": [],
+          "choices": ["3 × 6", "2 × 6", "2 + 6"],
+          "answer": "2 × 6",
+          "correctFeedback": "Oui, 2 assiettes de 6 : 2 × 6 = 12.",
+          "retryFeedback": "On prend plusieurs fois le même nombre : c’est « fois ». Relis combien d’assiettes il y a.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-6",
+            "description": "Des assiettes avec des chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Maman a 12 chocolats. Elle met 3 chocolats sur chaque assiette. Combien d’assiettes remplit-elle ?",
+      "visualRows": [],
+      "choices": ["2", "3", "4"],
+      "answer": "4",
+      "correctFeedback": "Oui, 4 × 3 = 12. Il faut 4 assiettes.",
+      "retryFeedback": "Compte de 3 en 3 jusqu’à 12. Chaque fois, c’est une assiette.",
+      "variations": [
+        {
+          "prompt": "Il y a 15 chocolats. On en pose 5 sur chaque assiette. Combien d’assiettes faut-il ?",
+          "visualRows": [],
+          "choices": ["1", "2", "3"],
+          "answer": "3",
+          "correctFeedback": "Oui, 3 × 5 = 15. Il faut 3 assiettes.",
+          "retryFeedback": "Compte de 5 en 5 jusqu’à 15. Chaque fois, c’est une assiette."
+        },
+        {
+          "prompt": "Jade a 10 chocolats. Elle en met 2 sur chaque assiette. Combien d’assiettes lui faut-il ?",
+          "visualRows": [],
+          "choices": ["2", "4", "5"],
+          "answer": "5",
+          "correctFeedback": "Oui, 5 × 2 = 10. Il faut 5 assiettes.",
+          "retryFeedback": "Compte de 2 en 2 jusqu’à 10. Chaque fois, c’est une assiette."
+        }
+      ]
+    },
+    {
+      "prompt": "Il y a 12 chocolats sur 3 assiettes, avec le même nombre sur chaque. Combien de chocolats sur chaque assiette ?",
+      "visualRows": [],
+      "choices": ["3", "4", "6"],
+      "answer": "4",
+      "correctFeedback": "Oui, 3 × 4 = 12. Il y a 4 chocolats sur chaque assiette.",
+      "retryFeedback": "Cherche dans la table de 3 : 3 × … = 12.",
+      "variations": [
+        {
+          "prompt": "Eva partage 20 chocolats sur 4 assiettes, autant sur chaque. Combien de chocolats sur chaque assiette ?",
+          "visualRows": [],
+          "choices": ["3", "5", "6"],
+          "answer": "5",
+          "correctFeedback": "Oui, 4 × 5 = 20. Il y a 5 chocolats sur chaque assiette.",
+          "retryFeedback": "Cherche dans la table de 4 : 4 × … = 20."
+        },
+        {
+          "prompt": "Il y a 14 chocolats sur 2 assiettes, autant sur chaque assiette. Combien y en a-t-il sur une assiette ?",
+          "visualRows": [],
+          "choices": ["2", "7", "9"],
+          "answer": "7",
+          "correctFeedback": "Oui, 2 × 7 = 14. Il y a 7 chocolats sur chaque assiette.",
+          "retryFeedback": "Cherche dans la table de 2 : 2 × … = 14."
+        }
+      ]
+    },
+    {
+      "prompt": "Il y a 4 assiettes de 3 chocolats. On ajoute une assiette de 3. Combien de chocolats en tout ?",
+      "visualRows": [],
+      "choices": ["12", "13", "15"],
+      "answer": "15",
+      "correctFeedback": "Oui, 4 × 3 = 12, et 12 + 3 = 15.",
+      "retryFeedback": "Calcule d’abord 4 × 3. Ajoute ensuite l’assiette verte.",
+      "picture": {
+        "art": "diagrams/assiettes-5-de-3-une-nouvelle",
+        "description": "5 assiettes. Sur chaque assiette, 3 chocolats. La dernière assiette a un bord vert."
+      },
+      "variations": [
+        {
+          "prompt": "Ali a 5 assiettes de 2 chocolats. Il ajoute une assiette de 2. Combien a-t-il de chocolats ?",
+          "visualRows": [],
+          "choices": ["8", "11", "12"],
+          "answer": "12",
+          "correctFeedback": "Oui, 5 × 2 = 10, et 10 + 2 = 12.",
+          "retryFeedback": "Calcule d’abord 5 × 2. Ajoute ensuite l’assiette verte.",
+          "picture": {
+            "art": "diagrams/assiettes-6-de-2-une-nouvelle",
+            "description": "6 assiettes. Sur chaque assiette, 2 chocolats. La dernière assiette a un bord vert."
+          }
+        },
+        {
+          "prompt": "Rose prépare 3 assiettes de 5 chocolats, puis une assiette de 5 de plus. Combien de chocolats en tout ?",
+          "visualRows": [],
+          "choices": ["9", "19", "20"],
+          "answer": "20",
+          "correctFeedback": "Oui, 3 × 5 = 15, et 15 + 5 = 20.",
+          "retryFeedback": "Calcule d’abord 3 × 5. Ajoute ensuite l’assiette verte.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-5-une-nouvelle",
+            "description": "4 assiettes. Sur chaque assiette, 5 chocolats. La dernière assiette a un bord vert."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Léa a 2 assiettes de 3 chocolats. Max en a deux fois plus. Combien de chocolats a Max ?",
+      "visualRows": [],
+      "choices": ["12", "14", "15"],
+      "answer": "12",
+      "correctFeedback": "Oui, 2 × 3 = 6, et le double de 6, c’est 12.",
+      "retryFeedback": "Calcule d’abord 2 × 3. Prends ensuite le double.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-3",
+        "description": "2 assiettes. Sur chaque assiette, 3 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Sur la table, il y a 3 assiettes de 2 chocolats. Dans la cuisine, il y a le double de chocolats. Combien de chocolats dans la cuisine ?",
+          "visualRows": [],
+          "choices": ["12", "14", "15"],
+          "answer": "12",
+          "correctFeedback": "Oui, 3 × 2 = 6, et le double de 6, c’est 12.",
+          "retryFeedback": "Calcule d’abord 3 × 2. Prends ensuite le double.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-2",
+            "description": "3 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        },
+        {
+          "prompt": "Hugo a 2 assiettes de 5 chocolats. Inès a le double. Combien de chocolats a Inès ?",
+          "visualRows": [],
+          "choices": ["20", "22", "23"],
+          "answer": "20",
+          "correctFeedback": "Oui, 2 × 5 = 10, et le double de 10, c’est 20.",
+          "retryFeedback": "Calcule d’abord 2 × 5. Prends ensuite le double.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-5",
+            "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Mia a 3 assiettes de 4 chocolats. Elle en mange 2. Combien de chocolats reste-t-il ?",
+      "visualRows": [],
+      "choices": ["8", "9", "10"],
+      "answer": "10",
+      "correctFeedback": "Oui, 3 × 4 = 12, et 12 − 2 = 10.",
+      "retryFeedback": "Calcule d’abord tous les chocolats : 3 × 4. Enlève ensuite ceux qui sont partis.",
+      "picture": {
+        "art": "diagrams/assiettes-3-de-4",
+        "description": "3 assiettes. Sur chaque assiette, 4 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Il y a 4 assiettes de 5 chocolats. Papa en mange 3. Combien de chocolats reste-t-il ?",
+          "visualRows": [],
+          "choices": ["15", "16", "17"],
+          "answer": "17",
+          "correctFeedback": "Oui, 4 × 5 = 20, et 20 − 3 = 17.",
+          "retryFeedback": "Calcule d’abord tous les chocolats : 4 × 5. Enlève ensuite ceux qui sont partis.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-5",
+            "description": "4 assiettes. Sur chaque assiette, 5 chocolats."
+          }
+        },
+        {
+          "prompt": "Noé prépare 2 assiettes de 6 chocolats. Il en donne 4 à son ami. Combien lui en reste-t-il ?",
+          "visualRows": [],
+          "choices": ["6", "7", "8"],
+          "answer": "8",
+          "correctFeedback": "Oui, 2 × 6 = 12, et 12 − 4 = 8.",
+          "retryFeedback": "Calcule d’abord tous les chocolats : 2 × 6. Enlève ensuite ceux qui sont partis.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-6",
+            "description": "2 assiettes. Sur chaque assiette, 6 chocolats."
+          }
+        }
+      ]
+    }
+  ]
+}

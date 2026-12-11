@@ -1,0 +1,403 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "multiplication-1-des-assiettes",
+  "revision": 1,
+  "year": "P1",
+  "type": "tap-to-choose",
+  "title": "1. Des assiettes de chocolats",
+  "objective": "Compter des paquets égaux : des assiettes avec le même nombre de chocolats.",
+  "instructions": "Regarde les assiettes. Touche la bonne réponse.",
+  "workedExample": "Exemple : 2 assiettes, 3 chocolats sur chaque. 3 + 3 = 6 chocolats.",
+  "completionMessage": "Bravo, tu as compté des assiettes de chocolats.",
+  "questionOrder": "fixed",
+  "vocabularyVersion": 6,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["multiplication"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Combien d’assiettes vois-tu ?",
+      "visualRows": [],
+      "choices": ["1", "3", "5"],
+      "answer": "3",
+      "correctFeedback": "Oui, il y a 3 assiettes. Tu as compté chaque assiette.",
+      "retryFeedback": "Pose ton doigt sur chaque assiette et compte.",
+      "picture": {
+        "art": "diagrams/assiettes-3-de-2",
+        "description": "Des assiettes. Sur chaque assiette, 2 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Combien d’assiettes vois-tu ?",
+          "visualRows": [],
+          "choices": ["1", "2", "3"],
+          "answer": "2",
+          "correctFeedback": "Oui, il y a 2 assiettes. Tu as compté chaque assiette.",
+          "retryFeedback": "Pose ton doigt sur chaque assiette et compte.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-4",
+            "description": "Des assiettes. Sur chaque assiette, 4 chocolats."
+          }
+        },
+        {
+          "prompt": "Combien d’assiettes vois-tu ?",
+          "visualRows": [],
+          "choices": ["2", "4", "6"],
+          "answer": "4",
+          "correctFeedback": "Oui, il y a 4 assiettes. Tu as compté chaque assiette.",
+          "retryFeedback": "Pose ton doigt sur chaque assiette et compte.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-3",
+            "description": "Des assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Combien de chocolats y a-t-il sur chaque assiette ?",
+      "visualRows": [],
+      "choices": ["3", "5", "6"],
+      "answer": "3",
+      "correctFeedback": "Oui, 3 chocolats sur chaque assiette. Toutes les assiettes ont le même nombre.",
+      "retryFeedback": "Regarde une seule assiette. Compte ses chocolats.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-3",
+        "description": "2 assiettes avec le même nombre de chocolats sur chaque."
+      },
+      "variations": [
+        {
+          "prompt": "Combien de chocolats y a-t-il sur chaque assiette ?",
+          "visualRows": [],
+          "choices": ["4", "6", "12"],
+          "answer": "4",
+          "correctFeedback": "Oui, 4 chocolats sur chaque assiette. Toutes les assiettes ont le même nombre.",
+          "retryFeedback": "Regarde une seule assiette. Compte ses chocolats.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-4",
+            "description": "3 assiettes avec le même nombre de chocolats sur chaque."
+          }
+        },
+        {
+          "prompt": "Combien de chocolats y a-t-il sur chaque assiette ?",
+          "visualRows": [],
+          "choices": ["2", "4", "8"],
+          "answer": "2",
+          "correctFeedback": "Oui, 2 chocolats sur chaque assiette. Toutes les assiettes ont le même nombre.",
+          "retryFeedback": "Regarde une seule assiette. Compte ses chocolats.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-2",
+            "description": "4 assiettes avec le même nombre de chocolats sur chaque."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Combien de chocolats y a-t-il en tout ?",
+      "visualRows": [],
+      "choices": ["2", "3", "4"],
+      "answer": "4",
+      "correctFeedback": "Oui, 2 + 2 = 4. Tu as compté tous les chocolats.",
+      "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-2",
+        "description": "2 assiettes. Sur chaque assiette, 2 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Combien de chocolats y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["3", "5", "6"],
+          "answer": "6",
+          "correctFeedback": "Oui, 3 + 3 = 6. Tu as compté tous les chocolats.",
+          "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-3",
+            "description": "2 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        },
+        {
+          "prompt": "Combien de chocolats y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["4", "5", "6"],
+          "answer": "6",
+          "correctFeedback": "Oui, 2 + 2 + 2 = 6. Tu as compté tous les chocolats.",
+          "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-2",
+            "description": "3 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Combien de chocolats y a-t-il en tout ?",
+      "visualRows": [],
+      "choices": ["8", "11", "12"],
+      "answer": "8",
+      "correctFeedback": "Oui, 4 + 4 = 8. Tu as compté tous les chocolats.",
+      "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-4",
+        "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Combien de chocolats y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["9", "10", "12"],
+          "answer": "9",
+          "correctFeedback": "Oui, 3 + 3 + 3 = 9. Tu as compté tous les chocolats.",
+          "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-3",
+            "description": "3 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        },
+        {
+          "prompt": "Combien de chocolats y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["8", "10", "12"],
+          "answer": "8",
+          "correctFeedback": "Oui, 2 + 2 + 2 + 2 = 8. Tu as compté tous les chocolats.",
+          "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-2",
+            "description": "4 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Quelle addition va avec les assiettes ?",
+      "visualRows": [],
+      "choices": ["2 + 3", "3 + 3", "3 + 3 + 3"],
+      "answer": "3 + 3",
+      "correctFeedback": "Oui, 2 assiettes de 3 : 3 + 3.",
+      "retryFeedback": "Pour chaque assiette, il faut un nombre. Compte les assiettes.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-3",
+        "description": "Des assiettes avec des chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle addition va avec les assiettes ?",
+          "visualRows": [],
+          "choices": ["2 + 2", "2 + 2 + 2", "3 + 2"],
+          "answer": "2 + 2 + 2",
+          "correctFeedback": "Oui, 3 assiettes de 2 : 2 + 2 + 2.",
+          "retryFeedback": "Pour chaque assiette, il faut un nombre. Compte les assiettes.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-2",
+            "description": "Des assiettes avec des chocolats."
+          }
+        },
+        {
+          "prompt": "Quelle addition va avec les assiettes ?",
+          "visualRows": [],
+          "choices": ["4 + 4 + 4", "4 + 4", "2 + 4"],
+          "answer": "4 + 4",
+          "correctFeedback": "Oui, 2 assiettes de 4 : 4 + 4.",
+          "retryFeedback": "Pour chaque assiette, il faut un nombre. Compte les assiettes.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-4",
+            "description": "Des assiettes avec des chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Combien font 5 + 5 ?",
+      "visualRows": [],
+      "choices": ["7", "9", "10"],
+      "answer": "10",
+      "correctFeedback": "Oui, 5 + 5 = 10. Les assiettes le montrent.",
+      "retryFeedback": "Compte les chocolats sur les assiettes pour trouver la somme.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-5",
+        "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Combien font 3 + 3 + 3 ?",
+          "visualRows": [],
+          "choices": ["7", "8", "9"],
+          "answer": "9",
+          "correctFeedback": "Oui, 3 + 3 + 3 = 9. Les assiettes le montrent.",
+          "retryFeedback": "Compte les chocolats sur les assiettes pour trouver la somme.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-3",
+            "description": "3 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        },
+        {
+          "prompt": "Combien font 2 + 2 + 2 + 2 ?",
+          "visualRows": [],
+          "choices": ["6", "7", "8"],
+          "answer": "8",
+          "correctFeedback": "Oui, 2 + 2 + 2 + 2 = 8. Les assiettes le montrent.",
+          "retryFeedback": "Compte les chocolats sur les assiettes pour trouver la somme.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-2",
+            "description": "4 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Combien de chocolats y a-t-il en tout ?",
+      "visualRows": [],
+      "choices": ["10", "12", "13"],
+      "answer": "10",
+      "correctFeedback": "Oui, 5 + 5 = 10. Tu as compté tous les chocolats.",
+      "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+      "picture": {
+        "art": "diagrams/assiettes-2-de-5",
+        "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Combien de chocolats y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["10", "12", "13"],
+          "answer": "10",
+          "correctFeedback": "Oui, 2 + 2 + 2 + 2 + 2 = 10. Tu as compté tous les chocolats.",
+          "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-2",
+            "description": "5 assiettes. Sur chaque assiette, 2 chocolats."
+          }
+        },
+        {
+          "prompt": "Combien de chocolats y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["12", "13", "16"],
+          "answer": "12",
+          "correctFeedback": "Oui, 3 + 3 + 3 + 3 = 12. Tu as compté tous les chocolats.",
+          "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-3",
+            "description": "4 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Quelle addition va avec les assiettes ?",
+      "visualRows": [],
+      "choices": ["4 + 2", "2 + 2 + 2 + 2", "2 + 2 + 2"],
+      "answer": "2 + 2 + 2 + 2",
+      "correctFeedback": "Oui, 4 assiettes de 2 : 2 + 2 + 2 + 2.",
+      "retryFeedback": "Compte les assiettes. Il faut un nombre pour chaque assiette.",
+      "picture": {
+        "art": "diagrams/assiettes-4-de-2",
+        "description": "Des assiettes avec des chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Quelle addition va avec les assiettes ?",
+          "visualRows": [],
+          "choices": ["3 + 4", "4 + 4 + 4", "4 + 4"],
+          "answer": "4 + 4 + 4",
+          "correctFeedback": "Oui, 3 assiettes de 4 : 4 + 4 + 4.",
+          "retryFeedback": "Compte les assiettes. Il faut un nombre pour chaque assiette.",
+          "picture": {
+            "art": "diagrams/assiettes-3-de-4",
+            "description": "Des assiettes avec des chocolats."
+          }
+        },
+        {
+          "prompt": "Quelle addition va avec les assiettes ?",
+          "visualRows": [],
+          "choices": ["5 + 5 + 5", "5 + 5", "2 + 5"],
+          "answer": "5 + 5",
+          "correctFeedback": "Oui, 2 assiettes de 5 : 5 + 5.",
+          "retryFeedback": "Compte les assiettes. Il faut un nombre pour chaque assiette.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-5",
+            "description": "Des assiettes avec des chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Combien de chocolats y a-t-il en tout ?",
+      "visualRows": [],
+      "choices": ["15", "18", "20"],
+      "answer": "15",
+      "correctFeedback": "Oui, 5 + 5 + 5 = 15. Tu as compté assiette par assiette.",
+      "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+      "picture": {
+        "art": "diagrams/assiettes-3-de-5",
+        "description": "3 assiettes. Sur chaque assiette, 5 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Combien de chocolats y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["16", "19", "20"],
+          "answer": "16",
+          "correctFeedback": "Oui, 4 + 4 + 4 + 4 = 16. Tu as compté assiette par assiette.",
+          "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+          "picture": {
+            "art": "diagrams/assiettes-4-de-4",
+            "description": "4 assiettes. Sur chaque assiette, 4 chocolats."
+          }
+        },
+        {
+          "prompt": "Combien de chocolats y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["15", "16", "18"],
+          "answer": "15",
+          "correctFeedback": "Oui, 3 + 3 + 3 + 3 + 3 = 15. Tu as compté assiette par assiette.",
+          "retryFeedback": "Compte les chocolats d’une assiette, puis continue sur l’assiette suivante.",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-3",
+            "description": "5 assiettes. Sur chaque assiette, 3 chocolats."
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Combien de chocolats y a-t-il en tout ?",
+      "visualRows": [],
+      "choices": ["20", "23", "25"],
+      "answer": "20",
+      "correctFeedback": "Oui, 5 + 5 + 5 + 5 = 20. Tu as compté assiette par assiette.",
+      "retryFeedback": "Compte les chocolats d’une assiette. Ajoute ensuite ceux des autres assiettes.",
+      "picture": {
+        "art": "diagrams/assiettes-4-de-5",
+        "description": "4 assiettes. Sur chaque assiette, 5 chocolats."
+      },
+      "variations": [
+        {
+          "prompt": "Combien de chocolats y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["20", "21", "25"],
+          "answer": "20",
+          "correctFeedback": "Oui, 4 + 4 + 4 + 4 + 4 = 20. Tu as compté assiette par assiette.",
+          "retryFeedback": "Compte les chocolats d’une assiette. Ajoute ensuite ceux des autres assiettes.",
+          "picture": {
+            "art": "diagrams/assiettes-5-de-4",
+            "description": "5 assiettes. Sur chaque assiette, 4 chocolats."
+          }
+        },
+        {
+          "prompt": "Combien de chocolats y a-t-il en tout ?",
+          "visualRows": [],
+          "choices": ["18", "19", "21"],
+          "answer": "18",
+          "correctFeedback": "Oui, 9 + 9 = 18. Tu as compté assiette par assiette.",
+          "retryFeedback": "Compte les chocolats d’une assiette. Ajoute ensuite ceux des autres assiettes.",
+          "picture": {
+            "art": "diagrams/assiettes-2-de-9",
+            "description": "2 assiettes. Sur chaque assiette, 9 chocolats."
+          }
+        }
+      ]
+    }
+  ]
+}

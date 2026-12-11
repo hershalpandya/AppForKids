@@ -1,0 +1,309 @@
+{
+  "app": "petits-pas",
+  "schemaVersion": 2,
+  "id": "multiplication-8-les-tables-de-7-8-9",
+  "revision": 1,
+  "year": "P4",
+  "type": "tap-to-choose",
+  "title": "8. Les tables de 7, 8 et 9",
+  "objective": "Retrouver les tables de 7, 8 et 9 avec les tables connues : double, 10 moins 1, 5 plus 2.",
+  "instructions": "Lis le calcul. Sers-toi des tables que tu connais. Touche la bonne réponse.",
+  "workedExample": "Exemple : 10 × 6 = 60, donc 9 × 6 = 60 − 6 = 54",
+  "completionMessage": "Bravo, tu as calculé avec les tables de 7, 8 et 9.",
+  "questionOrder": "shuffled",
+  "vocabularyVersion": 6,
+  "classification": [
+    {
+      "subject": "mathematics",
+      "topics": ["multiplication"]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "7 × 5 = 35. Combien font 7 × 6 ?",
+      "visualRows": [],
+      "choices": ["40", "41", "42"],
+      "answer": "42",
+      "correctFeedback": "Oui, 35 + 7 = 42.",
+      "retryFeedback": "Un chocolat de plus sur chacune des 7 assiettes : ajoute 7 à 35.",
+      "variations": [
+        {
+          "prompt": "7 × 6 = 42. Combien font 7 × 7 ?",
+          "visualRows": [],
+          "choices": ["47", "48", "49"],
+          "answer": "49",
+          "correctFeedback": "Oui, 42 + 7 = 49.",
+          "retryFeedback": "Un chocolat de plus sur chacune des 7 assiettes : ajoute 7 à 42."
+        },
+        {
+          "prompt": "7 × 8 = 56. Combien font 7 × 9 ?",
+          "visualRows": [],
+          "choices": ["61", "62", "63"],
+          "answer": "63",
+          "correctFeedback": "Oui, 56 + 7 = 63.",
+          "retryFeedback": "Un chocolat de plus sur chacune des 7 assiettes : ajoute 7 à 56."
+        }
+      ]
+    },
+    {
+      "prompt": "8 × 4 = 32. Combien font 8 × 5 ?",
+      "visualRows": [],
+      "choices": ["40", "41", "42"],
+      "answer": "40",
+      "correctFeedback": "Oui, 32 + 8 = 40.",
+      "retryFeedback": "Un chocolat de plus sur chacune des 8 assiettes : ajoute 8 à 32.",
+      "variations": [
+        {
+          "prompt": "8 × 6 = 48. Combien font 8 × 7 ?",
+          "visualRows": [],
+          "choices": ["56", "57", "58"],
+          "answer": "56",
+          "correctFeedback": "Oui, 48 + 8 = 56.",
+          "retryFeedback": "Un chocolat de plus sur chacune des 8 assiettes : ajoute 8 à 48."
+        },
+        {
+          "prompt": "8 × 7 = 56. Combien font 8 × 8 ?",
+          "visualRows": [],
+          "choices": ["64", "65", "67"],
+          "answer": "64",
+          "correctFeedback": "Oui, 56 + 8 = 64.",
+          "retryFeedback": "Un chocolat de plus sur chacune des 8 assiettes : ajoute 8 à 56."
+        }
+      ]
+    },
+    {
+      "prompt": "9 × 3 = 27. Combien font 9 × 4 ?",
+      "visualRows": [],
+      "choices": ["34", "35", "36"],
+      "answer": "36",
+      "correctFeedback": "Oui, 27 + 9 = 36.",
+      "retryFeedback": "Un chocolat de plus sur chacune des 9 assiettes : ajoute 9 à 27.",
+      "variations": [
+        {
+          "prompt": "9 × 6 = 54. Combien font 9 × 7 ?",
+          "visualRows": [],
+          "choices": ["55", "62", "63"],
+          "answer": "63",
+          "correctFeedback": "Oui, 54 + 9 = 63.",
+          "retryFeedback": "Un chocolat de plus sur chacune des 9 assiettes : ajoute 9 à 54."
+        },
+        {
+          "prompt": "9 × 8 = 72. Combien font 9 × 9 ?",
+          "visualRows": [],
+          "choices": ["73", "79", "81"],
+          "answer": "81",
+          "correctFeedback": "Oui, 72 + 9 = 81.",
+          "retryFeedback": "Un chocolat de plus sur chacune des 9 assiettes : ajoute 9 à 72."
+        }
+      ]
+    },
+    {
+      "prompt": "4 × 3 = 12. 8 × 3, c’est le double. Combien font 8 × 3 ?",
+      "visualRows": [],
+      "choices": ["22", "24", "27"],
+      "answer": "24",
+      "correctFeedback": "Oui, 12 + 12 = 24.",
+      "retryFeedback": "Prends 2 fois 12 : 12 + 12.",
+      "variations": [
+        {
+          "prompt": "4 × 6 = 24. 8 × 6, c’est le double. Combien font 8 × 6 ?",
+          "visualRows": [],
+          "choices": ["46", "48", "51"],
+          "answer": "48",
+          "correctFeedback": "Oui, 24 + 24 = 48.",
+          "retryFeedback": "Prends 2 fois 24 : 24 + 24."
+        },
+        {
+          "prompt": "4 × 9 = 36. 8 × 9, c’est le double. Combien font 8 × 9 ?",
+          "visualRows": [],
+          "choices": ["54", "72", "75"],
+          "answer": "72",
+          "correctFeedback": "Oui, 36 + 36 = 72.",
+          "retryFeedback": "Prends 2 fois 36 : 36 + 36."
+        }
+      ]
+    },
+    {
+      "prompt": "10 × 2 = 20. 9 × 2, c’est une assiette de 2 en moins. Combien font 9 × 2 ?",
+      "visualRows": [],
+      "choices": ["16", "18", "21"],
+      "answer": "18",
+      "correctFeedback": "Oui, 20 − 2 = 18.",
+      "retryFeedback": "Enlève une assiette de 2 : calcule 20 − 2.",
+      "variations": [
+        {
+          "prompt": "10 × 3 = 30. 9 × 3, c’est une assiette de 3 en moins. Combien font 9 × 3 ?",
+          "visualRows": [],
+          "choices": ["24", "27", "29"],
+          "answer": "27",
+          "correctFeedback": "Oui, 30 − 3 = 27.",
+          "retryFeedback": "Enlève une assiette de 3 : calcule 30 − 3."
+        },
+        {
+          "prompt": "10 × 6 = 60. 9 × 6, c’est une assiette de 6 en moins. Combien font 9 × 6 ?",
+          "visualRows": [],
+          "choices": ["53", "54", "57"],
+          "answer": "54",
+          "correctFeedback": "Oui, 60 − 6 = 54.",
+          "retryFeedback": "Enlève une assiette de 6 : calcule 60 − 6."
+        }
+      ]
+    },
+    {
+      "prompt": "5 × 3 = 15 et 2 × 3 = 6. Combien font 7 × 3 ?",
+      "visualRows": [],
+      "choices": ["19", "21", "23"],
+      "answer": "21",
+      "correctFeedback": "Oui, 5 assiettes et 2 assiettes font 7 assiettes : 15 + 6 = 21.",
+      "retryFeedback": "7, c’est 5 + 2. Ajoute 15 et 6.",
+      "variations": [
+        {
+          "prompt": "5 × 4 = 20 et 2 × 4 = 8. Combien font 7 × 4 ?",
+          "visualRows": [],
+          "choices": ["24", "28", "31"],
+          "answer": "28",
+          "correctFeedback": "Oui, 5 assiettes et 2 assiettes font 7 assiettes : 20 + 8 = 28.",
+          "retryFeedback": "7, c’est 5 + 2. Ajoute 20 et 8."
+        },
+        {
+          "prompt": "5 × 5 = 25 et 2 × 5 = 10. Combien font 7 × 5 ?",
+          "visualRows": [],
+          "choices": ["27", "35", "37"],
+          "answer": "35",
+          "correctFeedback": "Oui, 5 assiettes et 2 assiettes font 7 assiettes : 25 + 10 = 35.",
+          "retryFeedback": "7, c’est 5 + 2. Ajoute 25 et 10."
+        }
+      ]
+    },
+    {
+      "prompt": "Quel est le produit de 7 × 10 ?",
+      "visualRows": [],
+      "choices": ["17", "68", "70"],
+      "answer": "70",
+      "correctFeedback": "Oui, le produit, c’est le résultat de la multiplication : 7 × 10 = 70.",
+      "retryFeedback": "Le produit, c’est le résultat de la multiplication. Récite la table de 7.",
+      "variations": [
+        {
+          "prompt": "Quel est le produit de 8 × 10 ?",
+          "visualRows": [],
+          "choices": ["18", "79", "80"],
+          "answer": "80",
+          "correctFeedback": "Oui, le produit, c’est le résultat de la multiplication : 8 × 10 = 80.",
+          "retryFeedback": "Le produit, c’est le résultat de la multiplication. Récite la table de 8."
+        },
+        {
+          "prompt": "Quel est le produit de 9 × 10 ?",
+          "visualRows": [],
+          "choices": ["19", "80", "90"],
+          "answer": "90",
+          "correctFeedback": "Oui, le produit, c’est le résultat de la multiplication : 9 × 10 = 90.",
+          "retryFeedback": "Le produit, c’est le résultat de la multiplication. Récite la table de 9."
+        }
+      ]
+    },
+    {
+      "prompt": "Complète : 7 × … = 14",
+      "visualRows": [],
+      "choices": ["1", "2", "3"],
+      "answer": "2",
+      "correctFeedback": "Oui, 7 × 2 = 14.",
+      "retryFeedback": "Récite la table de 7 jusqu’à 14.",
+      "variations": [
+        {
+          "prompt": "Complète : 8 × … = 16",
+          "visualRows": [],
+          "choices": ["1", "2", "3"],
+          "answer": "2",
+          "correctFeedback": "Oui, 8 × 2 = 16.",
+          "retryFeedback": "Récite la table de 8 jusqu’à 16."
+        },
+        {
+          "prompt": "Complète : 9 × … = 45",
+          "visualRows": [],
+          "choices": ["3", "5", "7"],
+          "answer": "5",
+          "correctFeedback": "Oui, 9 × 5 = 45.",
+          "retryFeedback": "Récite la table de 9 jusqu’à 45."
+        }
+      ]
+    },
+    {
+      "prompt": "Combien font 7 × 4 ?",
+      "visualRows": [],
+      "choices": ["26", "27", "28"],
+      "answer": "28",
+      "correctFeedback": "Oui, 7 × 4 = 28.",
+      "retryFeedback": "Pars de 7 × 5 = 35 et ajoute ou enlève des 7.",
+      "variations": [
+        {
+          "prompt": "Combien font 8 × 9 ?",
+          "visualRows": [],
+          "choices": ["70", "71", "72"],
+          "answer": "72",
+          "correctFeedback": "Oui, 8 × 9 = 72.",
+          "retryFeedback": "Pars de 8 × 5 = 40 et ajoute ou enlève des 8."
+        },
+        {
+          "prompt": "Combien font 9 × 6 ?",
+          "visualRows": [],
+          "choices": ["45", "53", "54"],
+          "answer": "54",
+          "correctFeedback": "Oui, 9 × 6 = 54.",
+          "retryFeedback": "Pars de 9 × 5 = 45 et ajoute ou enlève des 9."
+        }
+      ]
+    },
+    {
+      "prompt": "Combien font 7 × 5 ?",
+      "visualRows": [],
+      "choices": ["28", "33", "35"],
+      "answer": "35",
+      "correctFeedback": "Oui, 7 × 5 = 35.",
+      "retryFeedback": "Pars de 7 × 5 = 35 et ajoute ou enlève des 7.",
+      "variations": [
+        {
+          "prompt": "Combien font 8 × 8 ?",
+          "visualRows": [],
+          "choices": ["56", "62", "64"],
+          "answer": "64",
+          "correctFeedback": "Oui, 8 × 8 = 64.",
+          "retryFeedback": "Pars de 8 × 5 = 40 et ajoute ou enlève des 8."
+        },
+        {
+          "prompt": "Combien font 9 × 2 ?",
+          "visualRows": [],
+          "choices": ["9", "16", "18"],
+          "answer": "18",
+          "correctFeedback": "Oui, 9 × 2 = 18.",
+          "retryFeedback": "Pars de 9 × 5 = 45 et ajoute ou enlève des 9."
+        }
+      ]
+    },
+    {
+      "prompt": "Quels deux facteurs donnent le produit 56 ?",
+      "visualRows": [],
+      "choices": ["6 × 8", "7 × 7", "7 × 8"],
+      "answer": "7 × 8",
+      "correctFeedback": "Oui, 7 × 8 = 56. Les facteurs sont les nombres qu’on multiplie.",
+      "retryFeedback": "Les facteurs sont les nombres qu’on multiplie. Calcule chaque multiplication.",
+      "variations": [
+        {
+          "prompt": "Quels deux facteurs donnent le produit 63 ?",
+          "visualRows": [],
+          "choices": ["9 × 6", "8 × 7", "9 × 7"],
+          "answer": "9 × 7",
+          "correctFeedback": "Oui, 9 × 7 = 63. Les facteurs sont les nombres qu’on multiplie.",
+          "retryFeedback": "Les facteurs sont les nombres qu’on multiplie. Calcule chaque multiplication."
+        },
+        {
+          "prompt": "Quels deux facteurs donnent le produit 72 ?",
+          "visualRows": [],
+          "choices": ["7 × 9", "8 × 8", "8 × 9"],
+          "answer": "8 × 9",
+          "correctFeedback": "Oui, 8 × 9 = 72. Les facteurs sont les nombres qu’on multiplie.",
+          "retryFeedback": "Les facteurs sont les nombres qu’on multiplie. Calcule chaque multiplication."
+        }
+      ]
+    }
+  ]
+}
