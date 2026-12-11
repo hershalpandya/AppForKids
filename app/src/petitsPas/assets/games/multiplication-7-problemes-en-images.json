@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-7-problemes-en-images",
-  "revision": 1,
+  "revision": 2,
   "year": "P3",
   "type": "tap-to-choose",
   "title": "7. Petits problèmes en images",
@@ -41,6 +41,17 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-6",
             "description": "3 assiettes. Sur chaque assiette, 6 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-2"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-2"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-retry-1"
+            }
           }
         },
         {
@@ -53,9 +64,31 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-4",
             "description": "5 assiettes. Sur chaque assiette, 4 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-3"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-retry-1"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-7-problemes-en-images-prompt-1"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-correct-1"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-retry-1"
+        }
+      }
     },
     {
       "prompt": "Papa met 3 chocolats sur chacune de ses 6 assiettes. Combien de chocolats met-il ?",
@@ -79,6 +112,17 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-4",
             "description": "4 assiettes. Sur chaque assiette, 4 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-5"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-5"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-retry-1"
+            }
           }
         },
         {
@@ -91,9 +135,31 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-7",
             "description": "3 assiettes. Sur chaque assiette, 7 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-6"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-6"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-retry-1"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-7-problemes-en-images-prompt-4"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-correct-4"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-retry-1"
+        }
+      }
     },
     {
       "prompt": "Nina prépare 2 assiettes de 9 chocolats. Combien de chocolats lui faut-il ?",
@@ -117,6 +183,17 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-3",
             "description": "5 assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-8"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-8"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-retry-1"
+            }
           }
         },
         {
@@ -129,9 +206,31 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-6",
             "description": "4 assiettes. Sur chaque assiette, 6 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-9"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-9"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-retry-1"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-7-problemes-en-images-prompt-7"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-correct-7"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-retry-1"
+        }
+      }
     },
     {
       "prompt": "Lou a 3 assiettes avec 5 chocolats sur chacune. Quel calcul donne le nombre de chocolats ?",
@@ -155,6 +254,17 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-3",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-11"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-11"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-retry-4"
+            }
           }
         },
         {
@@ -167,9 +277,31 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-6",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-12"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-12"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-retry-4"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-7-problemes-en-images-prompt-10"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-correct-10"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-retry-4"
+        }
+      }
     },
     {
       "prompt": "Maman a 12 chocolats. Elle met 3 chocolats sur chaque assiette. Combien d’assiettes remplit-elle ?",
@@ -185,7 +317,18 @@
           "choices": ["1", "2", "3"],
           "answer": "3",
           "correctFeedback": "Oui, 3 × 5 = 15. Il faut 3 assiettes.",
-          "retryFeedback": "Compte de 5 en 5 jusqu’à 15. Chaque fois, c’est une assiette."
+          "retryFeedback": "Compte de 5 en 5 jusqu’à 15. Chaque fois, c’est une assiette.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-14"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-14"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-hint-1"
+            }
+          }
         },
         {
           "prompt": "Jade a 10 chocolats. Elle en met 2 sur chaque assiette. Combien d’assiettes lui faut-il ?",
@@ -193,9 +336,31 @@
           "choices": ["2", "4", "5"],
           "answer": "5",
           "correctFeedback": "Oui, 5 × 2 = 10. Il faut 5 assiettes.",
-          "retryFeedback": "Compte de 2 en 2 jusqu’à 10. Chaque fois, c’est une assiette."
+          "retryFeedback": "Compte de 2 en 2 jusqu’à 10. Chaque fois, c’est une assiette.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-15"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-15"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-hint-2"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-7-problemes-en-images-prompt-13"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-correct-13"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-retry-5"
+        }
+      }
     },
     {
       "prompt": "Il y a 12 chocolats sur 3 assiettes, avec le même nombre sur chaque. Combien de chocolats sur chaque assiette ?",
@@ -211,7 +376,18 @@
           "choices": ["3", "5", "6"],
           "answer": "5",
           "correctFeedback": "Oui, 4 × 5 = 20. Il y a 5 chocolats sur chaque assiette.",
-          "retryFeedback": "Cherche dans la table de 4 : 4 × … = 20."
+          "retryFeedback": "Cherche dans la table de 4 : 4 × … = 20.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-17"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-17"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-hint-3"
+            }
+          }
         },
         {
           "prompt": "Il y a 14 chocolats sur 2 assiettes, autant sur chaque assiette. Combien y en a-t-il sur une assiette ?",
@@ -219,9 +395,31 @@
           "choices": ["2", "7", "9"],
           "answer": "7",
           "correctFeedback": "Oui, 2 × 7 = 14. Il y a 7 chocolats sur chaque assiette.",
-          "retryFeedback": "Cherche dans la table de 2 : 2 × … = 14."
+          "retryFeedback": "Cherche dans la table de 2 : 2 × … = 14.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-18"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-18"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-hint-4"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-7-problemes-en-images-prompt-16"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-correct-16"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-retry-6"
+        }
+      }
     },
     {
       "prompt": "Il y a 4 assiettes de 3 chocolats. On ajoute une assiette de 3. Combien de chocolats en tout ?",
@@ -245,6 +443,17 @@
           "picture": {
             "art": "diagrams/assiettes-6-de-2-une-nouvelle",
             "description": "6 assiettes. Sur chaque assiette, 2 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-20"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-20"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-hint-5"
+            }
           }
         },
         {
@@ -257,9 +466,31 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-5-une-nouvelle",
             "description": "4 assiettes. Sur chaque assiette, 5 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-21"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-21"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-hint-6"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-7-problemes-en-images-prompt-19"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-correct-19"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-retry-7"
+        }
+      }
     },
     {
       "prompt": "Léa a 2 assiettes de 3 chocolats. Max en a deux fois plus. Combien de chocolats a Max ?",
@@ -283,6 +514,17 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-2",
             "description": "3 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-23"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-23"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-hint-7"
+            }
           }
         },
         {
@@ -295,9 +537,31 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-5",
             "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-24"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-24"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-hint-8"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-7-problemes-en-images-prompt-22"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-correct-22"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-retry-8"
+        }
+      }
     },
     {
       "prompt": "Mia a 3 assiettes de 4 chocolats. Elle en mange 2. Combien de chocolats reste-t-il ?",
@@ -321,6 +585,17 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-5",
             "description": "4 assiettes. Sur chaque assiette, 5 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-26"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-26"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-hint-9"
+            }
           }
         },
         {
@@ -333,9 +608,39 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-6",
             "description": "2 assiettes. Sur chaque assiette, 6 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-7-problemes-en-images-prompt-27"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-correct-27"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-7-problemes-en-images-hint-10"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-7-problemes-en-images-prompt-25"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-correct-25"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-7-problemes-en-images-retry-9"
+        }
+      }
     }
-  ]
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-multiplication-7-problemes-en-images-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-multiplication-7-problemes-en-images-completion"
+    }
+  }
 }

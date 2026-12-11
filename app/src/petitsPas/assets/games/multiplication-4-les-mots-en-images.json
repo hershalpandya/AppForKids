@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-4-les-mots-en-images",
-  "revision": 3,
+  "revision": 4,
   "year": "P2",
   "type": "tap-to-choose",
   "title": "4. Les mots de la multiplication",
@@ -41,6 +41,17 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-5",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-2"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-1"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-1"
+            }
           }
         },
         {
@@ -53,9 +64,31 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-2",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-1"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-1"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-1"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-correct-1"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-retry-1"
+        }
+      }
     },
     {
       "prompt": "Complète : 2 + 2 + 2, c’est 3 … 2.",
@@ -79,6 +112,17 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-3",
             "description": "4 assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-5"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-3"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-hint-1"
+            }
           }
         },
         {
@@ -91,9 +135,31 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-6",
             "description": "2 assiettes. Sur chaque assiette, 6 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-6"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-4"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-hint-2"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-4"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-correct-2"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-retry-2"
+        }
+      }
     },
     {
       "prompt": "Complète : 3 + 3, c’est … de 3.",
@@ -117,6 +183,17 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-4",
             "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-8"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-6"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-3"
+            }
           }
         },
         {
@@ -129,9 +206,31 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-5",
             "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-9"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-7"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-3"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-7"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-correct-5"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-retry-3"
+        }
+      }
     },
     {
       "prompt": "Complète : combien de chocolats y a-t-il … ?",
@@ -155,6 +254,17 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-3",
             "description": "3 assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-11"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-8"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-hint-3"
+            }
           }
         },
         {
@@ -167,9 +277,31 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-2",
             "description": "5 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-12"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-9"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-hint-4"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-10"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-correct-8"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-retry-4"
+        }
+      }
     },
     {
       "prompt": "Complète : 2 × 3 se lit « 2 … 3 ».",
@@ -193,6 +325,17 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-2",
             "description": "4 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-14"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-10"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-5"
+            }
           }
         },
         {
@@ -205,9 +348,31 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-5",
             "description": "3 assiettes. Sur chaque assiette, 5 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-15"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-10"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-5"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-13"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-correct-10"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-retry-5"
+        }
+      }
     },
     {
       "prompt": "Complète : 3 assiettes de 3 chocolats, c’est 3 … de 3.",
@@ -231,6 +396,17 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-4",
             "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-17"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-12"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-6"
+            }
           }
         },
         {
@@ -243,9 +419,31 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-5",
             "description": "4 assiettes. Sur chaque assiette, 5 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-18"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-13"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-6"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-16"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-correct-11"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-retry-6"
+        }
+      }
     },
     {
       "prompt": "Complète : dans la table de 2, on ajoute … 2.",
@@ -269,6 +467,17 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-2",
             "description": "5 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-20"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-15"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-hint-5"
+            }
           }
         },
         {
@@ -281,9 +490,31 @@
           "picture": {
             "art": "diagrams/assiettes-10-de-1",
             "description": "10 assiettes. Sur chaque assiette, 1 chocolat."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-21"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-16"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-hint-6"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-19"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-correct-14"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-retry-7"
+        }
+      }
     },
     {
       "prompt": "Complète : 8 chocolats, c’est le … de 2 × 4.",
@@ -307,6 +538,17 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-2",
             "description": "3 assiettes. Sur chaque assiette, 2 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-23"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-18"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-8"
+            }
           }
         },
         {
@@ -319,9 +561,31 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-3",
             "description": "5 assiettes. Sur chaque assiette, 3 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-24"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-19"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-8"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-22"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-correct-17"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-retry-8"
+        }
+      }
     },
     {
       "prompt": "Complète : il y a le … nombre de chocolats sur chaque assiette.",
@@ -345,6 +609,17 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-2",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-26"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-21"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-hint-7"
+            }
           }
         },
         {
@@ -357,9 +632,31 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-5",
             "description": "Des assiettes avec des chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-27"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-22"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-hint-8"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-25"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-correct-20"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-retry-9"
+        }
+      }
     },
     {
       "prompt": "Complète : le double de 2, c’est 4. … de 4, c’est 2.",
@@ -383,6 +680,17 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-4",
             "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-29"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-24"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-10"
+            }
           }
         },
         {
@@ -395,9 +703,39 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-5",
             "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-4-les-mots-en-images-prompt-30"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-correct-25"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-4-les-mots-en-images-retry-10"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-4-les-mots-en-images-prompt-28"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-correct-23"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-4-les-mots-en-images-retry-10"
+        }
+      }
     }
-  ]
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-multiplication-4-les-mots-en-images-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-multiplication-4-les-mots-en-images-completion"
+    }
+  }
 }

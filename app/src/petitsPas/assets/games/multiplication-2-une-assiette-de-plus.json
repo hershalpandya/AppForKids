@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-2-une-assiette-de-plus",
-  "revision": 1,
+  "revision": 2,
   "year": "P1",
   "type": "tap-to-choose",
   "title": "2. Une assiette de plus",
@@ -41,6 +41,26 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-2-une-nouvelle",
             "description": "2 assiettes. Sur chaque assiette, 2 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-2"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-2"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-1"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-4"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-5"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-3"
+            }
           }
         },
         {
@@ -53,9 +73,49 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-5-une-nouvelle",
             "description": "2 assiettes. Sur chaque assiette, 5 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-3"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-2"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-1"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-6"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-7"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-1"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-1"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-1"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-1"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-2"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-3"
+        }
+      }
     },
     {
       "prompt": "Il y a 4 chocolats. On ajoute une assiette de 2. Combien de chocolats en tout ?",
@@ -79,6 +139,26 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-4-une-nouvelle",
             "description": "3 assiettes. Sur chaque assiette, 4 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-5"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-5"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-3"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-9"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-10"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-11"
+            }
           }
         },
         {
@@ -91,9 +171,49 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-3-une-nouvelle",
             "description": "3 assiettes. Sur chaque assiette, 3 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-6"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-6"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-retry-3"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-12"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-7"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-9"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-4"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-4"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-2"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-2"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-3"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-8"
+        }
+      }
     },
     {
       "prompt": "Il y a 6 chocolats. On ajoute une assiette de 2. Combien de chocolats en tout ?",
@@ -117,6 +237,26 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-3-une-nouvelle",
             "description": "4 assiettes. Sur chaque assiette, 3 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-8"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-8"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-4"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-12"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-9"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-11"
+            }
           }
         },
         {
@@ -129,9 +269,49 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-5-une-nouvelle",
             "description": "3 assiettes. Sur chaque assiette, 5 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-9"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-9"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-5"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-10"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-11"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-13"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-7"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-7"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-3"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-3"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-8"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-7"
+        }
+      }
     },
     {
       "prompt": "Quelle addition va avec les assiettes ?",
@@ -155,6 +335,26 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-3-une-nouvelle",
             "description": "Des assiettes avec des chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-10"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-11"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-retry-4"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-17"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-18"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-19"
+            }
           }
         },
         {
@@ -167,9 +367,49 @@
           "picture": {
             "art": "diagrams/assiettes-3-de-5-une-nouvelle",
             "description": "Des assiettes avec des chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-10"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-12"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-retry-4"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-20"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-21"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-22"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-10"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-10"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-4"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-14"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-15"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-16"
+        }
+      }
     },
     {
       "prompt": "On compte de 2 en 2 : 2, 4, 6… Quel nombre vient après ?",
@@ -193,6 +433,26 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-2-une-nouvelle",
             "description": "5 assiettes. Sur chaque assiette, 2 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-12"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-14"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-6"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-12"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-6"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-7"
+            }
           }
         },
         {
@@ -205,9 +465,49 @@
           "picture": {
             "art": "diagrams/assiettes-6-de-2-une-nouvelle",
             "description": "6 assiettes. Sur chaque assiette, 2 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-13"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-15"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-7"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-7"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-9"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-23"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-11"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-13"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-5"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-2"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-8"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-12"
+        }
+      }
     },
     {
       "prompt": "On compte de 5 en 5 : 0, 5, 10… Quel nombre vient après ?",
@@ -231,6 +531,26 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-5-une-nouvelle",
             "description": "4 assiettes. Sur chaque assiette, 5 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-15"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-17"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-8"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-13"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-26"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-27"
+            }
           }
         },
         {
@@ -243,9 +563,49 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-4-une-nouvelle",
             "description": "4 assiettes. Sur chaque assiette, 4 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-16"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-18"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-9"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-28"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-25"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-29"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-14"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-16"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-6"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-11"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-24"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-25"
+        }
+      }
     },
     {
       "prompt": "On compte de 3 en 3 : 3, 6… Quel nombre vient après ?",
@@ -269,6 +629,26 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-3-une-nouvelle",
             "description": "4 assiettes. Sur chaque assiette, 3 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-18"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-20"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-10"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-6"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-7"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-9"
+            }
           }
         },
         {
@@ -281,9 +661,49 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-3-une-nouvelle",
             "description": "2 assiettes. Sur chaque assiette, 3 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-19"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-21"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-11"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-5"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-1"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-2"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-17"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-19"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-7"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-3"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-8"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-12"
+        }
+      }
     },
     {
       "prompt": "Il y a 2 assiettes de 4 chocolats. On ajoute une assiette de 4. Combien de chocolats en tout ?",
@@ -307,6 +727,26 @@
           "picture": {
             "art": "diagrams/assiettes-4-de-3-une-nouvelle",
             "description": "4 assiettes. Sur chaque assiette, 3 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-21"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-23"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-12"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-9"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-10"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-23"
+            }
           }
         },
         {
@@ -319,9 +759,49 @@
           "picture": {
             "art": "diagrams/assiettes-5-de-4-une-nouvelle",
             "description": "5 assiettes. Sur chaque assiette, 4 chocolats. La dernière assiette a un bord vert."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-22"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-24"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-13"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-13"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-26"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-30"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-20"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-22"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-8"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-9"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-11"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-28"
+        }
+      }
     },
     {
       "prompt": "Combien d’assiettes de 2 chocolats faut-il pour avoir 6 chocolats ?",
@@ -337,7 +817,27 @@
           "choices": ["1", "2", "3"],
           "answer": "2",
           "correctFeedback": "Oui, 5 + 5 = 10. Il faut 2 assiettes.",
-          "retryFeedback": "Compte de 5 en 5 jusqu’à 10. Compte combien de fois tu as ajouté 5."
+          "retryFeedback": "Compte de 5 en 5 jusqu’à 10. Compte combien de fois tu as ajouté 5.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-24"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-26"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-14"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-31"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-4"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-32"
+            }
+          }
         },
         {
           "prompt": "Combien d’assiettes de 3 chocolats faut-il pour avoir 12 chocolats ?",
@@ -345,9 +845,49 @@
           "choices": ["2", "3", "4"],
           "answer": "4",
           "correctFeedback": "Oui, 3 + 3 + 3 + 3 = 12. Il faut 4 assiettes.",
-          "retryFeedback": "Compte de 3 en 3 jusqu’à 12. Compte combien de fois tu as ajouté 3."
+          "retryFeedback": "Compte de 3 en 3 jusqu’à 12. Compte combien de fois tu as ajouté 3.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-25"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-27"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-15"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-4"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-32"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-5"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-23"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-25"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-9"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-31"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-4"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-32"
+        }
+      }
     },
     {
       "prompt": "Il y a 2 assiettes de 5 chocolats. Combien de chocolats en tout ?",
@@ -363,7 +903,27 @@
           "choices": ["7", "8", "12"],
           "answer": "12",
           "correctFeedback": "Oui, 4 + 4 + 4 = 12.",
-          "retryFeedback": "Dessine 3 assiettes dans ta tête, avec 4 chocolats sur chaque. Compte de 4 en 4."
+          "retryFeedback": "Dessine 3 assiettes dans ta tête, avec 4 chocolats sur chaque. Compte de 4 en 4.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-27"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-29"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-16"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-3"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-8"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-9"
+            }
+          }
         },
         {
           "prompt": "Il y a 5 assiettes de 2 chocolats. Combien de chocolats en tout ?",
@@ -371,9 +931,49 @@
           "choices": ["7", "8", "10"],
           "answer": "10",
           "correctFeedback": "Oui, 2 + 2 + 2 + 2 + 2 = 10.",
-          "retryFeedback": "Dessine 5 assiettes dans ta tête, avec 2 chocolats sur chaque. Compte de 2 en 2."
+          "retryFeedback": "Dessine 5 assiettes dans ta tête, avec 2 chocolats sur chaque. Compte de 2 en 2.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-28"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-30"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-hint-17"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-3"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-8"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-6"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-26"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-28"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-10"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-1"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-12"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-6"
+        }
+      }
     },
     {
       "prompt": "Ces assiettes font 3 + 3 = 6. Quelle autre addition fait aussi 6 ?",
@@ -397,6 +997,26 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-4",
             "description": "2 assiettes. Sur chaque assiette, 4 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-30"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-32"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-retry-11"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-15"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-33"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-34"
+            }
           }
         },
         {
@@ -409,9 +1029,57 @@
           "picture": {
             "art": "diagrams/assiettes-2-de-5",
             "description": "2 assiettes. Sur chaque assiette, 5 chocolats."
+          },
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-prompt-31"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-correct-33"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-retry-11"
+            },
+            "choice-1": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-33"
+            },
+            "choice-2": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-35"
+            },
+            "choice-3": {
+              "clip": "game-multiplication-2-une-assiette-de-plus-choice-36"
+            }
           }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-prompt-29"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-correct-31"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-retry-11"
+        },
+        "choice-1": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-14"
+        },
+        "choice-2": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-15"
+        },
+        "choice-3": {
+          "clip": "game-multiplication-2-une-assiette-de-plus-choice-16"
+        }
+      }
     }
-  ]
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-multiplication-2-une-assiette-de-plus-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-multiplication-2-une-assiette-de-plus-completion"
+    }
+  }
 }

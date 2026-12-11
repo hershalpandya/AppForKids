@@ -2,7 +2,7 @@
   "app": "petits-pas",
   "schemaVersion": 2,
   "id": "multiplication-9-problemes-sans-images",
-  "revision": 1,
+  "revision": 2,
   "year": "P4",
   "type": "tap-to-choose",
   "title": "9. Problèmes sans images",
@@ -33,7 +33,18 @@
           "choices": ["13", "32", "40"],
           "answer": "40",
           "correctFeedback": "Oui, 5 × 8 = 40.",
-          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-2"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-2"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+            }
+          }
         },
         {
           "prompt": "Une table a 4 pieds. Combien de pieds ont 9 tables ?",
@@ -41,9 +52,31 @@
           "choices": ["34", "35", "36"],
           "answer": "36",
           "correctFeedback": "Oui, 9 × 4 = 36.",
-          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-3"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-3"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-1"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-1"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+        }
+      }
     },
     {
       "prompt": "Une araignée a 8 pattes. Combien de pattes ont 6 araignées ?",
@@ -59,7 +92,18 @@
           "choices": ["11", "21", "28"],
           "answer": "28",
           "correctFeedback": "Oui, 4 × 7 = 28.",
-          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-5"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-5"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+            }
+          }
         },
         {
           "prompt": "Un vélo a 2 roues. Combien de roues ont 9 vélos ?",
@@ -67,9 +111,31 @@
           "choices": ["16", "17", "18"],
           "answer": "18",
           "correctFeedback": "Oui, 9 × 2 = 18.",
-          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-6"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-6"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-4"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-4"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+        }
+      }
     },
     {
       "prompt": "Un livre coûte 9 euros. Combien coûtent 6 livres ?",
@@ -85,7 +151,18 @@
           "choices": ["11", "22", "24"],
           "answer": "24",
           "correctFeedback": "Oui, 8 × 3 = 24 euros.",
-          "retryFeedback": "Chaque objet coûte le même prix. Combien d’objets ? Multiplie par le prix."
+          "retryFeedback": "Chaque objet coûte le même prix. Combien d’objets ? Multiplie par le prix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-8"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-8"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-3"
+            }
+          }
         },
         {
           "prompt": "Une glace coûte 4 euros. Combien coûtent 7 glaces ?",
@@ -93,9 +170,31 @@
           "choices": ["24", "27", "28"],
           "answer": "28",
           "correctFeedback": "Oui, 7 × 4 = 28 euros.",
-          "retryFeedback": "Chaque objet coûte le même prix. Combien d’objets ? Multiplie par le prix."
+          "retryFeedback": "Chaque objet coûte le même prix. Combien d’objets ? Multiplie par le prix.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-9"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-9"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-3"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-7"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-7"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-3"
+        }
+      }
     },
     {
       "prompt": "Il y a 5 rangées de 8 chaises. Quel calcul donne le nombre de chaises ?",
@@ -111,7 +210,18 @@
           "choices": ["6 × 7", "7 × 7", "6 + 7"],
           "answer": "6 × 7",
           "correctFeedback": "Oui, 6 × 7 = 42. On prend plusieurs fois le même nombre.",
-          "retryFeedback": "On a plusieurs fois le même nombre : c’est « fois ». Relis les deux nombres du problème."
+          "retryFeedback": "On a plusieurs fois le même nombre : c’est « fois ». Relis les deux nombres du problème.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-11"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-11"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-4"
+            }
+          }
         },
         {
           "prompt": "Une fleur a 5 pétales. Quel calcul donne le nombre de pétales de 9 fleurs ?",
@@ -119,9 +229,31 @@
           "choices": ["9 × 5", "8 × 5", "9 + 5"],
           "answer": "9 × 5",
           "correctFeedback": "Oui, 9 × 5 = 45. On prend plusieurs fois le même nombre.",
-          "retryFeedback": "On a plusieurs fois le même nombre : c’est « fois ». Relis les deux nombres du problème."
+          "retryFeedback": "On a plusieurs fois le même nombre : c’est « fois ». Relis les deux nombres du problème.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-12"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-12"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-4"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-10"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-10"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-4"
+        }
+      }
     },
     {
       "prompt": "La classe a 32 crayons. On fait des paquets de 4 crayons. Combien de paquets fait-on ?",
@@ -137,7 +269,15 @@
           "choices": ["8", "9", "12"],
           "answer": "9",
           "correctFeedback": "Oui, 9 × 3 = 27 : 9 équipes.",
-          "retryFeedback": "Combien de groupes de 3 ? Cherche : … × 3 = 27."
+          "retryFeedback": "Combien de groupes de 3 ? Cherche : … × 3 = 27.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-14"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-14"
+            }
+          }
         },
         {
           "prompt": "Maman a 35 euros. Un livre coûte 5 euros. Combien de livres peut-elle acheter ?",
@@ -145,9 +285,31 @@
           "choices": ["5", "7", "9"],
           "answer": "7",
           "correctFeedback": "Oui, 7 × 5 = 35 : 7 livres.",
-          "retryFeedback": "Combien de groupes de 5 ? Cherche : … × 5 = 35."
+          "retryFeedback": "Combien de groupes de 5 ? Cherche : … × 5 = 35.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-15"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-15"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-hint-2"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-13"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-13"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-5"
+        }
+      }
     },
     {
       "prompt": "Il y a 6 rangées de 9 chaises. 5 chaises sont prises. Combien de chaises sont libres ?",
@@ -163,7 +325,18 @@
           "choices": ["30", "31", "42"],
           "answer": "30",
           "correctFeedback": "Oui, 4 × 9 = 36, et 36 − 6 = 30.",
-          "retryFeedback": "Fais le calcul en deux étapes. Commence par 4 × 9."
+          "retryFeedback": "Fais le calcul en deux étapes. Commence par 4 × 9.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-17"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-17"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-hint-3"
+            }
+          }
         },
         {
           "prompt": "Zoé a 5 boites de 8 perles. Elle en utilise 7. Combien de perles lui reste-t-il ?",
@@ -171,9 +344,31 @@
           "choices": ["33", "34", "47"],
           "answer": "33",
           "correctFeedback": "Oui, 5 × 8 = 40, et 40 − 7 = 33.",
-          "retryFeedback": "Fais le calcul en deux étapes. Commence par 5 × 8."
+          "retryFeedback": "Fais le calcul en deux étapes. Commence par 5 × 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-18"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-18"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-hint-4"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-16"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-16"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-6"
+        }
+      }
     },
     {
       "prompt": "Léon a 3 paquets de 8 cartes. Sa sœur a 2 paquets de 8 cartes. Combien de cartes ont-ils en tout ?",
@@ -189,7 +384,18 @@
           "choices": ["42", "43", "45"],
           "answer": "42",
           "correctFeedback": "Oui, 4 × 6 + 3 × 6 = 24 + 18 = 42.",
-          "retryFeedback": "Calcule 4 × 6 et 3 × 6, puis ajoute les deux."
+          "retryFeedback": "Calcule 4 × 6 et 3 × 6, puis ajoute les deux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-20"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-20"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-hint-5"
+            }
+          }
         },
         {
           "prompt": "Une boite contient 9 chocolats. Lina a 5 boites et Marc a 2 boites. Combien de chocolats en tout ?",
@@ -197,9 +403,31 @@
           "choices": ["63", "64", "65"],
           "answer": "63",
           "correctFeedback": "Oui, 5 × 9 + 2 × 9 = 45 + 18 = 63.",
-          "retryFeedback": "Calcule 5 × 9 et 2 × 9, puis ajoute les deux."
+          "retryFeedback": "Calcule 5 × 9 et 2 × 9, puis ajoute les deux.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-21"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-21"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-hint-6"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-19"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-19"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-7"
+        }
+      }
     },
     {
       "prompt": "Le produit de deux nombres est 36. L’un des facteurs est 9. Quel est l’autre facteur ?",
@@ -215,7 +443,18 @@
           "choices": ["5", "6", "7"],
           "answer": "7",
           "correctFeedback": "Oui, 6 × 7 = 42.",
-          "retryFeedback": "Le produit, c’est le résultat. Les facteurs sont les nombres qu’on multiplie. Cherche : 6 × … = 42."
+          "retryFeedback": "Le produit, c’est le résultat. Les facteurs sont les nombres qu’on multiplie. Cherche : 6 × … = 42.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-23"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-22"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-hint-7"
+            }
+          }
         },
         {
           "prompt": "Le produit de deux nombres est 56. L’un des facteurs est 8. Quel est l’autre facteur ?",
@@ -223,9 +462,31 @@
           "choices": ["5", "6", "7"],
           "answer": "7",
           "correctFeedback": "Oui, 8 × 7 = 56.",
-          "retryFeedback": "Le produit, c’est le résultat. Les facteurs sont les nombres qu’on multiplie. Cherche : 8 × … = 56."
+          "retryFeedback": "Le produit, c’est le résultat. Les facteurs sont les nombres qu’on multiplie. Cherche : 8 × … = 56.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-24"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-23"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-hint-8"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-22"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-3"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-8"
+        }
+      }
     },
     {
       "prompt": "Un jardin a 9 rangées de 7 salades. Combien de salades y a-t-il ?",
@@ -241,7 +502,18 @@
           "choices": ["14", "46", "48"],
           "answer": "48",
           "correctFeedback": "Oui, 8 × 6 = 48.",
-          "retryFeedback": "Combien de rangées ? Combien dans chaque rangée ? Multiplie ces deux nombres."
+          "retryFeedback": "Combien de rangées ? Combien dans chaque rangée ? Multiplie ces deux nombres.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-26"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-25"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-9"
+            }
+          }
         },
         {
           "prompt": "Une boite a 7 rangées de 8 chocolats. Combien de chocolats y a-t-il ?",
@@ -249,9 +521,31 @@
           "choices": ["15", "55", "56"],
           "answer": "56",
           "correctFeedback": "Oui, 7 × 8 = 56.",
-          "retryFeedback": "Combien de rangées ? Combien dans chaque rangée ? Multiplie ces deux nombres."
+          "retryFeedback": "Combien de rangées ? Combien dans chaque rangée ? Multiplie ces deux nombres.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-27"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-26"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-9"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-25"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-24"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-9"
+        }
+      }
     },
     {
       "prompt": "Une voiture a 4 roues. Combien de roues ont 8 voitures ?",
@@ -267,7 +561,18 @@
           "choices": ["27", "28", "30"],
           "answer": "27",
           "correctFeedback": "Oui, 9 × 3 = 27.",
-          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-29"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-28"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+            }
+          }
         },
         {
           "prompt": "Une main a 5 doigts. Combien de doigts ont 6 mains ?",
@@ -275,9 +580,31 @@
           "choices": ["30", "33", "35"],
           "answer": "30",
           "correctFeedback": "Oui, 6 × 5 = 30.",
-          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-30"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-29"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-28"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-27"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+        }
+      }
     },
     {
       "prompt": "Ana a 6 sachets de 7 bonbons. Tom a 4 bonbons de moins. Combien de bonbons a Tom ?",
@@ -293,7 +620,18 @@
           "choices": ["40", "41", "49"],
           "answer": "41",
           "correctFeedback": "Oui, 9 × 5 = 45, et 45 − 4 = 41.",
-          "retryFeedback": "Fais le calcul en deux étapes. Commence par 9 × 5."
+          "retryFeedback": "Fais le calcul en deux étapes. Commence par 9 × 5.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-32"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-31"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-hint-9"
+            }
+          }
         },
         {
           "prompt": "Lucie achète 3 paquets de 8 gommes. Elle en perd 5. Combien de gommes lui reste-t-il ?",
@@ -301,9 +639,31 @@
           "choices": ["18", "19", "20"],
           "answer": "19",
           "correctFeedback": "Oui, 3 × 8 = 24, et 24 − 5 = 19.",
-          "retryFeedback": "Fais le calcul en deux étapes. Commence par 3 × 8."
+          "retryFeedback": "Fais le calcul en deux étapes. Commence par 3 × 8.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-33"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-32"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-hint-10"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-31"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-30"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-11"
+        }
+      }
     },
     {
       "prompt": "Combien de jours y a-t-il dans 9 semaines ?",
@@ -319,7 +679,18 @@
           "choices": ["24", "25", "26"],
           "answer": "24",
           "correctFeedback": "Oui, 6 × 4 = 24.",
-          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-35"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-34"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+            }
+          }
         },
         {
           "prompt": "Une boite de jus coûte 5 euros. Combien coûtent 8 boites ?",
@@ -327,9 +698,39 @@
           "choices": ["40", "41", "42"],
           "answer": "40",
           "correctFeedback": "Oui, 8 × 5 = 40 euros.",
-          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie."
+          "retryFeedback": "Cherche combien de fois on a le même nombre. Ensuite, multiplie.",
+          "presentation": {
+            "prompt": {
+              "clip": "game-multiplication-9-problemes-sans-images-prompt-36"
+            },
+            "correctFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-correct-35"
+            },
+            "retryFeedback": {
+              "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+            }
+          }
         }
-      ]
+      ],
+      "presentation": {
+        "prompt": {
+          "clip": "game-multiplication-9-problemes-sans-images-prompt-34"
+        },
+        "correctFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-correct-33"
+        },
+        "retryFeedback": {
+          "clip": "game-multiplication-9-problemes-sans-images-retry-1"
+        }
+      }
     }
-  ]
+  ],
+  "presentation": {
+    "workedExample": {
+      "clip": "game-multiplication-9-problemes-sans-images-worked-example"
+    },
+    "completionMessage": {
+      "clip": "game-multiplication-9-problemes-sans-images-completion"
+    }
+  }
 }

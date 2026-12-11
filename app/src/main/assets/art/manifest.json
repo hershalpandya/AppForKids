@@ -504,6 +504,51 @@
     "model": "gemini-3.1-flash-image",
     "sha256": "4c345e5b2958f5bfef91c07da72a15f0924f24c4ba4c58dc75ed3094e3dc3cd0"
   },
+  "games/multiplication-1-des-assiettes.webp": {
+    "prompt": "A picture for a children's learning game card: three round clay plates in a row, each holding the same small heap of chocolate pieces. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "cc2b170d3d731123525783f39c88a4cd366c28f37ef8dee0252e6ec139365ee2"
+  },
+  "games/multiplication-2-une-assiette-de-plus.webp": {
+    "prompt": "A picture for a children's learning game card: a row of clay plates each with the same chocolates, and a child's hand sliding one more full plate onto the end of the row. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "4d195df3b0eb291b44b99352e750d65577dbb3cd097cf378733787a2b9baabeb"
+  },
+  "games/multiplication-3-le-signe-fois.webp": {
+    "prompt": "A picture for a children's learning game card: a big chunky multiplication cross made of two crossing mint clay sticks, standing between two plates of chocolates. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "8d8cd963af97df1fe1055e2cc6288b75affc267fff2613769461d3dbb3b062c1"
+  },
+  "games/multiplication-4-les-mots-en-images.webp": {
+    "prompt": "A picture for a children's learning game card: an open picture book whose pages show plates of chocolates, with a small clay pencil beside it, the pages have no writing. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "ce02101320b7c85ae06b82a1ffe2e48f985e7d9c1e5551b89b392f09227a7b52"
+  },
+  "games/multiplication-5-les-tables-de-2-5-10.webp": {
+    "prompt": "A picture for a children's learning game card: two friendly child's clay hands side by side, palms facing us, all fingers spread wide open. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "f05091e41687f93faa33d573e17dd19b0c3abd614625ed02a61b00b0dfe46106"
+  },
+  "games/multiplication-6-les-tables-de-3-4-6.webp": {
+    "prompt": "A picture for a children's learning game card: a clay egg box holding eggs in two neat equal rows, beside a second identical egg box. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "0ff715701ceda8189ba91fd74840784d021134d80b0fe8de2bc86d1ff175e401"
+  },
+  "games/multiplication-7-problemes-en-images.webp": {
+    "prompt": "A picture for a children's learning game card: a small clay market stall with several baskets, each basket holding the same number of red apples. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "6b4bdc4cf0eed778d1c8d963b70ccaf341fd077de6b67101cf229631cc634001"
+  },
+  "games/multiplication-8-les-tables-de-7-8-9.webp": {
+    "prompt": "A picture for a children's learning game card: tall towers of colourful clay cubes standing in equal stacks side by side. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "ce5f1f772e4e0954a64def5c92f7bb8dd4e6e0c77dedaf1c38eb66088b78a440"
+  },
+  "games/multiplication-9-problemes-sans-images.webp": {
+    "prompt": "A picture for a children's learning game card: a thoughtful child holding a pencil over a blank notebook, with a glowing clay lightbulb above their head. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
+    "model": "gemini-3.1-flash-image",
+    "sha256": "7afa8da4a6f981a88f208caf4c07dd3b80cac4255e697b112832a948a3cf29dc"
+  },
   "games/partager-et-comparer-les-parts.webp": {
     "prompt": "A picture for a children's learning game card: two happy children sharing chocolate broken into equal clay squares. Soft 3D pâte à modeler illustration, handmade matte modelling clay with softly rounded forms and only a few subtle fingerprints, gentle studio light, warm pastel peach, mint, butter yellow and lavender. Simple, clear shapes recognisable to a six-year-old. No dark outline, no printed marks, no text, no letters, no numerals, no motion lines. Full figure, centred, with generous margin, on a plain solid pure white background. No ground shadow, no text, no letters, no frame.",
     "model": "gemini-3.1-flash-image",
